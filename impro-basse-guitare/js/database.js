@@ -77,14 +77,29 @@ Sqll.loadAllPartocheHead = function () {
 
 /**
  * Version de la liste des morceaux par défaut (CloodSql.liste_arr).
- * À augmenter quand on ajoute des morceaux par défaut : au prochain lancement, les morceaux
- * manquants (par nom) sont ajoutés UNE fois, sans toucher aux morceaux de l'utilisateur.
+ * À augmenter quand on ajoute ou retouche des morceaux par défaut. Au prochain lancement, UNE fois :
+ *  - les morceaux manquants (par nom) sont ajoutés ;
+ *  - les morceaux par défaut déjà présents et jamais modifiés (mêmes accords, sans rythme propre)
+ *    sont remplacés par la nouvelle version (ex. v3 : rythmes variés par accord).
+ * Les morceaux de l'utilisateur, et les morceaux par défaut qu'il a modifiés, ne sont pas touchés.
  * Un morceau par défaut supprimé ensuite par l'utilisateur ne revient pas (sauf « Réinitialiser »).
  */
-Sqll.PRESETS_VERSION = 2;
+Sqll.PRESETS_VERSION = 3;
 Sqll.CLE_PRESETS_VERSION = "improBasseGuitare_presets_version";
 
-/** Renvoie true si des morceaux ont été ajoutés (la liste est alors rechargée). */
+/** Vrai si la grille enregistrée est l'ancienne version intacte du morceau par défaut. */
+Sqll._presetIntact = function (row, morceau) {
+  var arr = CloodSql.transformTxt3Arr(row.partoche);
+  if (!arr || arr.length !== morceau.p.length) return false;
+  for (var i = 0; i < arr.length; i++) {
+    var a = arr[i], b = morceau.p[i];
+    if (a.rythme) return false; // déjà une version avec rythmes, ou retouché par l'utilisateur
+    if (a.fdtal !== b.fdtal || parseInt(a.numMode, 10) !== b.numMode || Number(a.duree) !== b.duree) return false;
+  }
+  return true;
+};
+
+/** Renvoie true si des morceaux ont été ajoutés ou mis à jour (la liste est alors rechargée). */
 Sqll.ajoutePresetsManquants = function (existing) {
   var vue = 0;
   try { vue = parseInt(localStorage.getItem(Sqll.CLE_PRESETS_VERSION), 10) || 0; } catch (e) {}
@@ -92,8 +107,17 @@ Sqll.ajoutePresetsManquants = function (existing) {
   try { localStorage.setItem(Sqll.CLE_PRESETS_VERSION, String(Sqll.PRESETS_VERSION)); } catch (e) {}
 
   var noms = existing.map(function (r) { return r.name; });
-  var manquants = CloodSql.liste_arr.filter(function (m) { return noms.indexOf(m.n) === -1; });
-  if (!manquants.length) return false;
+  var manquants = [];
+  var aMettreAJour = [];
+  CloodSql.liste_arr.forEach(function (m) {
+    if (noms.indexOf(m.n) === -1) { manquants.push(m); return; }
+    var aDesRythmes = m.p.some(function (acc) { return !!acc.rythme; });
+    if (!aDesRythmes) return;
+    existing.forEach(function (row) {
+      if (row.name === m.n && Sqll._presetIntact(row, m)) aMettreAJour.push({ row: row, morceau: m });
+    });
+  });
+  if (!manquants.length && !aMettreAJour.length) return false;
 
   Sqll.initDB(function () {
     var transaction = Sqll.db.transaction([Sqll.table], "readwrite");
@@ -101,9 +125,14 @@ Sqll.ajoutePresetsManquants = function (existing) {
     manquants.forEach(function (morceau) {
       store.add({ date: Sqll._date, name: morceau.n, partoche: CloodSql.transformArr2Txt(morceau.p), isPreset: true });
     });
+    aMettreAJour.forEach(function (maj) {
+      maj.row.partoche = CloodSql.transformArr2Txt(maj.morceau.p);
+      maj.row.isPreset = true;
+      store.put(maj.row);
+    });
     transaction.oncomplete = function () { Sqll.loadAllPartocheHead(); };
     transaction.onerror = function (event) {
-      console.error("Erreur lors de l'ajout des nouveaux morceaux par défaut:", event.target.error);
+      console.error("Erreur lors de la mise à jour des morceaux par défaut:", event.target.error);
       Sqll.loadAllPartocheHead();
     };
   });

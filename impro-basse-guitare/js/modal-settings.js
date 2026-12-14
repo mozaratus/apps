@@ -54,7 +54,9 @@
       if (midi !== undefined) {
         setSlider('range_midiVol', Math.round((midi > 10 ? midi / 10 : midi) * 10));
       }
-      if (AMP.volumeMetronome !== undefined) {
+      if (window.Batterie && typeof Batterie.getMaster === 'function') {
+        setSlider('range_metronomeVol', Batterie.getMaster()); // = volume général de la batterie
+      } else if (AMP.volumeMetronome !== undefined) {
         setSlider('range_metronomeVol', Math.round(AMP.volumeMetronome * 100));
       }
     }
@@ -72,6 +74,15 @@
 
     if (tabName === 'instruments') refreshInstrumentSelection();
     if (tabName === 'audio') refreshAudioSliders();
+    if (window.Batterie) {
+      if (tabName === 'batterie') {
+        var host = document.getElementById('batterie-host');
+        if (host && !host.hasChildNodes()) Batterie.construireReglages(host);
+        Batterie.majBoutonEcoute();
+      } else {
+        Batterie.arreterEcoute();
+      }
+    }
   }
 
   function openSettingsModal(tabName) {
@@ -79,6 +90,10 @@
     if (!element) return;
     element.style.display = 'block';
     // Libellé et contenu de l'onglet « Mes autres apps » dans la langue courante
+    var batLabel = document.getElementById('batterieTabLabel');
+    if (batLabel && window.Batterie) batLabel.textContent = Batterie.texte('tab');
+    var batVol = document.getElementById('batterieVolLabel'); // onglet Audio : ex « Métronome »
+    if (batVol && window.Batterie) batVol.textContent = Batterie.texte('tab');
     if (window.AutresApps) {
       window.AutresApps.applyLabels(element);
       window.AutresApps.render(document.getElementById('autres-apps-host'));
@@ -93,6 +108,7 @@
     var element = getModal();
     if (!element) return;
     element.style.display = 'none';
+    if (window.Batterie) Batterie.arreterEcoute();
     if (typeof setCookies === 'function') setCookies();
     var tbtn = document.getElementById('tutorialStartButton');
     if (tbtn && !(window.Tutoriel && Tutoriel.isActive)) tbtn.style.display = '';

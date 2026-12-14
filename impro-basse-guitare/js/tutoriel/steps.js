@@ -93,7 +93,26 @@
         },
         highlight: '#settingsModal #audio-tab'
       },
-      // Étape 5 - Tonalité
+      // Étape 5 - Batterie (même fenêtre, onglet Batterie)
+      {
+        _tutoId: 'batterie',
+        target: '#settingsModal #batterie-tab',
+        message: function() { return TutorielTextes.getBatterie(); },
+        action: function () {
+          if (window.SettingsModal) SettingsModal.open('batterie');
+          setTimeout(() => {
+            Tutoriel.drawCurrentStep();
+          }, 100);
+        },
+        onEnter: () => {
+          const tutorialMessageBox = document.querySelector('#tutorialMessageBox');
+          if (tutorialMessageBox) {
+            tutorialMessageBox.style.textAlign = 'left';
+          }
+        },
+        highlight: '#settingsModal #batterie-tab'
+      },
+      // Étape 6 - Tonalité
       {
         _tutoId: 'tonalite',
         target: '#tonalite',

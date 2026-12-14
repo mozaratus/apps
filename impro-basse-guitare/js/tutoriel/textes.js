@@ -10,7 +10,7 @@
         { "num": 0, "message": "Cliquez ici pour ouvrir les paramètres", "highlight": "Bouton paramètres" },
         { "num": 1, "message": "Sélectionnez votre instrument :\n• Basse 4 cordes\n• Basse 5 cordes\n• Guitare", "highlight": "Liste des instruments" },
         { "num": 2, "message": "Choisissez l'affichage du manche :\n• Gaucher\n• Droitier", "highlight": "Gaucher / Droitier" },
-        { "num": 3, "message": "Réglages audio :\n• Volume accord / piano\n• Volume métronome", "highlight": "Réglages audio" },
+        { "num": 3, "message": "Réglages audio :\n• Volume accord / piano\n• Volume batterie", "highlight": "Réglages audio" },
         { "num": 4, "message": "Tonalité :\ncliquer pour afficher\nles notes de la gamme\nsur le manche", "highlight": "Sélecteur de tonalité" },
         { "num": 5, "message": "Double-cliquez une note éclairée sur le manche\npour basculer entre son nom\net sa position dans l'accord.", "highlight": "Note / position" },
         { "num": 6, "message": "Clic long pour activer le mode déplacement", "highlight": "Accord" },
@@ -45,7 +45,7 @@
         { "num": 0, "message": "Click here to open settings", "highlight": "Settings button" },
         { "num": 1, "message": "Select your instrument:\n• 4-string bass\n• 5-string bass\n• Guitar", "highlight": "Instrument list" },
         { "num": 2, "message": "Choose the neck display:\n• Left-handed\n• Right-handed", "highlight": "Left / Right-handed" },
-        { "num": 3, "message": "Audio settings:\n• Chord / piano volume\n• Metronome volume", "highlight": "Audio settings" },
+        { "num": 3, "message": "Audio settings:\n• Chord / piano volume\n• Drums volume", "highlight": "Audio settings" },
         { "num": 4, "message": "Key:\nclick to show\nthe scale notes\non the neck", "highlight": "Key selector" },
         { "num": 5, "message": "Double-click a lit note on the neck\nto switch between its note name\nand its position in the chord.", "highlight": "Note / chord position" },
         { "num": 6, "message": "Long-press to activate move mode", "highlight": "Chord" },
@@ -80,7 +80,7 @@
         { "num": 0, "message": "Clicca qui per aprire le impostazioni", "highlight": "Pulsante impostazioni" },
         { "num": 1, "message": "Seleziona il tuo strumento:\n• Basso a 4 corde\n• Basso a 5 corde\n• Chitarra", "highlight": "Lista strumenti" },
         { "num": 2, "message": "Scegli la visualizzazione del manico:\n• Mancino\n• Destrorso", "highlight": "Mancino / Destrorso" },
-        { "num": 3, "message": "Impostazioni audio:\n• Volume accordo / pianoforte\n• Volume metronomo", "highlight": "Impostazioni audio" },
+        { "num": 3, "message": "Impostazioni audio:\n• Volume accordo / pianoforte\n• Volume batteria", "highlight": "Impostazioni audio" },
         { "num": 4, "message": "Tonalità:\nclicca per mostrare\nle note della scala\nsul manico", "highlight": "Selettore tonalità" },
         { "num": 5, "message": "Fai doppio clic su una nota accesa sul manico\nper passare dal nome della nota\nalla sua posizione nell'accordo.", "highlight": "Nota / posizione" },
         { "num": 6, "message": "Pressione prolungata per attivare la modalità spostamento", "highlight": "Accordo" },
@@ -115,7 +115,7 @@
         { "num": 0, "message": "Klicken Sie hier, um die Einstellungen zu öffnen", "highlight": "Einstellungen‑Button" },
         { "num": 1, "message": "Wählen Sie Ihr Instrument:\n• 4-saitiger Bass\n• 5-saitiger Bass\n• Gitarre", "highlight": "Instrumentenliste" },
         { "num": 2, "message": "Wähle die Griffbrett-Ansicht:\n• Linkshänder\n• Rechtshänder", "highlight": "Links- / Rechtshänder" },
-        { "num": 3, "message": "Audioeinstellungen:\n• Akkord-/Klavierlautstärke\n• Metronomlautstärke", "highlight": "Audioeinstellungen" },
+        { "num": 3, "message": "Audioeinstellungen:\n• Akkord-/Klavierlautstärke\n• Schlagzeuglautstärke", "highlight": "Audioeinstellungen" },
         { "num": 4, "message": "Tonart:\nKlicken, um die\nTonleiternoten\nauf dem Griffbrett zu zeigen", "highlight": "Tonart‑Wähler" },
         { "num": 5, "message": "Doppelklicke auf eine leuchtende Note auf dem Griffbrett,\num zwischen dem Notennamen\nund ihrer Position im Akkord zu wechseln.", "highlight": "Note / Position" },
         { "num": 6, "message": "Lange drücken, um den Verschiebemodus zu aktivieren", "highlight": "Akkord" },
@@ -150,7 +150,7 @@
         { "num": 0, "message": "Haz clic aquí para abrir los ajustes", "highlight": "Botón de ajustes" },
         { "num": 1, "message": "Selecciona tu instrumento:\n• Bajo de 4 cuerdas\n• Bajo de 5 cuerdas\n• Guitarra", "highlight": "Lista de instrumentos" },
         { "num": 2, "message": "Elige la vista del mástil:\n• Zurdo\n• Diestro", "highlight": "Zurdo / Diestro" },
-        { "num": 3, "message": "Ajustes de audio:\n• Volumen acorde / piano\n• Volumen metrónomo", "highlight": "Ajustes de audio" },
+        { "num": 3, "message": "Ajustes de audio:\n• Volumen acorde / piano\n• Volumen batería", "highlight": "Ajustes de audio" },
         { "num": 4, "message": "Tonalidad:\nhaz clic para mostrar\nlas notas de la escala\nen el mástil", "highlight": "Selector de tonalidad" },
         { "num": 5, "message": "Haz doble clic en una nota iluminada del mástil\npara alternar entre el nombre de la nota\ny su posición en el acorde.", "highlight": "Nota / posición" },
         { "num": 6, "message": "Mantén pulsado para activar el modo de movimiento", "highlight": "Acorde" },
@@ -185,7 +185,7 @@
         { "num": 0, "message": "点击此处打开设置", "highlight": "设置按钮" },
         { "num": 1, "message": "选择您的乐器：\n• 4弦贝斯\n• 5弦贝斯\n• 吉他", "highlight": "乐器列表" },
         { "num": 2, "message": "选择指板显示方式：\n• 左手\n• 右手", "highlight": "左手 / 右手" },
-        { "num": 3, "message": "音频设置：\n• 和弦 / 钢琴音量\n• 节拍器音量", "highlight": "音频设置" },
+        { "num": 3, "message": "音频设置：\n• 和弦 / 钢琴音量\n• 鼓音量", "highlight": "音频设置" },
         { "num": 4, "message": "调性：\n点击可显示\n指板上的音阶音符", "highlight": "调性选择器" },
         { "num": 5, "message": "双击指板上亮起的音符，\n可在音名与其在和弦中的位置之间切换。", "highlight": "音名 / 位置" },
         { "num": 6, "message": "长按以激活移动模式", "highlight": "和弦" },
@@ -220,7 +220,7 @@
         { "num": 0, "message": "सेटिंग्स खोलने के लिए यहाँ क्लिक करें", "highlight": "सेटिंग बटन" },
         { "num": 1, "message": "अपना वाद्य चुनें:\n• 4-तार बेस\n• 5-तार बेस\n• गिटार", "highlight": "वाद्य सूची" },
         { "num": 2, "message": "फ़िंगरबोर्ड का प्रदर्शन चुनें:\n• बाएँ हाथ वाले\n• दाएँ हाथ वाले", "highlight": "बाएँ / दाएँ हाथ" },
-        { "num": 3, "message": "ऑडियो सेटिंग्स:\n• कॉर्ड / पियानो वॉल्यूम\n• मेट्रोनोम वॉल्यूम", "highlight": "ऑडियो सेटिंग्स" },
+        { "num": 3, "message": "ऑडियो सेटिंग्स:\n• कॉर्ड / पियानो वॉल्यूम\n• ड्रम वॉल्यूम", "highlight": "ऑडियो सेटिंग्स" },
         { "num": 4, "message": "स्वर:\nस्केल के नोट्स\nफिंगरबोर्ड पर दिखाने\nके लिए क्लिक करें", "highlight": "स्वर चयनकर्ता" },
         { "num": 5, "message": "फ़िंगरबोर्ड पर किसी जलते नोट पर डबल-क्लिक करें\nताकि उसका नाम\nऔर कॉर्ड में उसकी स्थिति बदल सके।", "highlight": "नोट / स्थिति" },
         { "num": 6, "message": "मूव मोड सक्रिय करने के लिए लंबा दबाएँ", "highlight": "कॉर्ड" },
@@ -255,7 +255,7 @@
         { "num": 0, "message": "انقر هنا لفتح الإعدادات", "highlight": "زر الإعدادات" },
         { "num": 1, "message": "اختر أداتك:\n• بيس 4 أوتار\n• بيس 5 أوتار\n• غيتار", "highlight": "قائمة الآلات" },
         { "num": 2, "message": "اختر طريقة عرض زند الآلة:\n• أعسر\n• أيمن", "highlight": "أعسر / أيمن" },
-        { "num": 3, "message": "إعدادات الصوت:\n• مستوى صوت الوتر / البيانو\n• مستوى صوت المترونوم", "highlight": "إعدادات الصوت" },
+        { "num": 3, "message": "إعدادات الصوت:\n• مستوى صوت الوتر / البيانو\n• مستوى صوت الطبول", "highlight": "إعدادات الصوت" },
         { "num": 4, "message": "المفتاح:\nانقر لعرض\nنغمات السلم\nعلى لوحة الأصابع", "highlight": "محدد المفتاح" },
         { "num": 5, "message": "انقر مرتين على نغمة مضيئة على الزند\nللتبديل بين اسمها\nوموقعها في التآلف.", "highlight": "النغمة / الموقع" },
         { "num": 6, "message": "اضغط مطولًا لتفعيل وضع النقل", "highlight": "وتر" },
@@ -285,6 +285,22 @@
         "placeHere": "ضعه هنا"
       }
     }
+  };
+
+  // Étape « Batterie » (onglet Batterie des réglages). Texte à part pour ne pas décaler
+  // les index numériques des autres étapes (getText(n)).
+  window.TutorielTextes.batterie = {
+    fr: "Batterie :\n• Choisissez un style (rock, funk, bossa…)\n• Écoutez-le et réglez le volume\n  de chaque élément\n• Le style donne le rythme des accords",
+    en: "Drums:\n• Choose a style (rock, funk, bossa…)\n• Listen to it and set the volume\n  of each piece\n• The style sets the chord rhythm",
+    it: "Batteria:\n• Scegli uno stile (rock, funk, bossa…)\n• Ascoltalo e regola il volume\n  di ogni elemento\n• Lo stile dà il ritmo degli accordi",
+    de: "Schlagzeug:\n• Wähle einen Stil (Rock, Funk, Bossa…)\n• Hör ihn dir an und stelle die Lautstärke\n  jedes Instruments ein\n• Der Stil bestimmt den Akkordrhythmus",
+    es: "Batería:\n• Elige un estilo (rock, funk, bossa…)\n• Escúchalo y ajusta el volumen\n  de cada elemento\n• El estilo marca el ritmo de los acordes",
+    zh: "鼓：\n• 选择一种风格（摇滚、放克、波萨……）\n• 试听并调节\n  每个鼓件的音量\n• 风格决定和弦的节奏",
+    hi: "ड्रम:\n• एक स्टाइल चुनें (रॉक, फ़ंक, बोसा…)\n• उसे सुनें और हर हिस्से की\n  आवाज़ सेट करें\n• स्टाइल से कॉर्ड की लय तय होती है",
+    ar: "الطبول:\n• اختر أسلوبًا (روك، فانك، بوسا…)\n• استمع إليه واضبط مستوى صوت\n  كل عنصر\n• الأسلوب يحدد إيقاع الأكوردات"
+  };
+  window.TutorielTextes.getBatterie = function () {
+    return this.batterie[this.currentLang] || this.batterie.fr;
   };
 
   // Langue par défaut

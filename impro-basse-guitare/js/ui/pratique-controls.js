@@ -6,6 +6,10 @@
  *
  * Un rythme = tableau de durées en TEMPS (noire = 1) dont la somme vaut 4.
  *
+ * Depuis l'ajout de la batterie (js/batterie.js), le menu de la barre de lecture liste les
+ * STYLES DE BATTERIE. Le style choisi donne le rythme par défaut des accords (Rock -> Pulsation…).
+ * Chaque accord peut toujours avoir son propre rythme (petit menu sous sa carte).
+ *
  * API (window.PratiqueControls) :
  *   init()            construit / rafraîchit les contrôles dans #rythmeControls
  *   getBpm()          tempo courant (lit le range #speedPartoche_range existant)
@@ -99,13 +103,25 @@
         return bar;
     }
 
+    // --- Styles de batterie (fournis par js/batterie.js) ---
+    function styles() { return (window.Batterie && Batterie.getStyles) ? Batterie.getStyles() : []; }
+    function styleCourant() {
+        var id = (window.Batterie && Batterie.getStyle) ? Batterie.getStyle() : null;
+        var l = styles();
+        for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+        return null;
+    }
+    function titreMenu() { return (window.Batterie && Batterie.texte) ? Batterie.texte('styleTitle') : t().rhythm; }
+
     function renderTrigger() {
         if (!els.btn) return;
+        // Le pictogramme montre le rythme des accords (il s'allume pendant la lecture)
         const r = findRythme(rythmeId);
         const newPic = makePic(r.beats);
         els.pic.replaceWith(newPic);
         els.pic = newPic;
-        els.name.textContent = t().names[r.id];
+        const st = styleCourant();
+        els.name.textContent = st ? st.nom : t().names[r.id];
     }
 
     function closeList() {
@@ -120,24 +136,26 @@
         listEl = document.createElement('ul');
         listEl.className = 'np-rhythm-list';
         listEl.setAttribute('role', 'listbox');
-        listEl.setAttribute('aria-label', t().rhythm);
+        listEl.setAttribute('aria-label', titreMenu());
         listEl.hidden = true;
 
-        RYTHMES.forEach(function (r) {
+        const cur = styleCourant();
+        styles().forEach(function (st) {
             const li = document.createElement('li');
             li.className = 'np-rhythm-option';
             li.setAttribute('role', 'option');
-            li.dataset.id = r.id;
-            li.setAttribute('aria-selected', r.id === rythmeId ? 'true' : 'false');
+            li.dataset.id = st.id;
+            li.setAttribute('aria-selected', cur && st.id === cur.id ? 'true' : 'false');
             li.tabIndex = -1;
             const name = document.createElement('span');
             name.className = 'np-opt-name';
-            name.textContent = t().names[r.id];
-            li.appendChild(makePic(r.beats));
+            name.textContent = st.nom;
+            li.title = t().names[st.rythme] || '';
+            li.appendChild(makePic(findRythme(st.rythme).beats));
             li.appendChild(name);
-            li.addEventListener('click', function () { choose(r.id); });
+            li.addEventListener('click', function () { chooseStyle(st.id); });
             li.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(r.id); }
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseStyle(st.id); }
                 else if (e.key === 'ArrowDown' && li.nextElementSibling) { e.preventDefault(); li.nextElementSibling.focus(); }
                 else if (e.key === 'ArrowUp' && li.previousElementSibling) { e.preventDefault(); li.previousElementSibling.focus(); }
             });
@@ -148,8 +166,9 @@
 
     function openList() {
         if (!els.btn || !listEl) return;
+        const cur = styleCourant();
         Array.prototype.forEach.call(listEl.children, function (li) {
-            li.setAttribute('aria-selected', li.dataset.id === rythmeId ? 'true' : 'false');
+            li.setAttribute('aria-selected', cur && li.dataset.id === cur.id ? 'true' : 'false');
         });
         listEl.hidden = false;
         listOpen = true;
@@ -166,6 +185,14 @@
         listEl.style.top = top + 'px';
         const sel = listEl.querySelector('[aria-selected="true"]');
         if (sel) sel.focus();
+    }
+
+    /** Choix d'un style de batterie dans le menu : il fixe aussi le rythme par défaut des accords. */
+    function chooseStyle(id) {
+        closeList();
+        if (els.btn) els.btn.focus();
+        if (window.Batterie && Batterie.choisirStyle) Batterie.choisirStyle(id); // appelle setRythmeId puis majStyle
+        renderTrigger();
     }
 
     function choose(id) {
@@ -197,13 +224,13 @@
         btn.className = 'np-rhythm-btn';
         btn.setAttribute('aria-haspopup', 'listbox');
         btn.setAttribute('aria-expanded', 'false');
-        btn.setAttribute('aria-label', t().rhythm);
-        btn.title = t().rhythm;
+        btn.setAttribute('aria-label', titreMenu());
+        btn.title = titreMenu();
 
         const pic = makePic(findRythme(rythmeId).beats);
         const name = document.createElement('span');
         name.className = 'np-rhythm-name';
-        name.textContent = t().names[rythmeId];
+        name.textContent = styleCourant() ? styleCourant().nom : t().names[rythmeId];
         const caret = document.createElement('span');
         caret.className = 'np-caret';
         const caretImg = document.createElement('img');
@@ -346,7 +373,13 @@
 
     window.PratiqueControls = {
         init: function () {
-            loadSaved(); validate(); built = build();
+            loadSaved(); validate();
+            // Le rythme par défaut des accords vient du style de batterie
+            if (window.Batterie && Batterie.rythmeParDefaut) {
+                var d = Batterie.rythmeParDefaut();
+                if (RYTHMES.some(function (r) { return r.id === d; })) { rythmeId = d; store(KEY_RYTHME, d); }
+            }
+            built = build();
             if (built) { renderTrigger(); }
             // Synchroniser les pictos par-accord (au cas où les cartes sont déjà rendues)
             if (window.Partoche && typeof Partoche.syncAllRythmeAccordUI === 'function') {
@@ -361,6 +394,17 @@
         getBeats: function () { return findRythme(rythmeId).beats.slice(); },
         getBeatsFor: function (id) { return findRythme(id || rythmeId).beats.slice(); },
         getRythmeId: function () { return rythmeId; },
+        /** Le style de batterie a changé (depuis les Paramètres) : met à jour le menu. */
+        majStyle: function () { if (built) { buildList(); renderTrigger(); } },
+        /** Change le rythme global sans passer par la liste (utilisé par la batterie). */
+        setRythmeId: function (id) {
+            if (!RYTHMES.some(function (r) { return r.id === id; }) || id === rythmeId) return;
+            rythmeId = id;
+            store(KEY_RYTHME, id);
+            if (built) renderTrigger();
+            if (window.Partoche && typeof Partoche.syncAllRythmeAccordUI === 'function') Partoche.syncAllRythmeAccordUI();
+            if (window.AMP && typeof window.AMP.surChangementRythme === 'function') window.AMP.surChangementRythme();
+        },
         getRythmes: function () { return RYTHMES.slice(); },
         getNom: function (id) { return (t().names[id] || id); },
         isDefault: function (id) { return !id || id === rythmeId; },

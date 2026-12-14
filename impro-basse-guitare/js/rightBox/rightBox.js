@@ -227,6 +227,8 @@ RightBox.initEventListeners = function() {
     addListenerMulti(metronomeVol, 'input change mousemove keydown', function(event) {
       event.stopPropagation();
       var v = 1 * this.value;
+      // Ce curseur règle désormais le volume général de la batterie (le clic du métronome n'est plus joué)
+      if (window.Batterie && typeof Batterie.setMaster === 'function') { Batterie.setMaster(v); return; }
       AMP.volumeMetronome = v / 100;
       this.nextSibling.nextSibling.innerHTML = v + "%";
     });

@@ -35,10 +35,11 @@
   <link href="css/statusbar-fix.css" rel="stylesheet" type="text/css" media="screen">
 
   <!-- Modale des paramètres (Instruments / Audio) -->
-  <link href="css/modal-settings.css?v=20261214-3" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/modal-settings.css?v=20261214-4" rel="stylesheet" type="text/css" media="screen">
   <link href="autres-apps/autres-apps.css?v=20261214i" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/batterie.css?v=20261214-2" rel="stylesheet" type="text/css" media="screen">
 
   <!-- <link href="php/total.min.css" rel="stylesheet" type="text/css" media="screen"> -->
 
@@ -52,8 +53,8 @@
 
   <script src="js/windowEvent.js?v=20261130-2"></script>
 
-  <script src="js/rightBox/rightBox.js?v=20261130-2"></script>
-  <script src="js/modal-settings.js?v=20261214-1"></script>
+  <script src="js/rightBox/rightBox.js?v=20261214-1"></script>
+  <script src="js/modal-settings.js?v=20261214-3"></script>
   <!-- Mes autres apps (module commun aux 5 apps) -->
   <script src="autres-apps/autres-apps-data.js?v=20261214i"></script>
   <script src="autres-apps/autres-apps.js?v=20261214i"></script>
@@ -67,14 +68,14 @@
   <script src="js/TestAudio.js"></script>
 
   <script src="js/Manche.js"></script>
-  <script src="js/Partoche.js?v=20261129-3"></script>
+  <script src="js/Partoche.js?v=20261214-b"></script>
 
   <!-- <script src="js/storage.js"></script> -->
-  <script src="js/cloodSQL.js?v=20261125-2"></script>
-  <script src="js/database.js?v=20261214b"></script>
+  <script src="js/cloodSQL.js?v=20261214c"></script>
+  <script src="js/database.js?v=20261214c"></script>
 
-  <script src="js/ui/countdown-overlay.js"></script>
-  <script src="js/ui/pratique-controls.js"></script>
+  <script src="js/ui/countdown-overlay.js?v=20261214-1"></script>
+  <script src="js/ui/pratique-controls.js?v=20261214-c"></script>
   <script src="js/decompte.js"></script>
 
 
@@ -85,7 +86,8 @@
 
   <script src="js/ihm/Ihm_globale.js"></script>
 
-  <script src="js/audioMidiPlay.js"></script>
+  <script src="js/audioMidiPlay.js?v=20261214-b"></script>
+  <script src="js/batterie.js?v=20261214-4"></script>
   <script src="js/jam-options.js?v=20261214"></script>
 
   <script src="js/gestionMenu.js"></script>
@@ -97,8 +99,8 @@
 
   <script src="js/tutoriel/ui.js"></script>
 
-  <script src="js/tutoriel/textes.js?v=20261130-5"></script>
-  <script src="js/tutoriel/steps.js?v=20261130-4"></script>
+  <script src="js/tutoriel/textes.js?v=20261214-2"></script>
+  <script src="js/tutoriel/steps.js?v=20261214-1"></script>
   <script src="js/tutoriel/Tutoriel.js?v=20261130-7"></script>
 
   <link rel="icon" href="img/FT_icones32.png" type="image/png" />
@@ -323,6 +325,7 @@
         <div class="modal-tabs">
           <button class="modal-tab active" data-tab="instruments" onclick="switchTab('instruments')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span data-i18n="instruments"></span></button>
           <button class="modal-tab" data-tab="audio" onclick="switchTab('audio')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/mic.png" alt="" aria-hidden="true"> <span data-i18n="audio"></span></button>
+          <button class="modal-tab" data-tab="batterie" onclick="switchTab('batterie')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> <span id="batterieTabLabel">Batterie</span></button>
           <button class="modal-tab" data-tab="autres" onclick="switchTab('autres')"><svg class="ui-icon ui-icon--tab aa-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg> <span data-aa-text="tabLabel"></span></button>
         </div>
 
@@ -372,7 +375,7 @@
                   <span class="volume-value">24%</span>
                 </div>
                 <div class="volume-control">
-                  <label for="range_metronomeVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/alarm.png" alt="" aria-hidden="true"> <span data-i18n="metronome"></span></label>
+                  <label for="range_metronomeVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> <span id="batterieVolLabel">Batterie</span></label>
                   <input type="range" min="1" max="100" value="50" id="range_metronomeVol" class="volume-slider" />
                   <span class="volume-value">50%</span>
                 </div>
@@ -385,6 +388,11 @@
               <label class="jam-option"><input type="checkbox" id="jamOpt_sansFondamentale" /> <span data-i18n="jamRootless"></span></label>
             </div>
           </div>
+        </div>
+
+        <!-- Onglet Batterie (js/batterie.js construit le contenu à la première ouverture) -->
+        <div id="batterie-tab" class="modal-tab-content">
+          <div id="batterie-host"></div>
         </div>
 
         <!-- Onglet Mes autres apps (module commun : autres-apps/) -->

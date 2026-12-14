@@ -1,0 +1,3 @@
+Sons de batterie : Virtuosity Drums (Versilian Studios), joués par Austin McMahon.
+Licence CC0 1.0 (domaine public) : https://github.com/sfzinstruments/virtuosity_drums
+Chaque son = mélange des micros d'origine, mono 44,1 kHz, Ogg Vorbis.

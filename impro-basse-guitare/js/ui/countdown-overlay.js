@@ -28,10 +28,13 @@
 
   CountdownOverlay.prototype._getItem = function (n) {
     // Prefer the inner span (legacy structure: .sp1 > span) for animation, fallback to container span
-    var inner = document.querySelector(this.containerSelector + ' .sp' + n + ' span');
-    if (inner) return { wrapper: document.querySelector(this.containerSelector + ' .sp' + n), inner: inner };
+    // Attention : la « traînée » (clone) est insérée AVANT le chiffre dans le même parent.
+    // Il faut donc exclure .countdown-trail, sinon au 2e affichage on animait l'ancienne
+    // traînée (aussitôt supprimée) et le vrai chiffre restait caché : décompte 1 fois sur 2.
     var wrapper = document.querySelector(this.containerSelector + ' .sp' + n);
-    return { wrapper: wrapper, inner: wrapper };
+    if (!wrapper) return { wrapper: null, inner: null };
+    var inner = wrapper.querySelector('span:not(.countdown-trail)');
+    return { wrapper: wrapper, inner: inner || wrapper };
   };
 
   CountdownOverlay.prototype._ensureTrail = function (inner, wrapper) {

@@ -303,6 +303,10 @@ AMP.playPartoche = function() {
   Partoche.accEnCoursDeLecture = 0;
   AMP._currentHitIndex = 0;
   if (window.JamOptions && typeof JamOptions.onStart === 'function') JamOptions.onStart();
+  if (window.Batterie && typeof Batterie.surDepart === 'function') {
+    Batterie.surDepart();      // peut changer le rythme des accords (option « adapter ») :
+    AMP.fillARR_ScorePiano();  // on reconstruit la grille après
+  }
 
   // Réinitialiser le décompte pour chaque lecture (sinon 2e lecture = pas de décompte)
   if (typeof Decompte !== 'undefined') {
@@ -312,9 +316,12 @@ AMP.playPartoche = function() {
 
   var tick = function() {
     nbTour++;
-    // Métronome + décompte : 1 fois par temps (= tous les 2 ticks de 15 unités)
-    if (nbTour % 2 === 1) {
-      AMP.metronome_fx();
+    // Métronome (ou batterie) + décompte : 1 fois par temps, quand le pointeur tombe sur un temps
+    // (multiple de 30). Se baser sur le pointeur plutôt que sur la parité des ticks garde le clic
+    // calé sur la grille même après un repositionnement en cours de lecture.
+    if (Ihm_exo.pointeurPartoche_idx % 30 === 0) {
+      if (window.Batterie && Batterie.actif()) Batterie.surTemps(Ihm_exo.pointeurPartoche_idx);
+      else AMP.metronome_fx();
       if (typeof Decompte !== 'undefined' && Decompte.pos !== 1000) {
         Decompte.go();
       }
@@ -405,6 +412,7 @@ AMP.stopPartoche = function() {
   // // console.log("Stop partoche");
 
   Partoche.scrolleStop();
+  if (window.Batterie && typeof Batterie.surArret === 'function') Batterie.surArret();
   if (typeof Decompte !== 'undefined') {
     Decompte.pos = 1000;
     if (typeof Decompte.stop === 'function') Decompte.stop();

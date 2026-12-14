@@ -573,122 +573,122 @@ CloodSql.liste_arr.push({
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "D", "numMode": 2, "duree": 120 },
-    { "fdtal": "D", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "E", "numMode": 2, "duree": 120 },
-    { "fdtal": "D", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 2, "duree": 120 },
-    { "fdtal": "E", "numMode": 2, "duree": 120 }
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "pop" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "pulsation" },
+    { "fdtal": "D", "numMode": 2, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "D", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "pop" },
+    { "fdtal": "E", "numMode": 2, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "D", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 2, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "E", "numMode": 2, "duree": 120, "rythme": "pop" }
   ],
   n: 'Blues A7 (12)'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "D", "numMode": 3, "duree": 120 },
-    { "fdtal": "D", "numMode": 3, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "F", "numMode": 2, "duree": 120 },
-    { "fdtal": "E", "numMode": 2, "duree": 120 },
-    { "fdtal": "A", "numMode": 3, "duree": 120 },
-    { "fdtal": "E", "numMode": 2, "duree": 120 }
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "tenue" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "pop" },
+    { "fdtal": "D", "numMode": 3, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "D", "numMode": 3, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "tenue" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "pop" },
+    { "fdtal": "F", "numMode": 2, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "E", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "A", "numMode": 3, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "E", "numMode": 2, "duree": 120, "rythme": "pop" }
   ],
   n: 'Blues Am7 (12)'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "C", "numMode": 0, "duree": 120 },
-    { "fdtal": "G", "numMode": 0, "duree": 120 },
-    { "fdtal": "A", "numMode": 1, "duree": 120 },
-    { "fdtal": "F", "numMode": 0, "duree": 120 }
+    { "fdtal": "C", "numMode": 0, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "G", "numMode": 0, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "A", "numMode": 1, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "F", "numMode": 0, "duree": 120, "rythme": "pop" }
   ],
   n: 'C G Am F'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "C", "numMode": 0, "duree": 120 },
-    { "fdtal": "A", "numMode": 1, "duree": 120 },
-    { "fdtal": "F", "numMode": 0, "duree": 120 },
-    { "fdtal": "G", "numMode": 0, "duree": 120 }
+    { "fdtal": "C", "numMode": 0, "duree": 120, "rythme": "pop" },
+    { "fdtal": "A", "numMode": 1, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "F", "numMode": 0, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "G", "numMode": 0, "duree": 120, "rythme": "pulsation" }
   ],
   n: 'C Am F G'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "A", "numMode": 1, "duree": 120 },
-    { "fdtal": "F", "numMode": 0, "duree": 120 },
-    { "fdtal": "C", "numMode": 0, "duree": 120 },
-    { "fdtal": "G", "numMode": 0, "duree": 120 }
+    { "fdtal": "A", "numMode": 1, "duree": 120, "rythme": "tenue" },
+    { "fdtal": "F", "numMode": 0, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "C", "numMode": 0, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "G", "numMode": 0, "duree": 120, "rythme": "pop" }
   ],
   n: 'Am F C G'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "A", "numMode": 1, "duree": 120 },
-    { "fdtal": "G", "numMode": 0, "duree": 120 },
-    { "fdtal": "F", "numMode": 0, "duree": 120 },
-    { "fdtal": "E", "numMode": 0, "duree": 120 }
+    { "fdtal": "A", "numMode": 1, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "G", "numMode": 0, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "F", "numMode": 0, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "E", "numMode": 0, "duree": 120, "rythme": "pulsation" }
   ],
   n: 'Am G F E'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "G", "numMode": 0, "duree": 120 },
-    { "fdtal": "C", "numMode": 0, "duree": 120 },
-    { "fdtal": "D", "numMode": 0, "duree": 120 },
-    { "fdtal": "D", "numMode": 0, "duree": 120 }
+    { "fdtal": "G", "numMode": 0, "duree": 120, "rythme": "pop" },
+    { "fdtal": "C", "numMode": 0, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "D", "numMode": 0, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "D", "numMode": 0, "duree": 120, "rythme": "pulsation" }
   ],
   n: 'G C D'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "A", "numMode": 1, "duree": 120 },
-    { "fdtal": "D", "numMode": 1, "duree": 120 },
-    { "fdtal": "E", "numMode": 1, "duree": 120 },
-    { "fdtal": "E", "numMode": 1, "duree": 120 }
+    { "fdtal": "A", "numMode": 1, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "D", "numMode": 1, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "E", "numMode": 1, "duree": 120, "rythme": "deuxBlanches" },
+    { "fdtal": "E", "numMode": 1, "duree": 120, "rythme": "pop" }
   ],
   n: 'Am Dm Em'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "D", "numMode": 3, "duree": 120 },
-    { "fdtal": "D", "numMode": 3, "duree": 120 },
-    { "fdtal": "G", "numMode": 2, "duree": 120 },
-    { "fdtal": "G", "numMode": 2, "duree": 120 }
+    { "fdtal": "D", "numMode": 3, "duree": 120, "rythme": "tenue" },
+    { "fdtal": "D", "numMode": 3, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "G", "numMode": 2, "duree": 120, "rythme": "balancier" },
+    { "fdtal": "G", "numMode": 2, "duree": 120, "rythme": "pop" }
   ],
   n: 'Dm7 G7'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "G", "numMode": 2, "duree": 120 },
-    { "fdtal": "F", "numMode": 0, "duree": 120 }
+    { "fdtal": "G", "numMode": 2, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "F", "numMode": 0, "duree": 120, "rythme": "pop" }
   ],
   n: 'G7 F'
 });
 
 CloodSql.liste_arr.push({
   p: [
-    { "fdtal": "E", "numMode": 9, "duree": 120 },
-    { "fdtal": "E", "numMode": 9, "duree": 120 }
+    { "fdtal": "E", "numMode": 9, "duree": 120, "rythme": "tresillo" },
+    { "fdtal": "E", "numMode": 9, "duree": 120, "rythme": "pop" }
   ],
   n: 'E7#9'
 });

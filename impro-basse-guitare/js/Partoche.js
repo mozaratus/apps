@@ -1067,9 +1067,51 @@ Partoche.ajouteAccord = function (action) {
   }
   
   Ihm_PianoAcc_Bouton.affCadre();
-  
+
+  // La grille a changé : le nouvel accord suit le rythme par défaut (donc celui du style de
+  // batterie si l'option « adapter » est cochée). On met la lecture à jour tout de suite.
+  Partoche.surGrilleModifiee(action === "add" ? Partoche.partoche_arr.length - 1 : Partoche.numAccEdit, 1);
+
   // Sauvegarde automatique après ajout
   Partoche.autoSave();
+}
+
+/**
+ * Après un ajout, une insertion ou une suppression d'accord : reconstruit la timeline.
+ * Pendant la lecture, l'accord en cours garde sa place (son index est décalé si besoin).
+ * @param {Int} index : position de l'accord ajouté (delta 1) ou supprimé (delta -1)
+ */
+Partoche.surGrilleModifiee = function (index, delta) {
+  if (typeof AMP === 'undefined' || typeof AMP.fillARR_ScorePiano !== 'function') return;
+  var enLecture = Partoche.lecturePartoche_b && typeof Ihm_exo !== 'undefined' && Ihm_exo.pointeurPartoche_idx >= 0;
+  if (!enLecture) { AMP.fillARR_ScorePiano(); return; }
+
+  // Où en est-on dans l'accord en cours (ancienne grille) ?
+  var oldCur = Partoche.accEnCoursDeLecture || 0;
+  var oldStart = 0;
+  for (var i = 0; i < (AMP.scoreChordIndex_arr || []).length; i++) {
+    if (AMP.scoreChordIndex_arr[i] === oldCur) { oldStart = AMP.scorePiano_arr[i]; break; }
+  }
+  var decalage = Math.max(0, Ihm_exo.pointeurPartoche_idx - oldStart);
+
+  var cur = oldCur;
+  if (delta > 0 && cur >= index) cur += delta;
+  else if (delta < 0 && cur > index) cur += delta;
+  cur = Math.max(0, Math.min(cur, Partoche.partoche_arr.length - 1));
+
+  AMP.fillARR_ScorePiano();
+
+  // Même position dans le même accord, sur la nouvelle grille : la lecture continue sans saut
+  var first = 0;
+  for (var j = 0; j < AMP.scoreChordIndex_arr.length; j++) {
+    if (AMP.scoreChordIndex_arr[j] === cur) { first = j; break; }
+  }
+  var pointeur = AMP.scorePiano_arr[first] + decalage;
+  var k = first;
+  while (k < AMP.scorePiano_arr.length - 1 && AMP.scorePiano_arr[k] < pointeur) k++;
+  Ihm_exo.pointeurPartoche_idx = pointeur;
+  Ihm_exo.pianoPartoche_idx = k;
+  Partoche.accEnCoursDeLecture = cur;
 }
 
 //
@@ -1404,6 +1446,7 @@ Partoche.delAccPartoche = function (p) {
   
   // Supprimer l'accord du tableau
   Partoche.partoche_arr.splice(p, 1);
+  if (Partoche.partoche_arr.length > 0) Partoche.surGrilleModifiee(p, -1);
 
   // Recréer l'interface complète
   Partoche.creePartocheHTML();

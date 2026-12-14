@@ -1,0 +1,73 @@
+/* Onglet « Batterie » des Paramètres (js/batterie.js) */
+
+#settingsModal .bat-reglages .settings-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+}
+#settingsModal .bat-reglages .ui-icon--title { width: 22px; height: 22px; }
+#settingsModal .bat-reglages .ui-icon--label { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Clic ou batterie */
+.bat-seg { display: flex; background: rgba(0, 0, 0, .25); border-radius: 8px; padding: 3px; gap: 3px; }
+.bat-seg button { flex: 1; border: none; background: transparent; color: #ccc; font: inherit; font-size: 14px;
+  padding: 10px 6px; border-radius: 6px; cursor: pointer; min-height: 44px; }
+.bat-seg button.on { background: #007bff; color: #fff; font-weight: 600; }
+
+.bat-partie.bat-off { opacity: .4; pointer-events: none; }
+
+/* Styles */
+.bat-styles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bat-style { border: 2px solid transparent; background: rgba(255, 255, 255, .06); color: #fff; border-radius: 8px;
+  padding: 8px 4px; font: inherit; font-size: 13px; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; min-height: 48px; }
+.bat-style.on { border-color: #007bff; background: rgba(0, 123, 255, .18); }
+.bat-pic { display: flex; gap: 2px; height: 10px; align-items: flex-end; }
+.bat-pic i { width: 4px; background: #9ab; border-radius: 1px; display: block; }
+.bat-desc { color: #bbb; font-size: 12px; margin-top: 8px; min-height: 32px; }
+
+/* Écoute d'essai */
+.bat-ecoute { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bat-play { width: 46px; height: 46px; border-radius: 50%; border: none; background: #28a745; color: #fff;
+  font-size: 18px; cursor: pointer; flex: 0 0 auto; }
+.bat-play.on { background: #dc3545; }
+.bat-play:disabled { background: #555; cursor: default; }
+.bat-tempo { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 180px; font-size: 13px; }
+.bat-bpm { font-variant-numeric: tabular-nums; min-width: 62px; text-align: right; font-weight: 600; }
+.bat-points { display: flex; gap: 5px; }
+.bat-points span { width: 11px; height: 11px; border-radius: 50%; background: #555; display: block; }
+.bat-points span.on { background: #ffc107; }
+.bat-points span.un.on { background: #ff7043; }
+.bat-hint { color: #999; font-size: 11px; margin-top: 6px; }
+.bat-credit { margin: 0 0 4px 4px; }
+
+/* Rythme des accords */
+.bat-opt { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; font-size: 13px; color: #fff; }
+.bat-opt input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
+.bat-opt small { display: block; color: #aaa; font-size: 11px; margin-top: 2px; }
+
+/* Kit : images + volumes */
+.bat-kit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bat-drum { background: rgba(255, 255, 255, .06); border-radius: 8px; padding: 8px 6px 6px; display: flex;
+  flex-direction: column; align-items: center; gap: 4px; border: 2px solid transparent;
+  transition: border-color .05s, background .05s; }
+.bat-drum.frappe { border-color: #ffc107; background: rgba(255, 193, 7, .15); }
+.bat-drum.muet svg { opacity: .3; }
+.bat-img { background: none; border: none; padding: 0; cursor: pointer; }
+.bat-img svg { width: 72px; height: 56px; display: block; }
+.bat-nom { font-size: 12px; text-align: center; min-height: 30px; display: flex; align-items: center; color: #fff; }
+.bat-drum .volume-slider { width: 100%; flex: none; height: 5px; max-height: 5px; margin: 8px 0; padding: 0; }
+.bat-pc { font-size: 11px; color: #bbb; }
+.bat-master { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.bat-master label { min-width: 120px; font-size: 12px; display: flex; align-items: center; gap: 6px; color: #fff; }
+.bat-master .volume-slider { flex: 1; }
+
+@media (max-width: 520px) {
+  .bat-styles, .bat-kit { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Rythme des accords donné par le style */
+.bat-accords { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding-top: 8px;
+  border-top: 1px solid #555; font-size: 12px; color: #ddd; }
+.bat-accords .np-pic { width: 64px; flex: 0 0 64px; }
