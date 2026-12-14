@@ -15,8 +15,10 @@
     min-width: 110px;
     padding-right: 0 !important;
     font-size: 12px !important;
-    text-align: left !important;
-    display: block !important;
+    text-align: start !important;
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
     color: #fff !important;
 }
 
@@ -31,6 +33,7 @@
 /* L'ancienne règle `#paramSet_sec>div span` rendait TOUS les spans
    (titre compris) absolus en haut à droite : les deux % se superposaient. */
 #settingsModal #paramSet_sec .settings-section h3 span,
+#settingsModal #paramSet_sec .volume-control label span,
 #settingsModal #paramSet_sec .volume-value {
     position: static !important;
     right: auto !important;
@@ -42,6 +45,21 @@
     color: #fff !important;
     font-size: 16px !important;
     font-weight: normal !important;
+}
+
+/* Libellés traduits (span data-i18n) : même neutralisation que ci-dessus,
+   sinon ils passent en noir, gras, absolus en haut à droite et se superposent. */
+#settingsModal #paramSet_sec .volume-control label span {
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Icônes piano / métronome à côté des curseurs : taille lisible. */
+#settingsModal #paramSet_sec .volume-control .ui-icon--label {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
 }
 
 #settingsModal #paramSet_sec .volume-value {
