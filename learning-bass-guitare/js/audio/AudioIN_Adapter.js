@@ -292,6 +292,8 @@ const AudioIN_Adapter = {
             this.audioActif_b = false;
             this.analyserNode = null;
             this.microphone_stream = null;
+            // Expliquer comment autoriser le micro (défini dans AudioIN.js, une fois par session)
+            if (typeof this.afficheAideMicro === 'function') this.afficheAideMicro();
             return false;
         } finally {
             this._isStarting = false;

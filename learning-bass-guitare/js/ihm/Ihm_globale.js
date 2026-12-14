@@ -367,6 +367,11 @@ Ihm_glob.result_Show = function (finalScores = null) {
                 
                 // CORRECTION : Marquer l'exercice comme en cours de finition pour éviter le relancement
                 Ihm_glob.exerciseFinishing = true;
+
+                // Demande d'avis Google Play (module commun « Mes autres apps ») : compte une réussite
+                if (window.AutresApps && typeof window.AutresApps.noteSuccess === 'function') {
+                    setTimeout(function () { window.AutresApps.noteSuccess(); }, 2500);
+                }
                 
                 // Activer l'exercice suivant via Ihm_listeExo
                 if (typeof Ihm_listeExo !== 'undefined' && typeof Ihm_listeExo.checkResult === 'function') {

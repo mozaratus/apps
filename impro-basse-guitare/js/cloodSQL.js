@@ -90,14 +90,14 @@ CloodSql.i18n = {
   fr: {
     newPartition: "Nouvelle partition vierge",
     saveAsPartition: "Enregistrer le morceau actuel sous…",
-    resetPresets: "Réinitialiser les 3 morceaux par défaut",
+    resetPresets: "Réinitialiser les morceaux par défaut",
     exportDb: "Exporter toutes les partitions",
     importDb: "Importer des partitions",
     presetBadge: "Morceau par défaut (protégé)",
     saveAsTitle: "Enregistrer la partition actuelle",
     copySuffix: " (copie)",
     resetTitle: "Réinitialiser les morceaux par défaut ?",
-    resetDesc: "Les 3 morceaux d'origine (II V I, II V I mineur, I VI II V) seront restaurés. Vos morceaux personnels ne seront pas supprimés.",
+    resetDesc: "Les morceaux d'origine seront restaurés. Vos morceaux personnels ne seront pas supprimés.",
     insertChord: "Insérer un accord",
     closeEditor: "Fermer l'éditeur",
     newPartitionTitle: "Nouvelle partition",
@@ -122,19 +122,23 @@ CloodSql.i18n = {
     bass4: "Basse 4 Cordes",
     bass5: "Basse 5 Cordes",
     guitar: "Guitare",
-    untitled: "Sans titre"
+    untitled: "Sans titre",
+    jamPractice: "Pratique",
+    jamTempoAuto: "Tempo +5 BPM à chaque tour",
+    jamKeyCycle: "Changer de tonalité à chaque tour (par quartes)",
+    jamRootless: "Piano sans fondamentale (tu joues la basse)"
   },
   en: {
     newPartition: "New blank chart",
     saveAsPartition: "Save current chart as…",
-    resetPresets: "Reset the 3 default songs",
+    resetPresets: "Reset the default songs",
     exportDb: "Export all charts",
     importDb: "Import charts",
     presetBadge: "Default song (protected)",
     saveAsTitle: "Save current chart",
     copySuffix: " (copy)",
     resetTitle: "Reset default songs?",
-    resetDesc: "The 3 original songs (II V I, II V I mineur, I VI II V) will be restored. Your personal songs will not be deleted.",
+    resetDesc: "The original songs will be restored. Your personal songs will not be deleted.",
     insertChord: "Insert a chord",
     closeEditor: "Close editor",
     newPartitionTitle: "New chart",
@@ -159,19 +163,23 @@ CloodSql.i18n = {
     bass4: "4-string Bass",
     bass5: "5-string Bass",
     guitar: "Guitar",
-    untitled: "Untitled"
+    untitled: "Untitled",
+    jamPractice: "Practice",
+    jamTempoAuto: "Tempo +5 BPM on each loop",
+    jamKeyCycle: "Change key on each loop (in fourths)",
+    jamRootless: "Piano without the root (you play the bass)"
   },
   it: {
     newPartition: "Nuovo spartito vuoto",
     saveAsPartition: "Salva gli accordi attuali come…",
-    resetPresets: "Ripristina i 3 brani predefiniti",
+    resetPresets: "Ripristina i brani predefiniti",
     exportDb: "Esporta tutti gli spartiti",
     importDb: "Importa spartiti",
     presetBadge: "Brano predefinito (protetto)",
     saveAsTitle: "Salva lo spartito attuale",
     copySuffix: " (copia)",
     resetTitle: "Ripristinare i brani predefiniti?",
-    resetDesc: "I 3 brani originali (II V I, II V I mineur, I VI II V) verranno ripristinati. I tuoi brani personali non saranno eliminati.",
+    resetDesc: "I brani originali verranno ripristinati. I tuoi brani personali non saranno eliminati.",
     insertChord: "Inserisci un accordo",
     closeEditor: "Chiudi editor",
     newPartitionTitle: "Nuovo spartito",
@@ -196,19 +204,23 @@ CloodSql.i18n = {
     bass4: "Basso 4 corde",
     bass5: "Basso 5 corde",
     guitar: "Chitarra",
-    untitled: "Senza titolo"
+    untitled: "Senza titolo",
+    jamPractice: "Pratica",
+    jamTempoAuto: "Tempo +5 BPM a ogni giro",
+    jamKeyCycle: "Cambia tonalità a ogni giro (per quarte)",
+    jamRootless: "Piano senza fondamentale (suoni tu il basso)"
   },
   de: {
     newPartition: "Neue leere Partitur",
     saveAsPartition: "Aktuelle Akkorde speichern unter…",
-    resetPresets: "Die 3 Standard-Songs zurücksetzen",
+    resetPresets: "Standard-Songs zurücksetzen",
     exportDb: "Alle Partituren exportieren",
     importDb: "Partituren importieren",
     presetBadge: "Standard-Song (geschützt)",
     saveAsTitle: "Aktuelle Partitur speichern",
     copySuffix: " (Kopie)",
     resetTitle: "Standard-Songs zurücksetzen?",
-    resetDesc: "Die 3 Original-Songs (II V I, II V I mineur, I VI II V) werden wiederhergestellt. Ihre eigenen Songs bleiben erhalten.",
+    resetDesc: "Die Original-Songs werden wiederhergestellt. Ihre eigenen Songs bleiben erhalten.",
     insertChord: "Akkord einfügen",
     closeEditor: "Editor schließen",
     newPartitionTitle: "Neue Partitur",
@@ -233,19 +245,23 @@ CloodSql.i18n = {
     bass4: "4-saitiger Bass",
     bass5: "5-saitiger Bass",
     guitar: "Gitarre",
-    untitled: "Ohne Titel"
+    untitled: "Ohne Titel",
+    jamPractice: "Üben",
+    jamTempoAuto: "Tempo +5 BPM pro Durchlauf",
+    jamKeyCycle: "Tonart pro Durchlauf wechseln (in Quarten)",
+    jamRootless: "Klavier ohne Grundton (du spielst den Bass)"
   },
   es: {
     newPartition: "Nueva partitura en blanco",
     saveAsPartition: "Guardar los acordes actuales como…",
-    resetPresets: "Restablecer las 3 canciones predeterminadas",
+    resetPresets: "Restablecer las canciones predeterminadas",
     exportDb: "Exportar todas las partituras",
     importDb: "Importar partituras",
     presetBadge: "Canción predeterminada (protegida)",
     saveAsTitle: "Guardar la partitura actual",
     copySuffix: " (copia)",
     resetTitle: "¿Restablecer las canciones predeterminadas?",
-    resetDesc: "Se restaurarán las 3 canciones originales (II V I, II V I mineur, I VI II V). Tus canciones personales no se eliminarán.",
+    resetDesc: "Se restaurarán las canciones originales. Tus canciones personales no se eliminarán.",
     insertChord: "Insertar un acorde",
     closeEditor: "Cerrar editor",
     newPartitionTitle: "Nueva partitura",
@@ -270,19 +286,23 @@ CloodSql.i18n = {
     bass4: "Bajo de 4 cuerdas",
     bass5: "Bajo de 5 cuerdas",
     guitar: "Guitarra",
-    untitled: "Sin título"
+    untitled: "Sin título",
+    jamPractice: "Práctica",
+    jamTempoAuto: "Tempo +5 BPM en cada vuelta",
+    jamKeyCycle: "Cambiar de tonalidad en cada vuelta (por cuartas)",
+    jamRootless: "Piano sin fundamental (tú tocas el bajo)"
   },
   zh: {
     newPartition: "新建空白乐谱",
     saveAsPartition: "将当前和弦另存为…",
-    resetPresets: "重置3首默认曲目",
+    resetPresets: "重置默认曲目",
     exportDb: "导出所有乐谱",
     importDb: "导入乐谱",
     presetBadge: "默认曲目（已保护）",
     saveAsTitle: "保存当前乐谱",
     copySuffix: " (副本)",
     resetTitle: "重置默认曲目？",
-    resetDesc: "将恢复3首原始曲目（II V I, II V I mineur, I VI II V）。您的个人曲目不会被删除。",
+    resetDesc: "将恢复原始曲目。您的个人曲目不会被删除。",
     insertChord: "插入和弦",
     closeEditor: "关闭编辑器",
     newPartitionTitle: "新建乐谱",
@@ -307,19 +327,23 @@ CloodSql.i18n = {
     bass4: "4弦贝斯",
     bass5: "5弦贝斯",
     guitar: "吉他",
-    untitled: "无标题"
+    untitled: "无标题",
+    jamPractice: "练习",
+    jamTempoAuto: "每轮速度 +5 BPM",
+    jamKeyCycle: "每轮换调（按四度）",
+    jamRootless: "钢琴不弹根音（由你弹贝斯）"
   },
   hi: {
     newPartition: "नया खाली चार्ट",
     saveAsPartition: "वर्तमान कॉर्ड्स को नए नाम से सहेजें…",
-    resetPresets: "3 डिफ़ॉल्ट गाने रीसेट करें",
+    resetPresets: "डिफ़ॉल्ट गाने रीसेट करें",
     exportDb: "सभी चार्ट निर्यात करें",
     importDb: "चार्ट आयात करें",
     presetBadge: "डिफ़ॉल्ट गाना (सुरक्षित)",
     saveAsTitle: "वर्तमान चार्ट सहेजें",
     copySuffix: " (कॉपी)",
     resetTitle: "डिफ़ॉल्ट गाने रीसेट करें?",
-    resetDesc: "3 मूल गाने (II V I, II V I mineur, I VI II V) पुनर्स्थापित किए जाएंगे। आपके व्यक्तिगत गाने नहीं हटाए जाएंगे।",
+    resetDesc: "मूल गाने पुनर्स्थापित किए जाएंगे। आपके व्यक्तिगत गाने नहीं हटाए जाएंगे।",
     insertChord: "एक कॉर्ड डालें",
     closeEditor: "एडिटर बंद करें",
     newPartitionTitle: "नया चार्ट",
@@ -344,19 +368,23 @@ CloodSql.i18n = {
     bass4: "4-स्ट्रिंग बेस",
     bass5: "5-स्ट्रिंग बेस",
     guitar: "गिटार",
-    untitled: "शीर्षकहीन"
+    untitled: "शीर्षकहीन",
+    jamPractice: "अभ्यास",
+    jamTempoAuto: "हर चक्र में टेम्पो +5 BPM",
+    jamKeyCycle: "हर चक्र में की बदलें (चौथे स्वर से)",
+    jamRootless: "पियानो बिना रूट नोट (बेस आप बजाएँ)"
   },
   ar: {
     newPartition: "مقطوعة فارغة جديدة",
     saveAsPartition: "حفظ التآلفات الحالية باسم…",
-    resetPresets: "إعادة تعيين المقطوعات الافتراضية الثلاث",
+    resetPresets: "إعادة تعيين المقطوعات الافتراضية",
     exportDb: "تصدير جميع المقطوعات",
     importDb: "استيراد المقطوعات",
     presetBadge: "مقطوعة افتراضية (محمية)",
     saveAsTitle: "حفظ المقطوعة الحالية",
     copySuffix: " (نسخة)",
     resetTitle: "إعادة تعيين المقطوعات الافتراضية؟",
-    resetDesc: "ستتم استعادة المقطوعات الأصلية الثلاث (II V I, II V I mineur, I VI II V). لن يتم حذف مقطوعاتك الشخصية.",
+    resetDesc: "ستتم استعادة المقطوعات الأصلية. لن يتم حذف مقطوعاتك الشخصية.",
     insertChord: "إدراج توافق",
     closeEditor: "إغلاق المحرر",
     newPartitionTitle: "مقطوعة جديدة",
@@ -381,7 +409,11 @@ CloodSql.i18n = {
     bass4: "باس 4 أوتار",
     bass5: "باس 5 أوتار",
     guitar: "غيتار",
-    untitled: "بدون عنوان"
+    untitled: "بدون عنوان",
+    jamPractice: "تمرين",
+    jamTempoAuto: "الإيقاع +5 BPM في كل دورة",
+    jamKeyCycle: "تغيير المقام في كل دورة (بالرابعات)",
+    jamRootless: "البيانو بدون النغمة الأساسية (أنت تعزف الباص)"
   }
 };
 
@@ -494,7 +526,7 @@ document.addEventListener("languageDetected", CloodSql.applyButtonTooltips);
 document.addEventListener("DOMContentLoaded", CloodSql.applyButtonTooltips);
 
 /**
- * Indique si une partition fait partie des 3 morceaux par défaut (presets)
+ * Indique si une partition fait partie des morceaux par défaut (presets)
  */
 CloodSql.isPreset = function(partition) {
   if (!partition) return false;
@@ -537,6 +569,128 @@ CloodSql.liste_arr.push({
     { "fdtal": "G", "numMode": 2, "duree": 120 }
   ],
   n: 'I VI II V'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "D", "numMode": 2, "duree": 120 },
+    { "fdtal": "D", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "E", "numMode": 2, "duree": 120 },
+    { "fdtal": "D", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 2, "duree": 120 },
+    { "fdtal": "E", "numMode": 2, "duree": 120 }
+  ],
+  n: 'Blues A7 (12)'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "D", "numMode": 3, "duree": 120 },
+    { "fdtal": "D", "numMode": 3, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "F", "numMode": 2, "duree": 120 },
+    { "fdtal": "E", "numMode": 2, "duree": 120 },
+    { "fdtal": "A", "numMode": 3, "duree": 120 },
+    { "fdtal": "E", "numMode": 2, "duree": 120 }
+  ],
+  n: 'Blues Am7 (12)'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "C", "numMode": 0, "duree": 120 },
+    { "fdtal": "G", "numMode": 0, "duree": 120 },
+    { "fdtal": "A", "numMode": 1, "duree": 120 },
+    { "fdtal": "F", "numMode": 0, "duree": 120 }
+  ],
+  n: 'C G Am F'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "C", "numMode": 0, "duree": 120 },
+    { "fdtal": "A", "numMode": 1, "duree": 120 },
+    { "fdtal": "F", "numMode": 0, "duree": 120 },
+    { "fdtal": "G", "numMode": 0, "duree": 120 }
+  ],
+  n: 'C Am F G'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "A", "numMode": 1, "duree": 120 },
+    { "fdtal": "F", "numMode": 0, "duree": 120 },
+    { "fdtal": "C", "numMode": 0, "duree": 120 },
+    { "fdtal": "G", "numMode": 0, "duree": 120 }
+  ],
+  n: 'Am F C G'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "A", "numMode": 1, "duree": 120 },
+    { "fdtal": "G", "numMode": 0, "duree": 120 },
+    { "fdtal": "F", "numMode": 0, "duree": 120 },
+    { "fdtal": "E", "numMode": 0, "duree": 120 }
+  ],
+  n: 'Am G F E'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "G", "numMode": 0, "duree": 120 },
+    { "fdtal": "C", "numMode": 0, "duree": 120 },
+    { "fdtal": "D", "numMode": 0, "duree": 120 },
+    { "fdtal": "D", "numMode": 0, "duree": 120 }
+  ],
+  n: 'G C D'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "A", "numMode": 1, "duree": 120 },
+    { "fdtal": "D", "numMode": 1, "duree": 120 },
+    { "fdtal": "E", "numMode": 1, "duree": 120 },
+    { "fdtal": "E", "numMode": 1, "duree": 120 }
+  ],
+  n: 'Am Dm Em'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "D", "numMode": 3, "duree": 120 },
+    { "fdtal": "D", "numMode": 3, "duree": 120 },
+    { "fdtal": "G", "numMode": 2, "duree": 120 },
+    { "fdtal": "G", "numMode": 2, "duree": 120 }
+  ],
+  n: 'Dm7 G7'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "G", "numMode": 2, "duree": 120 },
+    { "fdtal": "F", "numMode": 0, "duree": 120 }
+  ],
+  n: 'G7 F'
+});
+
+CloodSql.liste_arr.push({
+  p: [
+    { "fdtal": "E", "numMode": 9, "duree": 120 },
+    { "fdtal": "E", "numMode": 9, "duree": 120 }
+  ],
+  n: 'E7#9'
 });
 
 /**

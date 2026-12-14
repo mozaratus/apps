@@ -64,12 +64,50 @@ Sqll.loadAllPartocheHead = function () {
       const results = request.result;
       if (!results.length) {
         Sqll.creePremierPassage();
+        try { localStorage.setItem(Sqll.CLE_PRESETS_VERSION, String(Sqll.PRESETS_VERSION)); } catch (e) {}
+      } else if (Sqll.ajoutePresetsManquants(results)) {
+        // Les nouveaux morceaux par défaut ont été ajoutés : la liste se recharge à la fin de l'ajout.
       } else {
         const out_arr = results.map(row => ({ id: row.id, nom: row.name, partoche: row.partoche, isPreset: !!row.isPreset }));
         CloodSql.loadAllPartocheHead_FromSqll(out_arr);
       }
     };
   });
+};
+
+/**
+ * Version de la liste des morceaux par défaut (CloodSql.liste_arr).
+ * À augmenter quand on ajoute des morceaux par défaut : au prochain lancement, les morceaux
+ * manquants (par nom) sont ajoutés UNE fois, sans toucher aux morceaux de l'utilisateur.
+ * Un morceau par défaut supprimé ensuite par l'utilisateur ne revient pas (sauf « Réinitialiser »).
+ */
+Sqll.PRESETS_VERSION = 2;
+Sqll.CLE_PRESETS_VERSION = "improBasseGuitare_presets_version";
+
+/** Renvoie true si des morceaux ont été ajoutés (la liste est alors rechargée). */
+Sqll.ajoutePresetsManquants = function (existing) {
+  var vue = 0;
+  try { vue = parseInt(localStorage.getItem(Sqll.CLE_PRESETS_VERSION), 10) || 0; } catch (e) {}
+  if (vue >= Sqll.PRESETS_VERSION || !CloodSql.liste_arr || !CloodSql.liste_arr.length) return false;
+  try { localStorage.setItem(Sqll.CLE_PRESETS_VERSION, String(Sqll.PRESETS_VERSION)); } catch (e) {}
+
+  var noms = existing.map(function (r) { return r.name; });
+  var manquants = CloodSql.liste_arr.filter(function (m) { return noms.indexOf(m.n) === -1; });
+  if (!manquants.length) return false;
+
+  Sqll.initDB(function () {
+    var transaction = Sqll.db.transaction([Sqll.table], "readwrite");
+    var store = transaction.objectStore(Sqll.table);
+    manquants.forEach(function (morceau) {
+      store.add({ date: Sqll._date, name: morceau.n, partoche: CloodSql.transformArr2Txt(morceau.p), isPreset: true });
+    });
+    transaction.oncomplete = function () { Sqll.loadAllPartocheHead(); };
+    transaction.onerror = function (event) {
+      console.error("Erreur lors de l'ajout des nouveaux morceaux par défaut:", event.target.error);
+      Sqll.loadAllPartocheHead();
+    };
+  });
+  return true;
 };
 
 Sqll.insertPartoche = function (name, partoche) {
@@ -172,7 +210,7 @@ Sqll.creePremierPassage = function () {
 };
 
 /**
- * Restaure les 3 partitions par défaut (presets) sans supprimer les partitions personnelles
+ * Restaure les partitions par défaut (presets) sans supprimer les partitions personnelles
  */
 Sqll.resetPresets = function (callback) {
   if (!CloodSql.liste_arr || CloodSql.liste_arr.length === 0) {

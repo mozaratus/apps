@@ -125,6 +125,41 @@ AudioIN.onOff = function () {
 /**
  * 
  */
+/**
+ * Explique à l'utilisateur, une fois par session, comment autoriser le micro
+ * quand getUserMedia échoue (permission refusée, pas de micro…).
+ * Textes : errors.microphoneHelpTitle / microphoneHelpText / microphoneHelpOk (js/utils/textes.js).
+ */
+AudioIN.aideMicroAffichee_b = false;
+AudioIN.afficheAideMicro = function () {
+    if (AudioIN.aideMicroAffichee_b || !document.body) return;
+    var lm = window.LanguageManager;
+    if (!lm || typeof lm.get !== 'function') return;
+    var titre = lm.get('microphoneHelpTitle', 'errors');
+    var texte = lm.get('microphoneHelpText', 'errors');
+    var ok = lm.get('microphoneHelpOk', 'errors');
+    if (!titre || !texte || !ok) return;
+    AudioIN.aideMicroAffichee_b = true;
+
+    var fond = document.createElement('div');
+    fond.className = 'aide-micro-fond';
+    var boite = document.createElement('div');
+    boite.className = 'aide-micro-boite';
+    boite.setAttribute('role', 'alertdialog');
+    var h = document.createElement('h3');
+    h.textContent = titre;
+    var p = document.createElement('p');
+    p.textContent = texte;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'aide-micro-ok';
+    btn.textContent = ok;
+    btn.addEventListener('click', function () { if (fond.parentNode) fond.parentNode.removeChild(fond); });
+    boite.append(h, p, btn);
+    fond.appendChild(boite);
+    document.body.appendChild(fond);
+};
+
 AudioIN.on = async function () {
     console.log('🎤 AudioIN.on() appelé');
 
@@ -197,6 +232,7 @@ AudioIN.on = async function () {
         AudioIN.analyserNode = null;
         try { if (Ihm_glob && Ihm_glob.btnPlay) Ihm_glob.btnPlay.classList.remove('shdowRed'); } catch (_e) {}
         try { if (typeof affGrosseNotejouee_sec !== 'undefined' && affGrosseNotejouee_sec) affGrosseNotejouee_sec.style.opacity = ".21"; } catch (_e) {}
+        AudioIN.afficheAideMicro();
         throw e;
     }
     function start_microphone(mediaS) {

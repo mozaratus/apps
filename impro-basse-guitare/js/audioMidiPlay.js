@@ -302,6 +302,7 @@ AMP.playPartoche = function() {
   Ihm_exo.pianoPartoche_idx = 0;
   Partoche.accEnCoursDeLecture = 0;
   AMP._currentHitIndex = 0;
+  if (window.JamOptions && typeof JamOptions.onStart === 'function') JamOptions.onStart();
 
   // Réinitialiser le décompte pour chaque lecture (sinon 2e lecture = pas de décompte)
   if (typeof Decompte !== 'undefined') {
@@ -343,6 +344,15 @@ AMP.playPartoche = function() {
           Partoche.accEnCoursDeLecture = 0;
           AMP._currentHitIndex = 0;
           Ihm_exo.pointeurPartoche_idx = 0;
+
+          // Options de pratique (tempo qui monte, tonalité qui tourne) : fin d'un tour
+          if (window.JamOptions && typeof JamOptions.onLoopEnd === 'function') {
+            var jamRes = JamOptions.onLoopEnd();
+            if (jamRes && jamRes.tempoChanged && Partoche.dureeMetronome > 0) {
+              clearInterval(Partoche.timerMetroId);
+              Partoche.timerMetroId = setInterval(tick, Partoche.dureeMetronome / 2);
+            }
+          }
 
           if (Partoche.partoche_arr.length > 0) {
             var chordIdx0 = (AMP.scoreChordIndex_arr && AMP.scoreChordIndex_arr[0] !== undefined)
@@ -608,6 +618,10 @@ AMP.joueAccord_P = function(p, duree) {
     acc_trsp = AMP.transposage(Partoche.partoche_arr[p].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
   } else {
     acc_trsp = AMP.transposage(Partoche.partocheArpeche_arr[p].fdtal, Partoche.typeAcc_arr[Partoche.partocheArpeche_arr[p].numMode].notes_arr);
+  }
+  // Option « sans fondamentale » : pendant la lecture, le piano laisse la fondamentale au bassiste
+  if (window.JamOptions && typeof JamOptions.isRootless === 'function' && JamOptions.isRootless() && acc_trsp.length > 2) {
+    acc_trsp = acc_trsp.slice(1);
   }
   var hauteur_acc = [];
   for (var i = 0; i < acc_trsp.length; i++) {

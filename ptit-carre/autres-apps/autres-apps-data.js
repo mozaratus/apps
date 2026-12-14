@@ -227,7 +227,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Bientôt sur Google Play",
       "allApps": "Toutes mes apps sur Google Play",
       "screenshotAlt": "Capture de {name}",
-      "close": "Fermer"
+      "close": "Fermer",
+      "feedbackIntro": "Une idée, un souci ? Écris-moi, je lis tout.",
+      "feedbackButton": "Envoyer un retour",
+      "feedbackSubject": "Retour sur l'app",
+      "rateButton": "Noter l'app sur Google Play",
+      "reviewTitle": "Tu aimes l'app ?",
+      "reviewText": "Un avis sur Google Play m'aide beaucoup à la faire connaître. Ça prend 30 secondes.",
+      "reviewYes": "Laisser un avis",
+      "reviewLater": "Plus tard"
     },
     "en": {
       "tabLabel": "My other apps",
@@ -236,7 +244,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Coming soon to Google Play",
       "allApps": "All my apps on Google Play",
       "screenshotAlt": "Screenshot of {name}",
-      "close": "Close"
+      "close": "Close",
+      "feedbackIntro": "An idea or a problem? Write to me, I read everything.",
+      "feedbackButton": "Send feedback",
+      "feedbackSubject": "App feedback",
+      "rateButton": "Rate the app on Google Play",
+      "reviewTitle": "Enjoying the app?",
+      "reviewText": "A review on Google Play really helps other people find it. It takes 30 seconds.",
+      "reviewYes": "Leave a review",
+      "reviewLater": "Later"
     },
     "es": {
       "tabLabel": "Mis otras apps",
@@ -245,7 +261,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Próximamente en Google Play",
       "allApps": "Todas mis apps en Google Play",
       "screenshotAlt": "Captura de {name}",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "feedbackIntro": "¿Una idea, un problema? Escríbeme, lo leo todo.",
+      "feedbackButton": "Enviar comentarios",
+      "feedbackSubject": "Comentarios sobre la app",
+      "rateButton": "Valorar la app en Google Play",
+      "reviewTitle": "¿Te gusta la app?",
+      "reviewText": "Una reseña en Google Play me ayuda mucho a darla a conocer. Solo lleva 30 segundos.",
+      "reviewYes": "Dejar una reseña",
+      "reviewLater": "Más tarde"
     },
     "de": {
       "tabLabel": "Meine anderen Apps",
@@ -254,7 +278,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Bald bei Google Play",
       "allApps": "Alle meine Apps bei Google Play",
       "screenshotAlt": "Screenshot von {name}",
-      "close": "Schließen"
+      "close": "Schließen",
+      "feedbackIntro": "Eine Idee, ein Problem? Schreib mir, ich lese alles.",
+      "feedbackButton": "Feedback senden",
+      "feedbackSubject": "Feedback zur App",
+      "rateButton": "App bei Google Play bewerten",
+      "reviewTitle": "Gefällt dir die App?",
+      "reviewText": "Eine Bewertung bei Google Play hilft sehr, sie bekannt zu machen. Das dauert 30 Sekunden.",
+      "reviewYes": "Bewertung schreiben",
+      "reviewLater": "Später"
     },
     "it": {
       "tabLabel": "Le mie altre app",
@@ -263,7 +295,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Presto su Google Play",
       "allApps": "Tutte le mie app su Google Play",
       "screenshotAlt": "Screenshot di {name}",
-      "close": "Chiudi"
+      "close": "Chiudi",
+      "feedbackIntro": "Un'idea, un problema? Scrivimi, leggo tutto.",
+      "feedbackButton": "Invia un commento",
+      "feedbackSubject": "Commento sull'app",
+      "rateButton": "Valuta l'app su Google Play",
+      "reviewTitle": "Ti piace l'app?",
+      "reviewText": "Una recensione su Google Play mi aiuta molto a farla conoscere. Bastano 30 secondi.",
+      "reviewYes": "Lascia una recensione",
+      "reviewLater": "Più tardi"
     },
     "ar": {
       "tabLabel": "تطبيقاتي الأخرى",
@@ -272,7 +312,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "قريبًا على Google Play",
       "allApps": "كل تطبيقاتي على Google Play",
       "screenshotAlt": "لقطة شاشة لـ {name}",
-      "close": "إغلاق"
+      "close": "إغلاق",
+      "feedbackIntro": "فكرة أو مشكلة؟ راسلني، أقرأ كل شيء.",
+      "feedbackButton": "إرسال ملاحظات",
+      "feedbackSubject": "ملاحظات حول التطبيق",
+      "rateButton": "قيّم التطبيق على Google Play",
+      "reviewTitle": "هل أعجبك التطبيق؟",
+      "reviewText": "تقييمك على Google Play يساعد كثيرًا في التعريف به. يستغرق 30 ثانية فقط.",
+      "reviewYes": "اترك تقييمًا",
+      "reviewLater": "لاحقًا"
     },
     "hi": {
       "tabLabel": "मेरे अन्य ऐप्स",
@@ -281,7 +329,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "जल्द ही Google Play पर",
       "allApps": "Google Play पर मेरे सभी ऐप्स",
       "screenshotAlt": "{name} का स्क्रीनशॉट",
-      "close": "बंद करें"
+      "close": "बंद करें",
+      "feedbackIntro": "कोई सुझाव या समस्या? मुझे लिखें, मैं सब पढ़ता हूँ।",
+      "feedbackButton": "फ़ीडबैक भेजें",
+      "feedbackSubject": "ऐप पर फ़ीडबैक",
+      "rateButton": "Google Play पर ऐप को रेट करें",
+      "reviewTitle": "ऐप पसंद आया?",
+      "reviewText": "Google Play पर एक समीक्षा दूसरों तक ऐप पहुँचाने में बहुत मदद करती है। बस 30 सेकंड लगते हैं।",
+      "reviewYes": "समीक्षा लिखें",
+      "reviewLater": "बाद में"
     },
     "ja": {
       "tabLabel": "ほかのアプリ",
@@ -290,7 +346,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "まもなく Google Play で公開",
       "allApps": "Google Play のすべてのアプリ",
       "screenshotAlt": "{name} のスクリーンショット",
-      "close": "閉じる"
+      "close": "閉じる",
+      "feedbackIntro": "アイデアや不具合はありますか？ メールをください。すべて読みます。",
+      "feedbackButton": "フィードバックを送る",
+      "feedbackSubject": "アプリへのフィードバック",
+      "rateButton": "Google Play でアプリを評価",
+      "reviewTitle": "アプリは気に入りましたか？",
+      "reviewText": "Google Play のレビューは、アプリを広めるのにとても役立ちます。30秒で終わります。",
+      "reviewYes": "レビューを書く",
+      "reviewLater": "あとで"
     },
     "ru": {
       "tabLabel": "Другие мои приложения",
@@ -299,7 +363,15 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "Скоро в Google Play",
       "allApps": "Все мои приложения в Google Play",
       "screenshotAlt": "Скриншот {name}",
-      "close": "Закрыть"
+      "close": "Закрыть",
+      "feedbackIntro": "Есть идея или проблема? Напиши мне, я читаю всё.",
+      "feedbackButton": "Отправить отзыв",
+      "feedbackSubject": "Отзыв о приложении",
+      "rateButton": "Оценить приложение в Google Play",
+      "reviewTitle": "Нравится приложение?",
+      "reviewText": "Отзыв в Google Play очень помогает другим найти приложение. Это займёт 30 секунд.",
+      "reviewYes": "Оставить отзыв",
+      "reviewLater": "Позже"
     },
     "zh": {
       "tabLabel": "我的其他应用",
@@ -308,7 +380,16 @@ window.AUTRES_APPS_DATA = {
       "comingSoon": "即将登陆 Google Play",
       "allApps": "我在 Google Play 上的全部应用",
       "screenshotAlt": "{name} 的截图",
-      "close": "关闭"
+      "close": "关闭",
+      "feedbackIntro": "有想法或遇到问题？给我写信，每封我都会读。",
+      "feedbackButton": "发送反馈",
+      "feedbackSubject": "应用反馈",
+      "rateButton": "在 Google Play 上评分",
+      "reviewTitle": "喜欢这个应用吗？",
+      "reviewText": "在 Google Play 留下评价能帮助更多人发现它，只需 30 秒。",
+      "reviewYes": "去评价",
+      "reviewLater": "以后再说"
     }
-  }
+  },
+  "contactEmail": "mozaratus@gmail.com"
 };

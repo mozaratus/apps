@@ -36,7 +36,7 @@
 
   <!-- Modale des paramètres (Instruments / Audio) -->
   <link href="css/modal-settings.css?v=20261214-3" rel="stylesheet" type="text/css" media="screen">
-  <link href="autres-apps/autres-apps.css?v=20261214c" rel="stylesheet" type="text/css" media="screen">
+  <link href="autres-apps/autres-apps.css?v=20261214i" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
 
@@ -55,8 +55,8 @@
   <script src="js/rightBox/rightBox.js?v=20261130-2"></script>
   <script src="js/modal-settings.js?v=20261214-1"></script>
   <!-- Mes autres apps (module commun aux 5 apps) -->
-  <script src="autres-apps/autres-apps-data.js?v=20261214"></script>
-  <script src="autres-apps/autres-apps.js?v=20261214"></script>
+  <script src="autres-apps/autres-apps-data.js?v=20261214i"></script>
+  <script src="autres-apps/autres-apps.js?v=20261214i"></script>
   <script>
     window.AutresApps.init({
       current: 'impro',
@@ -71,7 +71,7 @@
 
   <!-- <script src="js/storage.js"></script> -->
   <script src="js/cloodSQL.js?v=20261125-2"></script>
-  <script src="js/database.js"></script>
+  <script src="js/database.js?v=20261214b"></script>
 
   <script src="js/ui/countdown-overlay.js"></script>
   <script src="js/ui/pratique-controls.js"></script>
@@ -86,6 +86,7 @@
   <script src="js/ihm/Ihm_globale.js"></script>
 
   <script src="js/audioMidiPlay.js"></script>
+  <script src="js/jam-options.js?v=20261214"></script>
 
   <script src="js/gestionMenu.js"></script>
 
@@ -376,6 +377,12 @@
                   <span class="volume-value">50%</span>
                 </div>
               </div>
+            </div>
+            <div class="settings-section jam-practice">
+              <h3><img class="ui-icon ui-icon--title" src="img/ui-icons/alarm.png" alt="" aria-hidden="true"> <span data-i18n="jamPractice"></span></h3>
+              <label class="jam-option"><input type="checkbox" id="jamOpt_tempoAuto" /> <span data-i18n="jamTempoAuto"></span></label>
+              <label class="jam-option"><input type="checkbox" id="jamOpt_tonaliteTourne" /> <span data-i18n="jamKeyCycle"></span></label>
+              <label class="jam-option"><input type="checkbox" id="jamOpt_sansFondamentale" /> <span data-i18n="jamRootless"></span></label>
             </div>
           </div>
         </div>

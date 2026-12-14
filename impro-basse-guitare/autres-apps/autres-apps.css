@@ -318,3 +318,292 @@
     height: 22px;
     fill: currentColor;
 }
+
+/* Retour par e-mail / noter l'app / demande d'avis */
+.aa-root .aa-feedback {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px dashed #c5ccd6;
+}
+
+.aa-root .aa-feedback-btn {
+    background: #3f5f8f;
+}
+
+.aa-root .aa-later {
+    background: #eef1f5;
+    color: #27313d;
+}
+
+.aa-review .aa-panel-body {
+    text-align: center;
+}
+
+/* =========================================================================
+   STYLES PAR APP
+   - .aa-app--<app>   : la carte d'une app reprend les couleurs et textures de CETTE app.
+   - .aa-in-<app>     : l'onglet (intro, boutons) prend le style de l'app COURANTE.
+   - .aa-panel-in-<app> : idem pour le panneau plein écran (P'tit Carré, Body Hz, demande d'avis).
+   La carte P'tit Carré garde le style par défaut ci-dessus (papier quadrillé).
+   ========================================================================= */
+
+/* Bloc « Envoyer un retour » : tout en haut de l'onglet */
+.aa-root .aa-feedback {
+    margin: 0 0 16px;
+    padding: 0 0 14px;
+    border-top: none;
+    border-bottom: 2px dashed rgba(127, 140, 160, 0.45);
+}
+
+/* ---------- Cartes : RythmeClic (bleu nuit et violet, jaune et néon vert) ---------- */
+.aa-root .aa-app--rythmeclic .aa-poster {
+    border: none;
+    border-radius: 16px;
+    background-color: #14294e;
+    background-image: linear-gradient(150deg, #14294e 0%, #2a2f7a 55%, #5c258d 100%);
+    background-size: auto;
+}
+.aa-root .aa-app--rythmeclic .aa-name {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #ffe066 !important;
+    text-shadow: 0 2px 10px rgba(255, 224, 102, 0.35);
+}
+.aa-root .aa-app--rythmeclic .aa-green { color: #7dff9a; }
+.aa-root .aa-app--rythmeclic .aa-red { color: #ffffff; }
+.aa-root .aa-app--rythmeclic .aa-sub { color: #c9d4ee !important; }
+.aa-root .aa-app--rythmeclic .aa-shot {
+    border: 2px solid #2ecc71;
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(46, 204, 113, 0.45), 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+.aa-root .aa-app--rythmeclic .aa-store-btn {
+    margin-top: 10px;
+    border: none;
+    border-radius: 999px;
+    background: #1e3c72;
+    color: #ffe066;
+    box-shadow: 0 4px 12px rgba(20, 41, 78, 0.35);
+}
+.aa-root .aa-app--rythmeclic .aa-store-btn--soon {
+    background: linear-gradient(135deg, #1e3c72 0%, #4b2a8a 100%);
+    color: #ffe066;
+    border: 2px dashed #7dff9a;
+    box-shadow: none;
+}
+
+/* ---------- Cartes : Impro Jam (bois sombre et néon chaud) ---------- */
+.aa-root .aa-app--impro .aa-poster {
+    border: 3px solid #2a170b;
+    border-radius: 6px;
+    background-color: #2b1a0f;
+    background-image: linear-gradient(rgba(25, 14, 6, 0.55), rgba(25, 14, 6, 0.75)), url('img/tex-impro.webp');
+    background-size: cover;
+    background-position: center;
+}
+.aa-root .aa-app--impro .aa-name {
+    color: #ffe3a3 !important;
+    text-shadow: 0 0 6px rgba(255, 170, 60, 0.9), 0 0 18px rgba(255, 122, 0, 0.6);
+}
+.aa-root .aa-app--impro .aa-green { color: #f2c879; }
+.aa-root .aa-app--impro .aa-red { color: #fff9ec; }
+.aa-root .aa-app--impro .aa-sub { color: #e8d6bd !important; }
+.aa-root .aa-app--impro .aa-shot {
+    border: 3px solid #120a04;
+    border-radius: 8px;
+    box-shadow: 0 0 14px rgba(242, 200, 121, 0.35), 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+.aa-root .aa-app--impro .aa-store-btn {
+    border: 3px solid #2a170b;
+    border-radius: 0 0 6px 6px;
+    background: #75451f;
+    color: #fff9ec;
+    box-shadow: none;
+}
+.aa-root .aa-app--impro .aa-store-btn--soon {
+    background: #4a2c16;
+    color: #f2c879;
+    border-style: solid;
+}
+
+/* ---------- Cartes : Coach Manche (ardoise sombre et néon orange) ---------- */
+.aa-root .aa-app--coach .aa-poster {
+    border: 1px solid #3b4357;
+    border-radius: 14px;
+    background-color: #1f2431;
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 179, 107, 0.16), transparent 45%),
+        linear-gradient(160deg, #1f2431 0%, #31384a 100%);
+    background-size: auto;
+}
+.aa-root .aa-app--coach .aa-name {
+    color: #ffd29a !important;
+    text-shadow: 0 0 6px rgba(255, 154, 60, 0.9), 0 0 20px rgba(255, 122, 26, 0.55);
+}
+.aa-root .aa-app--coach .aa-green { color: #ffb36b; }
+.aa-root .aa-app--coach .aa-red { color: #ffffff; }
+.aa-root .aa-app--coach .aa-sub { color: #c7cbd6 !important; }
+.aa-root .aa-app--coach .aa-shot {
+    border: 3px solid #0e1118;
+    border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+.aa-root .aa-app--coach .aa-store-btn {
+    margin-top: 10px;
+    border: 2px solid #ffb36b;
+    border-radius: 10px;
+    background: #2a3142;
+    color: #ffb36b;
+    box-shadow: none;
+}
+.aa-root .aa-app--coach .aa-store-btn--soon {
+    border-style: dashed;
+    background: #262c3a;
+    color: #ffd29a;
+}
+
+/* ---------- Cartes : Body Hz (gris clair, partitions, sarcelle) ---------- */
+.aa-root .aa-app--bodyhz .aa-poster {
+    border: 1px solid #b9b9b9;
+    border-radius: 12px;
+    background-color: #eeeeee;
+    background-image: url('img/tex-bodyhz.png');
+    background-size: 150px 150px;
+    box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+}
+.aa-root .aa-app--bodyhz .aa-name {
+    font-family: 'Dosis', 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 2rem;
+    color: #333333 !important;
+}
+.aa-root .aa-app--bodyhz .aa-green { color: #2a5468; }
+.aa-root .aa-app--bodyhz .aa-red { color: #3a9b4a; }
+.aa-root .aa-app--bodyhz .aa-sub { color: #555555 !important; }
+.aa-root .aa-app--bodyhz .aa-shot {
+    border: 6px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+.aa-root .aa-app--bodyhz .aa-store-btn {
+    margin-top: 10px;
+    border: 1px solid #1f4050;
+    border-radius: 8px;
+    background: #2a5468;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.aa-root .aa-app--bodyhz .aa-store-btn--soon {
+    background: #dde3e6;
+    color: #2a5468;
+    border: 1px dashed #2a5468;
+    box-shadow: none;
+}
+
+/* ---------- Onglet dans l'app courante : intro et boutons du haut ---------- */
+/* RythmeClic et P'tit Carré : style carnet par défaut. */
+
+/* Coach : fenêtre sombre, accent bleu de ses onglets */
+.aa-in-coach .aa-all {
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    box-shadow: none;
+}
+.aa-in-coach .aa-feedback-btn { background: #3a3a3a; border: 1px solid #5a5a5a; }
+
+/* Impro : fenêtre sombre, accent vert de l'app */
+.aa-in-impro .aa-all {
+    border: none;
+    border-radius: 6px;
+    background: #4caf50;
+    box-shadow: none;
+}
+.aa-in-impro .aa-feedback-btn { background: #2d52ca; }
+
+/* Body Hz : gris clair, boutons sarcelle */
+.aa-in-bodyhz { color: #333333; font-family: 'Dosis', 'Segoe UI', Roboto, Arial, sans-serif; }
+.aa-in-bodyhz .aa-all {
+    border: 1px solid #1f4050;
+    border-radius: 8px;
+    background: #2a5468;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.aa-in-bodyhz .aa-feedback-btn { background: #3a9b4a; border-color: #2c7a39; }
+.aa-in-bodyhz .aa-later { background: #dde3e6; color: #2a5468; }
+
+/* ---------- Panneau plein écran selon l'app courante ---------- */
+/* Body Hz : panneau gris à partitions, en-tête gris comme ses blocs */
+.aa-panel-in-bodyhz { background: rgba(30, 30, 30, 0.55); }
+.aa-panel-in-bodyhz .aa-panel {
+    background-color: #eeeeee;
+    background-image: url('img/tex-bodyhz.png');
+    background-size: 150px 150px;
+    border: 1px solid #9a9a9a;
+    border-radius: 14px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+.aa-panel-in-bodyhz .aa-panel-header {
+    background: linear-gradient(180deg, #d9d9d9, #c4c4c4);
+    border-bottom: 1px solid #9a9a9a;
+    color: #333333;
+}
+.aa-panel-in-bodyhz .aa-panel-header h2 {
+    font-family: 'Dosis', 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 1.6rem;
+    color: #333333;
+    text-shadow: none;
+}
+.aa-panel-in-bodyhz .aa-panel-close::before,
+.aa-panel-in-bodyhz .aa-panel-close::after {
+    background: #333333;
+    box-shadow: none;
+}
+
+/* Coach : panneau ardoise (demande d'avis) */
+.aa-panel-in-coach .aa-panel {
+    background: #2a2f3d;
+    border: 1px solid #3b4357;
+    border-radius: 12px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    color: #eeeeee;
+}
+.aa-panel-in-coach .aa-panel-header {
+    background: #1f2431;
+    border-bottom: 1px solid #3b4357;
+}
+.aa-panel-in-coach .aa-panel-header h2 { text-shadow: 0 0 8px rgba(255, 154, 60, 0.8); color: #ffd29a; }
+.aa-panel-in-coach .aa-panel-close::before,
+.aa-panel-in-coach .aa-panel-close::after { box-shadow: none; }
+
+/* Impro : panneau bois sombre (demande d'avis) */
+.aa-panel-in-impro .aa-panel {
+    background-color: #2b1a0f;
+    background-image: linear-gradient(rgba(25, 14, 6, 0.7), rgba(25, 14, 6, 0.85)), url('img/tex-impro.webp');
+    background-size: cover;
+    border: 3px solid #120a04;
+    border-radius: 8px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    color: #fff9ec;
+}
+.aa-panel-in-impro .aa-panel-header {
+    background: rgba(0, 0, 0, 0.35);
+    border-bottom: 2px solid #120a04;
+}
+.aa-panel-in-impro .aa-panel-header h2 { color: #ffe3a3; text-shadow: 0 0 8px rgba(255, 170, 60, 0.9); }
+.aa-panel-in-impro .aa-panel-close::before,
+.aa-panel-in-impro .aa-panel-close::after { box-shadow: none; }
+
+/* Capture inclinée : signature de P'tit Carré uniquement ; droite pour les autres apps */
+.aa-root .aa-app--rythmeclic .aa-shot,
+.aa-root .aa-app--impro .aa-shot,
+.aa-root .aa-app--coach .aa-shot,
+.aa-root .aa-app--bodyhz .aa-shot {
+    transform: none;
+}
+
+/* RythmeClic et P'tit Carré : encre du carnet (le body de RythmeClic est en blanc). */
+.aa-root.aa-in-rythmeclic,
+.aa-root.aa-in-ptitcarre { color: #2b2f3a; }
