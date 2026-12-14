@@ -28,7 +28,8 @@
     <!-- CSS statusbar-fix.css supprimé car fichier inexistant -->
 
     <!-- CSS pour les modales des paramètres -->
-    <link rel="stylesheet" href="css/modal-settings.css">
+    <link rel="stylesheet" href="css/modal-settings.css?v=20261214">
+    <link rel="stylesheet" href="autres-apps/autres-apps.css?v=20261214c">
     <link rel="stylesheet" href="css/modal-instruments.css">
     <link rel="stylesheet" href="css/modal-audio.css">
     <link rel="stylesheet" href="css/modal-diapa.css">
@@ -82,6 +83,7 @@
                         data-translate="settings.modal.audio">Audio</span></button>
                 <button class="modal-tab" onclick="switchTab('diapa')" data-tab="diapa" data-icon-active="img/ui-icons/diapasonBlanc.png" data-icon-inactive="img/ui-icons/diapasonNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/diapasonNoir.png" alt="" aria-hidden="true"> <span
                         data-translate="settings.modal.diapason">Diapason</span></button>
+                <button class="modal-tab" onclick="switchTab('autres')" data-tab="autres"><svg class="ui-icon ui-icon--tab aa-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg> <span data-aa-text="tabLabel"></span></button>
             </div>
 
             <div class="modal-content">
@@ -204,6 +206,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Onglet Mes autres apps (module commun : autres-apps/) -->
+                <div id="autres-tab" class="modal-tab-content">
+                    <div id="autres-apps-host" class="aa-host"></div>
                 </div>
             </div>
         </div>
@@ -669,7 +676,18 @@
     <script src="js/ui/modal-settings.js"></script>
 
     <!-- Nouveaux gestionnaires modulaires -->
-    <script src="js/ui/modal-settings-manager.js?v=2"></script>
+    <script src="js/ui/modal-settings-manager.js?v=3"></script>
+
+    <!-- Mes autres apps (module commun aux 5 apps) -->
+    <script src="autres-apps/autres-apps-data.js?v=20261214"></script>
+    <script src="autres-apps/autres-apps.js?v=20261214"></script>
+    <script>
+        window.AutresApps.init({
+            current: 'coach',
+            getLang: function () { return window.LanguageManager ? window.LanguageManager.currentLanguage : 'fr'; }
+        });
+        document.addEventListener('DOMContentLoaded', function () { window.AutresApps.applyLabels(); });
+    </script>
     <script src="js/ui/diapason-manager.js"></script>
     <script src="js/ui/navigation-manager.js"></script>
 

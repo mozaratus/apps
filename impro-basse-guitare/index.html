@@ -35,7 +35,8 @@
   <link href="css/statusbar-fix.css" rel="stylesheet" type="text/css" media="screen">
 
   <!-- Modale des paramètres (Instruments / Audio) -->
-  <link href="css/modal-settings.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/modal-settings.css?v=20261214-3" rel="stylesheet" type="text/css" media="screen">
+  <link href="autres-apps/autres-apps.css?v=20261214c" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
 
@@ -52,7 +53,17 @@
   <script src="js/windowEvent.js?v=20261130-2"></script>
 
   <script src="js/rightBox/rightBox.js?v=20261130-2"></script>
-  <script src="js/modal-settings.js?v=20261130-2"></script>
+  <script src="js/modal-settings.js?v=20261214-1"></script>
+  <!-- Mes autres apps (module commun aux 5 apps) -->
+  <script src="autres-apps/autres-apps-data.js?v=20261214"></script>
+  <script src="autres-apps/autres-apps.js?v=20261214"></script>
+  <script>
+    window.AutresApps.init({
+      current: 'impro',
+      getLang: function () { return window.TutorielTextes ? window.TutorielTextes.currentLang : 'fr'; }
+    });
+    document.addEventListener('DOMContentLoaded', function () { window.AutresApps.applyLabels(); });
+  </script>
   <script src="js/TestAudio.js"></script>
 
   <script src="js/Manche.js"></script>
@@ -311,6 +322,7 @@
         <div class="modal-tabs">
           <button class="modal-tab active" data-tab="instruments" onclick="switchTab('instruments')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span data-i18n="instruments"></span></button>
           <button class="modal-tab" data-tab="audio" onclick="switchTab('audio')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/mic.png" alt="" aria-hidden="true"> <span data-i18n="audio"></span></button>
+          <button class="modal-tab" data-tab="autres" onclick="switchTab('autres')"><svg class="ui-icon ui-icon--tab aa-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg> <span data-aa-text="tabLabel"></span></button>
         </div>
 
         <div id="instruments-tab" class="modal-tab-content active">
@@ -366,6 +378,11 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Onglet Mes autres apps (module commun : autres-apps/) -->
+        <div id="autres-tab" class="modal-tab-content">
+          <div id="autres-apps-host" class="aa-host"></div>
         </div>
       </div>
     </div>

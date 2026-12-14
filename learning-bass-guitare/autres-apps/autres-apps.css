@@ -1,0 +1,320 @@
+/* Mes autres apps — styles communs aux 5 applications (style « carnet » de P'tit Carré).
+   Toutes les classes commencent par .aa- pour ne pas toucher au reste de chaque app. */
+@font-face {
+    font-family: 'AA Caveat';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/caveat-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'AA Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/outfit-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'AA Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/outfit-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.aa-root {
+    --aa-ink: #27313d;
+    --aa-green: #3fae5a;
+    --aa-red: #d7312e;
+    --aa-purple: #7e57c2;
+    --aa-yellow: #ffd54f;
+    --aa-hand: 'AA Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+    --aa-sans: 'AA Outfit', 'Segoe UI', Roboto, Arial, sans-serif;
+    box-sizing: border-box;
+    font-family: var(--aa-sans);
+    text-align: start;
+}
+
+.aa-root *,
+.aa-root *::before,
+.aa-root *::after {
+    box-sizing: border-box;
+}
+
+/* Conteneur d'onglet dans les paramètres de Coach et d'Impro */
+.aa-host {
+    padding: 14px 12px 6px;
+}
+
+/* L'intro prend la couleur du texte de l'app (fond clair ou sombre) */
+.aa-root .aa-intro {
+    margin: 0 0 14px;
+    font-family: var(--aa-sans);
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: inherit;
+    opacity: 0.85;
+}
+
+.aa-app {
+    margin: 0 0 26px;
+}
+
+.aa-app:last-of-type {
+    margin-bottom: 8px;
+}
+
+/* Visuel façon fiche Store : papier quadrillé, nom manuscrit, accroche bicolore, capture inclinée */
+.aa-poster {
+    position: relative;
+    color: var(--aa-ink);
+    overflow: hidden;
+    padding: 18px 18px 26px;
+    border: 3px solid var(--aa-ink);
+    background-color: #fdfdf9;
+    background-image:
+        linear-gradient(rgba(120, 150, 200, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 150, 200, 0.22) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-position: -1px -1px;
+}
+
+.aa-root .aa-name {
+    display: block !important;
+    color: var(--aa-ink) !important;
+    border: none !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: var(--aa-hand);
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    text-shadow: none;
+    color: var(--aa-ink);
+}
+
+.aa-root .aa-tagline {
+    margin: 10px 0 4px;
+    font-family: var(--aa-sans);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.aa-green { color: var(--aa-green); }
+.aa-red { color: var(--aa-red); }
+
+.aa-root .aa-sub {
+    color: #4a5563 !important;
+    margin: 0 0 18px;
+    font-family: var(--aa-sans);
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #4a5563;
+}
+
+/* Capture : paysage en pleine largeur, portrait limitée en hauteur ; cadre blanc et ombre douce */
+.aa-root .aa-shot {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 92%;
+    max-height: 300px;
+    margin: 0 auto;
+    background: #0f172a;
+    border: 6px solid #fff;
+    border-radius: 6px;
+    box-shadow: 0 10px 22px rgba(39, 49, 61, 0.35), 0 0 0 1px rgba(39, 49, 61, 0.15);
+    transform: rotate(-2.5deg);
+}
+
+.aa-app:nth-of-type(even) .aa-shot {
+    transform: rotate(2.5deg);
+}
+
+/* Bouton Google Play collé sous le visuel */
+.aa-root .aa-store-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    margin: -3px 0 0;
+    padding: 8px 16px;
+    border: 3px solid var(--aa-ink);
+    border-radius: 0;
+    background: #fff;
+    color: var(--aa-ink);
+    box-shadow: 4px 4px 0 var(--aa-ink);
+    font-family: var(--aa-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
+    transform: none;
+}
+
+.aa-root button.aa-store-btn::after {
+    content: '\203A';
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.aa-root[dir="rtl"] button.aa-store-btn::after {
+    content: '\2039';
+}
+
+.aa-root button.aa-store-btn:hover {
+    background: var(--aa-yellow);
+    color: var(--aa-ink);
+    transform: none;
+}
+
+.aa-root button.aa-store-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--aa-ink);
+}
+
+.aa-root .aa-store-btn--soon {
+    cursor: default;
+    background: #eef1f5;
+    color: #5a6472;
+    border-style: dashed;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.aa-root .aa-all {
+    display: block;
+    width: 100%;
+    margin: 6px 0 4px;
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 3px solid var(--aa-ink);
+    border-radius: 8px;
+    background: var(--aa-green);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--aa-ink);
+    font-family: var(--aa-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Panneau plein écran (Body Hz) */
+.aa-panel-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(16, 24, 45, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.aa-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(500px, 95vw);
+    max-height: 92vh;
+    overflow: hidden;
+    background: #fdfdf9;
+    border: 3px solid #27313d;
+    border-radius: 8px;
+    box-shadow: 7px 7px 0 #27313d, 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.aa-panel-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 56px;
+    background-color: #3f5f8f;
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 13px);
+    border-bottom: 3px solid #27313d;
+    color: #fff;
+}
+
+.aa-panel-header h2 {
+    margin: 0;
+    font-family: 'AA Caveat', 'Segoe Print', cursive;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 2px 2px 0 #27313d;
+}
+
+.aa-panel .aa-panel-close {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 10px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.aa-panel .aa-panel-close::before,
+.aa-panel .aa-panel-close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 2px 2px 0 #27313d;
+}
+
+.aa-panel .aa-panel-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.aa-panel .aa-panel-close::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.aa-panel-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+}
+
+/* Bouton rond « Mes autres apps » (utilisé par Body Hz en haut à droite) */
+.aa-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    background: rgba(16, 24, 45, 0.55);
+    color: #fff;
+    cursor: pointer;
+}
+
+.aa-open-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}

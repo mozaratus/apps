@@ -437,3 +437,15 @@
     font-size: 11px;
     text-align: right;
 } 
+/* Onglet « Mes autres apps » : icône vectorielle qui suit la couleur du texte de l'onglet */
+/* Libellé plus long que les autres onglets : il peut passer sur deux lignes */
+.modal-tab[data-tab="autres"] {
+    white-space: normal !important;
+    line-height: 1.15 !important;
+}
+
+.modal-tab .aa-tab-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+}

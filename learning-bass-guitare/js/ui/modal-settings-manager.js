@@ -114,6 +114,11 @@ class ModalSettingsManager {
         const modal = document.getElementById('settingsModal');
         if (modal) {
             modal.style.display = 'block';
+            // Libellé et contenu de l'onglet « Mes autres apps » dans la langue courante
+            if (window.AutresApps) {
+                window.AutresApps.applyLabels(modal);
+                window.AutresApps.render(document.getElementById('autres-apps-host'));
+            }
             this.syncTabIcons();
             console.log('✅ Modale ouverte');
             // Si l'onglet Diapason était resté actif, relancer l'accordeur

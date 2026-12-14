@@ -78,6 +78,11 @@
     var element = getModal();
     if (!element) return;
     element.style.display = 'block';
+    // Libellé et contenu de l'onglet « Mes autres apps » dans la langue courante
+    if (window.AutresApps) {
+      window.AutresApps.applyLabels(element);
+      window.AutresApps.render(document.getElementById('autres-apps-host'));
+    }
     switchTab(tabName || 'instruments');
     // Évite le conflit : le tuto ne doit pas être lancé par-dessus les paramètres
     var tbtn = document.getElementById('tutorialStartButton');

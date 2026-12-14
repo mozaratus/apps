@@ -23,6 +23,45 @@
 		height: auto;
 	}
 
+	/* Bouton « Mes autres apps » sous le plateau, dans le style carnet du jeu */
+	.autres-apps-zone.svelte-1n46o8q {
+		display: flex;
+		justify-content: center;
+		padding: 18px 12px 28px;
+	}
+
+	.autres-apps-btn.svelte-1n46o8q {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 46px;
+		padding: 8px 18px;
+		border: 3px solid #27313d;
+		border-radius: 0;
+		background: #fdfdf9;
+		color: #27313d;
+		box-shadow: 4px 4px 0 #27313d;
+		font-family: "Outfit", "Segoe UI", Roboto, Arial, sans-serif;
+		font-weight: 700;
+		font-size: 1rem;
+		cursor: pointer;
+	}
+
+	.autres-apps-btn.svelte-1n46o8q:hover {
+		background: #ffd54f;
+	}
+
+	.autres-apps-btn.svelte-1n46o8q:active {
+		transform: translate(3px, 3px);
+		box-shadow: 1px 1px 0 #27313d;
+	}
+
+	.autres-apps-btn.svelte-1n46o8q svg:where(.svelte-1n46o8q) {
+		width: 20px;
+		height: 20px;
+		fill: currentColor;
+	}
+
 	@keyframes svelte-1n46o8q-splash-fade-out {
 		to {
 			opacity: 0;
@@ -218,49 +257,6 @@
             align-self: start;
         }
     }
-
-    .case.svelte-15s740v {
-        display: flex;
-        align-items: center;
-        /* display: inline-block; */
-        position: absolute;
-        width: 0px;
-        height: 0px;
-        transform: rotate(-90deg) scale(0);
-        transition: transform 0.5s ease-in-out;
-        /* background-color: rgba(255, 255, 255, 0.4);
-        border: 1px solid #fff; */
-    }
-
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        display: inline-block;
-        position: absolute;
-        z-index: 500;
-        /* width: 100%;
-        height: 100%;
-        left: 0%;
-        top: 0%; */
-        /* border: 1px solid #000; */
-        width: 70%;
-        height: 70%;
-        left: 15%;
-        top: 15%;
-        border-radius: 50%;
-        pointer-events: none;
-        /* background-color: rgba(255, 255, 255, 0.3); */
-    }
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
-        z-index: 1200;
-    }
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        z-index: 50000;
-    }
-
-    .case.dernier-trait.svelte-15s740v {
-        cursor: pointer;
-    }
-
 
   .modal-fin-partie.svelte-rjqlvg {
     position: fixed;
@@ -493,6 +489,49 @@
     .segment.svelte-rjqlvg, .ok.svelte-rjqlvg, .medaillon.svelte-rjqlvg { transition: none; }
     .segment.actif.svelte-rjqlvg .medaillon:where(.svelte-rjqlvg) { animation: none; }
   }
+
+    .case.svelte-15s740v {
+        display: flex;
+        align-items: center;
+        /* display: inline-block; */
+        position: absolute;
+        width: 0px;
+        height: 0px;
+        transform: rotate(-90deg) scale(0);
+        transition: transform 0.5s ease-in-out;
+        /* background-color: rgba(255, 255, 255, 0.4);
+        border: 1px solid #fff; */
+    }
+
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        display: inline-block;
+        position: absolute;
+        z-index: 500;
+        /* width: 100%;
+        height: 100%;
+        left: 0%;
+        top: 0%; */
+        /* border: 1px solid #000; */
+        width: 70%;
+        height: 70%;
+        left: 15%;
+        top: 15%;
+        border-radius: 50%;
+        pointer-events: none;
+        /* background-color: rgba(255, 255, 255, 0.3); */
+    }
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
+        z-index: 1200;
+    }
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        z-index: 50000;
+    }
+
+    .case.dernier-trait.svelte-15s740v {
+        cursor: pointer;
+    }
+
 
     :root {
         /* Couleurs principales des joueurs */
@@ -941,12 +980,6 @@
         }
     }
 
-  .niveau-icone.svelte-6gh8cx {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
     .h.svelte-bowno3 {
         top: 0px;
         left: 50%;
@@ -1027,3 +1060,9 @@
         z-index: 1000;
     }
 
+
+  .niveau-icone.svelte-6gh8cx {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
