@@ -1,0 +1,157 @@
+/* Onglet Instruments de la modale - même aspect que learningStrings */
+
+/* 3 instruments par ligne, sur 2 lignes */
+#settingsModal .instrument-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+#settingsModal .instrument-card,
+#settingsModal .handedness-card,
+#settingsModal .position-card {
+    box-sizing: border-box;
+    background: #444;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: settingsFadeIn 0.3s ease-out;
+}
+
+#settingsModal .instrument-card:hover,
+#settingsModal .handedness-card:hover,
+#settingsModal .position-card:hover {
+    background: #555;
+    border-color: #007bff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#settingsModal .instrument-card img,
+#settingsModal .handedness-card img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 4px;
+    display: block;
+    object-fit: contain;
+}
+
+#settingsModal .instrument-card span,
+#settingsModal .handedness-card span,
+#settingsModal .position-card span {
+    display: block;
+    width: auto;
+    margin: 0;
+    font-size: 11px;
+    color: #e0e0e0;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+}
+
+#settingsModal .instrument-card.selectCase,
+#settingsModal .handedness-card.selectCase,
+#settingsModal .position-card.selectCase,
+#settingsModal .instrument-card.selected,
+#settingsModal .handedness-card.selected,
+#settingsModal .position-card.selected {
+    background: #007bff !important;
+    border-color: #0056b3 !important;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.3) !important;
+}
+
+#settingsModal .instrument-card.unSelectCase,
+#settingsModal .handedness-card.unSelectCase,
+#settingsModal .position-card.unSelectCase {
+    border-color: #555;
+}
+
+/* ------------------------------------------------------------------
+   Ligne du bas : Gaucher / Droitier en 50/50.
+   Les anciennes règles de l'accueil positionnaient ces cartes en absolute
+   (et étiraient la carte « Droitier » sur toute la largeur) : on les annule.
+   ------------------------------------------------------------------ */
+#settingsModal .options-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+#settingsModal .handedness-card {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 74px !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+
+#settingsModal .position-grid {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 74px;
+}
+
+#settingsModal .position-card {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 80px !important;
+    min-width: 0 !important;
+    height: 74px !important;
+    min-height: 74px !important;
+    margin: 0 !important;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    #settingsModal .instrument-card,
+    #settingsModal .handedness-card,
+    #settingsModal .position-card {
+        padding: 6px;
+        min-height: 60px;
+    }
+
+    #settingsModal .instrument-card img,
+    #settingsModal .handedness-card img {
+        width: 26px;
+        height: 26px;
+    }
+
+    #settingsModal .options-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    #settingsModal .handedness-card,
+    #settingsModal .position-card {
+        min-height: 64px !important;
+        height: 64px !important;
+    }
+
+    #settingsModal .position-grid {
+        min-height: 64px;
+        gap: 5px;
+    }
+
+    #settingsModal .position-card {
+        width: 64px !important;
+    }
+}

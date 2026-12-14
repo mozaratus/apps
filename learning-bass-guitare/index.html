@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html>
+
+<head id="theHead">
+    <title>Learning-Bass-Guitare</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="img/icon.png?v=4">
+    <link rel="shortcut icon" type="image/png" href="img/icon.png?v=4">
+    <link rel="apple-touch-icon" href="img/icon.png?v=4">
+
+    <link href="css/css.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/partoche.css?v=5" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/quadrille.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/anim.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/Ihm_listeExo.css?v=11" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/rythmSolf.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/Ihm_ChoixInstruCordes.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/ihm_menuBtn.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/manche.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/jouePratique.css" rel="stylesheet" type="text/css" media="screen">
+
+    <link href="css/mediaQ.css" rel="stylesheet" type="text/css" media="screen">
+    <!-- CSS statusbar-fix.css supprimé car fichier inexistant -->
+
+    <!-- CSS pour les modales des paramètres -->
+    <link rel="stylesheet" href="css/modal-settings.css">
+    <link rel="stylesheet" href="css/modal-instruments.css">
+    <link rel="stylesheet" href="css/modal-audio.css">
+    <link rel="stylesheet" href="css/modal-diapa.css">
+    <link rel="stylesheet" href="css/tuner.css">
+    <link rel="stylesheet" href="css/exercise-detection.css">
+    <link rel="stylesheet" href="css/exercise-timing.css">
+
+
+
+    <script src="soundfont/soundfont-player.js" type="text/javascript"></script>
+
+    <!-- Script pour forcer le rechargement et vérifier les corrections -->
+    <script src="js/navigation/force-reload.js"></script>
+
+    <!-- Script de diagnostic des erreurs de syntaxe -->
+    <script src="js/debug/syntax-checker.js"></script>
+
+    <!-- Script pour forcer l'affichage de la page d'accueil -->
+    <script src="js/debug/force-home-display.js"></script>
+
+    <!-- Script pour corriger la mise en page des exercices -->
+    <script src="js/debug/fix-exercise-layout.js"></script>
+
+    <!-- Script pour vérifier la structure HTML -->
+    <script src="js/debug/verify-html-structure.js"></script>
+
+    <!-- Gestionnaire de splashscreen Cordova -->
+    <script src="js/managers/splashscreen-manager.js"></script>
+
+    <!-- Gestionnaire de splash screen personnalisé -->
+    <script src="js/managers/custom-splashscreen.js"></script>
+
+    <!-- Script de correction des états des boutons -->
+    <!-- Script de correction des états des boutons intégré dans ihm_listeExo.js -->
+
+    <!-- Script pour restaurer les valeurs normales de validation - SUPPRIMÉ -->
+    <!-- <script src="js/debug/restore-normal-validation.js"></script> -->
+
+    <!-- Modale des paramètres -->
+    <div id="settingsModal" class="modal-settings">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><img class="ui-icon ui-icon--title" src="img/ui-icons/gear.png" alt="" aria-hidden="true"> <span data-translate="settings.modal.title">Settings</span></h2>
+                <button class="modal-close" onclick="closeSettingsModal()" aria-label="" data-translate-aria="settings.modal.close"><img class="ui-icon ui-icon--close" src="img/ui-icons/close.png" alt="" aria-hidden="true"></button>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('instruments')" data-tab="instruments" data-icon-active="img/ui-icons/guitar.png" data-icon-inactive="img/ui-icons/guitarNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span
+                        data-translate="settings.modal.instruments">Instruments</span></button>
+                <button class="modal-tab" onclick="switchTab('audio')" data-tab="audio" data-icon-active="img/ui-icons/micBlanc.png" data-icon-inactive="img/ui-icons/micNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/micNoir.png" alt="" aria-hidden="true"> <span
+                        data-translate="settings.modal.audio">Audio</span></button>
+                <button class="modal-tab" onclick="switchTab('diapa')" data-tab="diapa" data-icon-active="img/ui-icons/diapasonBlanc.png" data-icon-inactive="img/ui-icons/diapasonNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/diapasonNoir.png" alt="" aria-hidden="true"> <span
+                        data-translate="settings.modal.diapason">Diapason</span></button>
+            </div>
+
+            <div class="modal-content">
+                <!-- Onglet Instruments -->
+                <div id="instruments-tab" class="modal-tab-content active">
+                    <div class="settings-section">
+                        <div class="instrument-grid">
+                            <div class="instrument-card" data-instrument="B4" onclick="selectInstrument('B4')">
+                                <img src="img/accueil/Basse4Cordes.png" alt="" data-translate="settings.instruments.bass4">
+                                <span data-translate="settings.instruments.bass4">4-String Bass</span>
+                            </div>
+                            <div class="instrument-card" data-instrument="B5" onclick="selectInstrument('B5')">
+                                <img src="img/accueil/Basse5Cordes.png" alt="" data-translate="settings.instruments.bass5">
+                                <span data-translate="settings.instruments.bass5">5-String Bass</span>
+                            </div>
+                            <div class="instrument-card" data-instrument="G" onclick="selectInstrument('G')">
+                                <img src="img/accueil/guitare.png" alt="" data-translate="settings.instruments.guitar">
+                                <span data-translate="settings.instruments.guitar">Guitar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="handedness-grid">
+                            <!-- Ne rien modifier  -->
+                            <div class="handedness-card" data-handedness="Gauche" onclick="selectHandedness('Gauche')">
+                                <img src="img/icone/gaucherBassisteIco.svg" alt="" data-translate="settings.handedness.left">
+                                <span data-translate="settings.handedness.left">Left-handed</span>
+                            </div>
+                            <div class="handedness-card" data-handedness="Droite" onclick="selectHandedness('Droite')">
+                                <img src="img/icone/droitierBassisteIco.svg" alt="" data-translate="settings.handedness.right">
+                                <span data-translate="settings.handedness.right">Right-handed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Audio -->
+                <div id="audio-tab" class="modal-tab-content">
+
+                    <div class="settings-section">
+                        <h3><img class="ui-icon ui-icon--title" src="img/ui-icons/speaker.png" alt="" aria-hidden="true"> <span data-translate="settings.audio.volumes">Volumes</span></h3>
+                        <div class="volume-controls">
+                            <div class="volume-control">
+                                <label data-translate="settings.audio.bassGuitar">Bass/Guitar</label>
+                                <input type="range" min="0" max="100" value="50" id="volume-bass" class="volume-slider">
+                                <span class="volume-value">50%</span>
+                            </div>
+
+                            <div class="volume-control">
+                                <label data-translate="settings.audio.metronome">Metronome</label>
+                                <input type="range" min="0" max="100" value="10" id="volume-metronome"
+                                    class="volume-slider">
+                                <span class="volume-value">10%</span>
+                            </div>
+
+                            <div class="volume-control">
+                                <label data-translate="settings.audio.microphone">Microphone</label>
+                                <input type="range" min="0" max="100" value="80" id="volume-microphone"
+                                    class="volume-slider">
+                                <span class="volume-value">80%</span>
+                            </div>
+
+                            <div class="volume-control">
+                                <label data-translate="settings.audio.accord">Accord</label>
+                                <input type="range" min="0" max="100" value="50" id="volume-accord"
+                                    class="volume-slider">
+                                <span class="volume-value">50%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Diapason -->
+                <div id="diapa-tab" class="modal-tab-content">
+                    <div class="settings-section">
+                        <!-- Visualisation audio en temps réel -->
+                        <div class="audio-visualization">
+                            <div class="diapason-controls">
+                                <button id="diapason-mic-connect" class="diapason-button" type="button"
+                                    data-translate="settings.diapason.connectMicrophone"
+                                    onclick="connectDiapasonMicrophone()"><img class="ui-icon ui-icon--label" src="img/ui-icons/micBlanc.png" alt="" aria-hidden="true"> Connecter le microphone</button>
+                            </div>
+
+                            <!-- Accordeur à disque rotatif : aiguille fixe, disque gradué qui tourne -->
+                            <div class="tuner-dial" id="tuner-dial">
+                                <svg viewBox="0 0 400 250" role="img" aria-label="Accordeur" data-translate-aria="settings.diapason.tunerAria">
+                                    <defs>
+                                        <linearGradient id="td-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">
+                                            <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                                            <stop offset=".06" stop-color="#fff" stop-opacity="1" />
+                                            <stop offset=".94" stop-color="#fff" stop-opacity="1" />
+                                            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                                        </linearGradient>
+                                        <mask id="td-window" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="270">
+                                            <rect x="0" y="-20" width="400" height="262" fill="url(#td-fade)" />
+                                        </mask>
+                                    </defs>
+                                    <g mask="url(#td-window)">
+                                        <g id="tuner-dial-disc"></g>
+                                    </g>
+                                    <g id="tuner-dial-fixed"></g>
+                                </svg>
+                                <div class="td-note" id="tuner-dial-note">--</div>
+                                <div class="td-hz" id="tuner-dial-hz">0.0 Hz</div>
+                                <div class="td-msg" id="tuner-dial-msg" data-translate="settings.diapason.tuner.idle">Commencer à jouer</div>
+                            </div>
+
+                            <!-- Anciens éléments (masqués) : d'autres scripts les lisent encore -->
+                            <div class="diapason-legacy-hidden" aria-hidden="true">
+                                <span id="frequency-value">--</span>
+                                <span id="note-value">--</span>
+                                <div id="frequency-fill" style="width: 0%;"></div>
+                            </div>
+
+                            <!-- Indicateur de statut -->
+                            <div class="status-indicator">
+                                <span id="diapason-status" class="status-text inactive"
+                                    data-translate="settings.diapason.status.inactive">Microphone inactive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialisation de la modale des paramètres -->
+    <script>
+        // Gestionnaire d'erreurs global pour diagnostiquer les problèmes
+        window.addEventListener('error', function (e) {
+            if (e.message && e.message.includes('runtime.lastError')) {
+                // Ignorer les erreurs d'extensions de navigateur
+                return;
+            }
+
+            // Ignorer les erreurs non critiques
+            if (e.message && (
+                e.message.includes('releaseDisplayControl') ||
+                e.message.includes('niveauEtPb_arr')
+            )) {
+                console.warn('⚠️ Erreur non critique ignorée:', e.message);
+                return;
+            }
+
+            console.error('🚨 Erreur JavaScript détectée:', {
+                message: e.message,
+                filename: e.filename,
+                lineno: e.lineno,
+                colno: e.colno,
+                error: e.error
+            });
+        });
+
+        // Gestionnaire pour les promesses rejetées
+        window.addEventListener('unhandledrejection', function (e) {
+            console.error('🚨 Promesse rejetée non gérée:', e.reason);
+        });
+
+        console.log('🔧 Gestionnaire d\'erreurs global installé');
+
+        // Initialiser les événements au chargement
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('✅ Page chargée - Modale prête');
+
+            // Fermer la modale en cliquant à l'extérieur
+            const modal = document.getElementById('settingsModal');
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        closeSettingsModal();
+                    }
+                });
+            }
+
+            // Les sélections sont maintenant gérées par ModalSettingsManager
+
+            // Les contrôles de volume sont maintenant gérés par ModalSettingsManager
+
+            // L'initialisation principale est maintenant gérée par AppInitializer
+            console.log('ℹ️ Initialisation principale déléguée à AppInitializer');
+
+            // CORRECTION : Initialisation manuelle si AppInitializer ne démarre pas
+            setTimeout(() => {
+                if (typeof AppInitializer === 'undefined') {
+                    console.warn('⚠️ AppInitializer non disponible - initialisation manuelle...');
+                    initializeManually();
+                }
+            }, 3000);
+
+            function initializeManually() {
+                console.log('🔧 Initialisation manuelle...');
+
+                // Masquer la splash screen (après la durée minimale d'affichage)
+                const splashScreen = document.getElementById('splashScreen_div');
+                if (splashScreen) {
+                    setTimeout(() => {
+                        splashScreen.style.opacity = '0';
+                        splashScreen.style.display = 'none';
+                    }, window.getSplashRemainingMs ? window.getSplashRemainingMs(0) : 0);
+                }
+
+                // Initialiser les composants de base
+                if (typeof Ihm_listeExo !== 'undefined' && typeof Ihm_listeExo.genereHTML === 'function') {
+                    Ihm_listeExo.genereHTML();
+                }
+
+                if (typeof dessineManche === 'function') {
+                    dessineManche();
+                }
+
+                console.log('✅ Initialisation manuelle terminée');
+            }
+
+        });
+
+        // Les fonctions JavaScript ont été déplacées vers des fichiers séparés :
+        // - modal-settings-manager.js : Gestion des paramètres de la modale
+        // - diapason-manager.js : Gestion du diapason et des tests
+        // - navigation-manager.js : Gestion de la navigation
+    </script>
+
+
+
+    <!-- Système multilingue - Doit être chargé en premier -->
+    <script src="js/utils/load-multilingual.js"></script>
+
+    <!-- Nettoyage des références rightBox - Doit être chargé avant la compatibilité -->
+    <script src="js/cleanup/cleanup-rightbox-references.js"></script>
+
+    <!-- Gestionnaire d'instruments propre -->
+    <script src="js/utils/instrument-manager.js"></script>
+
+    <script src="js/compatibility/rightbox-compatibility.js"></script>
+    <script src="js/utils/LogManager.js"></script>
+    <script src="js/utils/Imgs.js"></script>
+    <script src="js/core/windowEvent.js"></script>
+    <script src="js/audio/TestAudio.js"></script>
+
+    <script src="js/ui/Manche.js"></script>
+    <script src="js/ui/Partoche.js"></script>
+    <script src="js/core/storage.js"></script>
+
+    <script src="js/audio/class_oscillo.js"></script>
+    <script src="js/ui/RythmSolf.js"></script>
+    <script src="js/ui/countdown-overlay.js"></script>
+    <script src="js/exercises/decompte.js"></script>
+    <script src="js/utils/diapa.js"></script>
+    <script src="js/audio/microphone-initialization-fix.js"></script>
+    <script src="js/ui/diapason-visualization.js"></script>
+    <script src="js/ui/tuner-dial.js"></script>
+    <script src="js/exercises/exercise-note-detection.js"></script>
+
+
+
+    <script src="js/ihm/Ihm_ChoixInstruCordes.js"></script>
+    <script src="js/ihm/Ihm_PianoAcc_Bouton.js"></script>
+    <!-- Nouveau système audio moderne -->
+    <script src="js/modules/audio/AudioManager.js"></script>
+    <!-- Charger d'abord le coeur AudioIN, puis l'adaptateur qui se greffe dessus -->
+    <script src="js/audio/AudioIN.js?v=debug2"></script>
+    <script src="js/audio/AudioIN_Adapter.js"></script>
+    <script src="js/ihm/Ihm_AudioIN.js"></script>
+    <script src="js/ihm/Ihm_Manche.js"></script>
+    <script src="js/ihm/Ihm_exos.js?v=2"></script>
+    <script src="js/ihm/Ihm_globale.js"></script>
+    <script src="js/ihm/Ihm_score.js"></script>
+
+    <script src="js/exercises/joueExo.js"></script>
+    <script src="js/ui/pratique-controls.js"></script>
+    <script src="js/ui/pratique-intro.js"></script>
+    <script src="js/exercises/jouePratique.js"></script>
+    <script src="js/audio/audioMidiPlay.js"></script>
+
+    <script src="js/navigation/gestionMenu.js"></script>
+    <script src="js/ihm/ihm_listeExo.js?v=2"></script>
+
+    <!-- Icônes et CSS supplémentaires -->
+    <link rel="stylesheet" href="css/mediaQ.css">
+    <!-- Styles de correction des boutons intégrés dans Ihm_listeExo.css -->
+    <link rel="stylesheet" href="css/top-exo-nav.css">
+    <link rel="stylesheet" href="css/pratique-extras.css">
+    <link rel="stylesheet" href="css/theme-studio-nuit.css?v=5">
+
+    <!-- Gestionnaire de langues (chargé par load-multilingual.js) -->
+
+    <!-- Applicateur de traductions -->
+    <script src="js/utils/translation-applier.js"></script>
+
+    <!-- Debug des traductions (développement uniquement) - SUPPRIMÉ -->
+    <!-- <script src="js/tests/test-translation-debug.js"></script> -->
+
+    <!-- Debug des boutons de la modal (développement uniquement) - SUPPRIMÉ -->
+    <!-- <script src="js/tests/test-modal-buttons.js"></script> -->
+</head>
+
+<body>
+    <script>
+        // Durée minimale d'affichage du splash, dégressive selon le nombre de lancements.
+        // Indépendant de l'image/animation affichée : seul le temps est piloté ici.
+        // 1er lancement : 13 s (cycle complet de l anim, 12,6 s), puis 8 s, 4 s, 1,5 s, et à partir du 5e : 0
+        // (le splash ne reste que le temps réel du chargement).
+        (function () {
+            var SPLASH_DURATIONS_MS = [13000, 8000, 4000, 1500, 0];
+            var KEY = 'coachBass_launchCount';
+            var count = 0;
+            try {
+                count = parseInt(localStorage.getItem(KEY), 10) || 0;
+                localStorage.setItem(KEY, String(count + 1));
+            } catch (e) { /* localStorage indisponible : on garde la durée pleine */ }
+            window.APP_LAUNCH_COUNT = count + 1;
+            window.SPLASH_MIN_DURATION_MS = SPLASH_DURATIONS_MS[Math.min(count, SPLASH_DURATIONS_MS.length - 1)];
+        })();
+        window.__splashStart = Date.now();
+        // Retourne le délai restant avant de pouvoir masquer le splash
+        // (0 dès que la durée minimale est nulle : on cache dès que l'app est prête)
+        window.getSplashRemainingMs = function (extra) {
+            if (window.SPLASH_MIN_DURATION_MS <= 0) return 0;
+            var elapsed = Date.now() - window.__splashStart;
+            return Math.max(extra || 0, window.SPLASH_MIN_DURATION_MS - elapsed);
+        };
+    </script>
+    <div id="splashScreen_div">
+        <div id="splash-border"></div>
+        <div class="splash-img-wrap">
+            <img class="splash-anim" id="splashAnimImg" src="img/bass_LS_anim.svg" alt="" />
+            <div id="splash-img-border">
+                <span class="edge top"></span>
+                <span class="edge right"></span>
+                <span class="edge bottom"></span>
+                <span class="edge left"></span>
+            </div>
+        </div>
+        <div class="splash-inner">
+            <div id="splash-progress" aria-label="Progression initialisation" data-translate-aria="navigation.splashProgress">
+                <div id="splash-progress-fill"></div>
+            </div>
+            <div id="loadingStatus"></div>
+        </div>
+    </div>
+
+    <script>
+        // Animation du splash : on injecte le SVG dans la page (au lieu de <img>)
+        // pour pouvoir traduire ses textes avec LanguageManager (clés splash.*).
+        // Si le chargement échoue, l'<img> d'origine reste affichée (textes en français).
+        (function () {
+            var img = document.getElementById('splashAnimImg');
+            if (!img || !window.fetch) return;
+            fetch(img.getAttribute('src')).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                return r.text();
+            }).then(function (txt) {
+                var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+                var svg = doc.documentElement;
+                if (!svg || svg.nodeName !== 'svg') return;
+                svg = document.importNode(svg, true);
+                svg.setAttribute('class', 'splash-anim lsa-splash');
+                svg.setAttribute('aria-hidden', 'true');
+                img.parentNode.replaceChild(svg, img);
+                var tries = 0;
+                (function translate() {
+                    var lm = window.LanguageManager;
+                    if (!lm || typeof lm.get !== 'function') {
+                        if (++tries < 50) setTimeout(translate, 100);
+                        return;
+                    }
+                    var nodes = svg.querySelectorAll('[data-i18n]');
+                    for (var i = 0; i < nodes.length; i++) {
+                        var v = lm.get(nodes[i].getAttribute('data-i18n'), 'splash');
+                        if (!v) continue;
+                        // remplace seulement le texte : les <animate> enfants doivent rester
+                        var el = nodes[i], c = el.firstChild;
+                        while (c) { var nx = c.nextSibling; if (c.nodeType === 3) el.removeChild(c); c = nx; }
+                        el.insertBefore(document.createTextNode(v), el.firstChild);
+                        nodes[i].removeAttribute('textLength');
+                        // texte trop long pour la pastille : on le resserre
+                        try {
+                            if (nodes[i].getComputedTextLength() > 62) {
+                                nodes[i].setAttribute('textLength', '62');
+                                nodes[i].setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                            }
+                        } catch (e) { }
+                    }
+                })();
+            }).catch(function () { /* on garde l'<img> */ });
+        })();
+    </script>
+
+    <div class='modalDecompte4'>
+        <span class='sp1'>1</span>
+        <span class='sp2'>2</span>
+        <span class='sp3'>3</span>
+        <span class='sp4'>4</span>
+    </div>
+
+    <div id="diapa_div" style="display: none;"></div>
+
+    <div class='modalCadre3Btn_div' style="display: none;">
+        <div class='modalWin_div'>
+            <div class="result"></div>
+
+            <div class="les3btn">
+                <div id='btn_fermeSeq0' class='btn_fermeSeq modal btnDel cliclic'>
+                    <img src="img/icone/backArrow.svg" width='15' alt='84553' />
+                </div>
+                <div class='btnJoueExo modal'>
+                    <div class='decompte'>4</div>
+                    <a href='#'><img src="img/icone/play.svg" alt="84553" width="25" /></a>
+                </div>
+                <div class='btnJoueExo modal1'>
+                    <a href='#'><img src="img/icone/stop.svg" alt="84553" width="25" /></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- le MAIN ----------------------------------------- -->
+    <main id="main">
+        <!-- Éléments déplacés dans le main pour éviter les problèmes de flux -->
+        <div id="barChargementMp3"></div>
+
+        <div id="divPourFlechesPartoche" class="pour_seq_sec" style="display: none;"></div>
+
+
+
+        <div id="listeExosMasque_div"></div>
+        <div id="listeExos_div">
+            <!-- Bouton pour ouvrir la modale des paramètres -->
+            <button class="settings-button" onclick="openSettingsModal()"><img class="ui-icon ui-icon--title" src="img/ui-icons/gear.png" alt="" aria-hidden="true"></button>
+            <div class="app-brand-title" data-translate="app.brandTitle" data-translate-aria="app.brandTitle"></div>
+        </div>
+
+        <div id="arrierePlanAudio_div"></div>
+
+        <div id='detailAccord_div' style="display: none;"></div>
+
+        <!-- Container #topExo pour la navigation supérieure -->
+        <nav id="topExo" class="top-exo-nav">
+            <!-- Bouton retour à l'accueil (gauche) -->
+            <div class='btn_fermeSeq arrow btnDel cliclic nav-close-btn' onclick="window.backToAccueil()"
+                style="cursor: pointer;">
+                <img src="img/icone/backArrow.svg" width='25' alt='84553' />
+            </div>
+
+            <!-- Nom de l'accord joué (centre-gauche) -->
+            <section id="affAccordJoue_sec" class='pour_exoArpege_sec nav-chord-display'>
+                <h1 id="AccordJoue_h1"></h1>
+            </section>
+
+            <!-- Cadre solfège (centre) -->
+            <div id='cadreSolfege_div' class="nav-solfeggio"></div>
+
+            <!-- Doigté à utiliser pendant la démonstration et l'exercice -->
+            <div id="nav-hand-indicator" class="nav-hand-indicator" role="img" aria-label="Doigté non indiqué" data-translate-aria="navigation.fingerNotIndicated">
+
+                <svg viewBox="0 0 64 54" aria-hidden="true" focusable="false">
+                    <path class="nav-hand-palm" d="M11 28h43v9c0 8-6 13-14 13H25c-8 0-14-5-14-13z"></path>
+                    <path class="nav-hand-finger" data-finger="1" d="M13.5 30V15.5a3.5 3.5 0 0 1 7 0V30z"></path>
+                    <path class="nav-hand-finger" data-finger="2" d="M24.5 30V10.5a3.5 3.5 0 0 1 7 0V30z"></path>
+                    <path class="nav-hand-finger" data-finger="3" d="M35.5 30V14.5a3.5 3.5 0 0 1 7 0V30z"></path>
+                    <path class="nav-hand-finger" data-finger="4" d="M46.5 31V17a3.5 3.5 0 0 1 7 0V31z"></path>
+                    <path class="nav-hand-thumb" d="M11 44 2 29A3.5 3.5 0 0 1 8 25.4L11 30.6"></path>
+                </svg>
+            </div>
+
+            <!-- Score du joueur (centre-droite) -->
+            <div id='cadreAffScore_div' class="nav-score-display"></div>
+
+            <!-- Note répétée (droite-gauche) -->
+            <section id="affGrosseNotejouee_sec" class="cliclic nav-note-display">
+                <h1 id="affGrosseNotejouee_h1">- Hz</h1>
+            </section>
+
+            <!-- Bouton play/stop (droite) -->
+            <div class="nav-play-control cliclic">
+                <img src="img/icone/play.svg" alt="" data-translate="common.play" width="35" />
+            </div>
+
+            <!-- Bloc « étape pratique » : libellé + accords (visible uniquement en mode pratique) -->
+            <div id="navPratique" class="nav-practice" aria-hidden="true">
+                <!-- Ligne 1 : libellé + les 4 accords -->
+                <div class="nav-practice-row">
+                    <span class="nav-practice-label" aria-label="Étape pratique" data-translate-aria="navigation.practiceStep">
+                        <span class="nav-practice-label-step" aria-hidden="true" data-translate="navigation.step">Étape</span>
+                        <span class="nav-practice-label-mode" aria-hidden="true" data-translate="navigation.practice">Pratique</span>
+                    </span>
+                    <div id="navPratiqueAccords" class="nav-practice-chords" role="list"
+                        aria-label="Accords à jouer en mode pratique" data-translate-aria="navigation.practiceChordsAria"></div>
+                </div>
+                <!-- Ligne 2 : tempo + rythme des accords (construit par js/ui/pratique-controls.js) -->
+                <div id="navPratiqueControls" class="nav-practice-controls"></div>
+            </div>
+
+            <div id="exercisePhaseLabel" class="exercise-phase-label" role="status" aria-live="polite"></div>
+            <div id="activeExerciseTitle" class="active-exercise-title" aria-live="polite"></div>
+        </nav>
+
+        <!-- La partie contenant toutes les fenêtres -->
+        <div id="totale_div">
+            <!-- La représentation du manche, avec certaines notes affichées -->
+            <section id="manche_sec">
+                <div class='fond'></div>
+                <div class='cordeFretDiams_div'></div>
+                <div id="noteExoAJouer" class="pour_exoArpege_sec"></div>
+                <div class='notesAcc_div'></div>
+                <div class='notes_div'></div>
+                <div class='flecheCan'>
+                    <canvas></canvas>
+                </div>
+                <div class='flecheCercleCan'>
+                    <img src="img/cerclesFleches.svg" width="90" />
+                </div>
+
+                <div class='freq_div'></div>
+                <div id='laMain_div' class="pour_exoArpege_sec">
+                    <div class='doigt d0'></div>
+                    <div class='doigt d1'></div>
+                    <div class='doigt d2'></div>
+                    <div class='doigt d3'></div>
+                </div>
+                <div class='rosas'></div>
+            </section>
+
+            <!-- notes et accords -->
+            <div id="leftBox" class="positionSousManche">
+                <div id="marker_lb"></div>
+                <span id="notes_btns"></span>
+            </div>
+            <div id="menuAcc">
+                <div id="marker2_lb"></div>
+                <span id='mode_btns'></span>
+            </div>
+
+            <section id="seq_sec" class="cadreRef">
+                <div class="ihmPlay">
+                    <div id="partoche_div"></div>
+                </div>
+            </section>
+
+            <!-- Section pour les exercices arpège -->
+            <section id="exoArpege_sec" class="cadreRef">
+                <div class="ihmPlay">
+                    <div id="partoche_div_exo"></div>
+                </div>
+            </section>
+
+            <section id="sauvegarde_sec" class="cadreRef" style="display:none;">
+            </section>
+        </div>
+
+        <section id="audioMicro_sec" class=""></section>
+        <section id="audioOsc_sec" class='pour_audioMicro_sec'></section>
+
+
+    </main>
+
+    <audio preload="auto" id="metronome_wav">
+        <source src="soundfont/ch.mp3" type="audio/mpeg" />
+        <source src="soundfont/ch.wav" type="audio/wav" />
+    </audio>
+
+
+
+    <!-- Script simple pour initialiser le manche -->
+    <script src="js/ui/simple-topexo.js"></script>
+
+    <!-- Module de décompte pour les exercices -->
+    <script src="js/exercises/decompte.js"></script>
+
+    <!-- Script de correction des états des boutons -->
+    <!-- Script de correction des états des boutons intégré dans ihm_listeExo.js -->
+    <script src="js/utils/internationalization-migration.js"></script>
+    <!-- Scripts de debug et nettoyage supprimés pour éviter la pollution de la console -->
+    <!-- <script src="js/utils/cleanup-inline-styles.js"></script> -->
+    <!-- <script src="js/debug/exercise-sync-debug.js"></script> -->
+    <!-- <script src="js/debug/score-display-debug.js"></script> -->
+    <!-- <script src="js/debug/auto-score-debug.js"></script> -->
+    <!-- <script src="js/debug/modal-timing-debug.js"></script> -->
+    <!-- <script src="js/debug/auto-modal-timing-debug.js"></script> -->
+
+    <!-- Script de test pour les corrections finales -->
+    <!-- <script src="js/tests/test-final-fixes.js"></script> -->
+
+    <!-- Modal Settings (chargé avant AppInitializer) -->
+    <script src="js/ui/modal-settings.js"></script>
+
+    <!-- Nouveaux gestionnaires modulaires -->
+    <script src="js/ui/modal-settings-manager.js?v=2"></script>
+    <script src="js/ui/diapason-manager.js"></script>
+    <script src="js/ui/navigation-manager.js"></script>
+
+
+
+    <!-- Système d'initialisation centralisé (chargé en dernier) -->
+    <script src="js/core/AppInitializer.js"></script>
+
+
+
+
+</body>
+
+</html>

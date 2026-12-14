@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#333333;}
+	.st1{fill:#555555;}
+</style>
+<!-- Flèche vers le haut améliorée et élégante -->
+<g>
+	<!-- Pointe de la flèche (forme plus élégante et visible) -->
+	<path d="M150,450 L500,50 L850,450 L800,500 L500,150 L200,500 Z" class="st0"/>
+	<!-- Tige de la flèche (plus épaisse et centrée) -->
+	<rect x="425" y="450" class="st0" width="150" height="350" rx="10"/>
+	<!-- Détail de la tige pour plus de profondeur -->
+	<rect x="435" y="460" class="st1" width="130" height="330" rx="8"/>
+</g>
+</svg>

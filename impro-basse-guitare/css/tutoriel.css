@@ -1,0 +1,236 @@
+/* Styles pour le tutoriel */
+
+/* Pendant le tutoriel, la modale de réglages doit rester visible
+   mais ne pas capter les clics de l'utilisateur. */
+body.tutorial-active #settingsModal {
+  pointer-events: none !important;
+}
+
+body.tutorial-active #settingsModal .modal-content {
+  z-index: 10003;
+}
+
+/* Overlay global */
+#tutorialOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  pointer-events: auto;
+  display: none;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 4px solid #4CAF50;
+
+
+}
+
+
+
+/* Bouton de navigation */
+#tutorialNavButton {
+  position: fixed;
+  top: 20px;
+  right: 68px;
+  z-index: 10001;
+  pointer-events: auto;
+  padding: 10px 18px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  display: none;
+}
+
+#tutorialNavButton:hover {
+  background-color: #45a049;
+}
+
+/* Bouton pour quitter/arrêter le tutoriel */
+#tutorialCloseButton {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10001;
+  pointer-events: auto;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+#tutorialCloseButton:hover {
+  background-color: #d32f2f;
+}
+
+/* Boîte de message */
+#tutorialMessageBox {
+  position: fixed;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  max-width: 300px;
+  z-index: 10001;
+  display: none;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  line-height: 1.4;
+  white-space: pre-line;
+  border: 2px solid #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* Surbrillance des éléments */
+#tutorialHighlightBox {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  background-color: rgba(255, 165, 0, 0.2);
+  border: 2px solid rgba(255, 165, 0, 0.8);
+  border-radius: 5px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.tutorial-highlight {
+  background-color: rgba(255, 165, 0, 0.2);
+  border: 2px solid rgba(255, 165, 0, 0.8) !important;
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.5) !important;
+}
+
+/* Animation de la bordure */
+@keyframes borderAnimation {
+  0% {
+    border-color: #4CAF50;
+    outline-color: white;
+  }
+
+  50% {
+    border-color: #45a049;
+    outline-color: #f0f0f0;
+  }
+
+  100% {
+    border-color: #4CAF50;
+    outline-color: white;
+  }
+}
+
+/* Styles pour le bouton du tutoriel */
+#tutorialStartButton {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+#tutorialStartButton:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles pour la boîte de surbrillance */
+#tutorialHighlightBox {
+  position: fixed;
+  z-index: 9999;
+  border: 2px dashed #FFD700;
+  background-color: rgba(255, 215, 0, 0.1);
+  display: none;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+#tutorialHighlightBox {
+  animation: blink 1s infinite;
+}
+
+/* Animation pour l'apparition des messages */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#tutorialMessageBox {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@media (max-width: 600px) {
+  #tutorialStartButton {
+    top: auto !important;
+    right: 14px !important;
+    bottom: calc(16px + var(--safe-area-bottom, 0px)) !important;
+    max-width: calc(100vw - 28px);
+    padding: 9px 14px;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  /* Sur petit écran, les boutons du tutoriel en cours restent en bas,
+     comme le bouton de démarrage (les positions inline du JS sont outrepassées). */
+  #tutorialNavButton {
+    top: auto !important;
+    right: 60px !important;
+    bottom: calc(16px + var(--safe-area-bottom, 0px)) !important;
+    max-width: calc(100vw - 110px);
+    padding: 9px 12px;
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+
+  #tutorialCloseButton {
+    top: auto !important;
+    right: 14px !important;
+    bottom: calc(16px + var(--safe-area-bottom, 0px)) !important;
+  }
+}

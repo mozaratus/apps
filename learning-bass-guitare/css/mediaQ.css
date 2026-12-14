@@ -1,0 +1,410 @@
+/* ========================================
+   MEDIA QUERIES UNIFIÉES - Application 8455-BASS
+   ======================================== */
+
+/* 
+  ##Device = Desktops
+  ##Screen = 1281px to higher resolution desktops
+  # 1
+*/
+@media (min-width: 1281px) {
+  
+  #listeExos_div {
+    /* background-color: hsl(0, 60%, 30%); */
+  }  
+  #listeExos_div .exo_todo {
+    margin: 5px 20px;
+    top:9px;
+  }  
+  .exo_cadre {
+    /* Largeur supprimée - utilisation de flex pour s'adapter à l'espace disponible */
+    max-width: 100%;
+    flex: 1;
+  }
+  /* Largeur supprimée pour éviter les problèmes d'affichage */
+
+}
+
+/* 
+  ##Device = Laptops, Desktops
+  ##Screen = B/w 1025px to 1280px
+  # 2
+*/
+@media (min-width: 1025px) and (max-width: 1280px) {
+  #listeExos_div {
+    /* background-color: hsl(60, 60%, 0%); */
+  }  
+  #listeExos_div .exo_todo {
+    /* padding: 20px; */
+    margin: 0px 20px;
+    /* top:9px; */
+  }  
+  .exo_cadre {
+    /* Largeur supprimée - utilisation de flex pour s'adapter à l'espace disponible */
+    max-width: 100%;
+    flex: 1;
+  }
+  /* Largeur supprimée pour éviter les problèmes d'affichage */
+}
+
+/* 
+  ##Device = Tablets, Ipads (portrait)
+  ##Screen = B/w 768px to 1024px
+  # 3
+*/
+@media (min-width: 768px) and (max-width: 1024px) {
+  #listeExos_div {
+    /* background-color: hsl(120, 60%, 30%); */
+  }  
+  #listeExos_div .exo_todo {
+    /* padding: 20px; */
+    margin: 5px 10px;
+    top:9px;
+  }  
+  /* Largeur supprimée pour éviter les problèmes d'affichage */
+  
+  /* Ajustements pour les tablettes */
+  .btn_fermeSeq {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 32px;
+    max-width: 40px;
+    width: auto;
+    height: 35px;
+    padding: 8px;
+  }
+  
+  .btnJoueExo {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 37px;
+    max-width: 45px;
+    width: auto;
+    height: 37px;
+    font-size: 1.8em;
+    transform: scale(1.3);
+  }
+  
+  /* Layout de #topExo : voir css/top-exo-nav.css */
+}
+
+/* 
+  ##Device = Tablets, Ipads (landscape)
+  ##Screen = B/w 768px to 1024px
+  # 4
+*/
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  #listeExos_div {
+    /* background-color: hsl(0, 60%, 30%); */
+  }  
+  #listeExos_div .exo_todo {
+    /* padding: 15px; */
+    margin: 5px 15px;
+    top:4px;
+  }  
+  /* Largeur supprimée pour éviter les problèmes d'affichage */
+  
+  /* Ajustements pour les tablettes en paysage */
+  .btn_fermeSeq {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 30px;
+    max-width: 38px;
+    width: auto;
+    height: 32px;
+    padding: 6px;
+  }
+  
+  .btnJoueExo {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 35px;
+    max-width: 42px;
+    width: auto;
+    height: 34px;
+    font-size: 1.7em;
+    transform: scale(1.2);
+  }
+  
+  /* Layout de #topExo : voir css/top-exo-nav.css */
+}
+
+/* 
+  ##Device = Low Resolution Tablets, Mobiles (Landscape)
+  ##Screen = B/w 481px to 767px
+  # 5
+*/
+@media (min-width: 481px) and (max-width: 767px) {
+  #listeExos_div {
+    /* background-color: hsl(240, 60%, 50%); */
+  }  
+  #listeExos_div .exo_todo {
+    /* padding: 10px; */
+    /* 20px 10px 0px 10px; */
+    margin: 0px 5px;
+    /* top:37px; */
+  }  
+  .bossMiniCadre {
+    margin-top:30px;
+  }
+
+ 
+  /* Ajustements pour les mobiles moyens */
+  .btn_fermeSeq {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 30px;
+    max-width: 38px;
+    width: auto;
+    height: 32px;
+    padding: 5px;
+  }
+  
+  .btnJoueExo {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 33px;
+    max-width: 40px;
+    width: auto;
+    height: 32px;
+    font-size: 1.6em;
+    transform: scale(1.2);
+  }
+  
+  /* Layout de #topExo : voir css/top-exo-nav.css */
+}
+
+/* 
+  ##Device = Most of the Smartphones Mobiles (Portrait)
+  ##Screen = B/w 320px to 479px
+  # 6
+*/
+@media (min-width: 320px) and (max-width: 480px) {
+  #listeExos_div {
+    /* background-color: hsl(300, 60%, 40%); */
+  }  
+  #listeExos_div .SScadreExo {
+    top: -15px;
+  }
+  #listeExos_div .exo_cadre {
+    /* text-align: left; */
+  }
+  .exo_cadre h3{
+    text-align: left;
+  }
+
+  #listeExos_div .exo_cadre .bossMiniCadre{
+    margin-bottom:25px;
+  }
+  #listeExos_div .exo_cadre label {
+    /* width:auto; */
+  }
+  #listeExos_div .SScadreExo {
+    top: -5px;
+    text-align: right;
+  }
+
+  #listeExos_div .exo_todo {
+    /* padding: 5px; */
+    margin: 0px 5px;
+    /* top:4px; */
+  }
+  
+  /* Ajustements pour les petits mobiles */
+  .btn_fermeSeq {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 28px;
+    max-width: 35px;
+    width: auto;
+    height: 30px;
+    padding: 4px;
+  }
+  
+  .btnJoueExo {
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 30px;
+    max-width: 37px;
+    width: auto;
+    height: 29px;
+    font-size: 1.5em;
+    transform: scale(1.1);
+  }
+  
+  /* Layout de #topExo : voir css/top-exo-nav.css */
+  
+  /* Ajustements pour les 3 boutons sur petits mobiles */
+  .modalCadre3Btn_div .les3btn {
+    gap: 10px;
+    padding: 0;
+    height: auto;
+  }
+
+  .modalCadre3Btn_div .modalWin_div .result {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* ========================================
+   CORRECTIONS SPÉCIFIQUES - PARAMÈTRES MOBILE
+   ======================================== */
+
+/* Correction pour les écrans mobiles - paramSet_sec */
+@media (max-width: 768px) {
+    .paramset-visible {
+        /* Assurer que la fenêtre s'affiche correctement */
+        position: absolute !important;
+        width: 100% !important;
+        max-width: 300px !important;
+    }
+    
+    .paramset-positioned {
+        /* Positionnement sous le bouton audio sur mobile */
+        position: absolute !important;
+        top: 60px !important;
+        right: 10px !important;
+        left: auto !important;
+        z-index: 1000 !important;
+    }
+    
+    .paramset-visible > div {
+        /* Améliorer l'alignement des lignes de paramètres */
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: auto !important;
+        min-height: 50px !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .paramset-visible label {
+        /* Réduire la taille des icônes et améliorer l'alignement */
+        width: auto !important;
+        min-width: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    #ridoRightBox input[type="range"] {
+        /* Améliorer l'affichage des sliders */
+        position: relative;
+        width: 120px;
+        min-width: 100px;
+        margin: 8px 0;
+        flex: 1;
+        max-width: 150px;
+    }
+    
+    #paramSet_sec > div span {
+        /* Améliorer l'affichage des pourcentages */
+        color: #000;
+        font-weight: bold;
+        font-size: 1.2em;
+        min-width: 40px;
+        text-align: right;
+        margin-left: 8px;
+    }
+}
+
+/* Correction pour les très petits écrans */
+@media (max-width: 480px) {
+    #paramSet_sec {
+        max-width: 280px;
+        padding: 8px;
+    }
+    
+    #paramSet_sec > div {
+        min-height: 45px;
+        padding: 6px 8px;
+        margin: 6px 0;
+    }
+    
+    #paramSet_sec label {
+        font-size: 1.5em;
+        min-width: 50px;
+        padding-right: 6px;
+    }
+    
+    #ridoRightBox input[type="range"] {
+        width: 100px;
+        min-width: 80px;
+        max-width: 120px;
+    }
+    
+    #paramSet_sec > div span {
+        font-size: 1em;
+        min-width: 35px;
+    }
+}
+
+/* Correction pour l'orientation paysage sur mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    #paramSet_sec {
+        max-width: 350px;
+    }
+    
+    #paramSet_sec > div {
+        min-height: 40px;
+        padding: 6px 10px;
+    }
+    
+    #paramSet_sec label {
+        font-size: 1.6em;
+    }
+    
+    #ridoRightBox input[type="range"] {
+        width: 130px;
+        max-width: 160px;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITÉ ET MODES SPÉCIAUX
+   ======================================== */
+
+/* Amélioration de l'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    #paramSet_sec {
+        transition: none;
+    }
+    
+    #ridoRightBox input[type="range"] {
+        transition: none;
+    }
+    
+    .btnJoueExo,
+    .btn_fermeSeq {
+        transition: none;
+    }
+}
+
+/* Support du mode sombre */
+@media (prefers-color-scheme: dark) {
+    /* Styles pour le mode sombre si nécessaire */
+}
+
+/* Écrans très petits */
+@media (max-width: 319px) {
+    #manche_sec {
+        max-width: 280px;
+        padding: 10px;
+    }
+    
+    .btnJoueExo {
+        width: 30px;
+        height: 30px;
+        font-size: 1.5em;
+        transform: scale(1.2);
+    }
+    
+    #totale_div {
+        padding: 5px;
+    }
+    
+    .modalCadre3Btn_div .modalWin_div {
+        width: min(460px, calc(100vw - 32px));
+        padding: 16px;
+    }
+    
+    /* Ajustements pour les 3 boutons sur très petits écrans */
+    .modalCadre3Btn_div .les3btn {
+        gap: 10px;
+        padding: 0;
+        height: auto;
+    }
+}

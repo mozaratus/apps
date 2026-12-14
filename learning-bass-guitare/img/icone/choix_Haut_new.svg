@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#2c3e50;}
+	.st1{fill:#34495e;}
+	.st2{fill:#5d6d7e;}
+	.st3{fill:#7f8c8d;}
+</style>
+<!-- 4 cordes de basse - Corde la plus grosse en haut -->
+<g>
+	<!-- Corde 1 (la plus grosse) - en haut -->
+	<rect x="300" y="150" class="st0" width="400" height="80" rx="40"/>
+	<rect x="320" y="170" class="st1" width="360" height="40" rx="20"/>
+	
+	<!-- Corde 2 (moyenne-grosse) -->
+	<rect x="350" y="280" class="st0" width="300" height="60" rx="30"/>
+	<rect x="370" y="295" class="st1" width="260" height="30" rx="15"/>
+	
+	<!-- Corde 3 (moyenne-fine) -->
+	<rect x="400" y="390" class="st0" width="200" height="40" rx="20"/>
+	<rect x="420" y="405" class="st1" width="160" height="10" rx="5"/>
+	
+	<!-- Corde 4 (la plus fine) - en bas -->
+	<rect x="450" y="480" class="st0" width="100" height="20" rx="10"/>
+	<rect x="470" y="490" class="st1" width="60" height="2" rx="1"/>
+	
+	<!-- Sillet en haut -->
+	<rect x="250" y="100" class="st2" width="500" height="30" rx="15"/>
+	<rect x="270" y="110" class="st3" width="460" height="10" rx="5"/>
+	
+	<!-- Sillet en bas -->
+	<rect x="250" y="550" class="st2" width="500" height="30" rx="15"/>
+	<rect x="270" y="560" class="st3" width="460" height="10" rx="5"/>
+</g>
+</svg> 

@@ -1,0 +1,405 @@
+/* ========================================
+   ONGLET AUDIO - MODALE DES PARAMÈTRES
+   ======================================== */
+
+/* Conteneur principal de l'audio */
+.modal-audio {
+    padding: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Section des contrôles audio */
+.audio-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Layout en deux colonnes pour les écrans larges */
+@media (min-width: 768px) {
+    .audio-controls {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+/* Contrôle audio individuel */
+.audio-control {
+    background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+    border: 2px solid #95a5a6;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.audio-control:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+    border-color: #8B4513;
+}
+
+/* Icône du contrôle */
+.audio-control-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 69, 19, 0.4);
+    border-radius: 8px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* Conteneur du slider et label */
+.audio-control-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Label du contrôle */
+.audio-control-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Conteneur du slider */
+.audio-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Slider personnalisé */
+.audio-slider {
+    flex: 1;
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.audio-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+}
+
+.audio-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(139, 69, 19, 0.3);
+}
+
+.audio-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Valeur du slider */
+.audio-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    color: #8B4513;
+    font-size: 14px;
+    background: rgba(139, 69, 19, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* Séparateur */
+.audio-separator {
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #8B4513 50%, transparent 100%);
+    margin: 10px 0;
+    border-radius: 1px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .modal-audio {
+        padding: 10px;
+    }
+    
+    .audio-controls {
+        gap: 15px;
+    }
+    
+    .audio-control {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .audio-control-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+    
+    .audio-control-label {
+        font-size: 13px;
+    }
+    
+    .audio-value {
+        font-size: 13px;
+        min-width: 35px;
+    }
+}
+
+/* Animation d'apparition */
+.audio-control {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   VU-MÈTRE MICROPHONE
+   ======================================== */
+
+.microphone-vumeter {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(139, 69, 19, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+.vumeter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vumeter-bar {
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #ccc;
+}
+
+.vumeter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8B4513 0%, #A0522D 50%, #CD853F 80%, #DEB887 100%);
+    border-radius: 10px;
+    transition: width 0.1s ease;
+    position: relative;
+}
+
+/* Indicateur de niveau maximum */
+.vumeter-peak {
+    height: 100%;
+    width: 0%;
+    background: rgba(139, 69, 19, 0.9);
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: width 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Animation de disparition du peak */
+.vumeter-peak.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* Classes pour les niveaux du vu-mètre */
+.vumeter-level-0 { width: 0% !important; }
+.vumeter-level-10 { width: 10% !important; }
+.vumeter-level-20 { width: 20% !important; }
+.vumeter-level-30 { width: 30% !important; }
+.vumeter-level-40 { width: 40% !important; }
+.vumeter-level-50 { width: 50% !important; }
+.vumeter-level-60 { width: 60% !important; }
+.vumeter-level-70 { width: 70% !important; }
+.vumeter-level-80 { width: 80% !important; }
+.vumeter-level-90 { width: 90% !important; }
+.vumeter-level-100 { width: 100% !important; }
+
+.vumeter-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0.3) 0%, 
+        rgba(255,255,255,0.1) 50%, 
+        rgba(255,255,255,0.3) 100%);
+    border-radius: 10px;
+}
+
+.vumeter-status {
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.vumeter-status.connected {
+    color: #044414;;
+}
+
+.vumeter-status.disconnected {
+    color: #F44336;
+}
+
+.vumeter-status.connecting {
+    color: #FF9800;
+}
+
+/* Animation de pulsation pour le statut connecté */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.vumeter-status.connected {
+    animation: pulse 2s infinite;
+}
+
+/* Contrôle microphone avec vu-mètre intégré */
+.microphone-control {
+    grid-column: 1 / -1; /* Prend toute la largeur */
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.microphone-control .audio-control-content {
+    gap: 15px;
+}
+
+.microphone-control .audio-control-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    margin: 0;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+   padding: 2px;
+
+}
+
+.microphone-control .vumeter-container {
+    margin-top: 10px;
+    padding: 15px;
+    background: rgba(139, 69, 19, 0.41);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+/* Actions microphone supprimées */
+
+/* Contrôles MIDI */
+.midi-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.midi-btn {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.midi-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(139, 69, 19, 0.3);
+}
+
+.midi-value {
+    background: rgba(139, 69, 19, 0.1);
+    color: #8B4513;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: center;
+    border: 1px solid rgba(139, 69, 19, 0.3);
+}
+
+/* Actions microphone supprimées car activation automatique */
+
+/* Responsive */
+@media (max-width: 600px) {
+    .modal-audio {
+        padding: 10px;
+    }
+    
+    .audio-controls {
+        gap: 10px;
+    }
+    
+    .audio-control {
+        padding: 10px;
+    }
+    
+    .audio-control-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    .audio-control-label {
+        font-size: 12px;
+    }
+    
+    .audio-value {
+        font-size: 12px;
+    }
+    
+    /* Actions microphone supprimées */
+} 

@@ -1,0 +1,226 @@
+/**
+ * Modale des paramètres - même aspect que learningStrings
+ * (fond assombri, fenêtre grise, onglets Instruments / Audio).
+ */
+
+#settingsModal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+#settingsModal .modal-content {
+    /* L'ancien panneau #instruGd_win imposait position:absolute/display:none.
+       La modale utilise son propre conteneur : on force donc un bloc normal. */
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    opacity: 1 !important;
+    background-color: #333;
+    margin: 3% auto;
+    padding: 15px;
+    border-radius: 8px;
+    width: 85%;
+    max-width: 600px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: settingsSlideIn 0.3s ease-out;
+    min-height: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#settingsModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+#settingsModal .modal-header h2 {
+    margin: 5px;
+    padding-left: 10px;
+    color: #fff;
+    font-size: 20px;
+}
+
+#settingsModal .modal-tabs {
+    display: flex !important;
+    gap: 0 !important;
+    margin-bottom: 15px !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    border-bottom: 1px solid #555 !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+}
+
+#settingsModal .modal-tab {
+    border: none !important;
+    padding: 10px 15px !important;
+    border-radius: 0 !important;
+    cursor: pointer !important;
+    transition: all 0.3s !important;
+    font-size: 13px !important;
+    border-bottom: 3px solid transparent !important;
+    margin: 0 !important;
+    flex: 1 !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    background: transparent;
+    color: #eee;
+}
+
+#settingsModal .modal-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom-color: #007bff !important;
+}
+
+#settingsModal .modal-tab.active {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom-color: #007bff !important;
+    color: #fff;
+}
+
+#settingsModal .modal-tab-content {
+    display: none;
+}
+
+#settingsModal .modal-tab-content.active {
+    display: block;
+    animation: settingsFadeIn 0.3s ease-in;
+}
+
+#settingsModal .modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#settingsModal .modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#settingsModal .settings-section {
+    margin-bottom: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+#settingsModal .settings-section h3 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 16px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 6px;
+}
+
+/* Barre de défilement personnalisée */
+#settingsModal .modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+#settingsModal .modal-content::-webkit-scrollbar-track {
+    background: #444;
+    border-radius: 3px;
+}
+
+#settingsModal .modal-content::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 3px;
+}
+
+#settingsModal .modal-content::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+@keyframes settingsFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes settingsSlideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Bouton de réglages unique, identique à learningStrings */
+#ridoRightBox .menuTop {
+    opacity: 1 !important;
+}
+
+#settingsButton.settings-button-inline {
+    position: absolute !important;
+    top: 2px !important;
+    left: -5px !important;
+    z-index: 1000 !important;
+    cursor: pointer !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.3s ease !important;
+    visibility: visible !important;
+}
+
+#settingsButton.settings-button-inline:hover {
+    background: #fff !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+    transform: scale(1.1);
+}
+
+#settingsButton.settings-button-inline:active {
+    transform: scale(0.95);
+}
+
+#settingsButton.settings-button-inline svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: #333 !important;
+}
+
+@media (max-height: 520px) {
+    #settingsModal .modal-content {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    #settingsModal .modal-content {
+        width: 95%;
+        margin: 5% auto;
+        padding: 0;
+        min-height: 360px;
+        max-height: 90vh;
+    }
+
+    #settingsModal .modal-header,
+    #settingsModal .modal-tabs {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}

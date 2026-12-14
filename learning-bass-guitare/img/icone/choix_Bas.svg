@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#333333;}
+</style>
+<!-- Flèche vers le bas améliorée -->
+<g>
+	<!-- Tige de la flèche -->
+	<rect x="450" y="200" class="st0" width="100" height="400"/>
+	<!-- Pointe de la flèche (plus large et évidente) -->
+	<polygon points="300,650 500,850 700,650 650,600 500,750 350,600" class="st0"/>
+</g>
+</svg>

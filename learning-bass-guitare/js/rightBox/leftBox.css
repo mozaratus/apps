@@ -1,0 +1,195 @@
+#debugBox{
+    width: 410px;
+    height: 250px;
+    overflow: auto;
+    position: absolute;
+    top: 270px;
+    right: 25px;
+    background-color: #333;
+    border: 1px #999 dotted;
+    /* opacity: 0.01; */
+    padding: 5px;
+    z-index: 1000;
+    padding-bottom: 6px;
+    border-radius:3px;
+    font-size: 10px;
+    scroll-behavior: smooth;
+    display: none;
+}
+#debugBox:hover{
+    opacity: 1;
+}
+#debugBox pre {
+    margin: 0;
+}
+#debugBox .time{
+    margin: 0;
+    color:#F66;
+    width: 90px;
+    display: inline-block;
+    text-align: right;
+}
+#debugBox .timeDelta{
+    margin: 0;
+    color:#0f0;
+    padding: 0 4px;
+    width: 75px;
+    display: inline-block;
+    text-align: right;
+}
+#menuAcc {
+    width: 440px;
+    height:40px;
+    position: absolute;
+    top: 40px;
+    left: 140px;
+    z-index: 1;
+    padding: 5px;
+    padding-top:10px; 
+    border-radius:3px; 
+    transition: 0.5s;
+}
+#menuAcc input[type="button"]{
+    border-radius:3px;
+    border: 1px solid #000;
+    font-size: 1em;
+    color: #FFF;
+    height: 25px; 
+    position: relative;
+}
+#menuAcc input[type="button"]:hover{
+    border: 1px solid #fff;
+    /* color:hsl(224, 100%, 61%); */
+}
+
+#marker2_lb {
+    display:none;
+    position: absolute;
+    /* background-color: hsl(51, 80%, 53%); */
+    /* border-radius: 50%; */
+    z-index: 1;
+    width: 0; 
+    height: 0; 
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    
+    border-bottom: 5px solid #fff;
+
+    transition: 0.3s;
+    top:33px;
+}
+/* #menuAcc input[class^='choixNote_']{
+    border: 1px solid #F00;
+} */
+/*    */
+#leftBox {
+    width: 60px;
+    position: absolute;
+    top: 50px;
+    left: -60px;
+    background-color: #aaa;
+    /* background-image:url("../../img/fd_bois.jpg"); */
+    padding: 5px;
+    z-index: 1;
+    transition: 0.25s;
+    padding-bottom: 6px;
+    border-radius:3px; 
+    /* display: none; */
+}
+#leftBox.positionSousManche {
+    width: 17px;
+    height: 10px;
+    left:300px;
+    top:40px;
+    z-index: 1;
+    background-color: rgba(0,0,0,0);
+    transform: rotate(90deg);
+}
+#marker_lb {
+    display:none;
+    position: absolute;
+    background-color: aqua;
+    border-radius: 50%;
+    filter: blur(3px);
+    z-index: 10000000000000;
+    width: 8px;
+    height: 8px;
+    transition: 0.3s;
+}
+#leftBox.positionSousManche #marker_lb {
+    width: 10px;
+    height: 10px;
+    top:-50px;
+    left:44px;
+}
+
+.positionLeft {
+    width: 10px;
+    height: 10px;
+    left:-60px;
+}
+
+#leftBox.positionSousManche button{
+    height:25px;
+}
+/* -------------------------------------------- */
+#notes_btns button {
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    height:20px;
+    margin: -1px 0;
+    border:1px solid #aaa;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    width: 45px;
+}
+#notes_btns button:hover {
+    border:1px solid #F00;
+    background-color: #888;
+}
+
+#leftBox #notes_btns button span {
+    display: inline-block;
+    /* width:100%;
+    height: 100%; */
+    /* background-color: #800; */
+}
+
+#leftBox.positionSousManche #notes_btns button span {
+    display: inline-block;
+    transform: rotate(-90deg);
+}
+
+
+/* B,A,G,F,E,D,C */
+#notes_btns button:nth-child(1),
+#notes_btns button:nth-child(3),
+#notes_btns button:nth-child(5),
+#notes_btns button:nth-child(7),
+#notes_btns button:nth-child(8),
+#notes_btns button:nth-child(10),
+#notes_btns button:nth-child(12) {  
+    background-color: #FFF; 
+    color:#000;
+    text-align: right;
+    padding-right: 10px;
+    /* border-right: 5px solid rgba(155,155,155,0.5); */
+}
+#notes_btns button:nth-child(2),
+#notes_btns button:nth-child(4),
+#notes_btns button:nth-child(6),
+#notes_btns button:nth-child(9),  
+#notes_btns button:nth-child(11) {  
+    background-color: #000; 
+    color:#fff;
+    border:1px solid #000;
+    /* border-right: 5px solid rgba(155,155,155,0.5); */
+}
+/* #notes_btns button:nth-child(2):hover,
+#notes_btns button:nth-child(4):hover,
+#notes_btns button:nth-child(6):hover,
+#notes_btns button:nth-child(9):hover,  
+#notes_btns button:nth-child(11):hover  */
+#notes_btns button:hover{  
+    border-right: 1px solid #fff;
+}

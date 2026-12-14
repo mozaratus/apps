@@ -1,0 +1,1259 @@
+#detailAccord_div {
+    margin: 5px;
+    margin-left: 10px;
+    padding: 3px;
+    /* padding-right: 6px; */
+    border-radius: 3px;
+    /* border: 1px solid #666; */
+    position: absolute;
+    /* width:180px; */
+    left: 137px;
+    top: -2px;
+    line-height: 22px;
+    z-index: 50;
+    /* background: #7abcff; */
+    /* background: linear-gradient(to bottom, 
+        hsla(210,100%,74%,1) 0%,
+        hsla(210,91%,67%,1) 44%,
+        hsla(210,84%,59%,1) 100%); */
+    /* filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7abcff', endColorstr='#4096ee',GradientType=0 ); */
+}
+
+#playStop_btn {
+    background-color: #0C4;
+    color: #fff;
+    height: 25px;
+    border-radius: 5px;
+}
+
+#disquette {
+    background-color: rgb(56, 86, 168);
+    padding: 0px 1px 1px 2px;
+    border-radius: 50%;
+    position: absolute;
+    right: 10px;
+    top: 3px;
+    height: 31px;
+}
+
+#disquette:hover {
+    background-color: hsl(202, 97%, 75%);
+}
+
+.ihmPlay {
+    position: absolute;
+    right: 54px;
+    top: 8px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(42vw, 320px);
+    gap: 0;
+}
+
+.ihmPlay .speedLabels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.ihmPlay #speedspan {
+    font-size: .7em;
+    flex: 0 0 auto;
+}
+
+.ihmPlay #speedPartoche_range {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+}
+
+.dureeP_div {
+    font-size: .7em;
+    color: orange;
+    font-style: italic;
+    position: static;
+    white-space: nowrap;
+}
+
+.switchScale_div {
+    position: absolute;
+    right: 41px;
+    display: none;
+}
+
+#sauvegarde_sec {
+    /* background-image: url(../img/icone/clood.svg);
+    background-size: cover; */
+    background-color: skyblue;
+    box-shadow: none;
+    top: 63px;
+    left: auto;
+    right: -130px;
+    padding: 10px;
+    height: min(80vh, 500px);
+    max-height: calc(100vh - 73px);
+    position: absolute;
+    width: 352px;
+    z-index: 1000;
+    overflow: visible;
+}
+
+#nuages {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    overflow: hidden;
+    pointer-events: none;
+    /* animation: nuages 60s linear infinite; */
+}
+
+@keyframes nuages {
+    0% {
+        left: 0px;
+    }
+
+    100% {
+        left: -400px;
+    }
+}
+
+img[class^='nuage'] {
+    position: absolute;
+    z-index: -1;
+    width: 100px;
+    height: auto;
+}
+
+img.nuage0 {
+    top: 80px;
+    left: 10px;
+}
+
+img.nuage1 {
+    top: 220px;
+    left: 50px;
+}
+
+img.nuage2 {
+    top: 243px;
+    left: 265px;
+}
+
+img.nuage3 {
+    top: 30px;
+    left: 350px;
+}
+
+img.nuage4 {
+    top: 120px;
+    left: 165px;
+}
+
+img.nuage5 {
+    top: 230px;
+    left: 210px;
+}
+
+#listeLoadP_div {
+    background-color: hsla(0, 0%, 100%, .5);
+    color: black;
+    padding: 5px;
+    border-radius: 5px;
+    top: 58px;
+    left: 22px;
+    position: absolute;
+    height: 80%;
+    width: 311px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+div[id^='FLoadP_'] {
+    border-radius: 3px;
+    background-color: hsla(194, 80%, 100%, .6);
+    margin-top: 5px;
+    padding: 3px 5px;
+    padding-left: 10px;
+    font-variant: small-caps;
+    letter-spacing: 1px;
+    border: 1px #ccc solid;
+    position: relative;
+    height: 27px;
+}
+
+#listeLoadP_div .numP {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    border-radius: 50%;
+    background-color: hsl(197, 71%, 53%);
+    color: #FFF;
+    width: 11px;
+    height: 11px;
+    text-align: center;
+    font-size: .6em;
+}
+
+
+/* div[id^='FLoadP_']:nth-child(even) {
+    background-color: hsl(194, 80%, 80%);
+} */
+
+div[id^='FLoadP_']:hover {
+    background-color: hsla(194, 80%, 100%, 1);
+    border-color: #000;
+}
+
+div[id^='FLoadP_'] .delBtnP {
+    position: absolute;
+    right: 0;
+    height: 25px;
+    width: 25px;
+    background-color: rgba(136, 0, 0, .6);
+    color: #FFF;
+    text-align: center;
+    padding-top: 5px;
+    top: 0px;
+}
+
+.delBtnP_a {
+    position: absolute;
+    right: 0;
+    height: 25px;
+    width: 25px;
+    background-color: rgba(136, 0, 0, .6);
+    color: #FFF;
+    text-align: center;
+    padding-top: 5px;
+    top: 0px;
+}
+
+div[id^='FLoadP_'] .delBtnP:hover {
+    background-color: #F00;
+    color: #800;
+}
+
+div[id^='FLoadP_'] .updateBtnP {
+    position: absolute;
+    display: none;
+    left: 0px;
+    height: 25px;
+    width: 25px;
+    background-color: #999;
+    color: #FFF;
+    text-align: center;
+    padding-top: 0px;
+    top: 0px;
+}
+
+div[id^='FLoadP_'] .updateBtnP .face {
+    padding-top: 3px;
+}
+
+div[id^='FLoadP_'] .updateBtnP.modif {
+    background-color: #A28;
+}
+
+div[id^='FLoadP_'] .updateBtnP.modif .face {
+    animation: monte 2s cubic-bezier(0, 1.38, 0.84, -0.26) infinite;
+}
+
+@keyframes monte {
+    0% {
+        padding-top: 3px;
+    }
+
+    50% {
+        padding-top: 1px;
+    }
+
+    80% {
+        padding-top: 1px;
+    }
+
+    90% {
+        padding-top: 8px;
+    }
+
+    100% {
+        padding-top: 3px;
+    }
+}
+
+div[id^='FLoadP_'] .updateBtnP .back.face {
+    background-color: #293c4f;
+    padding-top: 3px;
+}
+
+div[id^='FLoadP_'] .updateBtnP:hover .face {
+    background-color: #293c4f;
+    color: #28E;
+}
+
+#readFile4Sql {
+    background-color: #70D;
+    border: 2px solid #f5f;
+    border-radius: 50%;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    right: 8px;
+    position: absolute;
+    /* display: none; */
+}
+
+#readFile4Sql:hover {
+    background-color: #f5f;
+    border: 2px solid #70D;
+}
+
+#dataSql2txtFile {
+    background-color: #81d0fd;
+    border: 2px solid #FFF;
+    border-radius: 50%;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    right: 46px;
+    position: absolute;
+    /* display: none; */
+}
+
+#dataSql2txtFile:hover {
+    background-color: #c2e8ff;
+    border-color: #05a;
+}
+
+#resetPresetsBtn {
+    background-color: #e67e22;
+    border: 2px solid #FFF;
+    border-radius: 50%;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    right: 84px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#resetPresetsBtn:hover {
+    background-color: #f39c12;
+    border-color: #fff3cd;
+}
+
+#storageUp {
+    background-color: #1d70b8;
+    border: 2px solid #FFF;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    top: 8px;
+    left: 65px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#storageUp:hover {
+    background-color: #2c8ae0;
+    border-color: #d6ecff;
+}
+
+/* Info-bulles sur les boutons BDD / partitions */
+#sauvegarde_sec .cliclic[data-tooltip],
+.app-tooltip {
+    overflow: visible;
+    z-index: 1000000000;
+}
+
+#sauvegarde_sec .cliclic[data-tooltip]:hover::after,
+#sauvegarde_sec .cliclic[data-tooltip]:focus-visible::after,
+.app-tooltip:hover::after,
+.app-tooltip:focus-visible::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 240px;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 5px 9px;
+    border-radius: 5px;
+    white-space: normal;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+#settingsButton.app-tooltip:hover::after,
+#settingsButton.app-tooltip:focus-visible::after {
+    left: 0;
+    transform: none;
+}
+
+#tutorialStartButton.app-tooltip:hover::after,
+#tutorialStartButton.app-tooltip:focus-visible::after,
+#disquette.app-tooltip:hover::after,
+#disquette.app-tooltip:focus-visible::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+#cadreSpeedPlay_div .app-tooltip:hover::after,
+#cadreSpeedPlay_div .app-tooltip:focus-visible::after,
+.octave-controls .app-tooltip:hover::after,
+.octave-controls .app-tooltip:focus-visible::after {
+    top: 50%;
+    left: calc(100% + 6px);
+    transform: translateY(-50%);
+}
+
+#plusAcc_btn.app-tooltip:hover::after,
+#plusAcc_btn.app-tooltip:focus-visible::after {
+    top: auto;
+    bottom: calc(100% + 6px);
+    left: -3px;
+    bottom: -25px;
+    transform: none;
+}
+
+#sauvegarde_sec #newPartition[data-tooltip]:hover::after,
+#sauvegarde_sec #newPartition[data-tooltip]:focus-visible::after,
+#sauvegarde_sec #storageUp[data-tooltip]:hover::after,
+#sauvegarde_sec #storageUp[data-tooltip]:focus-visible::after {
+    left: 0;
+    right: auto;
+    transform: none;
+}
+
+#sauvegarde_sec #readFile4Sql[data-tooltip]:hover::after,
+#sauvegarde_sec #readFile4Sql[data-tooltip]:focus-visible::after,
+#sauvegarde_sec #dataSql2txtFile[data-tooltip]:hover::after,
+#sauvegarde_sec #dataSql2txtFile[data-tooltip]:focus-visible::after,
+#sauvegarde_sec #resetPresetsBtn[data-tooltip]:hover::after,
+#sauvegarde_sec #resetPresetsBtn[data-tooltip]:focus-visible::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+#sauvegarde_sec button,
+#sauvegarde_sec input {
+    border-radius: 5px;
+    font-variant: small-caps;
+    padding: 3px;
+    padding-bottom: 5px;
+}
+
+#sauvegarde_sec button {
+    font-size: 1.4em;
+    background-color: #0C0;
+    padding: 5px 8px 5px 5px;
+}
+
+#sauvegarde_sec input[type="file"] {
+    padding: 6px;
+    font-size: 1.0em;
+    background-color: #06d;
+}
+
+#paartoche_div {
+    margin: 6px;
+    margin-left: 45px;
+    vertical-align: top;
+    border-radius: 3px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    transition: all 300ms;
+    padding: 5px;
+    /* height: 127px; 
+    height: 135px;*/
+}
+
+#curseurLecture {
+    position: relative;
+    height: 115px;
+    top: -127px;
+    left: 0px;
+    width: 1px;
+    background-color: #000;
+    z-index: 10000;
+    display: none;
+}
+
+
+/* IHM */
+
+#exoArpege_div {
+    /* display: table; */
+    position: relative;
+    /* margin-left: 11px; */
+    padding-top: 10px;
+    color: #000;
+}
+
+#exoArpege_div .ligneExo {
+    display: inline-table;
+    margin: 5px 0 8px 0;
+    width: 100%;
+}
+
+#exoArpege_div .ligneSsExo {
+    display: table-cell;
+}
+
+#exoArpege_div .ligneSsExo {
+    display: table-cell;
+}
+
+#exoArpege_div .ligneSsExo .leNom {
+    position: absolute;
+    left: 15px;
+    top: 40px;
+    color: #FFF;
+}
+
+#exoArpege_div .label {
+    /* display: table-cell; */
+    width: 95px;
+    padding: 3px;
+    padding-left: 10px;
+    color: #FFF;
+    font-size: 3em;
+    line-height: 1em;
+}
+
+
+/* IHM */
+
+.miniCadre {
+    /* background-color: hsla(40, 0%, 100%, .9); */
+    margin-bottom: 5px;
+    display: inline-block;
+    /* padding: 2px; */
+    position: relative;
+    /* top:33px; */
+    /* left:5px; */
+    /* border:1px solid #666; */
+    width: 115px;
+    height: 60px;
+    top: 0px;
+}
+
+.miniCadre:hover .num {
+    background-color: #fb0;
+}
+
+.miniCadre.actif {
+    /* background-color: #eee; */
+    border: 1px dotted #800;
+}
+
+.miniCadre.actif .num {
+    background-color: #800;
+    color: #FFF;
+    border: 1px dotted #800;
+}
+
+canvas[class^='visuAcc_'] {
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    z-index: 5050;
+    background-image: url("../img/fd_bois.jpg");
+    background-size: cover;
+    box-shadow: 2px 2px 5px #000;
+}
+
+.miniCadre .num {
+    padding-top: 1px;
+    position: absolute;
+    top: -4px;
+    left: -10px;
+    background-color: #fff;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    border: 1px #999 solid;
+    border-radius: 50%;
+    color: #000;
+}
+
+#lesAccMemo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-y: auto;
+    height: 100%;
+    align-items: flex-start;
+    position: relative;
+    justify-content: space-evenly;
+}
+
+#lesAccMemo #plusAcc_btn {
+    text-align: center;
+    border: 1px solid #000;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: relative !important;
+    display: inline-block;
+    margin: 2px;
+    width: 101px;
+    height: 120px;
+    top: 0 !important;
+    transform: none !important;
+    align-self: flex-start;
+}
+
+#plusAcc_btn {
+    top: 0 !important;
+    position: relative !important;
+    transform: none !important;
+    align-self: flex-start;
+}
+
+#plusAcc_btn .boite {
+    position: relative !important;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border: 2px solid #333;
+    height: 114px;
+    width: 97px;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0 !important;
+    transform: none !important;
+}
+
+#plusAcc_btn:hover .boite {
+    border-color: #FFF !important;
+    background-color: rgba(0, 255, 0, 1);
+}
+
+#plusAcc_btn img {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background-color: #0F0;
+}
+
+#partoche_XX {
+    position: absolute;
+    top: 44px;
+    left: 43px;
+}
+
+.confDelAcc {
+    position: relative;
+}
+
+.titreDelP {
+    position: absolute;
+    top: 27px;
+    left: 86px;
+    color: #fa0;
+    font-size: .9em;
+}
+
+.accMemo {
+    height: 116px;
+    width: 99px;
+    padding: 1px;
+    margin-right: 3px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    display: table-cell;
+    position: relative !important;
+    top: 0 !important;
+    transform: none !important;
+    align-self: flex-start;
+}
+
+.separator {
+    display: table-cell;
+    padding: 7px;
+}
+
+.accMemo .boite {
+    position: relative;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border: 2px solid #333;
+    /* border-top: 0px solid transparent; */
+    height: 114px;
+    width: 97px;
+    padding-bottom: 24px; /* place pour la ligne rythme */
+    /* top:3px;
+    left:2px; */
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Mise en évidence plus forte pendant la lecture */
+.accMemo.is-playing .boite {
+    border: 2px solid #00ff5a !important;
+    box-shadow: 0 0 0 3px rgba(0, 255, 90, 0.95), 0 0 18px rgba(0, 255, 90, 0.9);
+}
+
+/* Mode déplacement des accords (1 accord à la fois) */
+#reorderFrameOverlay {
+    position: fixed;
+    inset: 0;
+    border: 3px solid #ff9800;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 99999;
+    display: none;
+}
+body.reorder-mode #reorderFrameOverlay {
+    display: block;
+}
+body.reorder-mode #seq_sec #lesAccMemo .accMemo {
+    cursor: pointer;
+}
+
+/* Texte d'aide déplacement */
+#reorderHint {
+    display: none;
+    color: #ffcc80;
+    font-size: 0.85em;
+    line-height: 1.25;
+    margin-left: 76px;
+    margin-top: -26px;
+    padding: 0 8px 2px 0;
+    max-width: 380px;
+    position: relative;
+    z-index: 5;
+}
+#reorderHintTitle {
+    font-weight: bold;
+    color: #ffd27a;
+    margin-bottom: 2px;
+}
+#reorderHint > div + div {
+    margin-top: 1px;
+}
+.accMemo.reorder-selected .boite {
+    border-color: #ff9800 !important;
+    box-shadow: 0 0 12px rgba(255, 152, 0, 0.75);
+}
+.accMemo.reorder-selected .boite::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 8px;
+    padding: 4px;
+    background: repeating-linear-gradient(
+        135deg,
+        #ff9800 0 7px,
+        #ffffff 7px 14px
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+.accMemo.reorder-selected {
+    z-index: 2;
+}
+
+
+/* Eviter la sélection de texte pendant le mode déplacement / appui long */
+body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Cibles d'insertion (triangles/flèches) */
+.reorder-slot {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 28px;
+    min-width: 28px;
+    height: 120px;
+    align-self: flex-start;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    padding-top: 12px;
+}
+.reorder-slot::before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 16px solid rgba(255, 152, 0, 0.95);
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 0 4px rgba(0,0,0,0.7));
+    transition: transform 0.1s ease, filter 0.1s ease;
+    transform: rotate(-90deg); /* pointe vers le haut */
+    animation: reorderArrowBlink 0.9s ease-in-out infinite;
+}
+.reorder-slot:hover::before,
+.reorder-slot:active::before {
+    transform: rotate(-90deg) scale(1.25);
+    filter: drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 8px rgba(255,152,0,0.9));
+    animation: none;
+}
+
+@keyframes reorderArrowBlink {
+    0%, 100% {
+        filter: drop-shadow(0 0 1px rgba(255,255,255,0.35)) drop-shadow(0 0 3px rgba(0,0,0,0.6));
+        opacity: 0.75;
+    }
+    50% {
+        filter: drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 7px rgba(255,255,255,0.95)) drop-shadow(0 0 10px rgba(255,152,0,0.9));
+        opacity: 1;
+    }
+}
+.reorder-slot.reorder-slot-end::after {
+    /* petite base visuelle pour la cible de fin */
+}
+@media (max-width: 700px) {
+  .reorder-slot {
+    width: 24px;
+    min-width: 24px;
+    height: 90px;
+    padding-top: 8px;
+  }
+  .reorder-slot::before {
+    border-top-width: 10px;
+    border-bottom-width: 10px;
+    border-left-width: 14px;
+  }
+}
+
+
+.accMemo:hover .boite {
+    border-color: #FFF !important;
+}
+
+.accMemo.is-playing:not(.reorder-selected):hover .boite {
+    border: 2px solid #00ff5a !important;
+    box-shadow: 0 0 0 3px rgba(0, 255, 90, 0.95), 0 0 18px rgba(0, 255, 90, 0.9);
+}
+
+.accMemo .contain {
+    display: flex;
+    position: relative;
+}
+
+.accMemo .contain [class^='col'] {
+    width: 25px;
+}
+
+.accMemo .contain .col1 {
+    text-align: left;
+    position: absolute;
+    left: -9px;
+    bottom: -112px;
+}
+
+.accMemo .contain .col2 {
+    position: absolute;
+    left: 50%;
+    top: 2px;
+    transform: translateX(-50%);
+    padding-top: 6px;
+    padding-left: 0;
+    box-sizing: border-box;
+    z-index: 0;
+    width: calc(100% - 56px);
+    text-align: center;
+    /* background-image: linear-gradient(to top, hsla(0, 100%, 100%, 1) 0%, hsla(170, 90%, 100%, 1) 30%, hsla(80, 100%, 0%, .5)80%, hsla(140, 0%, 0%, .5)100%); */
+}
+
+.accMemo .contain .col2 .joueAccord {
+    display: inline-block;
+    line-height: 1;
+}
+
+.accMemo .contain .col2 .dureeAccord {
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.accMemo .contain .col3 {
+    position: absolute;
+    right: -6px;
+    bottom: -112px;
+}
+
+.accMemo .progress {
+    width: 0%;
+    height: 1px;
+    margin-bottom: 1px;
+    background-color: #FFF;
+    transition: all 2s linear;
+}
+
+.accMemo h4 {
+    color: #FFF;
+    background-color: rgb(46, 23, 2);
+    margin: 0px;
+    border-radius: 1px;
+    padding-left: 4px;
+    padding-top: 2px;
+    /* font-weight: lighter; */
+    /* letter-spacing: 2px; */
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    bottom: 0px;
+}
+
+.accMemo span {
+    margin: 2px;
+}
+
+.accMemo:hover .btnEdit,
+.accMemo:hover .btnDel {
+    display: flex;
+    opacity: 1;
+}
+
+.accMemo .btnDel {
+    background-color: #800;
+    color: #fff;
+    border: 1px solid #ccc;
+    /* border-radius: 50%; */
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 0;
+    opacity: 1;
+}
+
+.accMemo .btnDel img {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+.accMemo .btnDel:hover {
+    background-color: #F00;
+    border: 1px solid #800;
+    color: #800;
+    opacity: 1;
+}
+
+.accMemo .btnEdit {
+    background-color: #2d52ca;
+    border: 1px solid #ccc;
+    /* border-radius: 50%; */
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 0;
+    /* display: none; */
+    opacity: 1;
+}
+
+.accMemo .btnEdit img {
+    display: block;
+}
+
+.accMemo .btnEdit:hover {
+    background-color: hsl(226, 94%, 74%);
+    border: 1px solid #2d52ca;
+    opacity: 1;
+}
+
+.accMemo:hover .btnAcc2Exo {
+    display: block;
+    color: #00f;
+}
+
+.accMemo .btnAcc2Exo {
+    background-color: #04C;
+    color: #fff;
+    border-radius: 5px;
+    border-bottom: 1px solid #6c6cf0;
+    border-right: 1px solid #6c6cf0;
+    height: 20px;
+    padding: 2px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    /* display: none; */
+}
+
+.accMemo .dureeAccord {
+    position: relative;
+    left: -3px;
+    padding: 8px;
+    padding-bottom: 0px;
+    border-radius: 2px;
+    display: inline-block;
+    padding-top: 5px;
+}
+
+.accMemo .dureeAccord:hover {
+    background-color: #38F;
+}
+
+.accMemo .joueAccord {
+    position: relative;
+    left: -2px;
+    top: 16px;
+    padding: 4px 2px 2px 3px;
+    border-radius: 2px;
+    /* background-color: #FFF; */
+}
+
+.accMemo .joueAccord:hover {
+    background-color: #FFF;
+}
+
+.accMemo .col1 .uneNote {
+    font-size: .9em;
+    text-align: right;
+    display: inline-block;
+    padding-left: 4px;
+    width: 27px;
+    position: relative;
+    left: -3px;
+}
+
+.accMemo .col3 .uneNote {
+    font-size: .9em;
+    display: inline-block;
+    padding-right: 4px;
+    width: 33px;
+    position: relative;
+}
+
+.accMemo .col3 .uneNote div {
+    font-size: .5em;
+    text-align: center;
+    padding-top: 1px;
+    color: #000;
+    top: 0px;
+    background-color: #888;
+    border-radius: 50%;
+    left: -10px;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+}
+
+
+/* .accMemo .uneNote:hover {
+    background-color: #000;
+} */
+
+
+/* ********************************* */
+
+#pageSauvegarde {
+    /* position: relative; */
+    padding: 5px;
+    left: 5%;
+    bottom: 40px;
+    width: 90%;
+    font-family: 'Source Sans Pro';
+    background-color: #000;
+}
+
+.fleche {
+    position: absolute;
+    z-index: 100;
+    left: -50px;
+    display: none;
+}
+
+/* Styles pour les boutons de transposition et d'octave */
+#cadreSpeedPlay_div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Suppression des styles dupliqués des boutons qui sont maintenant dans controls.css */
+
+#listeLoadP_div div[id^='FLoadP_'] {
+  position: relative;
+  padding: 5px;
+  margin: 2px 0;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnDelP,
+#listeLoadP_div div[id^='FLoadP_'] .btnEditP {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 1;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnDelP {
+  right: 35px;
+  background-color: #800;
+  color: #fff;
+  border: 1px solid #ccc;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnEditP {
+  right: 5px;
+  background-color: #2d52ca;
+  border: 1px solid #ccc;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnDelP:hover {
+  background-color: #F00;
+  border: 1px solid #800;
+  color: #800;
+  opacity: 1;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnEditP:hover {
+  background-color: hsl(226, 94%, 74%);
+  border: 1px solid #2d52ca;
+  opacity: 1;
+  
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnDelP img {
+  width: 15px;
+  height: 15px;
+  opacity: 1;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnEditP img {
+  width: 22px;
+  height: 22px;
+  opacity: 1;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .btnDelP:hover img,
+#listeLoadP_div div[id^='FLoadP_'] .btnEditP:hover img {
+  opacity: 1;
+}
+
+#listeLoadP_div div[id^='FLoadP_'] .preset-badge {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+#newPartition {
+    background-color: #0C0;
+    border: 2px solid #0F0;
+    border-radius: 50%;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    left: 23px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#newPartition:hover {
+    background-color: #0F0;
+    border: 2px solid #0C0;
+}
+
+/*
+ * Correction critique :
+ * - Supprimer display: table-cell sur .accMemo et .separator (qui bloque le wrapping)
+ * - Forcer display: flex et flex-wrap sur #lesAccMemo, display: flex sur .accMemo en mobile
+ * - S'assurer que le style mobile prime sur tout le reste
+ */
+
+@media (max-width: 700px) {
+  #lesAccMemo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-y: auto;
+    width: 100%;
+    /* Propriétés simplifiées */
+  }
+  .accMemo {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 90px;
+    width: 80px;
+    margin: 2px;
+    top: 0;
+    left: 0;
+    transform: none;
+    align-self: flex-start;
+    box-sizing: border-box;
+  }
+  .separator {
+    display: none;
+  }
+}
+
+/* Supprimer display: table-cell par défaut (pour tous les écrans) */
+.accMemo, .separator {
+  display: flex;
+}
+
+/* Paysage (petits écrans) : hauteur d'accord augmentée pour que la fondamentale reste dans la carte */
+@media (orientation: landscape) and (max-height: 520px) {
+  .accMemo { height: 130px !important; }
+  .accMemo .boite { height: 128px !important; }
+  .accMemo .contain .col1,
+  .accMemo .contain .col3 {
+    top: 39px !important;
+    bottom: 0 !important;
+  }
+}

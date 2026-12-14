@@ -1,0 +1,809 @@
+/* Variables globales pour les breakpoints */
+:root {
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+}
+
+/* Base mobile-first */
+#main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* Conteneur principal */
+#totale_div {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section manche */
+#manche_sec {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  transition: all 0.3s ease;
+  margin-top: 23px !important;
+  overflow: visible;
+}
+
+#manche_sec .fond {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+#manche_sec .cordeFretDiams_div {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+/* Affichage de l'octave */
+#octaveDisplay {
+  font-family: 'Arial', sans-serif !important;
+  font-size: 0.75em !important;
+  font-weight: bold !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.2;
+  margin: 10px;
+}
+
+/* Section partition */
+#seq_sec {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  flex: 1;
+}
+
+/* Titre de la partition */
+#titreP {
+  top: 284px !important;
+}
+
+/* Contrôles */
+#cadreSpeedPlay_div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+/* Media Queries */
+
+/* Tablettes et petits écrans */
+@media (min-width: 768px) {
+  #main {
+    padding: 0 20px;
+  }
+
+  #totale_div {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  #manche_sec {
+    width: 100%;
+    min-width: 300px;
+  }
+
+  #seq_sec {
+    width: 100%;
+  }
+
+  .octave-controls {
+    left: 5px;
+  }
+}
+
+/* Ordinateurs portables */
+@media (min-width: 992px) {
+  #main {
+    padding: 0 30px;
+  }
+
+  #manche_sec {
+    width: 100%;
+  }
+
+  #seq_sec {
+    width: 100%;
+  }
+}
+
+/* Grands écrans */
+@media (min-width: 1200px) {
+  #main {
+    padding: 0 40px;
+  }
+
+  #manche_sec {
+    width: 100%;
+  }
+
+  #seq_sec {
+    width: 100%;
+  }
+}
+
+/* Ajustements pour les très petits écrans */
+@media (max-width: 480px) {
+  #ridoRightBox .menuTop {
+    width: 105px;
+  }
+
+  #ridoRightBox .menuTop .btn {
+    width: 41px;
+  }
+
+  #ridoRightBox .menuTop .btn.reglage {
+    left: 0;
+  }
+
+  #ridoRightBox .menuTop .btn.audio {
+    left: 48px;
+  }
+
+  #instruGd_win {
+    max-width: calc(100vw - 20px) !important;
+  }
+
+  #choixInstru .instrument {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #choixInstru .instrument > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #choixInstru .instrument > div img {
+    width: 100%;
+    height: 52px;
+    object-fit: contain;
+  }
+
+  #choixInstru .gaucheDroite {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #choixInstru .gaucheDroite div {
+    position: relative;
+    right: auto;
+  }
+
+  #ridoRightBox .poignee {
+    position: fixed;
+    /* Ou sticky, ou absolute, selon votre layout */
+    top: 0px;
+    /* Ajoutez un padding ou une marge qui tient compte de la zone de sécurité */
+    padding-top: env(safe-area-inset-top, 20px);
+    /* 20px est une valeur de fallback */
+    /* Si votre bouton est en bas, vous utiliseriez safe-area-inset-bottom */
+  }
+
+  #paartoche_div {
+    height: 265px;
+  }
+
+
+  #tonalite {
+    top: 11px;
+    width: max-content;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  #cadreSpeedPlay_div {
+    flex-direction: column;
+  }
+
+  .btnJoueExo,
+  .btnTranspUp,
+  .btnTranspDwn,
+  .btnOctaveUp,
+  .btnOctaveDwn {
+    transform: scale(0.9);
+  }
+
+  .octave-controls {
+    left: 5px;
+  }
+
+  /* Positionnement du contrôle de vitesse */
+  .ihmPlay {
+    right: 36px !important;
+    top: 29px !important;
+  }
+
+  /* Ajustement de la tonalité dans la poignée */
+  .poignee {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    opacity: 1 !important;
+  }
+
+  .poignee .btn {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  #manche_sec {
+    margin-top: 50px;
+    width: 100%;
+  }
+
+  /* Garder un petit espace entre le manche et le séquenceur */
+  #seq_sec {
+    margin-top: -20px !important;
+  }
+
+  /* Ajustement de la marge pour la partition */
+  #paartoche_div {
+    margin-top: 50px !important;
+  }
+
+  /* Réduction de la taille des accords mémorisés */
+  .accMemo {
+    height: 90px !important;
+    width: 80px !important;
+  }
+
+  .accMemo .boite {
+    height: 88px !important;
+    width: 78px !important;
+  }
+
+  /* Ajustement des colonnes dans les accords mémorisés */
+  .accMemo .contain .col1 {
+    left: -5px !important;
+    bottom: -90px !important;
+  }
+
+  .accMemo .contain .col2 {
+    top: 2px !important;
+    width: calc(100% - 40px) !important;
+    padding-top: 5px !important;
+  }
+
+  .accMemo .contain .col3 {
+    right: -5px !important;
+    bottom: -90px !important;
+  }
+
+  .accMemo .contain [class^='col'] {
+    width: 20px !important;
+  }
+
+  .accMemo .col1 .uneNote,
+  .accMemo .col3 .uneNote {
+    display: block !important;
+    width: 20px !important;
+    font-size: 0.65em !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Réduction de la taille du texte dans les accords mémorisés */
+  .accMemo h4 {
+    box-sizing: border-box;
+    font-size: 0.7em !important;
+    line-height: 1 !important;
+    padding: 1px 0 0 !important;
+    white-space: nowrap;
+  }
+
+  .accMemo .dureeAccord {
+    font-size: 0.7em !important;
+    padding: 2px !important;
+    padding-bottom: 0px !important;
+  }
+
+  .accMemo .joueAccord {
+    font-size: 0.7em !important;
+    padding: 2px 1px 1px 0px !important;
+  }
+
+  .accMemo .col3 .uneNote div {
+    font-size: 0.4em !important;
+    width: 8px !important;
+    height: 8px !important;
+    left: -8px !important;
+  }
+
+  #plusAcc_btn {
+    width: 80px !important;
+    height: 90px !important;
+  }
+
+  #plusAcc_btn .boite {
+    height: 88px !important;
+    width: 78px !important;
+  }
+
+  /* Positionnement responsive du séquenceur */
+  #seq_sec {
+    position: relative;
+    top: 67px !important;
+    margin-top: -20px !important;
+    height: calc(100% - 100px);
+  }
+
+  #titreP {
+    top: 186px !important;
+  }
+
+  #listeLoadP_div {
+    width: 235px !important;
+    font-size: 0.8em !important;
+  }
+
+  #sauvegarde_sec {
+    right: -104px !important;
+    width: 275px !important;
+  }
+
+  #seq_sec header {
+    min-height: 62px;
+    padding: 5px 8px;
+  }
+
+  #seq_sec header #cadreSpeedPlay_div {
+    top: 2px;
+    left: 0px;
+  }
+
+  #seq_sec header #titreP {
+    left: 55px !important;
+    top: 21px !important;
+    width: 86px;
+    height: 30px;
+    text-align: left;
+    font-size: 1em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #seq_sec header .ihmPlay {
+    flex-direction: column;
+    align-items: stretch;
+    top: 9px !important;
+    right: 48px !important;
+    width: calc(100% - 190px);
+    min-width: 110px;
+  }
+
+  #seq_sec header .ihmPlay .speedLabels {
+    width: 100%;
+  }
+
+  #seq_sec header .ihmPlay #speedspan,
+  #seq_sec header .ihmPlay .dureeP_div {
+    font-size: 0.8em;
+  }
+
+  #seq_sec header #disquette {
+    position: fixed !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    right: 2px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 32px;
+    height: 31px;
+    z-index: 100500 !important;
+  }
+}
+
+/*
+@media (max-height: 480px) {
+  #totale_div {
+    flex-direction: row;
+    top: 10px;
+  }
+}
+*/
+/* Ajustements pour l'orientation paysage sur mobile */
+@media (max-height: 480px) and (orientation: landscape) {
+  #totale_div {
+    flex-direction: row;
+    top: -47px;
+  }
+
+  #manche_sec {
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  #seq_sec {
+    width: 100%;
+    margin-top: -20px !important;
+  }
+
+  /* Réduction de la taille des accords mémorisés */
+  .accMemo {
+    height: 90px !important;
+    width: 80px !important;
+  }
+
+  .accMemo .boite {
+    height: 88px !important;
+    width: 78px !important;
+  }
+
+  /* Ajustement des colonnes dans les accords mémorisés */
+  .accMemo .contain .col1 {
+    left: -5px !important;
+    bottom: -90px !important;
+  }
+
+  .accMemo .contain .col2 {
+    top: 2px !important;
+    width: calc(100% - 40px) !important;
+    padding-top: 5px !important;
+  }
+
+  .accMemo .contain .col3 {
+    right: -5px !important;
+    bottom: -90px !important;
+  }
+
+  .accMemo .contain [class^='col'] {
+    width: 20px !important;
+  }
+
+  .accMemo .col1 .uneNote,
+  .accMemo .col3 .uneNote {
+    width: 20px !important;
+    font-size: 0.7em !important;
+  }
+
+  /* Réduction de la taille du texte dans les accords mémorisés */
+  .accMemo h4 {
+    font-size: 0.8em !important;
+    padding-left: 2px !important;
+    padding-top: 1px !important;
+  }
+
+  .accMemo .dureeAccord {
+    font-size: 0.7em !important;
+    padding: 4px !important;
+    padding-bottom: 0px !important;
+  }
+
+  .accMemo .joueAccord {
+    font-size: 0.7em !important;
+    padding: 2px 1px 1px 2px !important;
+  }
+
+  .accMemo .col3 .uneNote div {
+    font-size: 0.4em !important;
+    width: 8px !important;
+    height: 8px !important;
+    left: -8px !important;
+  }
+
+  #plusAcc_btn {
+    width: 80px !important;
+    height: 90px !important;
+  }
+
+  #plusAcc_btn .boite {
+    height: 88px !important;
+    width: 78px !important;
+  }
+}
+
+/* Media query spécifique pour ≤320px */
+@media (max-width: 320px) {
+  #totale_div {
+    top: 5px;
+  }
+
+  #listeLoadP_div {
+    width: 235px !important;
+    font-size: 0.8em !important;
+  }
+
+  #sauvegarde_sec {
+    right: -104px !important;
+    width: 275px !important;
+  }
+}
+
+/* Correction scroll mobile paysage :
+ * - Autoriser le scroll vertical sur body et html
+ * - Désactiver overflow: hidden sur mobile
+ */
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    position: static !important;
+    overscroll-behavior: auto !important;
+    touch-action: auto !important;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  html, body {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    position: static !important;
+    overscroll-behavior: auto !important;
+    touch-action: auto !important;
+  }
+}
+
+/* Ajustement pour les écrans de taille moyenne (comme P30) */
+@media (min-width: 481px) and (max-width: 767px) {
+  #seq_sec {
+    margin-top: 108px !important; /* Augmenter la marge pour éviter le chevauchement */
+    position: relative;
+    top: 0 !important; /* Réinitialiser la position top */
+  }
+  
+  #manche_sec {
+    margin-bottom: 20px !important; /* Ajouter de l'espace après le manche */
+  }
+}
+
+/* Bandeau titre, tempo et sauvegarde de la partition */
+#seq_sec header .partition-header-tools {
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  left: 75px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 40px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+#seq_sec header .partition-header-tools #titreP {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  flex: 1 1 0;
+  min-width: 30px;
+  width: auto !important;
+  height: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: clamp(.65em, 2.4vw, 1.2em);
+  line-height: 30px;
+}
+
+#seq_sec header .partition-header-tools .ihmPlay {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 1 clamp(100px, 30vw, 320px);
+  width: auto !important;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#seq_sec header .partition-header-tools #disquette {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 32px;
+  height: 31px;
+}
+
+/* Les notes et leurs repères partagent une ligne compacte dans chaque accord. */
+#lesAccMemo .accMemo .col1 .uneNote,
+#lesAccMemo .accMemo .col3 .uneNote {
+  display: block;
+  box-sizing: border-box;
+  height: 14px;
+  line-height: 14px !important;
+  margin: 0 !important;
+  padding-top: 0;
+  padding-bottom: 0;
+  white-space: nowrap;
+}
+
+#lesAccMemo .accMemo .contain {
+  height: 102%;
+  width: 100%;
+}
+
+/* The root note is last in the list: keep it at the chord label's baseline. */
+#lesAccMemo .accMemo .contain .col1,
+#lesAccMemo .accMemo .contain .col3 {
+  top: 39px !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* Space the stack across the chord; its last item is the root note. */
+#lesAccMemo .accMemo .contain .col1 .uneNote,
+#lesAccMemo .accMemo .contain .col3 .uneNote {
+  display: block !important;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0;
+  line-height: 1.2 !important;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#lesAccMemo .accMemo .contain .col1,
+#lesAccMemo .accMemo .contain .col3 {
+  justify-content: space-between;
+}
+
+#lesAccMemo .accMemo .col1 .uneNote div,
+#lesAccMemo .accMemo .col3 .uneNote div {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 480px) {
+  /* Garder les notes des colonnes 1 et 3 dans le cadre de l'accord :
+     la fondamentale (dernière note) doit s'aligner avec le bas de la col2 (ex: "-7"). */
+  #lesAccMemo .accMemo .contain .col1,
+  #lesAccMemo .accMemo .contain .col3 {
+    top: 39px !important;
+    bottom: 0 !important;
+  }
+
+  #lesAccMemo .accMemo .contain .col1 .uneNote,
+  #lesAccMemo .accMemo .contain .col3 .uneNote {
+    font-size: 0.6em !important;
+    line-height: 1.1 !important;
+  }
+
+  #seq_sec header .partition-header-tools {
+    left: 55px;
+    right: 8px;
+    gap: 5px;
+    padding-right: 8px;
+  }
+
+  #tonalite {
+    width: max-content;
+    min-width: 0;
+  }
+}
+
+/* Petits écrans : bandeau partition plus compact
+   - masquer le sélecteur de rythme global (accessible par accord)
+   - disquette en HAUT à droite de l'écran (tout en haut)
+   - laisser de la place pour éviter le chevauchement avec ihmPlay */
+@media (max-width: 900px), (max-height: 520px) {
+  #rythmeControls {
+    display: none !important;
+  }
+
+  #seq_sec header .partition-header-tools {
+    padding-right: 46px !important;
+  }
+
+  #disquette,
+  #seq_sec header .partition-header-tools #disquette,
+  #seq_sec header #disquette {
+    position: fixed !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    right: 2px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 32px !important;
+    height: 31px !important;
+    z-index: 100500 !important;
+    margin: 0 !important;
+  }
+
+  /* éviter que la barre play passe sous la disquette */
+  #seq_sec header .partition-header-tools .ihmPlay {
+    margin-right: 8px !important;
+    max-width: calc(100% - 52px) !important;
+  }
+}
+
+/* Paysage (petits écrans) : remonter bouton paramètre + tonalité (la clé ne doit pas pousser la ligne) */
+@media (orientation: landscape) and (max-height: 520px) {
+  #ridoRightBox .menuTop {
+    top: 2px !important;
+  }
+  #settingsButton.settings-button-inline {
+    top: 0px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .app-brand-title {
+    top: 2px !important;
+    height: 32px !important;
+  }
+  #tonalite {
+    top: 2px !important;
+    left: 84px !important;
+    height: 28px !important;
+    padding: 0 6px 0 4px !important;
+    align-items: center !important;
+  }
+  #tonalite .tonalite-clef {
+    font-size: 2.0em !important;
+    line-height: 0.85 !important;
+  }
+  #tonalite .tonalite-label {
+    font-size: 1.05em !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Petits écrans (< 600px, même seuil que le tuto en bas) : masquer le bouton "valider + nouveau" */
+@media (max-width: 600px) {
+  .valideEtNew {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Accords mémorisés : alignement de la fondamentale sur la bande du nom
+   (« -7 », « M7 »…), quelle que soit la taille d'écran.
+   Avant : colonnes calées à top: 39px dans un .contain plus court que la
+   carte, donc 4 notes débordaient et la fondamentale passait sous la bande.
+   Ici : .contain couvre toute la carte, les colonnes sont ancrées en bas et
+   s'empilent vers le haut ; la dernière note (fondamentale) tombe toujours
+   sur la bande, avec 3 ou 4 notes.
+   ========================================================================== */
+#lesAccMemo .accMemo .boite > .contain {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: auto !important;
+}
+#lesAccMemo .accMemo .boite > .contain > .col1,
+#lesAccMemo .accMemo .boite > .contain > .col3 {
+  top: auto !important;
+  bottom: 0 !important;
+  height: auto !important;
+  justify-content: flex-end;
+}

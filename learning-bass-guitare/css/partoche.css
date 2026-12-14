@@ -1,0 +1,348 @@
+#detailAccord_div {
+    margin: 5px;
+    margin-left: 10px;
+    padding: 3px;
+    /* padding-right: 6px; */
+    border-radius: 3px;
+    /* border: 1px solid #666; */
+    position: absolute;
+    /* width:180px; */
+    left: 51px;
+    top: -2px;
+    line-height: 22px;
+    z-index: 50;
+    /* background: #7abcff; */
+    /* background: linear-gradient(to bottom, 
+        hsla(210,100%,74%,1) 0%,
+        hsla(210,91%,67%,1) 44%,
+        hsla(210,84%,59%,1) 100%); */
+
+    /* filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7abcff', endColorstr='#4096ee',GradientType=0 ); */
+}
+
+#playStop_btn {
+    background-color: #0C4;
+    color: #fff;
+    height: 25px;
+    border-radius: 5px;
+}
+
+.disquette {
+    background-color: #e90;
+    padding: 0px 1px 1px 2px;
+    border-radius: 4px;
+    position: absolute;
+    right: 10px;
+    height: 26px;
+}
+
+.ihmPlay {
+    padding: 5px 0 0 0;
+    position: relative;
+    /* display: none; */
+}
+
+#sauvegarde_sec button,
+#sauvegarde_sec input {
+    border-radius: 5px;
+    font-variant: small-caps;
+    padding: 3px;
+    padding-bottom: 5px;
+}
+
+#sauvegarde_sec button {
+    font-size: 0.8em;
+    background-color: #C00;
+}
+
+#sauvegarde_sec input[type="file"] {
+    padding: 6px;
+    font-size: 1.0em;
+    background-color: #06d;
+}
+
+#partoche_div {
+    margin: 0px;
+    vertical-align: top;
+    background-color: hsla(10, 0%, 60%, 0.2);
+    border-radius: 3px;
+    overflow-x: auto;
+}
+
+#accordWork_div {
+    position: relative;
+    width: 120px;
+    display: inline-table;
+    background-color: hsla(220, 53%, 49%, 0.2);
+    margin: 5px;
+    padding: 3px;
+    border-radius: 3px;
+    border: 1px solid hsla(0, 0%, 100%, 0.2);
+    transition: 300ms;
+}
+
+/* IHM */
+#exoArpege_div {
+    /* display: table; */
+    position: relative;
+    /* margin-left: 11px; */
+    padding-top: 10px;
+    color: #000;
+}
+
+#exoArpege_div .ligneExo {
+    display: inline-table;
+    margin: 5px 0 8px 0;
+    width: 100%;
+}
+
+#exoArpege_div .ligneSsExo {
+    display: table-cell;
+}
+
+#exoArpege_div .ligneSsExo {
+    display: table-cell;
+}
+
+#exoArpege_div .ligneSsExo .leNom {
+    position: absolute;
+    left: 15px;
+    top: 40px;
+    color: #FFF;
+}
+
+#exoArpege_div .label {
+    /* display: table-cell; */
+    width: 95px;
+    padding: 3px;
+    padding-left: 10px;
+    color: #FFF;
+    font-size: 3em;
+    line-height: 1em;
+}
+
+/* IHM */
+.miniCadre {
+    /* background-color: hsla(40, 0%, 100%, .9); */
+    margin-bottom: 5px;
+    display: inline-block;
+    position: relative;
+    width: 115px;
+    height: 70px;
+    position: relative;
+    top: 0px;
+    left: 17px;
+}
+
+.miniCadre:hover .num {
+    background-color: #fb0;
+}
+
+.miniCadre.actif {
+    /* background-color: #eee; */
+    border: 1px dotted #800;
+}
+
+.miniCadre.actif .num {
+    background-color: #800;
+    color: #FFF;
+    border: 1px dotted #800;
+}
+
+canvas[class^='visuAcc_'] {
+    position: absolute;
+    top: 11px;
+    left: 10px;
+    z-index: 5050;
+    background-color: transparent;
+    background-image: url("../img/fd_bois.jpg");
+    background-repeat: no-repeat;
+    background-position: center 4px;
+    background-size: 100px 36px;
+}
+
+
+.miniCadre .num {
+    padding-top: 1px;
+    position: absolute;
+    top: -4px;
+    left: -10px;
+    background-color: #fff;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    border: 1px #999 solid;
+    border-radius: 50%;
+    color: #000;
+}
+
+/* .miniCadre img{
+    position: absolute;
+    z-index: -1;
+    top:-10px;
+    left:-10px;
+    width: 110%; 
+    height: auto;
+} */
+.accMemo {
+    /* position: relative; */
+    width: 90px;
+    /* display: inline-table; */
+    background-color: #333;
+    margin: 2px;
+    margin-right: 10px;
+    padding: 3px;
+    border-radius: 5px;
+    border: 1px solid #666;
+    transition: 300ms;
+}
+
+/*  .accMemo:nth-child(2) {
+    border-color: #FFF;
+} */
+
+.accMemo:hover {
+    border: 1px solid #ccc;
+}
+
+.accMemo .contain {
+    display: flex;
+}
+
+.accMemo .contain [class^='col'] {
+    width: 25px;
+}
+
+.accMemo .contain .col1 {
+    text-align: left;
+}
+
+.accMemo .contain .col2 {
+    padding-top: 10px;
+    padding-left: 4px;
+    text-align: center;
+}
+
+.accMemo .contain .col3 {
+    text-align: right;
+}
+
+
+.accMemo .progress {
+    width: 0%;
+    height: 1px;
+    margin-bottom: 1px;
+    background-color: #FFF;
+    transition: all 2s linear;
+}
+
+.accMemo h4 {
+    color: #FFF;
+    margin: 2px;
+    border-radius: 1px;
+    padding-left: 4px;
+    padding-top: 2px;
+    font-weight: lighter;
+    letter-spacing: 2px;
+    /* color:hsl(194, 84%, 51%); */
+}
+
+.accMemo span {
+    margin: 2px;
+}
+
+.accMemo:hover .btnDel {
+    display: block;
+}
+
+.accMemo .btnDel {
+    background-color: #800;
+    color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    text-align: center;
+    display: none;
+}
+
+.accMemo .btnDel:hover {
+    background-color: #C00;
+    border: 1px solid #FFF;
+}
+
+
+.accMemo:hover .btnAcc2Exo {
+    display: block;
+}
+
+.accMemo .btnAcc2Exo {
+    background-color: #04C;
+    color: #fff;
+    border-radius: 5px;
+    border-bottom: 1px solid #6c6cf0;
+    border-right: 1px solid #6c6cf0;
+    height: 20px;
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    display: none;
+}
+
+
+/* .accMemo .joueAccord{ */
+/* font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8em;
+    /* position: absolute;
+    left: 50px;
+    top:30px; */
+/*    background-color: #666;
+    padding: 4px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+    display: inline-block; */
+/* } */
+/* .accMemo .joueAccord.arpege{
+    top:60px;
+} */
+.accMemo .joueAccord:hover {
+    background-color: #000;
+}
+
+.accMemo .col1 .uneNote {
+    text-align: left;
+    display: inline-block;
+    padding-left: 4px;
+    width: 26px;
+}
+
+.accMemo .col3 .uneNote {
+    display: inline-block;
+    padding-right: 4px;
+    width: 26px;
+}
+
+/* .accMemo .uneNote:hover {
+    background-color: #000;
+} */
+
+/* ********************************* */
+#pageSauvegarde {
+    /* position: relative; */
+    padding: 5px;
+    left: 5%;
+    bottom: 40px;
+    width: 90%;
+    font-family: 'Source Sans Pro';
+    background-color: #000;
+}
+
+.fleche {
+    position: absolute;
+    z-index: 100;
+    left: -50px;
+    display: none;
+}

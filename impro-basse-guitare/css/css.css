@@ -1,0 +1,1048 @@
+* {
+  box-sizing: border-box;
+  -moz-outline: 0 none;
+  outline: 0 none;
+  user-select: none;
+}
+
+:root {
+  color-scheme: only light;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #000;
+  height: 100%;
+}
+
+body {
+  background-image: url(../img/cuirRouge.png);
+  font-family: Arial, sans-serif;
+  background-color: #000;
+  color: #fff;
+  cursor: default;
+  overflow: hidden;
+}
+
+.logoCtreBass {
+  padding: 20px;
+  position: absolute;
+  top: 10px;
+  left: 45%;
+  transform: scale(1);
+  background-color: beige;
+  text-align: center;
+}
+
+#cadreIcone_div {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+#exoArpege_sec {
+  display: none;
+}
+
+#exoArpege_sec.nuit {
+  background-image: url(../img/tableauArdoise.jpg);
+  border: 5px transparent solid;
+  border-image: url(../img/fd_bois.jpg) 5;
+  border-radius: 5px;
+}
+
+#exoArpege_sec.jour {
+  background-image: url(../img/exercicesLigneTrspBleue.png);
+  background-position-y: -6px;
+  background-position-x: -29px;
+  border-radius: 5px;
+  transition: 200ms;
+}
+
+#seq_sec {
+  background-image: url(../img/tablatures.jpg);
+  margin-top: -12px;
+  width: calc(100% - 15px);
+}
+
+#seq_sec header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  height: auto;
+  padding: 5px 10px;
+}
+
+#seq_sec header #titreP {
+  left: 55px !important;
+  right: auto !important;
+  top: 15px !important;
+  width: 86px;
+  height: 30px;
+  text-align: left;
+  font-size: 1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bug {
+  color: #D00;
+}
+
+
+/* #score_div {
+    font-size: 2em;
+} */
+
+#main {
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  position: relative;
+  padding-top: 50px;
+  /* padding: 40px; */
+  /* height: 90%; */
+  /* display: none; */
+}
+
+#startupSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-image: url(../img/cuirRouge.png);
+}
+
+#startupSplash img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+#topPage {
+  position: relative;
+  z-index: 10;
+}
+
+#topPage ul {
+  list-style-type: none;
+}
+
+#topPage ul li {
+  margin: 5px 10px;
+}
+
+#zeBigTitre u {
+  text-decoration: none;
+  /*#aaa wavy underline;*/
+  color: #fff;
+}
+
+.titre {
+  font-size: 20px;
+  font-variant: small-caps;
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: hsl(200, 50%, 100%);
+  padding: 5px;
+  margin-bottom: 10px;
+}
+
+.big {
+  font-size: 36px;
+  color: hsl(30, 100%, 20%);
+  letter-spacing: 4px;
+}
+
+.cliclic {
+  cursor: pointer;
+}
+
+.blanc {
+  color: #fff;
+}
+
+#debug {
+  position: absolute;
+  top: 10px;
+  right: 100px;
+  z-index: 100;
+  background-color: #ccc;
+  color: #000;
+}
+
+
+/* #div_lesBoutons {
+    position: relative;
+} */
+
+#audioMicro_sec {
+  width: 200px;
+  /* right: 43px; */
+  left: 10px;
+  position: absolute;
+  top: 142px;
+  display: none;
+  z-index: 300;
+}
+
+#totale_div {
+  position: relative;
+  top: -47px;
+  left: 8px;
+  width: 98%;
+}
+
+#audioMicro_sec form {
+  display: inline-block;
+  width: 200px;
+}
+
+
+/* SPAN audio Note Freq */
+
+#audioInNote_span {
+  position: absolute;
+  top: -125px;
+  right: 50px;
+}
+
+#audioOpenCloseCvs_span {
+  padding: 5px;
+  position: absolute;
+  right: 15px;
+  top: -130px;
+  color: #fff;
+  border-radius: 50%;
+  background-color: #666;
+}
+
+#audioOpenCloseCvs_span:hover {
+  color: #000;
+  background-color: #fff;
+}
+
+#audioInFreq_span {
+  position: absolute;
+  top: -105px;
+  right: 50px;
+}
+
+#div_micro {
+  /* position: absolute;
+    right: 140px; */
+  width: 650px;
+  right: 20px;
+  display: inline-block;
+}
+
+#midiRec_btn {
+  background-color: #080;
+}
+
+#arrierePlanAudio_div {
+  position: absolute;
+  z-index: 0;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 284px;
+  /* background:
+radial-gradient(black 15%, transparent 16%) 0 0,
+radial-gradient(black 15%, transparent 16%) 8px 8px,
+radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 0 1px,
+radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 8px 9px;
+background-color:#555;
+background-size:16px 16px; */
+  /* background:
+radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 0 0,
+radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 8px 8px,
+radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 0 1px,
+radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 8px 9px;
+background-color:#555;
+background-size:16px 16px; */
+  background: radial-gradient(#444 30%, transparent 31%) 0 0, radial-gradient(#444 30%, transparent 31%) 8px 8px, radial-gradient(#666 30%, transparent 32%) 0 1px, radial-gradient(#666 30%, transparent 32%) 8px 9px;
+  background-color: #000;
+  background-size: 16px 16px;
+  display: none;
+  border-bottom: 2px #000 double;
+}
+
+#diapa_div {
+  position: absolute;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000;
+  display: none;
+  text-align: center;
+}
+
+#diapa_div span {
+  color: #fff;
+  font-size: 3em;
+  /* position: absolute;
+    top:120px;
+    left:150px */
+}
+
+#audioIn_canvas {
+  border-radius: 5px;
+  border: 1px #fff solid;
+  background-color: grey;
+  /* box-shadow: inset 2px 2px 5px #333; */
+  display: block;
+  position: absolute;
+  top: 150px;
+  left: 15px
+}
+
+.deuze {
+  display: inline-block;
+}
+
+.deuze p {
+  letter-spacing: 2px;
+  /* padding-bottom: 20px; */
+}
+
+.cacheInactif {
+  display: none;
+  width: 150px;
+}
+
+#generAudioHz {
+  background-color: #999;
+  padding: 5px;
+  position: absolute;
+  right: 40px;
+}
+
+#onOffgenreAudio_btn {
+  background-color: #CCC;
+}
+
+#cadreSpeedPlay_div {
+  position: absolute;
+  top: -5px;
+  left: 0px;
+  height: 50px;
+}
+
+#titreP {
+  position: absolute;
+  left: 57px;
+  top: 0;
+  width: 200px;
+  height: 30px;
+  font-size: 1.2em;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  z-index: 100;
+}
+
+#titreP:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+#tonalite {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  letter-spacing: 1px;
+  z-index: 5;
+  position: absolute;
+  top: 7px;
+  left: 100px;
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100vw - 110px);
+  font-family: sans-serif;
+  font-size: 0.8em;
+  padding: 0 8px 0 5px;
+  height: 32px;
+  border-radius: 7px;
+  overflow: visible;
+  background-color: hsla(1827, 100%, 50%, 0.2);
+  color: #ddd;
+  border-right: #000 1px solid;
+}
+
+#tonalite:hover {
+  background-color: rgba(154, 236, 154, 0.2);
+}
+
+#tonalite .tonalite-clef {
+  position: static;
+  flex: 0 0 auto;
+  font-family: "Noto Music", "Segoe UI Symbol", serif;
+  font-size: 2.2em;
+  line-height: 0.9;
+  align-self: center;
+}
+
+#tonalite .tonalite-label {
+  position: static;
+  font-size: 1.2em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cent80 {
+  transform: rotate(180deg);
+}
+
+#cadreAffScore_div {
+  position: absolute;
+  z-index: 5;
+  top: 4px;
+  right: 67px;
+  display: none;
+}
+
+#cadreAffScore_div .scoreJoueur {
+  border: 3px transparent solid;
+  border-image: url(../img/fd_bois.jpg) 3;
+  width: 110px;
+  font-size: 1.15em;
+  box-shadow: inset 3px 2px 5px 4px rgba(0, 0, 0, .5);
+}
+
+#cadreAffScore_div .scoreJoueur label {
+  font-size: 1.1em;
+  display: inline-block;
+  width: 28px;
+  padding-right: 4px;
+  text-align: right;
+}
+
+.notesBJ {
+  color: #0F0;
+}
+
+.notesMalJ {
+  color: #F00;
+}
+
+#cadreSpeedPlay_div .form_joueExo {
+  position: absolute;
+  padding: 0 4px;
+  top: 0px;
+  right: 0px;
+  width: 260px;
+  height: 62px;
+  background-color: #e7a88fe1;
+  border-bottom-left-radius: 40px;
+  color: #000;
+}
+
+#cadreSpeedPlay_div .form_joueExo .rangPos {
+  position: absolute;
+  top: 14px;
+  right: 48px;
+  font-size: 0.8em;
+  color: #fff;
+  padding: 0 8px 0 2px;
+}
+
+#cadreSpeedPlay_div .form_joueExo .rangPos label {
+  vertical-align: middle;
+  display: inline-block;
+  width: 16px;
+  margin-right: 11px;
+}
+
+#cadreSpeedPlay_div .form_joueExo .rangPos span {
+  vertical-align: middle;
+  display: inline-block;
+  width: 16px;
+}
+
+#range_bpm {
+  vertical-align: middle;
+}
+
+#cadreSpeedPlay_div .form_joueExo .nbTours {
+  position: absolute;
+  bottom: 5px;
+  right: 60px;
+}
+
+#cadreSpeedPlay_div .form_joueExo .nbTours label {
+  vertical-align: middle;
+  display: inline-block;
+  color: #FFF;
+  font-size: 0.8em;
+}
+
+#cadreSpeedPlay_div .form_joueExo .vuMetrePos {
+  position: absolute;
+  top: -5px;
+  right: 47px;
+}
+
+#cadreSpeedPlay_div .form_joueExo .vuMetrePos span {
+  display: inline-block;
+  width: 47px;
+  height: 5px;
+  margin: 0px;
+  background-color: #0F0;
+  border: 1px #fff solid;
+}
+
+#cadreSpeedPlay_div .form_joueExo .btnsss {
+  position: absolute;
+  top: 36px;
+  right: 55px;
+  font-size: 1em;
+}
+
+
+/* #cadreSpeedPlay_div .form_joueExo .btnsss .repeat_btn{
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+} */
+
+#cadreSpeedPlay_div .btn {
+  position: absolute;
+  font-size: 2.0em;
+  padding: 0 4px;
+  bottom: 5px;
+  background-color: #FFF;
+  border: #000 1px solid;
+  right: 5px;
+  color: #000;
+  width: 38px;
+  height: 35px;
+  border-radius: 5px;
+}
+
+#cadreSpeedPlay_div .btn:hover {
+  background-color: #000;
+  border: #0F0 1px solid;
+}
+
+#cadreSpeedPlay_div .btn a {
+  color: #000;
+  text-decoration: none;
+  position: relative;
+  bottom: 1px;
+}
+
+#cadreSpeedPlay_div .btn:hover a {
+  background-color: #0f0 !important;
+}
+
+
+/* couleur de le scrollbar */
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #999;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFF;
+}
+
+#paartoche_div tr {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+#paartoche_div::-webkit-scrollbar {
+  height: 3px;
+  background: #0F0;
+}
+
+.on {
+  color: #0F0;
+}
+
+.off {
+  color: #F00;
+}
+
+.btn_fermeSeq {
+  position: absolute;
+  z-index: 1000;
+  left: 10px;
+  top: 10px;
+  border-radius: 5px;
+  background-color: hsl(210, 100%, 95%);
+  width: 38px;
+  height: 35px;
+  padding: 4px;
+  padding-left: 5px;
+  border: #000 1px solid;
+  transform: scale(1.5);
+}
+
+.btn_fermeSeq:hover {
+  background-color: hsl(210, 100%, 77%);
+  border: 1px solid #fff;
+}
+
+.btn_fermeSeq.modal {
+  transform: scale(1);
+  top: 4px;
+  left: 5px;
+}
+
+.btn_fermeSeq.modal img {
+  transform: scale(1.8);
+  position: relative;
+  top: 5px;
+  left: 6px;
+}
+
+
+/* */
+
+.modalCadre3Btn_div,
+#splashScreen_div {
+  position: absolute;
+  z-index: 1010000000000000;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, .9);
+  display: none;
+}
+
+.modalCadre3Btn_div .modalWin_div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 60px;
+  width: 137px;
+  background-color: #666;
+  border-radius: 3px;
+  border: 1px solid #fff;
+}
+
+.modalCadre3Btn_div .modalWin_div .result {
+  position: relative;
+  bottom: -40px;
+  text-align: center;
+}
+
+.modalDecompte4 {
+  width: 200px;
+  display: none;
+  z-index: 5000000000;
+  background-color: rgba(0, 0, 0, 0) !important;
+  color: #fff;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: calc(50% - 100px);
+  pointer-events: none;
+}
+
+.modalDecompte4>span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 120px;
+  width: 200px;
+  text-align: center;
+  display: none;
+  font-size: 100px;
+  /* no transition: animation handled by countdown-overlay */
+}
+
+.modalDecompte4>span>span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: clamp(72px, 14vw, 160px);
+  line-height: 1;
+  text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  will-change: transform, opacity;
+}
+
+.modalDecompte4 .countdown-pop {
+  animation: ibgCountdownPop 900ms cubic-bezier(.16,.84,.32,1) forwards;
+}
+
+.modalDecompte4 .countdown-pop-centered {
+  animation: ibgCountdownPopCentered 900ms cubic-bezier(.16,.84,.32,1) forwards;
+}
+
+.modalDecompte4 .countdown-trail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0.35;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.modalDecompte4 .countdown-trail-pop {
+  animation: ibgCountdownTrail 900ms cubic-bezier(.16,.84,.32,1) forwards;
+}
+
+@keyframes ibgCountdownPop {
+  0%   { transform: scale(0.55); opacity: 1; }
+  60%  { transform: scale(2.2); opacity: 0.75; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+@keyframes ibgCountdownPopCentered {
+  0%   { transform: translate(-50%, -50%) scale(0.55); opacity: 1; }
+  60%  { transform: translate(-50%, -50%) scale(2.2); opacity: 0.75; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+
+@keyframes ibgCountdownTrail {
+  0%   { transform: translate(-50%, -50%) scale(0.55); opacity: 0.35; }
+  60%  { transform: translate(-50%, -50%) scale(1.2); opacity: 0.18; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+
+
+/* ordre 1,3,5, 7... il en faut 11 */
+
+xxx {
+  color: linear-gradient(to bottom, hsl(0, 100%, 34%) 0%, hsl(170, 90%, 67%) 30%, hsl(50, 100%, 67%) 20%, hsl(210, 100%, 67%) 40%, hsl(25, 100%, 59%) 10%, hsl(250, 100%, 67%) 50%, hsl(300, 100%, 52%) 60%, hsl(190, 100%, 62%) 70%, hsl(220, 100%, 62%) 75%, hsl(80, 100%, 52%) 80%, hsl(140, 0%, 95%) 100%)
+}
+
+
+/* gif anim accueil */
+
+#splashScreen_div {
+  position: absolute;
+  z-index: 1010000000000000;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgb(40, 60, 78);
+  display: block;
+  opacity: 1;
+  transition: all .5s linear;
+}
+
+#splashScreen_div div {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: auto;
+  border-radius: 10px;
+}
+
+#splashScreen_div div img.splash {
+  border-radius: 10px;
+}
+
+#splashScreen_div div img.wait {
+  border-radius: 50%;
+  position: absolute;
+  top: 20%;
+  left: 15px;
+}
+
+
+/* inactif (styles de base surchargés par controls.css pour .playStop) */
+.btnJoueExo {
+  position: absolute;
+  z-index: 10;
+  border-radius: 50%;
+}
+
+/* Overlay de flou derrière l'éditeur d'accord (haut de l'écran jusqu'au bas du manche) */
+#editAccOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  display: none;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(4px) saturate(0.9);
+  -webkit-backdrop-filter: blur(4px) saturate(0.9);
+  pointer-events: auto;
+}
+body.edit-accord-open #editAccOverlay {
+  display: block;
+}
+/* s'assurer que le cadre passe au-dessus du flou */
+#cadreMenuCreeAccP_div {
+  z-index: 120 !important;
+}
+
+/* Quand l'éditeur d'accord est ouvert : bloquer le manche/contrôles, garder les accords cliquables */
+body.edit-accord-open #cadreManche,
+body.edit-accord-open #cadreSpeedPlay_div,
+body.edit-accord-open .octave-controls,
+body.edit-accord-open #manche_svg,
+body.edit-accord-open #manche_div,
+body.edit-accord-open #manche_sec,
+body.edit-accord-open #tonalite {
+  pointer-events: none !important;
+}
+body.edit-accord-open #cadreMenuCreeAccP_div,
+body.edit-accord-open #cadreMenuCreeAccP_div * {
+  pointer-events: auto !important;
+}
+body.edit-accord-open #lesAccMemo,
+body.edit-accord-open #lesAccMemo * {
+  pointer-events: auto !important;
+}
+
+/* Pendant l'édition d'accord : masquer les actions non pertinentes */
+body.edit-accord-open .ihmPlay,
+body.edit-accord-open #disquette,
+body.edit-accord-open #settingsButton,
+body.edit-accord-open #tutorialStartButton {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Masquer le titre pendant l'édition d'accord pour éviter le conflit visuel */
+body.edit-accord-open .app-brand-title {
+  visibility: hidden !important;
+}
+
+.btnJoueExo:hover {
+  box-shadow: inset 0px 0px 10px rgba(255,255,255,0.35);
+}
+
+.btnJoueExo.modal .decompte {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 8px;
+  color: #800;
+}
+
+/* ===== Rythme des accords (PratiqueControls) ===== */
+.nav-practice-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px;
+  color: #fff;
+}
+.np-rhythm { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.np-rhythm-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.16);
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.np-rhythm-btn:focus-visible, .np-rhythm-option:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+.np-rhythm-name { max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-caret { font-size: 11px; opacity: 0.85; }
+.np-pic { display: flex; align-items: center; gap: 3px; width: 64px; flex: 0 0 64px; height: 16px; }
+.np-hit {
+  height: 10px; min-width: 3px; border-radius: 2px;
+  background: currentColor; opacity: 0.85;
+  transition: background 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+.np-hit.is-active, .np-hit.is-playing {
+  height: 10px; background: #ffd54f; opacity: 1;
+  box-shadow: 0 0 6px 1px rgba(255, 213, 79, 0.85);
+}
+.np-rhythm-list {
+  position: fixed; z-index: 1000000; margin: 0; padding: 4px; list-style: none;
+  max-height: 60vh; overflow-y: auto;
+  border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+  background: #2b2d33; color: #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+}
+.np-rhythm-list[hidden] { display: none; }
+.np-rhythm-option {
+  display: flex; align-items: center; gap: 12px; min-height: 40px;
+  padding: 6px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.np-rhythm-option:hover, .np-rhythm-option:focus { background: rgba(255,255,255,0.12); }
+.np-rhythm-option[aria-selected="true"] { background: rgba(255,213,79,0.2); box-shadow: inset 3px 0 0 #ffd54f; }
+
+/* ===== Rythme par accord (override sur la carte) ===== */
+.accMemo .rythmeAccordRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(100% - 8px);
+  margin: 0 4px;
+  padding: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  bottom: -40px;
+}
+.accMemo .rythmeAccord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.12);
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.accMemo .rythmeAccord:hover {
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.35);
+}
+.accMemo .rythmeAccord.is-default {
+  opacity: 0.45;
+}
+.accMemo .rythmeAccord.is-default:hover {
+  opacity: 0.9;
+}
+.accMemo .rythmeAccord .rythmeAccord-pic {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+.accMemo .rythmeAccord .np-pic {
+  width: 100%;
+  min-width: 0;
+  height: 16px;
+  gap: 3px;
+}
+.accMemo .rythmeAccord .np-hit {
+  height: 10px;
+  border-radius: 2px;
+}
+.accMemo .rythmeAccord .np-hit::after {
+  display: none; /* pas de point dans la version mini */
+}
+/* override (rythme propre à l'accord) : même couleur blanche, juste un peu plus visible */
+.accMemo .rythmeAccord:not(.is-default) {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 1;
+}
+/* les carrés restent blancs (couleur d'origine) ; seul le coup actif passe en jaune */
+.accMemo .rythmeAccord:not(.is-default) .np-hit:not(.is-active):not(.is-playing) {
+  background: currentColor;
+  opacity: 0.85;
+}
+/* pendant la lecture, rendre visible le rythme par défaut sur l'accord en cours */
+.accMemo.is-playing .rythmeAccord.is-default {
+  opacity: 1;
+}
+
+/* Option "par défaut" dans le popover de rythme d'accord */
+.np-rhythm-option-default {
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 2px;
+  padding-bottom: 10px;
+}
+.np-pic-muted {
+  opacity: 0.65;
+}
+
+@font-face {
+  font-family: "Yellowtail";
+  src: url("../fonts/Yellowtail-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Titre app en haut au centre (même hauteur que bouton paramètres / tonalité) */
+.app-brand-title {
+  position: fixed;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 900;
+  pointer-events: none;
+  color: #fff6e0;
+  font-family: "Yellowtail", "Brush Script MT", cursive;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 3px rgba(255, 179, 71, 0.8), 0 0 10px rgba(255, 140, 40, 0.45);
+  opacity: 0.6;
+  line-height: 1.2;
+  max-width: calc(100% - 220px);
+  white-space: nowrap;
+}
+.app-brand-title .app-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex: 0 0 auto;
+  display: none;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.app-brand-title .app-brand-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Portrait : remplacer le titre par l'icône de l'app */
+@media (orientation: portrait) {
+  .app-brand-title .app-brand-text { display: none; }
+  .app-brand-title .app-brand-icon { display: block; }
+}
+
+@media (max-width: 700px) {
+  .app-brand-title { max-width: calc(100% - 140px); font-size: 19px; }
+}

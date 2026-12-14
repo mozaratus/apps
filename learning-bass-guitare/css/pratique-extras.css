@@ -1,0 +1,241 @@
+/* ========================================================================
+   1) INTRO « VOLUME DES ACCORDS »
+   Curseur piano (#volume-accord) qui clignote la toute première fois
+   que l'utilisateur ouvre l'étape pratique. Voir js/ui/pratique-intro.js
+   ======================================================================== */
+
+@keyframes pratiqueIntroPulse {
+    0%, 100% {
+        outline-color: #ffd54f;
+        background: rgba(255, 213, 79, 0.14);
+        box-shadow: 0 0 8px 1px rgba(255, 213, 79, 0.55);
+    }
+    50% {
+        outline-color: #ff5252;
+        background: rgba(255, 82, 82, 0.18);
+        box-shadow: 0 0 18px 5px rgba(255, 82, 82, 0.75);
+    }
+}
+
+@keyframes pratiqueIntroThumb {
+    0%, 100% { background-color: #ffd54f; }
+    50% { background-color: #ff5252; }
+}
+
+.volume-control.volume-control--intro {
+    outline: 3px solid #ffd54f;
+    outline-offset: 2px;
+    animation: pratiqueIntroPulse 1s ease-in-out infinite;
+}
+
+.volume-control.volume-control--intro .volume-slider::-webkit-slider-thumb {
+    animation: pratiqueIntroThumb 1s ease-in-out infinite;
+}
+
+.volume-control.volume-control--intro .volume-slider::-moz-range-thumb {
+    animation: pratiqueIntroThumb 1s ease-in-out infinite;
+}
+
+.pratique-intro-hint {
+    margin: 10px 0 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(255, 213, 79, 0.14);
+    border-left: 3px solid #ffd54f;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+/* Mouvement réduit : bordure fixe, sans clignotement */
+@media (prefers-reduced-motion: reduce) {
+    .volume-control.volume-control--intro,
+    .volume-control.volume-control--intro .volume-slider::-webkit-slider-thumb,
+    .volume-control.volume-control--intro .volume-slider::-moz-range-thumb {
+        animation: none;
+    }
+    .volume-control.volume-control--intro {
+        background: rgba(255, 213, 79, 0.18);
+    }
+}
+
+/* ========================================================================
+   2) CONTRÔLES DE L'ÉTAPE PRATIQUE (tempo + rythme des accords)
+   Deuxième ligne de #navPratique. Voir js/ui/pratique-controls.js
+   ======================================================================== */
+
+.nav-practice-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-width: 0;
+    color: #ffffff;
+}
+
+.np-tempo,
+.np-rhythm {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.np-label,
+.np-unit {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.np-bpm-val {
+    min-width: 2.2em;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.np-tempo-slider {
+    width: clamp(70px, 24vw, 130px);
+    height: 28px;            /* cible tactile confortable */
+    margin: 0;
+    accent-color: #ffb300;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Bouton qui ouvre la liste des rythmes */
+.np-rhythm-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.np-rhythm-btn:focus-visible,
+.np-rhythm-option:focus-visible,
+.np-tempo-slider:focus-visible {
+    outline: 2px solid #ffd54f;
+    outline-offset: 2px;
+}
+
+.np-rhythm-name {
+    max-width: 9.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.np-caret {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+/* Pictogramme : un trait par coup, longueur proportionnelle à la durée */
+.np-pic {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: 64px;
+    flex: 0 0 64px;
+    height: 12px;
+}
+
+.np-hit {
+    height: 8px;
+    min-width: 3px;
+    border-radius: 4px;
+    background: currentColor;
+    opacity: 0.85;
+    transition: background 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+/* Coup en cours de lecture : trait jaune lumineux, comme l'accord actif */
+.np-hit.is-playing {
+    height: 10px;
+    background: #ffd54f;
+    opacity: 1;
+    box-shadow: 0 0 6px 1px rgba(255, 213, 79, 0.85);
+}
+
+/* Liste déroulante (attachée à <body>, position fixe) */
+.np-rhythm-list {
+    position: fixed;
+    z-index: 1000000;   /* au-dessus du manche (jusqu'à 100000) */
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    max-height: 60vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: #2b2d33;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.np-rhythm-list[hidden] {
+    display: none;
+}
+
+.np-rhythm-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.np-rhythm-option:hover,
+.np-rhythm-option:focus {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.np-rhythm-option[aria-selected="true"] {
+    background: rgba(255, 213, 79, 0.2);
+    box-shadow: inset 3px 0 0 #ffd54f;
+}
+
+@media (max-width: 480px) {
+    .nav-practice-controls { gap: 4px 8px; }
+    .np-label { display: none; }
+    .np-rhythm-name { max-width: 6.5em; }
+    .np-pic { width: 52px; flex-basis: 52px; }
+}
+
+/* ========================================================================
+   3) CERCLE TOURNANT SUR LA FONDAMENTALE (étape pratique)
+   Glissement d'un accord à l'autre. La classe est ajoutée par jouePratique.js
+   après la première pose, pour ne pas traverser l'écran depuis la position de repos.
+   ======================================================================== */
+
+#manche_sec .flecheCercleCan.cercle-glisse {
+    transition: left 0.25s ease-out, top 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #manche_sec .flecheCercleCan.cercle-glisse {
+        transition: none;
+    }
+}

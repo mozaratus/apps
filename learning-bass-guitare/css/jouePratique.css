@@ -1,0 +1,52 @@
+/* 🎼 MODE PRATIQUE - Accents de couleur par type d'accord
+ *
+ * Le positionnement et l'apparence des accords de pratique sont définis dans
+ * css/top-exo-nav.css (bloc #navPratique, intégré dans #topExo).
+ *
+ * Ce fichier ne gère plus qu'un accent de couleur discret, appliqué en bas de
+ * chaque accord (variable --accord-accent), pour conserver la couleur du type
+ * d'accord sans jamais dégrader le contraste du texte.
+ */
+
+/* Accords majeurs */
+#topExo .nav-practice-chords .partoche-accord-btn.accord-majeur {
+    --accord-accent: #ff8e53;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-majeur-septieme {
+    --accord-accent: #ef5350;
+}
+
+/* Accords mineurs */
+#topExo .nav-practice-chords .partoche-accord-btn.accord-mineur {
+    --accord-accent: #8e24aa;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-mineur-septieme {
+    --accord-accent: #26a69a;
+}
+
+/* Accords spéciaux */
+#topExo .nav-practice-chords .partoche-accord-btn.accord-septieme {
+    --accord-accent: #ba68c8;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-diminue {
+    --accord-accent: #90a4ae;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-augmente {
+    --accord-accent: #ffb300;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-sus2 {
+    --accord-accent: #f06292;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-sus4 {
+    --accord-accent: #4db6ac;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn.accord-power {
+    --accord-accent: #b0bec5;
+}

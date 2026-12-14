@@ -1,0 +1,379 @@
+
+/* **************************** */
+
+#manche_sec {
+    width: 95%;
+    height:130px;
+    background-image:url("../img/fd_bois.jpg");
+    background-size: cover;
+    position: relative;
+    left: 0;
+    top: 40px; 
+    z-index: 1000; /* Z-index élevé pour être au-dessus */
+    margin: 0 30px;
+    box-shadow: 2px 2px 5px #000;
+    /* overflow: scroll; */
+}
+
+/* Ajustement pour le manche centré - les positions sont calculées par rapport au centre */
+#manche_sec {
+    position: relative;
+}
+#manche_sec .flecheCan {
+    position: absolute;
+    /* border:3px dotted red; */
+    top:-4px;
+}
+
+#manche_sec .flecheCercleCan {
+    position: absolute;
+    z-index: 50000;
+    top:-4000px;
+    width: 90px;
+    height: 90px;
+    /* CORRECTION : Améliorer le centrage de l'animation */
+    transform-origin: center center;
+    /* background-color: rgba(255, 0, 0, .2); */
+}
+
+
+
+#manche_sec .rosas{
+    height:10px;
+    width: 50px;
+    position: absolute;
+    right: -25px;
+    top:0px;
+    z-index: -1;
+    background-color: rgba(0, 0, 0,1);
+    border-radius: 50%;
+}
+
+#noteExoAJouer{
+    left: -2500px;
+    top:-1000px;
+    width:38px;
+    height: 38px;
+    border:3px #FFF inset;
+    position :absolute;
+    border-radius: 50%;
+    z-index: 500;
+    transition: opacity 250ms linear;
+}
+
+#barChargementMp3 {
+    width:0%;
+    height: 2px;
+    background-color: #f00;
+    transition: 0.5s;
+    position: fixed;
+    top:0;
+    left:0;
+    z-index: 100000;
+}
+#manche_sec .cordeFretDiams_div {
+    background-color:rgba(0, 0, 0,0.2);
+}
+
+#laMain_div {
+    height:4px;
+    position: absolute;
+    width:100%;
+}
+#laMain_div .doigt{
+    top:6px;
+    right: -1000000px;
+    position: absolute;
+    display: inline-block;
+    width: 50px;
+    /* margin: 0 2.5%; */
+    border: 1px solid #fff;
+}
+#manche_sec div.detailAccord {
+
+    border-radius: 5px;
+    background-color: #333;
+    /* border: #fff dotted 1px; */
+    /* width:280px; */
+    padding: 4px;
+    /* margin: 10px auto; */
+    letter-spacing: 4px;
+}
+
+div[id^='corde_'] {
+    width:100%;
+    /* background-color: #ccc; */
+    background: repeating-linear-gradient(
+    45deg,
+    #998,
+    #998 2px,
+    #775 2px,
+    #775 4px
+    );
+
+    min-height:2px;
+    position :absolute;
+    box-shadow: 1px 2px 4px #000;
+}
+
+div[id^='frette_'] {
+    width:2px;
+    background-color:hsl(50, 30%, 60%);
+    border-right: 1px solid #000;
+    height:130px;
+    position :absolute;
+}
+div[id^='diams_'] {
+    width:20px;
+    height:20px;
+    background-color: rgba(10,10,10,0.5);
+    border:1px solid hsla(50, 30%, 60%,0.5);
+    border-top-color: hsla(50, 30%, 80%,0.5);
+    border-right-color: hsla(50, 30%, 80%,0.5);
+    position :absolute;
+    transform: rotate(45deg);
+}
+div[id^='numFret_'] {
+    position :absolute;
+    color:#666;
+    font-size: .7em;
+}
+div[id^='numFret_'] b{
+    color:#CCC;
+    font-size: .9em;
+}
+
+div[id^='note_'] {
+    width:25px;
+    background-color: rgba(253, 253, 253, 0.5);
+    position :absolute;
+    border-radius: 15px;
+    opacity: .99;
+    z-index: 5001;
+    transition-duration: 200ms;
+    box-shadow: 1px 1px 4px #000;
+}
+div[id^='noteAcc_'] {
+    width:25px;
+    height: 25px;
+    position :absolute;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 5000;
+    /* transition-duration: 300ms; */
+}
+div[id^='noteAcc_'] .cercleNote {
+    /* background-color: rgba(0,0,0,0); */
+    box-shadow: 2px 2px 2px #000;
+    border:1px solid #000;
+    /* background-image: url(img/noteGeom/tierce.png); */
+    background-size: 100% 100%;
+}
+
+div[id^='unDoigt_'] {
+    position :absolute;
+    z-index: 10000;
+    border-radius: 50%;
+    width:35px;
+    height: 35px;
+    background-color:rgba(0,0,0,0.5);
+    border:1px #fff solid;
+    display: none;
+    font-size: 10px;
+}
+
+div[id^='unDoigt_'] span {
+    position :absolute;
+    top:10px;
+    width:35px;
+    height: 35px;
+    font-size: 10px;
+    color: #fff;
+    text-align: center;
+}
+
+
+#manche_sec .cercleNote {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+#manche_sec .nomNote {
+    /* font-family: 'Alegreya Sans';
+    font-weight: bold; */
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    position: relative;
+    left: 0px;
+    top: 4px;
+    color: #000;
+}
+/* le CHECK Vert ou Rouge */
+#manche_sec .cercleNote.valide {
+    border-color: #0F0 !important;
+}
+#manche_sec .cercleNote.invalide{
+    border-color: #F00 !important;
+}
+/* #manche_sec .cercleNote.valide .nomNote::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 1em;
+    height: 1em;
+    background: url("../img/ui-icons/check-heavy.png") center/contain no-repeat;
+    opacity: 0.9;
+}
+#manche_sec .cercleNote.invalide .nomNote::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 1em;
+    height: 1em;
+    background: url("../img/ui-icons/close.png") center/contain no-repeat;
+    opacity: 0.9;
+} */
+
+/* div[id^='corde_'] .nomNote { */
+#corde_0 .nomNote, #corde_1 .nomNote, #corde_2 .nomNote, #corde_3 .nomNote, #corde_4 .nomNote, #corde_5 .nomNote, #corde_6 .nomNote  {
+    color:#AAA;
+    font-size: .7em;
+    top:-9px;
+    left:-25px;
+}
+
+/* #corde_3 , #corde_4 {
+background: repeating-linear-gradient(
+    45deg,
+    rgb(204, 204, 182),
+    rgb(204, 204, 182) 2px,
+    rgb(172, 172, 123) 2px,
+    rgb(172, 172, 123) 4px
+    );
+} */
+
+    
+
+/* ************************************************************ */
+/* Le cadre ou est affiché le détail de l'accord */
+#affModeDetail{
+    background-color: hsla(0, 0%, 0%, 0.2);
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: 3px;
+}
+#affModeDetail span{
+    position: relative;
+}
+#affModeDetail span.nomNote {
+    color: #fff;
+    background-color: hsl(231, 53%, 58%);
+    border:0px #000 solid;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    top:24px;
+    left:0px;
+    font-size: 0.5em;
+    background-size: cover;
+}
+#affModeDetail span.nomNote span{
+    position: absolute;
+    top:-16px;
+    left:4px;
+}
+
+#affModeDetail .valid {
+    background: #db2635;
+    color:#FFF;
+    font-weight: bold;
+    padding: 5px;
+    padding-left: 6px;
+    padding-bottom: 4px;
+    margin-left: 10px;
+    border-radius: 50%;
+    font-size: 1em;
+    line-height: 12px;
+    position: absolute;
+    right: 3px;
+    bottom: -10px;
+}
+
+#affModeDetail .valid:hover {
+    background: #FFF;
+    color:#398235;
+}
+#affModeDetail .joueAccCourant_btn {
+    position: absolute;
+    top:3px;
+    right:1px;
+}
+#affModeDetail .joueAccord{
+    right:3px;
+}
+/* #affModeDetail .joueAccord.arpege{
+    background-color: #6F6;
+} */
+#affModeDetail .joueAccord:hover {
+    background-color: #000;
+}
+
+/* HEXAGON... */
+.hexagon {
+    position: relative;
+    width: 25px; 
+    height: 14.43px;
+    background-color: #777 !important;
+    margin: 7.22px 0;
+}
+  
+.hexagon:before,
+.hexagon:after {
+    content: "";
+    position: absolute;
+    width: 0;
+    border-left: 12.5px solid transparent;
+    border-right: 12.5px solid transparent;
+}
+
+.hexagon:before {
+    bottom: 100%;
+    border-bottom: 7.22px solid #777;
+}
+
+.hexagon:after {
+    top: 100%;
+    left: 0;
+    border-top: 7.22px solid #777;
+}
+
+/* Classes pour remplacer le CSS inline */
+.manche-visible {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 1000 !important;
+}
+
+.manche-dimensions {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.manche-canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.manche-cercle {
+    position: absolute !important;
+    z-index: 1000 !important;
+}

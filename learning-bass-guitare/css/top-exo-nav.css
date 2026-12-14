@@ -1,0 +1,879 @@
+/**
+ * Styles pour la navigation #topExo
+ * Barre supérieure de la page d'exercice.
+ *
+ * Les éléments (retour, solfège, score OK/KO, fréquences, play/stop)
+ * partagent la même hauteur et sont alignés verticalement sur une seule ligne.
+ */
+
+/* ========================================
+ * CONTAINER PRINCIPAL - #topExo
+ * RESPONSABILITÉ : STRUCTURE ET POSITIONNEMENT
+ * ======================================== */
+
+/* APPARENCE : Définie par .top-exo-nav dans css.css */
+#topExo {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    /* Le padding bas laisse la place au label BPM sous le cadre solfège. */
+    padding: 10px 12px 24px;
+    margin-bottom: 5px;
+
+    min-height: 0;
+    max-height: none;
+    flex-shrink: 0;
+    z-index: 1000;
+}
+
+/* ========================================
+ * COMPOSANTS DANS #topExo
+ * Hauteur / alignement communs
+ * ======================================== */
+
+#topExo .nav-item,
+#topExo .nav-close-btn,
+#topExo .nav-solfeggio,
+#topExo .nav-hand-indicator,
+#topExo .nav-chord-display,
+#topExo .nav-note-display,
+#topExo .nav-score-display,
+#topExo .nav-play-control {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    margin: 0;
+    padding: 0 10px;
+
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    flex-shrink: 0;
+    font-size: 14px;
+    line-height: 1.15;
+    transform: none; /* neutralise les anciens scale() */
+}
+
+/* ========================================
+ * COMPOSANTS SPÉCIFIQUES
+ * ======================================== */
+
+/* Bouton fermeture / retour
+   Même apparence que le bouton play/stop (.nav-play-control) */
+#topExo .nav-close-btn {
+    order: 1;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+    border-radius: 6px;
+    box-shadow: 0 0 12px rgba(0, 188, 212, 0.42);
+    cursor: pointer;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+#topExo .nav-close-btn:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 16px rgba(0, 188, 212, 0.6);
+}
+
+#topExo .nav-close-btn img {
+    display: block;
+    width: 24px;
+    height: auto;
+    transform: none;
+}
+
+/* Cadre solfège */
+#topExo .nav-solfeggio {
+    order: 3;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 96px;
+    max-width: 380px;
+    padding: 3px 8px;
+    overflow: visible;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+/* Repère visuel du doigté */
+#topExo .nav-hand-indicator {
+    order: 4;
+    flex: 0 0 48px;
+    width: 48px;
+    padding: 0 3px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+#topExo .nav-hand-indicator svg {
+    display: block;
+    width: 40px;
+    height: 36px;
+    overflow: visible;
+}
+
+#topExo .nav-hand-palm {
+    fill: rgba(255, 255, 255, 0.32);
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+#topExo .nav-hand-finger {
+    fill: #65717f;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: fill 120ms ease, filter 120ms ease;
+}
+
+#topExo .nav-hand-finger.is-active {
+    fill: #ffd54a;
+    filter: drop-shadow(0 0 3px rgba(255, 213, 74, 0.9));
+}
+
+#topExo .nav-hand-thumb {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+#exercisePhaseLabel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 1002;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    height: 26px;
+    min-height: 26px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+    /* Bandeau sobre : fond sombre translucide, liseré ambre discret */
+    border: 1px solid rgba(255, 196, 107, 0.55);
+    border-radius: 999px;
+    background: rgba(15, 18, 26, 0.82);
+    color: #fff6e0;
+    font-size: clamp(15px, 2.6vw, 17px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 24px;
+    text-align: center;
+    text-shadow: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 170, 60, 0.18);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#topExo .active-exercise-title {
+    position: absolute;
+    right: 12px;
+    bottom: -24px;
+    z-index: 1001;
+    display: none;
+    max-width: min(60vw, 380px);
+    overflow: hidden;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: rgba(15, 18, 26, 0.78);
+    color: #fff;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 700;
+    line-height: 20px;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#topExo .active-exercise-title.is-visible {
+    display: block;
+}
+
+#exercisePhaseLabel.phase-label-enter {
+    animation: exercisePhaseEnter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#exercisePhaseLabel.phase-label-exit {
+    animation: exercisePhaseExit 320ms ease-in both;
+}
+
+@keyframes exercisePhaseEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-110vw);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes exercisePhaseExit {
+    to {
+        opacity: 0;
+        transform: translateX(110vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #exercisePhaseLabel.phase-label-enter,
+    #exercisePhaseLabel.phase-label-exit {
+        animation: none;
+    }
+}
+
+/* Les notes du solfège : on compacte leur hauteur pour qu'elles
+   restent centrées dans le cadre de 44px. */
+#topExo .nav-solfeggio div[class^='solf_'] {
+    line-height: 1;
+    padding-top: 0;
+    vertical-align: middle;
+}
+
+/* Affichage du BPM : petit label juste sous le cadre solfège */
+#topExo #bpm_sec {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 4px;
+    right: auto;
+    bottom: auto;
+}
+
+#topExo #bpm_sec h2 {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    font-size: 12px;
+    line-height: 1.1;
+    color: #fff;
+    opacity: 0.9;
+    text-align: left;
+}
+
+/* Affichage accord joué */
+#topExo .nav-chord-display {
+    order: 2;
+    flex: 0 1 auto;
+    padding: 0 12px;
+    background-color: rgba(100, 200, 100, 0.2);
+    border-radius: 6px;
+    text-align: center;
+}
+
+#topExo .nav-chord-display h1 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.15;
+    color: #fff;
+}
+
+/* Affichage note / fréquences jouée et détectée */
+#topExo .nav-note-display {
+    order: 6;
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    padding: 0 10px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+}
+
+#topExo .nav-note-display h1 {
+    margin: 0;
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.2;
+    color: #fff !important;
+    background-color: transparent;
+    display: block;
+    text-align: center;
+
+    /* Centrage vertical indépendant du nombre de lignes.
+       (La section reçoit un display:block inline via JS.) */
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+
+    /* Plus de hauteur fixe : le conteneur flex centre le contenu. */
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+}
+
+#topExo .nav-note-display h1 span {
+    white-space: nowrap;
+    display: inline-block;
+}
+
+#topExo .nav-note-display h1 span {
+    color: #f2f2f2;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+#topExo .nav-note-display h1 span.detected {
+    color: #b8ffa8;
+}
+
+#topExo .nav-note-display h1 span.expected {
+    color: #ffe08a;
+}
+
+#topExo .nav-note-display h1 .detected-note,
+#topExo .nav-note-display h1 .expected-note {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Score joueur (OK / KO) */
+#topExo .nav-score-display {
+    order: 5;
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+    padding: 0 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#topExo .nav-score-display .scoreJoueur {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+#topExo .nav-score-display .scoreJoueur label {
+    display: inline;
+    width: auto;
+    padding-right: 2px;
+    font-size: 1em;
+}
+
+/* Bouton play/stop */
+#topExo .nav-play-control {
+    order: 7;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+    border-radius: 6px;
+    box-shadow: 0 0 12px rgba(0, 188, 212, 0.42);
+    cursor: pointer;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+#topExo .nav-play-control:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 16px rgba(0, 188, 212, 0.6);
+}
+
+#topExo .nav-play-control img {
+    display: block;
+    width: 24px;
+    height: auto;
+}
+
+/* ========================================
+ * MODE PRATIQUE - Barre supérieure dédiée
+ * En mode pratique, #topExo ne garde que :
+ *   - le bouton retour  (.nav-close-btn)
+ *   - le bouton play/stop (.nav-play-control)
+ *   - le bloc « étape pratique » (#navPratique) : libellé + 4 accords
+ * Tout le reste est masqué, et réapparaît dès que la classe is-pratique
+ * est retirée (retour aux autres modes / exercices).
+ * ======================================== */
+
+/* Deux lignes : (1) libellé + accords, (2) tempo + rythme (pratique-extras.css) */
+#navPratique {
+    display: none;
+    order: 5;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    box-sizing: border-box;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+}
+
+#navPratique .nav-practice-row {
+    display: flex;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+#topExo.is-pratique {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+}
+
+/* On masque tout ce qui n'est pas autorisé en mode pratique. */
+#topExo.is-pratique > :not(.nav-close-btn):not(.nav-play-control):not(#navPratique) {
+    display: none !important;
+}
+
+#topExo.is-pratique > .nav-close-btn,
+#topExo.is-pratique > .nav-play-control {
+    flex: 0 0 auto;
+}
+
+#topExo.is-pratique > #navPratique {
+    display: flex;
+}
+
+/* Badge « Étape pratique » : fond clair, texte foncé (contraste élevé) */
+#topExo .nav-practice-label {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    height: 30px;
+    padding: 0 7px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 6px;
+    background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+    color: #101a24;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.35);
+}
+
+#topExo .nav-practice-label-step {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+#topExo .nav-practice-label-mode {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* Les accords : une seule ligne, taille adaptée à la largeur disponible */
+#topExo .nav-practice-chords {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    height: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#topExo .nav-practice-chords::-webkit-scrollbar {
+    display: none;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    height: 30px;
+    min-width: 0;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 3px solid var(--accord-accent, rgba(255, 255, 255, 0.75));
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: clamp(9px, 2.8vw, 12px);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    cursor: default;
+    opacity: 1;
+    transform: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn .chord-root {
+    font-size: 1.15em;
+    font-weight: 900;
+}
+
+#topExo .nav-practice-chords .partoche-accord-btn .chord-mode {
+    font-size: 0.8em;
+    font-weight: 700;
+    opacity: 0.95;
+}
+
+/* Accord en cours de lecture : jaune lumineux + texte foncé (contraste élevé) */
+#topExo .nav-practice-chords .partoche-accord-btn.active {
+    border-color: #ffffff;
+    border-bottom-color: #ffffff;
+    background: linear-gradient(135deg, #ffe066, #ffb300);
+    color: #1b1200;
+    font-weight: 900;
+    text-shadow: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 0 12px rgba(255, 213, 74, 0.8);
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #topExo .nav-practice-chords .partoche-accord-btn {
+        transition: none;
+    }
+}
+
+/* Règle globale pour forcer la couleur blanche */
+#affGrosseNotejouee_h1 {
+    color: #fff;
+}
+
+/* Classe utilitaire pour masquer les éléments */
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+ * RESPONSIVE
+ * ======================================== */
+
+@media (max-width: 768px) {
+    #topExo {
+        gap: 5px;
+        padding: 7px 4px 22px;
+        justify-content: center;
+    }
+
+    #topExo .nav-close-btn,
+    #topExo .nav-play-control {
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+        height: 40px;
+        min-height: 40px;
+        max-height: 40px;
+    }
+
+    #topExo .nav-hand-indicator {
+        flex-basis: 44px;
+        width: 44px;
+    }
+
+    #topExo .nav-close-btn img {
+        width: 22px;
+    }
+
+    #topExo .nav-play-control img {
+        width: 22px;
+    }
+
+    /* Mode pratique : la barre ne garde que retour + étape pratique + play */
+    #topExo.is-pratique {
+        gap: 5px;
+        padding: 5px 4px;
+        justify-content: space-between;
+    }
+
+    #navPratique .nav-practice-row {
+        height: 40px;
+        min-height: 40px;
+        max-height: 40px;
+        gap: 5px;
+    }
+
+    #topExo .nav-practice-label {
+        height: 28px;
+        padding: 0 6px;
+    }
+
+    #topExo .nav-practice-chords {
+        height: 28px;
+    }
+
+  #topExo .nav-practice-chords .partoche-accord-btn {
+        height: 28px;
+        padding: 0 5px;
+        font-size: clamp(8.5px, 2.7vw, 11px);
+        padding-top: 6px;
+    }
+
+    #topExo .nav-solfeggio,
+    #topExo .nav-score-display,
+    #topExo .nav-note-display,
+    #topExo .nav-chord-display {
+        height: 40px;
+        min-height: 40px;
+        max-height: 40px;
+    }
+
+    #topExo .nav-solfeggio {
+        max-width: 300px;
+    }
+
+    #topExo .nav-score-display {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #topExo .nav-note-display {
+        width: 85px;
+        min-width: 85px;
+        max-width: 85px;
+    }
+}
+
+@media (max-width: 480px) {
+    #topExo {
+        gap: 4px;
+        padding: 5px 4px 20px;
+    }
+
+    #topExo .nav-close-btn,
+    #topExo .nav-play-control {
+        width: 36px;
+        min-width: 36px;
+        max-width: 36px;
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
+    }
+
+    #topExo .nav-hand-indicator {
+        flex-basis: 40px;
+        width: 40px;
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
+    }
+
+    #topExo .nav-hand-indicator svg {
+        width: 34px;
+        height: 32px;
+    }
+
+    #exercisePhaseLabel {
+        height: 26px;
+        min-height: 26px;
+        font-size: 15px;
+    }
+
+    #topExo .nav-solfeggio,
+    #topExo .nav-score-display,
+    #topExo .nav-note-display,
+    #topExo .nav-chord-display {
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
+        font-size: 12px;
+    }
+
+    #topExo .nav-solfeggio {
+        min-width: 80px;
+        max-width: 220px;
+    }
+
+    #topExo .nav-score-display {
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+    }
+
+    #topExo .nav-note-display {
+        width: 76px;
+        min-width: 76px;
+        max-width: 76px;
+    }
+
+    /* CORRECTION : Masquer le cadre de score sur les petits écrans */
+    #cadreAffScore_div {
+        display: none !important;
+    }
+
+    /* Mode pratique sur petits écrans */
+    #topExo.is-pratique {
+        gap: 4px;
+        padding: 4px 3px;
+    }
+
+    #navPratique .nav-practice-row {
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
+        gap: 4px;
+    }
+
+    #topExo .nav-practice-label {
+        height: 26px;
+        padding: 0 5px;
+    }
+
+    #topExo .nav-practice-label-step {
+        font-size: 7px;
+    }
+
+    #topExo .nav-practice-label-mode {
+        font-size: 10px;
+    }
+
+    #topExo .nav-practice-chords {
+        height: 26px;
+        gap: 3px;
+    }
+
+    #topExo .nav-practice-chords .partoche-accord-btn {
+        height: 26px;
+        padding: 0 4px;
+    }
+}
+
+@media (max-width: 360px) {
+    #topExo {
+        gap: 3px;
+        padding-right: 3px;
+        padding-left: 3px;
+    }
+
+    #topExo .nav-solfeggio {
+        min-width: 76px;
+    }
+
+    #topExo .nav-note-display {
+        width: 76px;
+        min-width: 76px;
+        max-width: 76px;
+    }
+
+    /* Mode pratique : tout doit tenir sur une ligne */
+    #topExo.is-pratique {
+        gap: 3px;
+        padding: 4px 2px;
+    }
+
+    #topExo .nav-practice-label {
+        padding: 0 4px;
+    }
+
+    #topExo .nav-practice-chords {
+        gap: 2px;
+    }
+
+    #topExo .nav-practice-chords .partoche-accord-btn {
+        padding: 0 3px;
+        font-size: 9px;
+    }
+}
+
+/* ========================================
+ * CORRECTION DU POSITIONNEMENT DE #totale_div
+ * ======================================== */
+
+/* Règle générale : #totale_div doit être sous #topExo */
+#totale_div {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ajustement automatique de #main pour éviter le décalage */
+#main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: 0;
+}
+
+/* #topExo prend l'espace minimum nécessaire */
+#topExo {
+    flex-shrink: 0;
+}
+
+/* Sur les écrans étroits : la manche reste visible sous #topExo */
+@media (max-width: 480px) {
+    #manche_sec {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin-top: 0 !important;
+        z-index: 1 !important;
+    }
+
+    #main {
+        padding-top: 0 !important;
+    }
+
+    #totale_div {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    #topExo {
+        z-index: 1000 !important;
+    }
+}

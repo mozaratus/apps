@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 22.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Calque_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#A29100;stroke:#FFFFFF;stroke-width:48.189;stroke-miterlimit:10;}
+	.st1{fill:#6F6CD0;stroke:#000000;stroke-width:48.189;stroke-miterlimit:10;}
+	.st2{fill:none;stroke:#000000;stroke-width:17.0079;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st3{fill:#00D003;stroke:#000000;stroke-width:19.8425;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st4{fill:none;stroke:#FFFFFF;stroke-width:53.8583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+<path class="st0" d="M0,233h145c77,0,140,63,140,140v365c0,77-63,140-140,140H0"/>
+<path class="st1" d="M1000,878H860.7c-77,0-140-63-140-140V373c0-77,63-140,140-140H1000"/>
+<path class="st2" d="M613,484.1c-60.8,50-107,120.5-107,216.9c-4-95.6-58.2-165.9-127-216"/>
+<g>
+	<circle class="st3" cx="501" cy="210" r="195"/>
+	<g>
+		<line class="st4" x1="501" y1="74.6" x2="501" y2="345.4"/>
+		<line class="st4" x1="365.6" y1="210" x2="636.4" y2="210"/>
+	</g>
+</g>
+</svg>

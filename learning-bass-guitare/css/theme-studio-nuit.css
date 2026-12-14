@@ -1,0 +1,137 @@
+body {
+  background-color: #171923;
+  background-image: none;
+  color: #eef1f7;
+}
+
+.top-exo-nav {
+  background: linear-gradient(180deg, #31384a, #1f2431);
+  border-bottom: 1px solid #485166;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+}
+
+#exoArpege_sec.nuit {
+  border: 1px solid #485166;
+  border-image: none;
+}
+
+#seq_sec {
+  background-image: none;
+  background-color: #273141;
+  color: #eef1f7;
+}
+
+#partoche_div {
+  background-color: rgba(39, 49, 65, .72);
+  border: 1px solid #485166;
+  color: #eef1f7;
+}
+
+#affGrosseNotejouee_sec:not(.note-result--correct):not(.note-result--incorrect) {
+  background-color: rgba(39, 49, 65, .9);
+  border-color: #586478;
+}
+
+#cadreAffScore_div .scoreJoueur {
+  background: linear-gradient(180deg, #31384a, #1f2431);
+  border-color: #586478;
+  color: #eef1f7;
+}
+
+#cadreAffScore_div .scoreJoueur label {
+  color: #eef1f7;
+}
+
+.modalCadre3Btn_div .modalWin_div {
+  background: linear-gradient(180deg, #31384a, #1f2431);
+  border-color: #586478;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
+  color: #eef1f7;
+}
+
+.modalCadre3Btn_div .modalWin_div .result {
+  color: #eef1f7;
+}
+
+.modalCadre3Btn_div .btn_fermeSeq.modal {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #eef1f7;
+}
+
+.modalCadre3Btn_div .btnJoueExo.modal,
+.modalCadre3Btn_div .btnJoueExo.modal1 {
+  background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #172130;
+  box-shadow: 0 0 12px rgba(0, 188, 212, 0.42);
+}
+
+#listeExos_div .bossMiniCadre .exo-header,
+#listeExos_div .bossMiniCadre .SScadreExo {
+  align-items: center;
+}
+
+#listeExos_div canvas[class^='visuAcc_'] {
+  background-image: url("../img/fd_bois.jpg");
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center 4px;
+  background-size: 100px 36px;
+  border: 0;
+  box-shadow: none;
+}
+
+#listeExos_div .SScadreExo .exo_todo {
+  top: 0 !important;
+  width: 58px;
+  min-width: 58px;
+  max-width: 58px;
+  height: 58px;
+  padding: 0;
+}
+
+html[data-handedness="Gauche"] #topExo .nav-hand-indicator svg {
+  transform: scaleX(-1);
+}
+
+@media screen and (max-width: 530px) {
+  #listeExos_div .SScadreExo .exo_todo {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modalCadre3Btn_div .btn_fermeSeq.modal,
+  .modalCadre3Btn_div .btnJoueExo.modal,
+  .modalCadre3Btn_div .btnJoueExo.modal1 {
+    flex-basis: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalCadre3Btn_div .btn_fermeSeq.modal,
+  .modalCadre3Btn_div .btnJoueExo.modal,
+  .modalCadre3Btn_div .btnJoueExo.modal1 {
+    flex-basis: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .modalCadre3Btn_div .modalWin_div .result {
+    font-size: clamp(22px, 8vw, 32px);
+    grid-template-columns: 1fr;
+  }
+}

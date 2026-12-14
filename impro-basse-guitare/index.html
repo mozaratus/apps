@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head id="theHead">
+  <title>Jam Bass Guitare</title>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <link href="css/css.css?v=20261129-4" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/partoche.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/quadrille.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/anim.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/Ihm_listeExo.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/rythmSolf.css" rel="stylesheet" type="text/css" media="screen">
+
+  <link href="css/rota.css" rel="stylesheet" type="text/css" media="screen">
+
+  <link href="css/confirm.css" rel="stylesheet" type="text/css" media="screen">
+
+  <link href="css/Ihm_ChoixInstruCordes.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/ihm_menuBtn.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/manche.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/controls.css?v=20261125" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/responsive.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/tutoriel.css?v=20261130-4" rel="stylesheet" type="text/css" media="screen">
+
+  <link href="js/rightBox/rightBox.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="js/rightBox/leftBox.css" rel="stylesheet" type="text/css" media="screen">
+
+  <link href="css/mediaQ.css" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/statusbar-fix.css" rel="stylesheet" type="text/css" media="screen">
+
+  <!-- Modale des paramètres (Instruments / Audio) -->
+  <link href="css/modal-settings.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/modal-audio.css?v=20261130-4" rel="stylesheet" type="text/css" media="screen">
+
+  <!-- <link href="php/total.min.css" rel="stylesheet" type="text/css" media="screen"> -->
+
+  <script src="soundfont/soundfont-player.min.js" type="text/javascript"></script>
+  <script src="js/cordova-file-storage.js"></script>
+
+
+  <script src="js/Imgs.js"></script>
+  <script src="js/ihm/Ihm_confirm.js"></script>
+
+
+  <script src="js/windowEvent.js?v=20261130-2"></script>
+
+  <script src="js/rightBox/rightBox.js?v=20261130-2"></script>
+  <script src="js/modal-settings.js?v=20261130-2"></script>
+  <script src="js/TestAudio.js"></script>
+
+  <script src="js/Manche.js"></script>
+  <script src="js/Partoche.js?v=20261129-3"></script>
+
+  <!-- <script src="js/storage.js"></script> -->
+  <script src="js/cloodSQL.js?v=20261125-2"></script>
+  <script src="js/database.js"></script>
+
+  <script src="js/ui/countdown-overlay.js"></script>
+  <script src="js/ui/pratique-controls.js"></script>
+  <script src="js/decompte.js"></script>
+
+
+  <script src="js/ihm/Ihm_ChoixInstruCordes.js"></script>
+  <script src="js/ihm/Ihm_PianoAcc_Bouton.js"></script>
+
+  <script src="js/ihm/Ihm_Manche.js?v=20261130-2"></script>
+
+  <script src="js/ihm/Ihm_globale.js"></script>
+
+  <script src="js/audioMidiPlay.js"></script>
+
+  <script src="js/gestionMenu.js"></script>
+
+  <!-- Détection de langue -->
+  <script src="js/tutoriel/language-detector.js"></script>
+  
+  <!-- Tutoriel -->
+
+  <script src="js/tutoriel/ui.js"></script>
+
+  <script src="js/tutoriel/textes.js?v=20261130-5"></script>
+  <script src="js/tutoriel/steps.js?v=20261130-4"></script>
+  <script src="js/tutoriel/Tutoriel.js?v=20261130-7"></script>
+
+  <link rel="icon" href="img/FT_icones32.png" type="image/png" />
+</head>
+
+
+
+<body>
+  <div id="debugBox"></div>
+
+  <div class='dialog-overlay'>
+    <div class='dialog'>
+      <header>
+        <h3> </h3>
+        <footer>
+          <div class='controls'>
+            <button type="button" class='button doAction confirmAction' data-i18n-aria="confirm" data-i18n-title="confirm">
+              <span class="confirmIcon confirmIcon--ok" aria-hidden="true"><img class="ui-icon ui-icon--confirm" src="img/ui-icons/check.png" alt=""></span>
+            </button>
+            <button type="button" class='button okAction confirmAction' data-i18n-aria="confirm" data-i18n-title="confirm">
+              <span class="confirmIcon confirmIcon--ok" aria-hidden="true"><img class="ui-icon ui-icon--confirm" src="img/ui-icons/check.png" alt=""></span>
+            </button>
+            <button type="button" class='button button-default cancelAction confirmAction' data-i18n-aria="cancel" data-i18n-title="cancel">
+              <span class="confirmIcon confirmIcon--cancel" aria-hidden="true"><img class="ui-icon ui-icon--confirm" src="img/ui-icons/close.png" alt=""></span>
+            </button>
+          </div>
+        </footer>
+      </header>
+      <div class='dialog-msg'>
+        <p> </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="splashScreen_div">
+    <div>
+      <img class='splash' src="img/splashBass.png" width='100' alt="" />
+      <br>
+      <img class='wait' src='img/icone/FadingCircle2.gif' width='20' alt=''>
+    </div>
+  </div>
+
+  <div class='modalDecompte4'>
+    <span class='sp1'><span>1</span></span>
+    <span class='sp2'><span>2</span></span>
+    <span class='sp3'><span>3</span></span>
+    <span class='sp4'><span>4</span></span>
+  </div>
+
+  <div id="choixRyhtmeNoteP_div"></div>
+
+  <!-- le MAIN ----------------------------------------- -->
+  <main id="main">
+    <section id="affAccordJoue_sec" class='pour_exoArpege_sec'>
+      <h1 id="AccordJoue_h1"></h1>
+    </section>
+
+    <div id='detailAccord_div' style="display: none;"></div>
+
+    <div id="totale_div">
+
+      <section id="manche_sec">
+
+        <div class='fond'></div>
+        <div class='cordeFretDiams_div'></div>
+        <div id="noteExoAJouer" class="pour_exoArpege_sec"></div>
+        <!-- style="display: none;" -->
+        <div class='notesGamme_div'></div>
+        <div class='notesAcc_div'></div>
+        <div class='notes_div'></div>
+        <div class='flecheCan'>
+          <canvas></canvas>
+        </div>
+        <div class='flecheCercleCan'>
+          <img src="img/cerclesFleches.svg" width="90" alt="" />
+        </div>
+
+        <div class='freq_div'></div>
+        <div id='laMain_div' class="pour_exoArpege_sec">
+          <div class='doigt d0'></div>
+          <div class='doigt d1'></div>
+          <div class='doigt d2'></div>
+          <div class='doigt d3'></div>
+        </div>
+        <div class='rosas'></div>
+      </section>
+
+      <section id="seq_sec" class="cadreRef">
+        <header>
+          <div id='cadreSpeedPlay_div'>
+            <button class="btnJoueExo playStop" ></button>
+            <button class="btnTranspUp" data-i18n-aria="transposeUp"></button>
+            <button class="btnTranspDwn" data-i18n-aria="transposeDown"></button>
+          </div>
+          <div class="partition-header-tools">
+            <span id='titreP'></span>
+            <div class="ihmPlay">
+              <input type="range" value="90" min="60" max="320" step="5" id="speedPartoche_range" />
+              <div class="speedLabels">
+                <span id="speedspan">60</span>
+                <div class="dureeP_div"></div>
+              </div>
+            </div>
+            <div id="rythmeControls" class="nav-practice-controls"></div>
+            <span id='disquette' class='cliclic'><img src="img/icone/cloodUpLd.svg" width="30" /></span>
+          </div>
+          <div class="octave-controls">
+            <div id="octaveDisplay" style="font-size: 1.5em; font-weight: bold; margin: 10px; text-align: center;">O3
+            </div>
+            <button class="btnOctaveUp" data-i18n-aria="octaveUp"></button>
+            <button class="btnOctaveDwn" data-i18n-aria="octaveDown"></button>
+          </div>
+        </header>
+        <div id="reorderHint" style="display:none;">
+          <div id="reorderHintTitle"></div>
+          <div id="reorderHint1"></div>
+          <div id="reorderHint2"></div>
+        </div>
+        <div id="paartoche_div"></div>
+      </section>
+
+    </div>
+
+    <!-- notes et accords -->
+    <div id="editAccOverlay" aria-hidden="true"></div>
+    <div id="cadreMenuCreeAccP_div">
+      <button class="valideEtFerme cliclic"><img src="img/icone/deleteClose.svg" width="30px" alt="" /></button>
+      <button class="valideEtNew cliclic app-tooltip" data-i18n-tooltip="insertChord" data-i18n-aria="insertChord"><img src="img/icone/insert.svg" width="30px" alt="" /></button>
+
+      <div id="creeAccP_div">
+        <div id="leftBox" class="positionSousManche">
+          <div id="marker_lb"></div>
+          <div id="notes_btns"></div>
+        </div>
+        <div id="menuAcc">
+          <div id="marker2_lb"></div>
+          <div id='mode_btns'></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="sauvegarde_sec" class="cadreRef" style="display:none;">
+      <div id='nuages'>
+        <img class='nuage0' src="img/icone/clood.svg" alt="" width="100" />
+        <img class='nuage1' src="img/icone/clood.svg" alt="" width="50" />
+        <img class='nuage2' src="img/icone/clood.svg" alt="" width="150" />
+        <img class='nuage3' src="img/icone/clood.svg" alt="" width="100" />
+        <img class='nuage4' src="img/icone/clood.svg" alt="" width="80" />
+        <img class='nuage5' src="img/icone/clood.svg" alt="" width="180" />
+      </div>
+
+      <div id="listeLoadP_div"></div>
+
+      <!-- Enregistrer la grille actuelle sous un nouveau nom -->
+      <div id='storageUp' class="cliclic">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+      </div>
+
+      <!-- Nouvelle partition vierge -->
+      <div id='newPartition' class="cliclic">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="12" y1="18" x2="12" y2="12" />
+          <line x1="9" y1="15" x2="15" y2="15" />
+        </svg>
+      </div>
+
+      <!-- upload d'un fichier text -->
+      <div id='readFile4Sql' class="cliclic">
+        <img src="img/icone/cloodDwnLd.svg" width="30" alt="" />
+        <input type="file" id="fileToLoad" style="display: none;">
+      </div>
+
+      <!-- lecture d'un fichier text -->
+      <div id='dataSql2txtFile' class="cliclic">
+        <img src="img/icone/cloodUpLd.svg" width="30" alt="" />
+      </div>
+
+      <!-- réinitialisation des morceaux par défaut -->
+      <div id='resetPresetsBtn' class="cliclic" data-i18n-title="resetPresets">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </div>
+
+    </section>
+
+
+    <div id="appBrandTitle" class="app-brand-title" aria-label="Impro Jam – Basse &amp; Guitare">
+      <img class="app-brand-icon" src="img/icon-192x192.png" alt="" aria-hidden="true">
+      <span class="app-brand-text">Impro Jam – Basse &amp; Guitare</span>
+    </div>
+
+    <div id="ridoRightBox" class="ridoRightBox" style="right: -320px;">
+      <div class="menuTop">
+        <!-- Un seul bouton de réglages, identique à learningStrings -->
+        <div id="settingsButton" class="settings-button-inline" data-i18n-title="settings" data-i18n-aria="settings">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32C14.7842 19.4468 14.532 19.6572 14.3543 19.9255C14.1766 20.1938 14.0813 20.5082 14.08 20.83V21C14.08 21.5304 13.8693 22.0391 13.4942 22.4142C13.1191 22.7893 12.6104 23 12.08 23C11.5496 23 11.0409 22.7893 10.6658 22.4142C10.2907 22.0391 10.08 21.5304 10.08 21V20.91C10.0723 20.579 9.96512 20.2579 9.77251 19.9887C9.5799 19.7195 9.31074 19.5149 8.99999 19.4C8.69843 19.2669 8.36381 19.2272 8.03941 19.286C7.71502 19.3448 7.41568 19.4995 7.17999 19.73L7.11999 19.79C6.93425 19.976 6.71368 20.1235 6.47088 20.2241C6.22808 20.3248 5.96783 20.3766 5.70499 20.3766C5.44216 20.3766 5.18191 20.2448 4.93911 20.1441C4.69631 20.0435 4.47574 19.896 4.28999 19.71C4.10405 19.5243 3.95653 19.3037 3.85588 19.0609C3.75523 18.8181 3.70343 18.5578 3.70343 18.295C3.70343 18.0322 3.75523 17.7719 3.85588 17.5291C3.95653 17.2863 4.10405 17.0657 4.28999 16.88L4.34999 16.82C4.58054 16.5843 4.73519 16.285 4.794 15.9606C4.85282 15.6362 4.81312 15.3016 4.67999 15C4.55324 14.7042 4.34276 14.452 4.07447 14.2743C3.80618 14.0966 3.49179 14.0013 3.16999 14H3C2.46957 14 1.96086 13.7893 1.58579 13.4142C1.21071 13.0391 1 12.5304 1 12C1 11.4696 1.21071 10.9609 1.58579 10.5858C1.96086 10.2107 2.46957 10 3 10H3.08999C3.42099 9.99231 3.74209 9.88512 4.0113 9.69251C4.28051 9.4999 4.48513 9.23074 4.59999 8.92C4.73312 8.61843 4.77282 8.28381 4.714 7.95941C4.65519 7.63502 4.50054 7.33568 4.26999 7.1L4.20999 7.04C4.02405 6.85425 3.87653 6.63368 3.77588 6.39088C3.67523 6.14808 3.62343 5.88783 3.62343 5.625C3.62343 5.36216 3.67523 5.10191 3.77588 4.85911C3.87653 4.61631 4.02405 4.39574 4.20999 4.21C4.39574 4.02405 4.61631 3.87653 4.85911 3.77588C5.10191 3.67523 5.36216 3.62343 5.62499 3.62343C5.88783 3.62343 6.14808 3.67523 6.39088 3.77588C6.63368 3.87653 6.85425 4.02405 7.03999 4.21L7.09999 4.27C7.33568 4.50054 7.63502 4.65519 7.95941 4.714C8.28381 4.77282 8.61843 4.73312 8.91999 4.6H8.99999C9.29577 4.47324 9.54802 4.26276 9.72569 3.99447C9.90337 3.72618 9.99872 3.41179 9.99999 3.09V3C9.99999 2.46957 10.2107 1.96086 10.5858 1.58579C10.9609 1.21071 11.4696 1 12 1C12.5304 1 13.0391 1.21071 13.4142 1.58579C13.7893 1.96086 14 2.46957 14 3V3.09C14.0013 3.41179 14.0966 3.72618 14.2743 3.99447C14.452 4.26276 14.7042 4.47324 15 4.6C15.3016 4.73312 15.6362 4.77282 15.9606 4.714C16.285 4.65519 16.5843 4.50054 16.82 4.27L16.88 4.21C17.0657 4.02405 17.2863 3.87653 17.5291 3.77588C17.7719 3.67523 18.0322 3.62343 18.295 3.62343C18.5578 3.62343 18.8181 3.67523 19.0609 3.77588C19.3037 3.87653 19.5243 4.02405 19.71 4.21C19.896 4.39574 20.0435 4.61631 20.1441 4.85911C20.2448 5.10191 20.2966 5.36216 20.2966 5.625C20.2966 5.88783 20.2448 6.14808 20.1441 6.39088C20.0435 6.63368 19.896 6.85425 19.71 7.04L19.65 7.1C19.4195 7.33568 19.2648 7.63502 19.206 7.95941C19.1472 8.28381 19.1869 8.61843 19.32 8.92V9C19.4468 9.29577 19.6572 9.54802 19.9255 9.72569C20.1938 9.90337 20.5082 9.99872 20.83 10H21C21.5304 10 22.0391 10.2107 22.4142 10.5858C22.7893 10.9609 23 11.4696 23 12C23 12.5304 22.7893 13.0391 22.4142 13.4142C22.0391 13.7893 21.5304 14 21 14H20.91C20.5882 14.0013 20.2738 14.0966 20.0055 14.2743C19.7372 14.452 19.486 14.7042 19.36 15H19.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        </div>
+        <div id="tonalite" class="cliclic"></div>
+      </div>
+    </div>
+
+    <!-- Modale des paramètres (Instruments / Audio) : même présentation que learningStrings -->
+    <div id="settingsModal" class="modal-settings">
+      <div class="modal-content" id="settingsModalContent">
+        <div class="modal-header">
+          <h2><img class="ui-icon ui-icon--title" src="img/ui-icons/gear.png" alt="" aria-hidden="true"> <span data-i18n="settings"></span></h2>
+          <button class="modal-close" onclick="closeSettingsModal()" data-i18n-aria="close"><img class="ui-icon ui-icon--confirm" src="img/ui-icons/close.png" alt=""></button>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="instruments" onclick="switchTab('instruments')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span data-i18n="instruments"></span></button>
+          <button class="modal-tab" data-tab="audio" onclick="switchTab('audio')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/mic.png" alt="" aria-hidden="true"> <span data-i18n="audio"></span></button>
+        </div>
+
+        <div id="instruments-tab" class="modal-tab-content active">
+          <div id="choixInstru">
+            <div class="settings-section">
+              <div class="instrument-grid">
+                <div class="instrument-card unSelectCase" id="choixIns_B4" data-instrument="B4" onclick="selectInstrument('B4')">
+                  <img src="img/accueil/Basse4Cordes.png" alt="" data-i18n-alt="bass4" />
+                  <span data-i18n="bass4"></span>
+                </div>
+                <div class="instrument-card unSelectCase" id="choixIns_B5" data-instrument="B5" onclick="selectInstrument('B5')">
+                  <img src="img/accueil/Basse5Cordes.png" alt="" data-i18n-alt="bass5" />
+                  <span data-i18n="bass5"></span>
+                </div>
+                <div class="instrument-card unSelectCase" id="choixIns_G" data-instrument="G" onclick="selectInstrument('G')">
+                  <img src="img/accueil/guitare.png" alt="" data-i18n-alt="guitar" />
+                  <span data-i18n="guitar"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section options-section">
+              <div class="options-row">
+                <div class="handedness-card unSelectCase" id="choixGD_Droite" data-handedness="Droite" onclick="selectHandedness('Droite')">
+                  <img src="img/icone/gaucherBassisteIco.svg" alt="" data-i18n-alt="leftHanded" />
+                  <span data-i18n="leftHanded"></span>
+                </div>
+
+                <div class="handedness-card unSelectCase" id="choixGD_Gauche" data-handedness="Gauche" onclick="selectHandedness('Gauche')">
+                  <img src="img/icone/droitierBassisteIco.svg" alt="" data-i18n-alt="rightHanded" />
+                  <span data-i18n="rightHanded"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="audio-tab" class="modal-tab-content">
+          <div id="paramSet_sec">
+            <div class="settings-section">
+              <h3><img class="ui-icon ui-icon--title" src="img/ui-icons/speaker.png" alt="" aria-hidden="true"> <span data-i18n="volumes"></span></h3>
+              <div class="volume-controls">
+                <div class="volume-control">
+                  <label for="range_midiVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/piano.png" alt="" aria-hidden="true"> <span data-i18n="accordPiano"></span></label>
+                  <input type="range" min="1" max="100" value="24" id="range_midiVol" class="volume-slider" />
+                  <span class="volume-value">24%</span>
+                </div>
+                <div class="volume-control">
+                  <label for="range_metronomeVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/alarm.png" alt="" aria-hidden="true"> <span data-i18n="metronome"></span></label>
+                  <input type="range" min="1" max="100" value="50" id="range_metronomeVol" class="volume-slider" />
+                  <span class="volume-value">50%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <div id="reorderFrameOverlay" aria-hidden="true"></div>
+
+  <div id="startupSplash" aria-hidden="true">
+    <img src="img/splashBass.png" alt="" />
+  </div>
+
+  <audio preload="auto" id="metronome_wav">
+    <source src="soundfont/ch.mp3" type="audio/mpeg" />
+    <!-- <source src="soundfont/ch.wav" type="audio/wav" /> -->
+  </audio>
+
+  <script>
+    // Tutoriel
+    // TutorielTextes.setLang('en');
+
+    window.addEventListener('DOMContentLoaded', function () {
+      window.setTimeout(function () {
+        var splash = document.getElementById('startupSplash');
+        if (splash) splash.remove();
+      }, 2000);
+    }, { once: true });
+  </script>
+  <!-- <script type="text/javascript" src="cordova.js"></script>
+    <script type="text/javascript" src="js/index.js"></script> -->
+
+
+</body>
+
+</html>

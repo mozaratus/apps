@@ -1,0 +1,221 @@
+/* 
+    Document   : site.css
+    Created on : 2 févr. 2013, 12:28:44
+    Author     : Denis Matarazzo
+    Description:
+*/
+
+#paramSet_sec hr {
+  border: #FFF 1px solid;
+}
+
+#paramSet_sec>div {
+  height: 40px;
+  margin: 2px 5px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+  position: relative;
+}
+
+#paramSet_sec>div span {
+  color: #000;
+  font-weight: bold;
+  font-size: 1.5em;
+  position: absolute;
+  right: 5px;
+  top: 7px;
+}
+
+#paramSet_sec label {
+  width: 100px;
+  padding-right: 17px;
+  font-size: 2.5em;
+  text-align: right;
+  display: inline-block;
+  color: #000;
+}
+
+#ridoRightBox input[type="range"] {
+  position: absolute;
+  width: 127px;
+  top: 8px;
+}
+
+#ridoRightBox input[type="range"]:after,
+#ridoRightBox input[type="range"]:before {
+  position: absolute;
+  top: 1em;
+  color: #FFF;
+}
+
+#ridoRightBox input[type="range"]:before {
+  left: 0em;
+  content: attr(min);
+  color: #000;
+}
+
+#ridoRightBox input[type="range"]:after {
+  right: 0em;
+  content: attr(max);
+  color: #000;
+}
+
+
+/* ***************************** */
+
+#ridoRightBox {
+  position: absolute;
+  top: 0px;
+  left: 25px;
+  width: 200px;
+  transition: all .2s ease-in-out;
+  /* z-index: 1000000000; */
+}
+
+#ridoRightBox .cls {
+  text-align: center;
+  line-height: 14px;
+  padding: 0px;
+  background-color: #000;
+  border-radius: 50%;
+  color: #fff;
+  /*border: 1px #FFF solid;*/
+  margin: 2px;
+}
+
+#ridoRightBox .cls:hover {
+  background-color: #FFF;
+  border: 1px #000 solid;
+  color: #000;
+}
+
+#ridoRightBox .menuTop {
+  background-color: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 90px;
+  opacity: .2;
+  transition: all 200ms linear;
+}
+
+#ridoRightBox .menuTop:hover {
+  opacity: 1;
+}
+
+#ridoRightBox .menuTop .btn {
+  padding: 5px;
+  cursor: pointer;
+  /* display: inline-block; */
+  height: 41px;
+  position: absolute;
+  top: 0;
+}
+
+
+/* choix instru */
+
+#ridoRightBox .menuTop .btn.reglage {
+  /* top: 0px; */
+  padding-top: 13px;
+  left: -10px;
+}
+
+#ridoRightBox .menuTop .btn.reglage:hover {
+  background-color: hsl(108, 65%, 59%) !important;
+  color: #000;
+}
+
+#ridoRightBox .menuTop .btn.reglage span {
+  top: -9px;
+  position: relative;
+}
+
+#ridoRightBox .menuTop .btn.audio {
+  /* top: -9px; */
+  /* left: 2px; */
+  height: 41px;
+  padding-bottom: 5px;
+  left: 35px;
+}
+
+#ridoRightBox .menuTop .btn.diapa {
+  top: -8px;
+  left: 70px;
+}
+
+#ridoRightBox .menuTop .btn.audio:hover {
+  background-color: hsl(216, 71%, 59%) !important;
+  color: #000;
+}
+
+#ridoRightBox .menuTop .btn.diapa:hover {
+  background-color: hsl(300, 70%, 59%) !important;
+  color: #000;
+}
+
+#instruGd_win {
+  position: absolute;
+  font-size: 0.75em;
+  padding: 5px;
+  /* overflow: hidden; */
+  background-color: rgba(0, 0, 0, .6);
+  color: #FFF;
+  border-radius: 8px;
+  transition: all .2s ease-in-out;
+  display: none;
+  top:50px;
+}
+
+
+/*Les icônes */
+
+
+/* menu bottom */
+
+
+/*
+.icones_btn:before {
+    content: "";
+    position: relative;
+    top: 0em;
+    float:left;
+    width: 12px;
+    height: 12px;
+    margin: 3px;
+    background: url(../../img/icones_btn.png);
+}
+
+.icones_btn.son:before { background-position: -12px 0; }
+
+.icones_btn.son:hover:before,
+.icones_btn.son:focus:before, 
+.icones_btn.son:active:before{background-position: -12px 0; }
+
+.icones_btn.son.activeSon:before { background-position: 0 0; }
+
+.icones_btn.son.activeSon:hover:before,
+.icones_btn.son.activeSon:focus:before, 
+.icones_btn.son.activeSon:active:before{background-position: 0 0; }
+
+
+
+.icones_btn.tool:before { background-position: -12px -12px; }
+.icones_btn.tool:hover:before,
+.icones_btn.tool:focus:before, 
+.icones_btn.tool:active:before{background-position: 0 -12px; }
+
+.icones_btn.tool.activeTool:before { background-position: 0 -12px; }
+.icones_btn.tool.activeTool:hover:before,
+.icones_btn.tool.activeTool:focus:before, 
+.icones_btn.tool.activeTool:active:before{background-position: -12px -12px; }
+
+.icones_btn.ridos:before { background-position: -12px -24px; }
+.icones_btn.ridos:hover:before,
+.icones_btn.ridos:focus:before, 
+.icones_btn.ridos:active:before{background-position: -12px -24px; }
+
+.icones_btn.ridos.activeRido:before { background-position: 0 -24px; }
+.icones_btn.ridos.activeRido:hover:before,
+.icones_btn.ridos.activeRido:focus:before, 
+.icones_btn.ridos.activeRido:active:before{background-position: 0 -24px; }
+
+*/

@@ -1,0 +1,217 @@
+/* Styles communs pour tous les boutons de contrôle */
+.btnJoueExo,
+.btnTranspUp,
+.btnTranspDwn,
+.btnOctaveUp,
+.btnOctaveDwn {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Bouton Play/Stop */
+.btnJoueExo.playStop {
+  left: 10px; /* centré sur l'axe octave-controls */
+  top: 15px;
+  right: auto;
+  margin-left: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  display: block;
+  border: 1px solid #ccc;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.btnJoueExo.playStop:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.1);
+}
+
+.btnJoueExo.playStop.playing {
+  background-color: #0C4;
+  border-color: #fff;
+}
+
+.btnJoueExo.playStop.playing:hover {
+  background-color: #0F0;
+  transform: scale(1.1);
+}
+
+/* Carré stop : centré parfaitement */
+.btnJoueExo.playStop.playing::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+/* Triangle play : centré parfaitement (léger décalage optique vers la droite) */
+.btnJoueExo.playStop:not(.playing)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid #000;
+  transform: translate(-35%, -50%);
+  margin: 0;
+}
+
+/* Boutons de transposition */
+.btnTranspUp,
+.btnTranspDwn {
+  left: 15px; /* centré sur l'axe octave-controls */
+  width: 20px;
+  height: 20px;
+}
+
+.btnTranspUp {
+  top: 55px;
+}
+
+.btnTranspDwn {
+  top: 85px;
+}
+
+/* Styles spécifiques pour les boutons de transposition */
+.btnTranspUp::before {
+  content: "#";
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btnTranspDwn::before {
+  content: "";
+  width: 9px;
+  height: 13px;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #333;
+  -webkit-mask: url("../img/ui-icons/flat.png") center / contain no-repeat;
+  mask: url("../img/ui-icons/flat.png") center / contain no-repeat;
+  transform: translate(-50%, -54%);
+}
+
+/* Boutons d'octave */
+.btnOctaveUp,
+.btnOctaveDwn {
+  width: 20px;
+  height: 20px;
+  background-color: #fff8dc;
+  position: relative;
+  margin: 0;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.btnOctaveUp::before {
+  content: "";
+  width: 10px;
+  height: 7px;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #333;
+  -webkit-mask: url("../img/ui-icons/triangle-up.png") center / contain no-repeat;
+  mask: url("../img/ui-icons/triangle-up.png") center / contain no-repeat;
+  transform: translate(-50%, -52%);
+}
+
+.btnOctaveDwn::before {
+  content: "";
+  width: 10px;
+  height: 7px;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #333;
+  -webkit-mask: url("../img/ui-icons/triangle-down.png") center / contain no-repeat;
+  mask: url("../img/ui-icons/triangle-down.png") center / contain no-repeat;
+  transform: translate(-50%, -48%);
+}
+
+/* Effets de survol communs */
+.btnTranspUp:hover,
+.btnTranspDwn:hover,
+.btnOctaveUp:hover,
+.btnOctaveDwn:hover {
+  transform: scale(1.1);
+}
+
+/* Styles pour le conteneur des boutons */
+#cadreSpeedPlay_div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+}
+
+/* Conteneur pour l'affichage de l'octave et les boutons */
+.octave-controls {
+  position: absolute;
+  left: 5px; /* aligné avec les boutons play/diese/bemol */
+  top: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  border-radius: 5px;
+  width: 40px;
+  box-sizing: border-box;
+}
+
+/* Caché pendant la lecture (comme les autres contrôles de transport) */
+body.is-playing .octave-controls {
+  display: none !important;
+}
+
+/* Affichage de l'octave */
+#octaveDisplay {
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+} 

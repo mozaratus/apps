@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset='utf-8'>
+	<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'>
+	<meta name="theme-color" content="#00ff00">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="P'tit Carré">
+	<meta name="mobile-web-app-capable" content="yes">
+	
+	<!-- Empêcher le cache navigateur -->
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
+
+	<title>P'tit Carré</title>
+
+	<!-- <script>
+        window.neek = { nick: true, camp: { bell: "Neek" }, counter: 0 };
+    </script> -->
+
+	<link rel='icon' type='image/png' href='favicon.png'>
+	<link rel='stylesheet' href='css/polices.css'>
+	<link rel='manifest' href='manifest.json'>
+	<link rel='stylesheet' href='global.css'>
+	<link rel='stylesheet' href='build/bundle.css?v=1.0.10'>
+	<link rel='stylesheet' href='css/statusbar-fix.css'>
+
+	<script defer src='build/bundle.js?v=1.0.10'></script>
+	<script src='js/statusbar-config.js'></script>
+	<script>
+		// Service Worker temporairement désactivé pour éviter les problèmes de cache
+		// if ('serviceWorker' in navigator) {
+		// 	window.addEventListener('load', () => {
+		// 		navigator.serviceWorker.register('/sw.js')
+		// 			.then(registration => {
+		// 				console.log('SW registered: ', registration);
+		// 			})
+		// 			.catch(registrationError => {
+		// 				console.log('SW registration failed: ', registrationError);
+		// 			});
+		// 	});
+		// }
+	</script>
+</head>
+
+<body>
+</body>
+</html>

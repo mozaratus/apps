@@ -1,0 +1,102 @@
+/* ========================================
+   ACCORDEUR À DISQUE ROTATIF (onglet Diapason)
+   Palette sombre : la modale des paramètres est sombre (#333)
+   ======================================== */
+
+.tuner-dial {
+    --td-text: #f2f2f4;
+    --td-scale: #c7e0c3;
+    --td-scale-text: #b8bac4;
+    --td-needle: #f2f2f4;
+    --td-zone: #2b7be0;
+    --td-zone-ok: #3ec877;
+    --td-halo: rgba(43, 123, 224, .28);
+    --td-halo-ok: rgba(62, 200, 119, .3);
+
+    max-width: 440px;
+    margin: 8px auto 0;
+    padding: 8px 12px;
+    text-align: center;
+    color: var(--td-text);
+}
+
+.tuner-dial svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.tuner-dial .td-note {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+.tuner-dial .td-hz {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 2px;
+    color: var(--td-scale-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.tuner-dial .td-msg {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-top: 6px;
+    min-height: 1.8em;
+}
+
+.tuner-dial .td-tick {
+    stroke: var(--td-scale);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.tuner-dial .td-label {
+    fill: var(--td-scale-text);
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.tuner-dial .td-ring {
+    fill: none;
+    stroke: var(--td-scale);
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.tuner-dial .td-zone,
+.tuner-dial .td-halo {
+    transition: fill .2s, stroke .2s;
+}
+
+.tuner-dial .td-zone {
+    fill: none;
+    stroke: var(--td-zone);
+    stroke-width: 12;
+}
+
+.tuner-dial .td-halo {
+    fill: var(--td-halo);
+}
+
+.tuner-dial.ok .td-zone {
+    stroke: var(--td-zone-ok);
+}
+
+.tuner-dial.ok .td-halo {
+    fill: var(--td-halo-ok);
+}
+
+.tuner-dial .td-needle {
+    fill: var(--td-needle);
+}
+
+/* Anciens éléments d'affichage (conservés dans le DOM car d'autres scripts les lisent) */
+.diapason-legacy-hidden {
+    display: none !important;
+}

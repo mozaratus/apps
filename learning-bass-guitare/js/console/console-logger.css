@@ -1,0 +1,257 @@
+/* Console Logger - Système de logs personnalisé */
+.console-logger {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 150px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1.2;
+    z-index: 10000;
+    /* overflow-y: auto; */
+    /* overflow-x: hidden; */
+    transition: transform 0.3s ease;
+    border-right: 2px solid #333;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.console-logger.collapsed {
+    transform: translateX(-148px);
+}
+
+.console-logger.hidden {
+    display: none !important;
+}
+
+.console-logger-toggle {
+    position: absolute;
+    top: 10px;
+    right: -25px;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    z-index: 10001;
+}
+
+.console-logger-toggle:hover {
+    background: #555;
+}
+
+.console-logger-content {
+    padding: 35px 5px 5px 5px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.console-logger-entry {
+    margin-bottom: 2px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.console-logger-entry.debug {
+    color: #888;
+}
+
+.console-logger-entry.info {
+    color: #00ff00;
+}
+
+.console-logger-entry.warn {
+    color: #ffff00;
+}
+
+.console-logger-entry.error {
+    color: #ff0000;
+}
+
+.console-logger-entry.success {
+    color: #00ff88;
+}
+
+.console-logger-entry.music {
+    color: #ff00ff;
+}
+
+.console-logger-entry.timer {
+    color: #00ffff;
+}
+
+.console-logger-entry.button {
+    color: #ff8800;
+}
+
+.console-logger-entry.exercise {
+    color: #8800ff;
+}
+
+.console-logger-entry.decompte {
+    color: #ff0088;
+}
+
+.console-logger-timestamp {
+    color: #666;
+    font-size: 8px;
+}
+
+.console-logger-clear {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 10001;
+}
+
+.console-logger-clear:hover {
+    background: #555;
+}
+
+.console-logger-copy {
+    position: absolute;
+    top: 10px;
+    left: 30px;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 10001;
+}
+
+.console-logger-close {
+    position: absolute;
+    top: 10px;
+    left: 55px;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    color: #ff6600;
+    border: 1px solid #ff6600;
+    border-radius: 3px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 10001;
+}
+
+.console-logger-close:hover {
+    background: #555;
+}
+
+.console-logger-copy:hover {
+    background: #555;
+}
+
+.console-logger-copy.copied {
+    background: #00ff00;
+    color: #000;
+}
+
+/* Bouton flottant pour rouvrir la console */
+.console-logger-float {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.console-logger-float:hover {
+    background: rgba(0, 255, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.console-logger-float.visible {
+    display: flex;
+}
+
+/* Scrollbar personnalisée */
+.console-logger-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.console-logger-content::-webkit-scrollbar-track {
+    background: #222;
+}
+
+.console-logger-content::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 2px;
+}
+
+.console-logger-content::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Mode sombre/clair */
+.console-logger.light {
+    background: rgba(255, 255, 255, 0.95);
+    color: #000;
+    border-right-color: #ccc;
+}
+
+.console-logger.light .console-logger-entry.debug {
+    color: #666;
+}
+
+.console-logger.light .console-logger-entry.info {
+    color: #000;
+}
+
+.console-logger.light .console-logger-entry.warn {
+    color: #ff6600;
+}
+
+.console-logger.light .console-logger-entry.error {
+    color: #cc0000;
+}
+
+.console-logger.light .console-logger-entry.success {
+    color: #006600;
+}
+
+.console-logger.light .console-logger-timestamp {
+    color: #999;
+} 

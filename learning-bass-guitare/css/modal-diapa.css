@@ -1,0 +1,454 @@
+/* ========================================
+   ONGLET DIAPASON - MODALE DES PARAMÈTRES
+   ======================================== */
+
+/* Conteneur principal du diapason */
+.diapason-container {
+    padding: 15px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background-color: #c47a3b;
+}
+
+.diapason-container h3 {
+    color: #fffdfb;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Affichage de la fréquence */
+.frequency-display {
+    background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+    border: 2px solid #95a5a6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+    transition: all 0.3s ease;
+}
+
+.frequency-display:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 69, 19, 0.2);
+    border-color: #8B4513;
+}
+
+/* Valeur de fréquence */
+.frequency-value {
+    margin-bottom: 15px;
+}
+
+.frequency-value span:first-child {
+    font-size: 36px;
+    font-weight: 700;
+    color: #8B4513;
+    font-family: 'Courier New', monospace;
+}
+
+.frequency-value .unit {
+    font-size: 18px;
+    color: #666;
+    margin-left: 5px;
+    font-weight: 500;
+}
+
+/* Affichage de la note */
+.note-display {
+    margin-top: 10px;
+}
+
+.note-display span {
+    font-size: 28px;
+    font-weight: 600;
+    color: #A0522D;
+    background: rgba(139, 69, 19, 0.1);
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(139, 69, 19, 0.3);
+    display: inline-block;
+    min-width: 60px;
+}
+
+/* Cadran de fréquence (remplace la barre de fréquence) */
+.frequency-dial {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    position: relative;
+    background: radial-gradient(circle, #f8f9fa 0%, #e9ecef 70%, #dee2e6 100%);
+    border-radius: 50%;
+    border: 3px solid #495057;
+    box-shadow: 
+        0 4px 8px rgba(0,0,0,0.1),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+.frequency-dial::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #495057;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* Marques du cadran */
+.dial-marks {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.dial-mark {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 12px;
+    background: #333;
+    transform-origin: 50% 50px; /* Point de rotation à 50px du centre */
+    border-radius: 1px;
+}
+
+.dial-mark.major {
+    height: 16px;
+    width: 3px;
+    background: #000;
+}
+
+.dial-mark.minor {
+    height: 8px;
+    width: 1px;
+    background: #666;
+}
+
+/* Aiguille */
+.dial-needle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 85px;
+    background: linear-gradient(to top, #dc3545 0%, #dc3545 70%, #495057 100%);
+    border-radius: 2px;
+    transform-origin: 50% 50px; /* Point de rotation à 50px du centre (milieu de l'aiguille) */
+    transform: translate(-50%, -50%) rotate(180deg);
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 5;
+    /* S'assurer que l'aiguille est visible */
+    opacity: 1;
+    visibility: visible;
+    /* Debug: rendre l'aiguille plus visible */
+    border: 1px solid #000;
+}
+
+/* Debug: rendre l'aiguille encore plus visible */
+.dial-needle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.dial-needle.moving {
+    transition: transform 0.1s ease;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.5);
+}
+
+.dial-needle::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background: #dc3545;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    border: 2px solid #fff;
+}
+
+/* Labels du cadran */
+.dial-labels {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.dial-label {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+    transform-origin: 50% 70px; /* Point de rotation à 70px du centre pour les labels */
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Indicateur de fréquence actuelle */
+.frequency-indicator {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff;
+    background-color: rgba(55,55,55,0.6);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.31);
+}
+
+.frequency-indicator .current-freq {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.frequency-indicator .freq-range {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* Indicateur de statut */
+.status-indicator {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.status-text {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.status-text.active {
+    background: rgb(255, 255, 254);
+    color: #76f38b;
+    border: 1px solid rgba(139, 69, 19, 0.3);
+}
+
+.status-text.inactive {
+    background: rgba(128, 128, 128, 0.1);
+    color: #666;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.status-text.error {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+/* Animation pour les valeurs qui changent */
+.frequency-value span:first-child,
+.note-display span {
+    transition: all 0.2s ease;
+}
+
+.frequency-value span:first-child.changing,
+.note-display span.changing {
+    transform: scale(1.1);
+    color: #CD853F;
+}
+
+/* Animation de l'aiguille */
+.dial-needle.moving {
+    transition: transform 0.1s ease;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .diapason-container {
+        padding: 15px;
+    }
+    
+    .frequency-display {
+        padding: 20px;
+    }
+    
+    .frequency-value span:first-child {
+        font-size: 36px;
+    }
+    
+    .note-display span {
+        font-size: 28px;
+        padding: 8px 16px;
+    }
+
+    .frequency-dial {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .dial-needle {
+        height: 60px;
+        transform-origin: 50% 0;
+    }
+    
+    .dial-mark {
+        transform-origin: 50% 75px;
+    }
+    
+    .dial-label {
+        transform-origin: 50% 65px;
+        font-size: 10px;
+    }
+    
+    .frequency-indicator {
+        bottom: -30px;
+        padding: 6px 12px;
+    }
+    
+    .frequency-indicator .current-freq {
+        font-size: 16px;
+    }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.frequency-display {
+    animation: fadeInScale 0.5s ease;
+    min-height: 126px;
+    display: flex;
+    justify-content: space-around;
+}
+
+/* ========================================
+   VISUALISATION AUDIO EN TEMPS RÉEL
+   ======================================== */
+
+.audio-visualization {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+.audio-visualization h4 {
+    color: #fffdfb;
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+
+/* Animation pour les valeurs qui changent */
+.frequency-value span:first-child.changing,
+.note-display span.changing {
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive pour la visualisation */
+@media (max-width: 600px) {
+    .audio-visualization {
+        padding: 15px;
+    }
+    
+
+}
+
+/* ========================================
+   BOUTON DIAPASON
+   ======================================== */
+
+.diapason-controls {
+    margin: 10px 0 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.diapason-button {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: #fffdfb;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+    margin: 0;
+}
+
+.diapason-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 69, 19, 0.4);
+    background: linear-gradient(135deg, #A0522D 0%, #CD853F 100%);
+}
+
+.diapason-button.is-connected {
+    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+}
+
+.diapason-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
+}
+
+.diapason-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.diapason-info {
+    color: #fffdfb;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.diapason-info p {
+    margin: 0;
+    font-style: italic;
+} 

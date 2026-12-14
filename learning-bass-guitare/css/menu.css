@@ -1,0 +1,46 @@
+#menu {
+    width: 160px;
+    margin-bottom: 5px;
+}
+
+#menu .theme {
+    display: inline-block;
+    margin-left: 23px;
+}
+
+#jack_img {
+    position: absolute;
+    right:15px;
+    top:5px;
+    /* z-index: -1; */
+}
+
+
+#menu .theme a{
+    text-decoration: none;
+    padding: 5px;
+    padding-bottom: 0;
+    margin: 0;
+    display:inline-block;
+    background-color:hsl(0, 0%, 0%);
+    cursor: pointer;
+}
+#menu .theme a:hover{
+    background-color: hsla(50,0%,60%,1);
+}
+#menu .theme a img{
+    width:50px;
+    height: auto;
+    border:1px solid #000;
+}
+
+#menu .theme a.actif {    
+    background-color:hsl(39, 82%, 83%);
+    /* color: #FFF; */
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+#menu .theme a.actif:hover {
+    cursor: default;
+}

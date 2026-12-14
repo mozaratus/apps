@@ -1,0 +1,201 @@
+#listeExos_div {
+    position: absolute;
+    background-image: url(../img/cuirRouge.png);
+    /* tableauArdoise.jpg); */
+    top: 0px;
+    left: 0;
+    min-width: 100%;
+    height: 100%;
+    background-color: rgb(3, 3, 3);
+    z-index: 5000;
+    padding: 10px;
+    transition: all .5s;
+}
+
+#listeExosMasque_div {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    min-width: 100%;
+    height: 100%;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 5001;
+    display: none;
+}
+
+.exo_cadre {
+    /* background-color: rgba(255, 255, 255, 0.62); */
+    background-image: url(../img/exercicesLigneTrsp.png);
+    background-position: 70px 38px;
+    margin: 5px;
+    color: #FFF;
+    padding-right: 38px;
+    padding-top: 10px;
+    position: absolute;
+    right: 50%;
+    transform: translateX(55%);
+    height: 97%;
+    overflow-y: auto;
+    text-align: right;
+    width: 610px;
+    /* min-width: 510px; */
+    border-top-left-radius: 15px;
+}
+
+.exo_cadre h3 {
+    position: relative;
+    left: 32px;
+    font-size: 3em;
+    line-height: 2px;
+    margin: 40px;
+    text-align: left;
+    color: rgba(0, 0, 200, 0.6);
+}
+
+.exo_cadre label {
+    width: 60px;
+    text-align: right;
+    margin-right: 5px;
+    display: inline-block;
+}
+
+.bossMiniCadre {
+    position: relative;
+    /* border-bottom: 1px #FFF solid; */
+}
+
+.bossMiniCadre label {
+    position: relative;
+    top: -44px;
+}
+
+.SScadreExo {
+    display: inline-block;
+    position: relative;
+    /* top:-39px; */
+    margin-left: 15px;
+    width: 280px;
+    text-align: left;
+}
+
+#listeExos_div .exo_todo {
+    /* padding: 15px 10px 5px 10px; */
+    margin: 0 5px;
+    display: inline-block;
+    /* background-color:rgba(0,0,0,.4) !important; */
+    border: 1px #000 solid;
+    width: 57px;
+    height: 58px;
+    position: relative;
+    text-align: center;
+    border-top-left-radius: 3px;
+    /* border-bottom-left-radius: 3px; */
+    transition: all 550ms ease-out;
+}
+
+#listeExos_div .exo_todo .exo_progress {
+    position: absolute;
+    z-index: 60;
+    right: 0;
+    bottom: 0;
+    height: 80%;
+    width: 4px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-left: 1px #FFF dotted;
+    /* border-top:1px #FFF dotted; */
+}
+
+
+/* #listeExos_div .exo_todo .exo_progressCenter {
+  position: absolute;
+  right: 0px;
+  bottom: 0%;
+  height: 2px;
+  width: 4px;
+  background-color: #FFF;
+  border-bottom:1px #000 solid;
+  transition: all 250ms ease-in-out;
+} */
+
+#listeExos_div .exo_todo .exo_progressNiveau {
+    position: absolute;
+    left: 5px;
+    bottom: 0px;
+    z-index: 50;
+    /* padding: 2px; */
+    /* height: 2px;
+  width: 4px; */
+    /* background-color: #FFF;
+  color:#000; */
+}
+
+#listeExos_div .exo_todo .numTxt {
+    position: absolute;
+    left: 2px;
+    top: 0px;
+    font-size: .8em;
+    z-index: 50000;
+}
+
+#listeExos_div .exo_todo.actifBtn {
+    border: 1px #FFF solid;
+    box-shadow: inset 0px -9px 7px rgba(255, 255, 255, 0.8);
+}
+
+#listeExos_div .exo_todo.actifBtn.redim {
+    position: relative;
+    top: -40px;
+}
+
+#listeExos_div .exo_todo.actifBtn span.sequ {
+    position: relative;
+    left: -16px;
+}
+
+#listeExos_div .exo_todo.actifBtn span.sequ img {
+    width: 20px;
+}
+
+#listeExos_div .exo_todo.inActifBtn {
+    color: #888;
+    border: 1px #000 solid;
+    box-shadow: inset 0px 0px 25px rgba(0, 0, 0, 0.5);
+    padding: 4px;
+    filter: blur(3px);
+    /* top:1px; */
+}
+
+#listeExos_div .exo_todo.inActifBtn.redim {
+    position: relative;
+    top: -20px;
+}
+
+.borderOn {
+    border: 3px #F00 solid !important;
+    /* border-image-source: linear-gradient(45deg, rgb(0,143,104), rgb(250,224,66)) !important; */
+    /* border-image-slice: 1 !important;
+  animation: bordClignotte 1s infinite linear;
+  transition: all .1s linear; */
+}
+
+@keyframes bordClignotte {
+    0% {
+        border-color: #000;
+    }
+    50% {
+        border-color: #666;
+    }
+    100% {
+        border-color: #000;
+    }
+}
+
+
+/* @keyframes bordTourne {  
+  0% { border-image-source: linear-gradient(0deg, rgb(0,0,0), rgb(255,255,255)); }
+  25% { border-image-source: linear-gradient(90deg, rgb(0,0,0), rgb(255,255,255)); }
+  50% { border-image-source: linear-gradient(180deg, rgb(0,0,0), rgb(255,255,255)); }
+  75% { border-image-source: linear-gradient(270deg, rgb(0,0,0), rgb(255,255,255)); }
+  100% { border-image-source: linear-gradient(360deg, rgb(0,0,0), rgb(255,255,255)); }
+} */

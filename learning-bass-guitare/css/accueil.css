@@ -1,0 +1,123 @@
+
+
+#introChoix hr{
+    border: 1px rgba(255, 255, 255,0.4) solid;
+    padding: 0;
+    margin: 3px 20px 5px 20px;
+}
+
+#introChoix .instrument {
+    background-color: #77ff6d;
+}
+
+#introChoix .gaucheDroite {
+    margin: 0 auto;
+    position: relative;
+}
+
+#introChoix .gaucheDroite div{
+    padding: 4px 8px;
+}
+#introChoix .gaucheDroite span{
+    font-size: 3em;
+}
+#introChoix #choixGD_Droite{
+    position: absolute;
+    right: 3px;
+}
+
+.instrument > div{
+    margin: 0% auto;
+    display: flex;
+}
+
+.instrument > div img{
+    width:80px;
+    height:80px;
+}
+
+
+#hautBas_div{
+    position: relative;
+}
+#hautBas_div div{
+    /* position: absolute;
+    transform: translateX(-50%);
+    left:143px; */
+    width: 60px;
+    height: 46px;;
+}
+
+#hautBas_div div#choix_hautBas_div_B{
+    top:-107px;
+}
+#hautBas_div div#choix_hautBas_div_H{
+    transform: rotate(180deg);
+}
+
+#choix_hautBas_div_B img, #choix_hautBas_div_H img {
+    width:50px;
+    position: relative;
+}
+
+
+div[id^="choix_"],
+div[id^="choixIns_"],
+div[id^="choixGD_"] {
+    display: inline-block;
+    margin: 5px;
+    justify-content: space-around;
+    background-color: #ccc;
+    border: 3px #fff solid;
+    /* border-radius: 0px; */
+}
+
+/* div[id^="choix_"].unSelectCase, div[id^="choix_"].selectCase ,
+div[id^="choixIns_"].unSelectCase, div[id^="choixIns_"].selectCase ,
+div[id^="choixGD_"].unSelectCase, div[id^="choixGD_"].selectCase {
+    / transition: all 200ms ease-in; /
+} */
+
+#choixGD_Gauche, #choixGD_Droite, #choix_hautBas_div_B, #choix_hautBas_div_H{
+    /* width: 39%; */
+    display: inline-block;
+}
+
+.unSelectCase {
+    border-radius: 0px;
+    /* border: 3px #000 solid !important;  */
+    box-shadow: inset 9px 9px 26px rgba(0, 0, 0,.60);
+}
+
+.selectCase {
+    /* box-shadow:inset -6px -6px 42px #fff; */
+    border: 3px #57b5dd solid; 
+    border-radius: 10px;
+}
+
+
+#introChoix span{
+    width: 90%;
+    margin: 5%;
+    color:#000;
+    text-align: center;
+    display: inline-block;
+}
+
+
+/* @media only screen and (max-width : 900px) and (-webkit-min-device-pixel-ratio: 1) { */
+    /* .instrument > div img{
+        width:110px;
+        height:110px;
+    } */
+/* } */
+
+
+/* UI icon images (replace unicode symbols) */
+.ui-icon{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.15em;object-fit:contain}
+.ui-icon--title{width:1.2em;height:1.2em}
+.ui-icon--tab{width:1.1em;height:1.1em}
+.ui-icon--label{width:1.1em;height:1.1em}
+.ui-icon--confirm{width:1.4rem;height:1.4rem;display:block}
+.ui-icon--caret{width:0.9em;height:0.9em;display:block}
+.np-caret{display:inline-flex;align-items:center;justify-content:center}

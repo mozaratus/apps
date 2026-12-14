@@ -1,0 +1,306 @@
+@charset "UTF-8";
+/* Overlay cadenas sur icône niveau (pour exo inactif) */
+.lockOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  color: #444;
+  pointer-events: none;
+  text-shadow: 0 0 4px #fff, 0 0 2px #fff;
+  z-index: 2;
+}
+/* 
+    Document   : site.css
+    Created on : 2 févr. 2013, 12:28:44
+    Author     : Denis Matarazzo
+    Description:
+*/
+#paramSet_sec {
+    display: none; /* Masqué par défaut */
+    background-color: hsl(216, 71%, 59%) !important;
+}
+
+#paramSet_sec hr{
+    border: #FFF 1px solid;
+}
+#paramSet_sec > div {
+    height: 40px;
+    margin: 2px  5px;
+    background-color: rgba(255,255,255,0.7);
+    border-radius:3px;
+}
+#paramSet_sec > div span{
+    color:#000;
+    font-weight: bold;
+    font-size: 1.5em;
+}
+#paramSet_sec label {
+    width: 100px;
+    padding-right: 17px;
+    font-size: 2.5em;
+    text-align: right;
+    display: inline-block;
+    color:#000;
+}
+
+/* Classes pour la gestion d'état des panneaux */
+.paramset-hidden {
+    display: none !important;
+}
+
+.paramset-visible {
+    display: block !important;
+    position: absolute;
+    z-index: 1000;
+}
+
+.paramset-positioned {
+    /* Positionnement sous le bouton audio dans statusRightBox */
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
+    left: auto !important;
+    z-index: 1000 !important;
+}
+
+.intro-hidden {
+    display: none !important;
+}
+
+.intro-visible {
+    display: block !important;
+}
+
+.diapa-hidden {
+    display: none !important;
+}
+
+.diapa-visible {
+    display: block !important;
+}
+
+/* Classes pour les états de statusRightBox */
+.status-closed {
+    width: 0px !important;
+    opacity: 0 !important;
+}
+
+/* Classes pour les états de ridoRightBox */
+.rido-closed {
+    width: 52px !important;
+    height: 0px !important;
+}
+#ridoRightBox input[type="range"] {
+    position: relative;
+    width: 127px;
+    margin: 8.5px 0;
+}
+#ridoRightBox input[type="range"]:after,
+#ridoRightBox input[type="range"]:before {
+    position: absolute;
+    top: 1em;
+    color: #FFF;
+}
+#ridoRightBox input[type="range"]:before {
+    left:0em;
+    content: attr(min);
+    color: #000;
+}
+#ridoRightBox input[type="range"]:after {
+    right: 0em;
+    content: attr(max);
+    color: #000;
+}
+
+/* ***************************** */
+#ridoRightBox{
+    position: fixed !important;
+    top: 80px !important; /* Position fixe plus basse */
+    left: 5px !important;
+    z-index: 1000000 !important;
+    width: 200px;
+    transition: all .2s ease-in-out;
+    /* Suppression des déplacements automatiques */
+}
+
+#ligneSepar_onglet {
+    height: 100%;
+    background-color: #800;
+    width: 3px;
+    position: absolute;
+    top:0px;
+    left:0px;
+    z-index: 100000000000;
+}
+
+#ridoRightBox .cls {
+    text-align: center;
+    line-height: 14px;
+    padding: 0px;
+    background-color: #000;
+    border-radius: 50%;
+    color: #fff;
+    /*border: 1px #FFF solid;*/
+    margin: 2px;
+}
+#ridoRightBox .cls:hover {
+    background-color: #FFF;
+    border: 1px #000 solid;
+    color: #000;
+}
+#ridoRightBox .poignee {
+    background-color: rgba(0,0,0,0);
+    position: fixed !important; /* Position fixe pour éviter les déplacements */
+    top: 25px !important; /* Même position que ridoRightBox */
+    left: 15px !important;
+    width: 140px;
+    /* Flexbox pour un meilleur positionnement des enfants */
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    /* Suppression des déplacements automatiques */
+}
+/* #ridoRightBox .poignee:hover {
+    background-color: rgba(0,0,0,0.8);
+} */
+#ridoRightBox .poignee .btn {
+    padding: 5px;
+    cursor: pointer;
+    /* Flexbox pour les enfants */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    /* Dimensions flexibles au lieu de fixes */
+    min-width: 35px;
+    max-width: 45px;
+    width: auto;
+    height: 41px;
+    /* Suppression du positionnement relatif */
+    position: static !important;
+    flex-shrink: 0 !important;
+}
+
+/* choix instru */
+#ridoRightBox .poignee .btn.reglage{
+    /* Flexbox pour un meilleur alignement */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px !important;
+    /* Suppression des déplacements */
+    position: static !important;
+}
+#ridoRightBox .poignee .btn.reglage:hover {
+    background-color: hsl(108, 65%, 59%) !important;
+    color : #000;
+}
+#ridoRightBox .poignee .btn.reglage span{
+    /* Suppression du positionnement relatif */
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#ridoRightBox .poignee .btn.audio{
+    /* Flexbox pour un meilleur alignement */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 41px;
+    padding: 5px !important;
+    /* Suppression des déplacements */
+    position: static !important;
+}
+
+#ridoRightBox .poignee .btn.diapa {
+    /* Flexbox pour un meilleur alignement */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px !important;
+    /* Suppression des déplacements */
+    position: static !important;
+}
+#ridoRightBox .poignee .btn.audio:hover {
+    background-color: hsl(216, 71%, 59%) !important;
+    color : #000;
+}
+#ridoRightBox .poignee .btn.diapa:hover {
+    background-color: hsl(300, 70%, 59%) !important;
+    color :  #000;
+}
+
+#statusRightBox {
+    position: absolute;
+    font-size: 0.75em;
+    padding: 5px;
+    /* overflow: hidden; */
+    background-color: rgba(0,0,0,.6);
+    color: #FFF;
+    border-radius: 8px;        
+    transition: all .2s ease-in-out;
+    display: none;
+    /* Position pour que paramSet_sec apparaisse sous le bouton audio */
+    top: 50px !important;
+    left: 0 !important;
+}
+
+/*Les icônes */
+
+/* menu bottom */
+/*
+.icones_btn:before {
+    content: "";
+    position: relative;
+    top: 0em;
+    float:left;
+    width: 12px;
+    height: 12px;
+    margin: 3px;
+    background: url(../../img/icones_btn.png);
+}
+
+.icones_btn.son:before { background-position: -12px 0; }
+
+.icones_btn.son:hover:before,
+.icones_btn.son:focus:before, 
+.icones_btn.son:active:before{background-position: -12px 0; }
+
+.icones_btn.son.activeSon:before { background-position: 0 0; }
+
+.icones_btn.son.activeSon:hover:before,
+.icones_btn.son.activeSon:focus:before, 
+.icones_btn.son.activeSon:active:before{background-position: 0 0; }
+
+
+
+.icones_btn.tool:before { background-position: -12px -12px; }
+.icones_btn.tool:hover:before,
+.icones_btn.tool:focus:before, 
+.icones_btn.tool:active:before{background-position: 0 -12px; }
+
+.icones_btn.tool.activeTool:before { background-position: 0 -12px; }
+.icones_btn.tool.activeTool:hover:before,
+.icones_btn.tool.activeTool:focus:before, 
+.icones_btn.tool.activeTool:active:before{background-position: -12px -12px; }
+
+.icones_btn.ridos:before { background-position: -12px -24px; }
+.icones_btn.ridos:hover:before,
+.icones_btn.ridos:focus:before, 
+.icones_btn.ridos:active:before{background-position: -12px -24px; }
+
+.icones_btn.ridos.activeRido:before { background-position: 0 -24px; }
+.icones_btn.ridos.activeRido:hover:before,
+.icones_btn.ridos.activeRido:focus:before, 
+.icones_btn.ridos.activeRido:active:before{background-position: 0 -24px; }
+
+*/

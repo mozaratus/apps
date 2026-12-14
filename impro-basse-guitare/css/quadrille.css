@@ -1,0 +1,186 @@
+.petitcarreau {
+    background-image: linear-gradient(transparent 11px, rgba(220,220,200,.8) 12px, transparent 12px),
+    linear-gradient(90deg, transparent 11px, rgba(220,220,200,.8) 12px, transparent 12px);
+    background-size: 100% 12px, 12px 100%;
+}
+
+
+/*   https://leaverou.github.io/css3patterns/#   */
+
+.petitcarreau2 {
+    background:
+    linear-gradient(63deg, #999 23%, transparent 23%) 7px 0,
+    linear-gradient(63deg, transparent 74%, #999 78%),
+    linear-gradient(63deg, transparent 34%, #999 38%, #999 58%, transparent 62%),#444;
+    background-size: 16px 48px;
+}
+
+.abeille {
+    background:
+radial-gradient(circle farthest-side at 0% 50%,#fb1 23.5%,rgba(240,166,17,0) 0)21px 30px,
+radial-gradient(circle farthest-side at 0% 50%,#B71 24%,rgba(240,166,17,0) 0)19px 30px,
+linear-gradient(#fb1 14%,rgba(240,166,17,0) 0, rgba(240,166,17,0) 85%,#fb1 0)0 0,
+linear-gradient(150deg,#fb1 24%,#B71 0,#B71 26%,rgba(240,166,17,0) 0,rgba(240,166,17,0) 74%,#B71 0,#B71 76%,#fb1 0)0 0,
+linear-gradient(30deg,#fb1 24%,#B71 0,#B71 26%,rgba(240,166,17,0) 0,rgba(240,166,17,0) 74%,#B71 0,#B71 76%,#fb1 0)0 0,
+linear-gradient(90deg,#B71 2%,#fb1 0,#fb1 98%,#B71 0%)0 0 #fb1;
+background-size: 40px 60px;
+}
+
+.noteRepeate_fnd{
+    background-image: url(../img/fd_bois.jpg);
+    background-size: 100% 80%;
+    background-position-y: 2px;
+    /* background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAaUlEQVQoU12OAQ2AMAwENxtDBtjABjqmAxvYABlgY/tL2qahySff7fptLaWs0iNRXTqlz/pRzQDtBvDUpFeqDjB5paQhv5AEwCeiSLqZtL5hiIud8ltK6kH6zv9NDsROA+ImAD5z0pFvmot9F9UGWogZAAAAAElFTkSuQmCC) repeat; */
+}
+.noteRepeate2_fnd{
+    background-image: url(../img/fd_bois.jpg);
+    background-size: 100% 100%;
+}
+
+.vagueBleuVert{
+    background-color: #026873;
+background-image: linear-gradient(90deg, rgba(255,2,2,.47) 50%, transparent 50%),
+linear-gradient(90deg, rgba(255,255,255,.3) 50%, transparent 50%),
+linear-gradient(0deg, transparent 50%, rgba(25,25,255,.4) 50%),
+linear-gradient(0deg, transparent 50%, hsla(56, 57%, 83%, 0.8) 50%);
+background-size: 7px 9px;
+}
+.coussin{
+    background:
+radial-gradient(hsl(0, 100%, 27%) 4%, hsl(0, 100%, 18%) 9%, hsla(0, 100%, 20%, 0) 9%) 0 0,
+radial-gradient(hsl(0, 100%, 27%) 4%, hsl(0, 100%, 18%) 8%, hsla(0, 100%, 20%, 0) 10%) 50px 50px,
+radial-gradient(hsla(0, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 50px 0,
+radial-gradient(hsla(0, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 0 50px,
+radial-gradient(hsla(0, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 50px 0,
+radial-gradient(hsla(0, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 100px 50px,
+radial-gradient(hsla(0, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 0 0,
+radial-gradient(hsla(0, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 50px 50px,
+linear-gradient(45deg, hsla(0, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0,
+linear-gradient(-45deg, hsla(0, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0;
+background-color: #300;
+background-size: 20px 20px;
+}
+
+/* .cadreRef::before{
+    display: inline-block;
+    position: absolute;
+    z-index: -1;
+    top:0;
+    left:0;
+    content: "";
+    width: 100%;
+    height: 45px;
+} 
+*/
+.gris_fnd{
+    border-bottom:1px  hsla(234, 0%, 90%, .4) dotted;
+    background:
+radial-gradient(hsl(39, 0%, 27%) 4%, hsl(39, 0%, 18%) 9%, hsla(0, 0%, 20%, 0) 9%) 0 0,
+radial-gradient(hsl(39, 0%,  27%) 4%, hsl(39, 0%, 18%) 8%, hsla(0, 0%, 20%, 0) 10%) 50px 50px,
+radial-gradient(hsla(39, 0%,30%, 0.8) 20%, hsla(0, 0%, 20%, 0)) 50px 0,
+radial-gradient(hsla(39, 0%, 30%, 0.8) 20%, hsla(0, 0%, 20%, 0)) 0 50px,
+radial-gradient(hsla(39, 0%,  20%, 1) 35%, hsla(0, 0%, 20%, 0) 60%) 50px 0,
+radial-gradient(hsla(39, 0%, 20%, 1) 35%, hsla(0, 0%, 20%, 0) 60%) 100px 50px,
+radial-gradient(hsla(39, 0%, 15%, 0.7), hsla(0, 0%, 20%, 0)) 0 0,
+radial-gradient(hsla(39, 0%, 15%, 0.7), hsla(0, 0%, 20%, 0)) 50px 50px,
+linear-gradient(45deg, hsla(30, 0%, 20%, 0) 49%, hsla(0, 0%, 0%, 1) 50%, hsla(0, 0%, 20%, 0) 70%) 0 0,
+linear-gradient(-45deg, hsla(30, 0%, 20%, 0) 49%, hsla(0, 0%, 0%, 1) 50%, hsla(0, 0%, 20%, 0) 70%) 0 0;
+background-color: #333;
+background-size: 20px 20px;
+
+color:#fff !important;
+
+}
+
+/* marrron */
+.marron_fnd{
+    border-bottom:1px  hsla(234, 100%, 90%, .4) dotted;
+background:
+radial-gradient(hsl(39, 68%, 27%) 4%, hsl(39, 68%, 18%) 9%, hsla(0, 100%, 20%, 0) 9%) 0 0,
+radial-gradient(hsl(39, 68%,  27%) 4%, hsl(39, 68%, 18%) 8%, hsla(0, 100%, 20%, 0) 10%) 50px 50px,
+radial-gradient(hsla(39, 68%,30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 50px 0,
+radial-gradient(hsla(39, 68%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 0 50px,
+radial-gradient(hsla(39, 68%,  20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 50px 0,
+radial-gradient(hsla(39, 68%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 100px 50px,
+radial-gradient(hsla(39, 68%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 0 0,
+radial-gradient(hsla(39, 68%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 50px 50px,
+linear-gradient(45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0,
+linear-gradient(-45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0;
+background-color: #300;
+background-size: 20px 20px;
+opacity: 0.53; 
+}
+
+/* bleu */
+.bleu_fnd{
+        /* border-bottom:1px  hsla(234, 100%, 90%, .4) dotted; */
+    background:
+radial-gradient(hsl(234, 68%,  27%) 4%, hsl(234, 68%,  18%) 9%, hsla(0, 100%, 20%, 0) 9%) 0 0,
+radial-gradient(hsl(234, 68%,  27%) 4%, hsl(234, 68%,  18%) 8%, hsla(0, 100%, 20%, 0) 10%) 50px 50px,
+radial-gradient(hsla(234, 68%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 50px 0,
+radial-gradient(hsla(234, 68%,  30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 0 50px,
+radial-gradient(hsla(234, 68%,  20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 50px 0,
+radial-gradient(hsla(234, 68%,  20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 100px 50px,
+radial-gradient(hsla(234, 68%,  15%, 0.7), hsla(0, 100%, 20%, 0)) 0 0,
+radial-gradient(hsla(234, 68%,  15%, 0.7), hsla(0, 100%, 20%, 0)) 50px 50px,
+linear-gradient(45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0,
+linear-gradient(-45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0;
+background-color: #300;
+background-size: 20px 20px;
+color:#fff !important;
+}
+
+/* ORange */
+.orange_fnd{
+background:
+radial-gradient(hsl(30, 100%, 27%) 4%, hsl(30, 100%, 18%) 9%, hsla(0, 100%, 20%, 0) 9%) 0 0,
+radial-gradient(hsl(30, 100%, 27%) 4%, hsl(30, 100%, 18%) 8%, hsla(0, 100%, 20%, 0) 10%) 50px 50px,
+radial-gradient(hsla(30, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 50px 0,
+radial-gradient(hsla(30, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 0 50px,
+radial-gradient(hsla(30, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 50px 0,
+radial-gradient(hsla(30, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 100px 50px,
+radial-gradient(hsla(30, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 0 0,
+radial-gradient(hsla(30, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 50px 50px,
+linear-gradient(45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0,
+linear-gradient(-45deg, hsla(30, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0;
+background-color: #300;
+background-size: 20px 20px;
+}
+
+
+/* coussin ROUGE */
+.coussinRouge_fnd{
+    background:
+    radial-gradient(hsl(0, 100%, 27%) 4%, hsl(0, 100%, 18%) 9%, hsla(0, 100%, 20%, 0) 9%) 0 0,
+    radial-gradient(hsl(0, 100%, 27%) 4%, hsl(0, 100%, 18%) 8%, hsla(0, 100%, 20%, 0) 10%) 50px 50px,
+    radial-gradient(hsla(0, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 50px 0,
+    radial-gradient(hsla(0, 100%, 30%, 0.8) 20%, hsla(0, 100%, 20%, 0)) 0 50px,
+    radial-gradient(hsla(0, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 50px 0,
+    radial-gradient(hsla(0, 100%, 20%, 1) 35%, hsla(0, 100%, 20%, 0) 60%) 100px 50px,
+    radial-gradient(hsla(0, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 0 0,
+    radial-gradient(hsla(0, 100%, 15%, 0.7), hsla(0, 100%, 20%, 0)) 50px 50px,
+    linear-gradient(45deg, hsla(0, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0,
+    linear-gradient(-45deg, hsla(0, 100%, 20%, 0) 49%, hsla(0, 100%, 0%, 1) 50%, hsla(0, 100%, 20%, 0) 70%) 0 0;
+    background-color: #300;
+    background-size: 20px 20px;
+}
+
+
+
+
+.lignemarge {
+    background-image: linear-gradient(90deg, transparent 10%, rgb(200,0,0) 10.5%, transparent 11%);
+    background-size: 100% 24px, 100% 24px, 24px 100%;
+}
+
+
+    /* damier */
+    /* background-color:#556;
+    background-image: linear-gradient(30deg, #445 12%, transparent 12.5%, transparent 87%, #445 87.5%, #445),
+    linear-gradient(150deg, #445 12%, transparent 12.5%, transparent 87%, #445 87.5%, #445),
+    linear-gradient(30deg, #445 12%, transparent 12.5%, transparent 87%, #445 87.5%, #445),
+    linear-gradient(150deg, #445 12%, transparent 12.5%, transparent 87%, #445 87.5%, #445),
+    linear-gradient(60deg, #99a 25%, transparent 25.5%, transparent 75%, #99a 75%, #99a),
+    linear-gradient(60deg, #99a 25%, transparent 25.5%, transparent 75%, #99a 75%, #99a);
+    background-size:80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px; */

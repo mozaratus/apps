@@ -1,0 +1,52 @@
+/* Gestion de la barre de statut Android pour Capacitor */
+html, body {
+    /* S'assurer que l'app ne déborde pas de l'écran */
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Variables CSS pour la hauteur de la barre de statut */
+:root {
+    /* Valeurs par défaut si env() ne fonctionne pas */
+    --status-bar-height: 24px; /* Hauteur typique Android */
+    --safe-area-top: 24px;
+    --safe-area-bottom: 0px;
+    
+    /* Essayer d'utiliser env() si disponible */
+    --status-bar-height: env(safe-area-inset-top, 24px);
+    --safe-area-top: env(safe-area-inset-top, 24px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ajuster la hauteur pour tenir compte de la barre de statut */
+body {
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
+}
+
+/* Container principal */
+#app, .main-container {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Optimisations pour les appareils tactiles */
+@media (hover: none) and (pointer: coarse) {
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+    }
+    
+    button, input[type="button"], input[type="range"] {
+        -webkit-tap-highlight-color: rgba(255, 224, 102, 0.3);
+    }
+} 

@@ -1,0 +1,110 @@
+/* Onglet Audio de la modale - même aspect que learningStrings
+   (ici deux curseurs seulement : accord/piano et métronome). */
+
+/* L'ancien CSS du panneau coulissant (#paramSet_sec>div, #paramSet_sec label)
+   écrasait la hauteur de la section et le style des libellés : on annule. */
+#settingsModal #paramSet_sec > .settings-section {
+    height: auto !important;
+    margin: 0 !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    padding: 10px !important;
+}
+
+#settingsModal #paramSet_sec .volume-control label {
+    width: auto !important;
+    min-width: 110px;
+    padding-right: 0 !important;
+    font-size: 12px !important;
+    text-align: left !important;
+    display: block !important;
+    color: #fff !important;
+}
+
+#settingsModal #paramSet_sec .volume-control {
+    height: auto !important;
+    min-height: 46px;
+    margin: 0 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    position: static !important;
+}
+
+/* L'ancienne règle `#paramSet_sec>div span` rendait TOUS les spans
+   (titre compris) absolus en haut à droite : les deux % se superposaient. */
+#settingsModal #paramSet_sec .settings-section h3 span,
+#settingsModal #paramSet_sec .volume-value {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    left: auto !important;
+}
+
+#settingsModal #paramSet_sec .settings-section h3 span {
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: normal !important;
+}
+
+#settingsModal #paramSet_sec .volume-value {
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+#settingsModal .volume-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#settingsModal .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+#settingsModal .volume-control label {
+    min-width: 80px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#settingsModal .volume-slider {
+    flex: 1;
+    height: 5px;
+    background: #555;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#settingsModal .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#settingsModal .volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+#settingsModal .volume-value {
+    min-width: 35px;
+    color: #fff;
+    font-size: 11px;
+    text-align: right;
+}

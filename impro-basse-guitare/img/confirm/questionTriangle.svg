@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 22.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   id="Calque_1"
+   x="0px"
+   y="0px"
+   viewBox="0 0 1000 1000"
+   style="enable-background:new 0 0 1000 1000;"
+   xml:space="preserve"
+   sodipodi:docname="questionTriangle.svg"
+   inkscape:version="0.92.4 (5da689c313, 2019-01-14)"><metadata
+   id="metadata25"><rdf:RDF><cc:Work
+       rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+         rdf:resource="http://purl.org/dc/dcmitype/StillImage" /></cc:Work></rdf:RDF></metadata><defs
+   id="defs23">
+	
+	
+</defs><sodipodi:namedview
+   pagecolor="#ffffff"
+   bordercolor="#666666"
+   borderopacity="1"
+   objecttolerance="10"
+   gridtolerance="10"
+   guidetolerance="10"
+   inkscape:pageopacity="0"
+   inkscape:pageshadow="2"
+   inkscape:window-width="1600"
+   inkscape:window-height="1147"
+   id="namedview21"
+   showgrid="false"
+   inkscape:zoom="0.63"
+   inkscape:cx="102.67233"
+   inkscape:cy="308.53301"
+   inkscape:window-x="-8"
+   inkscape:window-y="22"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="Calque_1" />
+<style
+   type="text/css"
+   id="style2">
+	.st0{display:none;fill:#FF0527;}
+	.st1{fill:#F7FF5C;}
+	.st2{fill:#E71100;}
+</style>
+<circle
+   class="st0"
+   cx="499.5"
+   cy="496.7"
+   r="435.6"
+   id="circle4" />
+<path
+   style="fill:#f7ff5c;stroke-width:0.99493676"
+   inkscape:connector-curvature="0"
+   id="path6"
+   d="m 97.194334,822.1619 c -3.41928,0 -6.643172,-1.9252 -8.401659,-5.06634 -1.758487,-3.14113 -1.758487,-6.99155 0,-10.03135 L 482.49834,99.904436 c 1.75849,-3.141131 4.88469,-5.066341 8.40166,-5.066341 3.51697,0 6.64317,1.92521 8.40166,5.066341 L 893.00733,807.06421 c 1.75848,3.14113 1.75848,6.99155 0,10.03135 -1.75849,3.14114 -4.88469,5.06634 -8.40166,5.06634 z"
+   class="st1" /><path
+   style="stroke-width:0.2;stroke-miterlimit:4;stroke-dasharray:none"
+   d="m 490.80078,89.699219 c -7.1,0 -13.60117,3.80039 -17.20117,9.90039 l -201.5,349.000001 -201.500001,349 c -3.5,6.1 -3.5,13.70078 0,19.80078 3.5,6.1 10.101172,9.90039 17.201172,9.90039 h 402.999999 403 c 7.1,0 13.59922,-3.80039 17.19922,-9.90039 3.5,-6.1 3.5,-13.70078 0,-19.80078 l -201.5,-349 L 508,99.599609 c -3.5,-6.1 -10.09922,-9.90039 -17.19922,-9.90039 z m 0,65.832531 c 126.25825,204.70224 243.54986,414.02338 361.73016,623.39682 -241.15344,0 -482.30688,0 -723.46032,0 C 244.25228,567.77054 367.55539,361.98088 490.80078,155.53175 Z"
+   id="path8"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="scccsscsccccscccc" />
+<g
+   id="g14">
+	<path
+   d="M471.2,578.1l-0.8-10.1c-2.3-21,4.7-43.9,24.1-67.2c17.5-20.6,27.2-35.7,27.2-53.2c0-19.8-12.4-33-36.9-33.4   c-14,0-29.5,4.7-39.2,12l-9.3-24.5c12.8-9.3,35-15.5,55.5-15.5c44.7,0,64.9,27.6,64.9,57.1c0,26.4-14.8,45.4-33.4,67.6   c-17.1,20.2-23.3,37.3-22.1,57.1l0.4,10.1H471.2z M462.6,632.5c0-14.4,9.7-24.5,23.3-24.5s22.9,10.1,22.9,24.5   c0,13.6-8.9,24.1-23.3,24.1C472,656.5,462.6,646.1,462.6,632.5z"
+   id="path12" />
+</g>
+<g
+   id="g18">
+	<path
+   class="st2"
+   d="M466.8,577.3l-0.8-10.1c-2.3-21,4.7-43.9,24.1-67.2c17.5-20.6,27.2-35.7,27.2-53.2c0-19.8-12.4-33-36.9-33.4   c-14,0-29.5,4.7-39.2,12l-9.3-24.5c12.8-9.3,35-15.5,55.5-15.5c44.7,0,64.9,27.6,64.9,57.1c0,26.4-14.8,45.4-33.4,67.6   c-17.1,20.2-23.3,37.3-22.1,57.1l0.4,10.1H466.8z M458.2,631.7c0-14.4,9.7-24.5,23.3-24.5s22.9,10.1,22.9,24.5   c0,13.6-8.9,24.1-23.3,24.1C467.5,655.8,458.2,645.3,458.2,631.7z"
+   id="path16" />
+</g>
+</svg>

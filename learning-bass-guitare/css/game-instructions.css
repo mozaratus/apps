@@ -1,0 +1,80 @@
+/**
+ * Instructions du jeu - Texte d'aide pour l'utilisateur
+ * Style minimal et discret pour ne pas perturber l'expérience de jeu
+ */
+
+.game-instructions {
+    /* Positionnement */
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    
+    /* Style du texte */
+    font-size: 12px;
+    font-weight: 400;
+    color: #666;
+    text-align: center;
+    
+    /* Fond discret */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    
+    /* Ombre subtile */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* Animation d'apparition */
+    opacity: 0;
+    animation: fadeInInstructions 0.5s ease-in-out forwards;
+    animation-delay: 1s;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInInstructions {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+    .game-instructions {
+        font-size: 11px;
+        padding: 5px 10px;
+        top: 5px;
+        max-width: 90%;
+    }
+}
+
+/* Mode sombre */
+@media (prefers-color-scheme: dark) {
+    .game-instructions {
+        background-color: rgba(30, 30, 30, 0.9);
+        color: #ccc;
+        border-color: #444;
+    }
+}
+
+/* Masquer après un certain temps */
+.game-instructions.fade-out {
+    animation: fadeOutInstructions 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeOutInstructions {
+    from {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px);
+    }
+} 

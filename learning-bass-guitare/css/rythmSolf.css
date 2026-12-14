@@ -1,0 +1,157 @@
+
+#cadreSwitchColor_div{
+  position: absolute;
+  z-index: 5000000;
+  top:24px;
+  width: 72px;
+  height: 40px;
+  right: 20px;
+  padding-left: 5px;
+  display: none;
+}
+
+#cadreSwitchColor_div .switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+#cadreSwitchColor_div .switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#cadreSwitchColor_div .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+#cadreSwitchColor_div .slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+#cadreSwitchColor_div input:checked + .slider {
+  background-color: #2196F3;
+}
+
+#cadreSwitchColor_div input:focus + .slider {
+  box-shadow: 0 0 1px rgb(243, 177, 33);
+}
+
+#cadreSwitchColor_div input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+#cadreSwitchColor_div .slider.round {
+  border-radius: 34px;
+}
+
+#cadreSwitchColor_div .slider.round:before {
+  border-radius: 50%;
+}
+
+
+/*    */
+#cadreSolfege_div {
+  position: absolute;
+  z-index: 5;
+  top:4px;
+  width: 180px;
+  height: 40px;
+  left: 65px;
+  background-color: #444;
+  padding-left: 5px;
+  border: 1px #000 solid;
+  /* Zone d'affichage uniquement : ne doit pas être cliquable. */
+  pointer-events: none;
+  cursor: default;
+}
+
+#cadreSolfege_div div[class^='solf_']{
+  margin-right: 2px;
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  padding-top: 4px;
+}
+
+/* Responsive pour petits écrans */
+@media screen and (max-width: 768px) {
+  #cadreSolfege_div div[class^='solf_']{
+    margin-right: 1px;
+    padding-top: 2px;
+  }
+}
+#cadreSolfege_div div.croche {
+  display: inline-block;
+  width:20px;
+}
+#cadreSolfege_div span{
+    position: relative;
+}
+#cadreSolfege_div div.noire {
+  display: inline-block;
+  width:20px;
+}
+
+/* Responsive pour petits écrans */
+@media screen and (max-width: 768px) {
+  #cadreSolfege_div div.noire {
+    width: 16px; /* Réduit de 20px à 16px */
+  }
+}
+
+#cadreSolfege_div div.blanche {
+  display: inline-block;
+  width:80px;
+}
+
+#cadreSolfege_div .duree {
+  background-color: #fff;
+  height: 5px;
+  display: inline-block;
+  bottom: 3px;
+}
+
+/* Responsive pour petits écrans */
+@media screen and (max-width: 768px) {
+  #cadreSolfege_div .duree {
+    height: 3px; /* Réduit de 5px à 3px */
+    bottom: 2px;
+  }
+}
+
+/* Durée pour les croches - moitié de la largeur */
+#cadreSolfege_div div.croche .duree {
+  width: 50%;
+}
+
+/* Durée pour les noires - pleine largeur */
+#cadreSolfege_div div.noire .duree {
+  width: 100%;
+}
+
+/* Durée pour les blanches - double largeur */
+#cadreSolfege_div div.blanche .duree {
+  width: 200%;
+}

@@ -1,0 +1,131 @@
+/* 
+  ##Device = Desktops
+  ##Screen = 1281px to higher resolution desktops
+  # 1
+*/
+
+@media (min-width: 1281px) {
+    #listeExos_div .exo_todo {
+        margin: 5px 20px;
+        top: 9px;
+    }
+    .exo_cadre {
+        width: 700px;
+    }
+    #listeExos_div .SScadreExo {
+        width: 420px;
+    }
+}
+
+
+/* 
+  ##Device = Laptops, Desktops
+  ##Screen = B/w 1025px to 1280px
+  # 2
+*/
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+    #listeExos_div .exo_todo {
+        /* padding: 20px; */
+        margin: 0px 20px;
+        /* top:9px; */
+    }
+    .exo_cadre {
+        width: 700px;
+    }
+    #listeExos_div .SScadreExo {
+        width: 420px;
+    }
+}
+
+
+/* 
+  ##Device = Tablets, Ipads (portrait)
+  ##Screen = B/w 768px to 1024px
+  # 3
+*/
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    #listeExos_div .exo_todo {
+        /* padding: 20px; */
+        margin: 5px 10px;
+        top: 9px;
+    }
+    #listeExos_div .SScadreExo {
+        width: 370px;
+    }
+}
+
+
+/* 
+  ##Device = Tablets, Ipads (landscape)
+  ##Screen = B/w 768px to 1024px
+  # 4
+*/
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    #listeExos_div .exo_todo {
+        /* padding: 15px; */
+        margin: 5px 15px;
+        top: 4px;
+    }
+    #listeExos_div .SScadreExo {
+        width: 370px;
+    }
+}
+
+
+/* 
+  ##Device = Low Resolution Tablets, Mobiles (Landscape)
+  ##Screen = B/w 481px to 767px
+  # 5
+*/
+
+@media (min-width: 481px) and (max-width: 767px) {
+    #listeExos_div .exo_todo {
+        /* padding: 10px; */
+        /* 20px 10px 0px 10px; */
+        margin: 0px 5px;
+        /* top:37px; */
+    }
+    .exo_cadre h3 {
+        text-align: right;
+        scroll-padding-right: 45px;
+    }
+    #listeExos_div .exo_cadre label {
+        width: 35px;
+    }
+    /* #listeExos_div .SScadreExo {
+    top: -43px;
+    margin-left: 5px;
+  }
+ */
+}
+
+
+/* 
+  ##Device = Most of the Smartphones Mobiles (Portrait)
+  ##Screen = B/w 320px to 479px
+  # 6
+*/
+
+@media (min-width: 320px) and (max-width: 480px) {
+    #listeExos_div .SScadreExo {
+        top: -15px;
+    }
+    .exo_cadre h3 {
+        text-align: right;
+    }
+    #listeExos_div .exo_cadre .bossMiniCadre {
+        margin-bottom: 25px;
+    }
+    #listeExos_div .SScadreExo {
+        top: -5px;
+        text-align: right;
+    }
+    #listeExos_div .exo_todo {
+        /* padding: 5px; */
+        margin: 0px 5px;
+        /* top:4px; */
+    }
+}
