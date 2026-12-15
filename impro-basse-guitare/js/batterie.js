@@ -439,12 +439,13 @@
   /**
    * Appelé par AMP.playPartoche() à chaque temps, à la place du clic.
    * pointeur : position en unités (30 = 1 temps), négative pendant le décompte.
+   * quand : instant du temps sur l'horloge audio (programmé un peu à l'avance) ; maintenant si absent.
    */
-  function surTemps(pointeur) {
+  function surTemps(pointeur, quand) {
     var c = preparerBus(); if (!c) return;
     if (!chargement) charger().catch(function () {});
     var dureeTemps = (Partoche.dureeMetronome || 666) / 1000;
-    var maintenant = c.currentTime;
+    var maintenant = (typeof quand === 'number') ? quand : c.currentTime;
     var temps = Math.floor(pointeur / 30);
 
     // Décompte : 4 coups de baguettes, le premier plus fort

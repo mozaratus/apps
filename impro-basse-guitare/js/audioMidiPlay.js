@@ -314,16 +314,18 @@ AMP.playPartoche = function() {
     else Decompte.pos = 0;
   }
 
-  var tick = function() {
+  // quand : instant prévu sur l'horloge audio. Les sons sont programmés à cet instant ;
+  // l'affichage, lui, est différé jusqu'à ce même instant (AMP.afficheA).
+  var tick = function(quand) {
     nbTour++;
     // Métronome (ou batterie) + décompte : 1 fois par temps, quand le pointeur tombe sur un temps
     // (multiple de 30). Se baser sur le pointeur plutôt que sur la parité des ticks garde le clic
     // calé sur la grille même après un repositionnement en cours de lecture.
     if (Ihm_exo.pointeurPartoche_idx % 30 === 0) {
-      if (window.Batterie && Batterie.actif()) Batterie.surTemps(Ihm_exo.pointeurPartoche_idx);
-      else AMP.metronome_fx();
+      if (window.Batterie && Batterie.actif()) Batterie.surTemps(Ihm_exo.pointeurPartoche_idx, quand);
+      else AMP.afficheA(quand, AMP.metronome_fx);
       if (typeof Decompte !== 'undefined' && Decompte.pos !== 1000) {
-        Decompte.go();
+        AMP.afficheA(quand, function () { Decompte.go(); });
       }
     }
 
@@ -343,7 +345,7 @@ AMP.playPartoche = function() {
           AMP._currentHitIndex = (AMP.scoreHitIndex_arr && AMP.scoreHitIndex_arr[hitIdx] !== undefined)
             ? AMP.scoreHitIndex_arr[hitIdx] : 0;
           Partoche.dureeNoteProgress = (AMP.scorePiano_arr[hitIdx + 1] - AMP.scorePiano_arr[hitIdx]);
-          AMP.litPartitionLoop();
+          AMP.litPartitionLoop(quand);
           Ihm_exo.pianoPartoche_idx++;
         } else {
           // Borne de fin (pointeur == durée totale) : reboucler
@@ -354,11 +356,7 @@ AMP.playPartoche = function() {
 
           // Options de pratique (tempo qui monte, tonalité qui tourne) : fin d'un tour
           if (window.JamOptions && typeof JamOptions.onLoopEnd === 'function') {
-            var jamRes = JamOptions.onLoopEnd();
-            if (jamRes && jamRes.tempoChanged && Partoche.dureeMetronome > 0) {
-              clearInterval(Partoche.timerMetroId);
-              Partoche.timerMetroId = setInterval(tick, Partoche.dureeMetronome / 2);
-            }
+            JamOptions.onLoopEnd(); // un nouveau tempo est pris en compte dès le tick suivant
           }
 
           if (Partoche.partoche_arr.length > 0) {
@@ -368,15 +366,17 @@ AMP.playPartoche = function() {
             AMP._currentHitIndex = (AMP.scoreHitIndex_arr && AMP.scoreHitIndex_arr[0] !== undefined)
               ? AMP.scoreHitIndex_arr[0] : 0;
             Partoche.dureeNoteProgress = (AMP.scorePiano_arr[1] - AMP.scorePiano_arr[0]);
-            var memo = document.querySelector("#lesAccMemo");
-            if (memo) memo.scrollTop = 0;
             AMP.posCurseurY = -10000;
             AMP.ligneCurseur = 0;
             AMP.oldLigneCurseur = 0;
-            var partDiv = document.querySelector("#paartoche_div");
-            if (partDiv) partDiv.scrollLeft = 0;
-            AMP.litPartitionLoop();
-            Partoche.scrolle();
+            AMP.afficheA(quand, function () {
+              var memo = document.querySelector("#lesAccMemo");
+              if (memo) memo.scrollTop = 0;
+              var partDiv = document.querySelector("#paartoche_div");
+              if (partDiv) partDiv.scrollLeft = 0;
+            });
+            AMP.litPartitionLoop(quand);
+            AMP.afficheA(quand, function () { Partoche.scrolle(); });
           }
           Ihm_exo.pianoPartoche_idx++;
         }
@@ -386,9 +386,41 @@ AMP.playPartoche = function() {
   };
 
   // Lancer immédiatement le 1er temps (décompte "1") puis poursuivre au tempo.
-  var interval = (Partoche.dureeMetronome && Partoche.dureeMetronome > 0) ? (Partoche.dureeMetronome / 2) : 250;
-  tick();
-  Partoche.timerMetroId = setInterval(tick, interval);
+  // Un minuteur JS seul est en retard dès que l'affichage occupe le téléphone : il ne sert ici qu'à
+  // remplir l'avance, et chaque temps est calculé à partir du précédent (pas de dérive).
+  var prochain = AMP.horloge() + 0.08;
+  var boucle = function() {
+    if (AMP.actx && AMP.actx.state === 'suspended' && AMP.actx.resume) { try { AMP.actx.resume(); } catch (e) {} }
+    var maintenant = AMP.horloge();
+    // Gros blocage (app en arrière-plan...) : repartir de maintenant plutôt que rattraper en rafale
+    if (prochain < maintenant - 0.1) prochain = maintenant + 0.05;
+    while (Partoche.timerMetroId === id && prochain < maintenant + AMP.AVANCE) {
+      tick(prochain);
+      prochain += (Partoche.dureeMetronome > 0 ? Partoche.dureeMetronome / 2 : 250) / 1000;
+    }
+  };
+  var id = setInterval(boucle, 25);
+  Partoche.timerMetroId = id;
+  boucle();
+};
+
+// Avance (s) avec laquelle les sons sont confiés au moteur audio
+AMP.AVANCE = 0.25;
+AMP.affichages = []; // minuteurs d'affichage en attente
+
+// Horloge de référence (s) : celle de l'audio
+AMP.horloge = function() {
+  return AMP.actx ? AMP.actx.currentTime : performance.now() / 1000;
+};
+
+// Exécute fx (affichage) à l'instant "quand" de l'horloge audio ; annulé par AMP.stopPartoche()
+AMP.afficheA = function(quand, fx) {
+  var id = window.setTimeout(function () {
+    var i = AMP.affichages.indexOf(id);
+    if (i !== -1) AMP.affichages.splice(i, 1);
+    fx();
+  }, Math.max(0, (quand - AMP.horloge()) * 1000));
+  AMP.affichages.push(id);
 };
 
 // Changement de rythme en cours de lecture : on reconstruit la timeline
@@ -418,6 +450,9 @@ AMP.stopPartoche = function() {
     if (typeof Decompte.stop === 'function') Decompte.stop();
   }
   clearInterval(Partoche.timerMetroId);
+  Partoche.timerMetroId = null;
+  AMP.affichages.forEach(function (id) { window.clearTimeout(id); });
+  AMP.affichages = [];
   try { window.clearTimeout(Partoche.lookaheadMancheTimerId); } catch (e) {}
   Partoche.lookaheadMancheTimerId = null;
   Partoche._lookaheadForIndex = -1;
@@ -461,12 +496,21 @@ AMP.stopPartoche = function() {
 AMP.posCurseurY = -10000;
 AMP.ligneCurseur = 0;
 AMP.oldLigneCurseur = 0;
-AMP.litPartitionLoop = function() {
-  var acc;
-
+AMP.litPartitionLoop = function(quand) {
   var duree = ((Partoche.dureeNoteProgress / 30) * Partoche.dureeMetronome) / 1000;
+  var curIndex = Partoche.accEnCoursDeLecture;
+  var hitIdxNow = (typeof AMP._currentHitIndex === 'number') ? AMP._currentHitIndex : 0;
+  var dureeNote = Partoche.dureeNoteProgress;
 
-  AMP.joueAccord_P(Partoche.accEnCoursDeLecture, duree);
+  AMP.joueAccord_P(curIndex, duree, quand);
+  if (typeof quand === 'number') AMP.afficheA(quand, function () { AMP.afficheCoup(curIndex, hitIdxNow, dureeNote); });
+  else AMP.afficheCoup(curIndex, hitIdxNow, dureeNote);
+};
+
+// Partie visuelle d'un coup : partoche, rythme et manche
+AMP.afficheCoup = function(curIndex, hitIdxNow, dureeNote) {
+  var acc;
+  if (!Partoche.partoche_arr || !Partoche.partoche_arr[curIndex]) return; // grille modifiée entre-temps
 
   // Mettre en évidence le coup de rythme en cours
   var hasOverride = false;
@@ -475,14 +519,13 @@ AMP.litPartitionLoop = function() {
       if (Partoche.partoche_arr[oi] && Partoche.partoche_arr[oi].rythme) { hasOverride = true; break; }
     }
   }
-  var hitIdxNow = (typeof AMP._currentHitIndex === 'number') ? AMP._currentHitIndex : 0;
   if (window.PratiqueControls && typeof PratiqueControls.setActiveHit === 'function') {
     // Animer le contrôle global seulement si tous les accords sont en rythme par défaut
     PratiqueControls.setActiveHit(hasOverride ? -1 : hitIdxNow);
   }
   // Animer le rythme sous l'accord en cours (toujours)
   if (typeof Partoche.setActiveHitOnChord === 'function') {
-    Partoche.setActiveHitOnChord(Partoche.accEnCoursDeLecture, hitIdxNow);
+    Partoche.setActiveHitOnChord(curIndex, hitIdxNow);
   }
 
   // coup précédent
@@ -491,10 +534,10 @@ AMP.litPartitionLoop = function() {
   } catch (e) {}
 
   // nouveau bouton allumé
-  Partoche.selectAButton(Partoche.accEnCoursDeLecture);
+  Partoche.selectAButton(curIndex);
 
   // position partoche
-  acc = document.querySelector("#partoche_" + (Partoche.accEnCoursDeLecture) + " .boite");
+  acc = document.querySelector("#partoche_" + curIndex + " .boite");
   if (!acc) return; // Si l'accord n'existe pas, on sort de la fonction
   var acc_p = acc.getBoundingClientRect();
 
@@ -507,7 +550,7 @@ AMP.litPartitionLoop = function() {
   }
 
   // 
-  var d = Partoche.partoche_arr[Partoche.accEnCoursDeLecture].duree / 30 * Partoche.dureeMetronome;
+  var d = Partoche.partoche_arr[curIndex].duree / 30 * Partoche.dureeMetronome;
   var speed = 50;
 
   //
@@ -537,7 +580,6 @@ AMP.litPartitionLoop = function() {
   try { window.clearTimeout(Partoche.lookaheadMancheTimerId); } catch (e) {}
   Partoche.lookaheadMancheTimerId = null;
 
-  var curIndex = Partoche.accEnCoursDeLecture;
   var nextIndex = curIndex + 1;
   if (nextIndex >= Partoche.partoche_arr.length) nextIndex = 0; // la lecture boucle
   var cur = Partoche.partoche_arr[curIndex];
@@ -555,14 +597,14 @@ AMP.litPartitionLoop = function() {
       var lookaheadBeats = 1; // 1 temps avant le changement
       var delayBeats = null;  // délai (en temps) depuis le début de CE coup
 
-      if (useRhythm && typeof AMP._currentHitIndex === 'number') {
+      if (useRhythm) {
         var ownR = (Partoche.partoche_arr[curIndex] && Partoche.partoche_arr[curIndex].rythme) ? Partoche.partoche_arr[curIndex].rythme : null;
         var beats = PratiqueControls.getBeatsFor(ownR);
         var totalBeats = 0;
         for (var bi = 0; bi < beats.length; bi++) totalBeats += beats[bi];
         var elapsedBefore = 0;
-        for (var bj = 0; bj < AMP._currentHitIndex && bj < beats.length; bj++) elapsedBefore += beats[bj];
-        var hitBeats = (beats[AMP._currentHitIndex] !== undefined) ? beats[AMP._currentHitIndex] : (Partoche.dureeNoteProgress / 30);
+        for (var bj = 0; bj < hitIdxNow && bj < beats.length; bj++) elapsedBefore += beats[bj];
+        var hitBeats = (beats[hitIdxNow] !== undefined) ? beats[hitIdxNow] : (dureeNote / 30);
         // moment d'anticipation = (totalBeats - lookaheadBeats) depuis le début de la mesure
         var anticipFromStart = totalBeats - lookaheadBeats;
         var delayFromHit = anticipFromStart - elapsedBefore; // en temps, depuis le début de ce coup
@@ -620,7 +662,7 @@ AMP.joueLAccord = function(notes_arr) {
 //-----------------------------------------------
 // click sur le bouton Accord, dans la partoche. :: peut-être dans un séquence. (_P : Partoche)
 //
-AMP.joueAccord_P = function(p, duree) {
+AMP.joueAccord_P = function(p, duree, quand) {
   var acc_trsp;
   if (Partoche.partoche_arr[p]) {
     acc_trsp = AMP.transposage(Partoche.partoche_arr[p].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
@@ -639,12 +681,12 @@ AMP.joueAccord_P = function(p, duree) {
       hauteur_acc[i] += Partoche.partoche_arr[p].octaveShift;
     }
   }
-  AMP.joueUnAccord_P(hauteur_acc, duree);
+  AMP.joueUnAccord_P(hauteur_acc, duree, quand);
 };
 
 //-------------------------------------- MIDI
 // Joue l'accord
-AMP.joueUnAccord_P = function(acc_arr, duree) {
+AMP.joueUnAccord_P = function(acc_arr, duree, quand) {
   var duree = duree ? duree : 10.75;
   var doPlay = function () {
     var pianoPromise = AMP.ensurePiano ? AMP.ensurePiano() : AMP.instruPiano;
@@ -652,8 +694,9 @@ AMP.joueUnAccord_P = function(acc_arr, duree) {
     for (let n = 0; n < acc_arr.length; n++) {
       try {
         pianoPromise.then(function(piano) {
-          piano.play(acc_arr[n], AMP.actx.currentTime, { gain: AMP.volumeMidi })
-            .stop(AMP.actx.currentTime + duree);
+          var debut = Math.max(quand || 0, AMP.actx.currentTime);
+          piano.play(acc_arr[n], debut, { gain: AMP.volumeMidi })
+            .stop(debut + duree);
         }).catch(function(){});
       } catch (error) {}
     }

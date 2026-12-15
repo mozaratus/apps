@@ -13,21 +13,19 @@ html, body {
 
 /* Variables CSS pour la hauteur de la barre de statut */
 :root {
-    /* Valeurs par défaut si env() ne fonctionne pas */
-    --status-bar-height: 24px; /* Hauteur typique Android */
-    --safe-area-top: 24px;
-    --safe-area-bottom: 0px;
-    
-    /* Essayer d'utiliser env() si disponible */
-    --status-bar-height: env(safe-area-inset-top, 24px);
-    --safe-area-top: env(safe-area-inset-top, 24px);
+    /* Capacitor décale déjà l'app sous la barre de statut : env() vaut alors 0.
+       Pas de hauteur forcée, sinon une bande vide apparaît en haut. */
+    --safe-area-top: env(safe-area-inset-top, 0px);
     --safe-area-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Ajuster la hauteur pour tenir compte de la barre de statut */
 body {
-    padding-top: var(--safe-area-top);
+    padding-top: calc(var(--safe-area-top) + 6px);
     padding-bottom: var(--safe-area-bottom);
+    /* le bas de la page (« Mes autres apps ») doit rester accessible sur petit écran */
+    overflow-y: auto;
+    overscroll-behavior: none;
 }
 
 /* Container principal */

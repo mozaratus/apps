@@ -2,6 +2,12 @@
 <html>
 
 <head id="theHead">
+    <!-- Fond noir pendant le démarrage : évite de voir la texture avant l'animation du bassiste -->
+    <style>html.demarrage, html.demarrage body { background: #000 !important; }</style>
+    <script>
+        document.documentElement.classList.add('demarrage');
+        window.addEventListener('load', function () { document.documentElement.classList.remove('demarrage'); });
+    </script>
     <title>Learning-Bass-Guitare</title>
 
     <meta charset="utf-8">
