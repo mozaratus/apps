@@ -8,6 +8,15 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
+  <!-- Console de débogage à l'écran : seulement avec ?debug=1 dans l'adresse -->
+  <script>
+    if (/[?&]debug=1(&|$)/.test(location.search)) {
+      document.write('<script src="js/debug/debug-init.js?v=20261215-1"><\/script>' +
+        '<script src="js/debug/eruda.js?v=3.4.3"><\/script>' +
+        '<script>demarreDebug();<\/script>');
+    }
+  </script>
+
   <link href="css/css.css?v=20261215-5" rel="stylesheet" type="text/css" media="screen">
   <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
