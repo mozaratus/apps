@@ -449,3 +449,43 @@
     height: 18px;
     flex: 0 0 auto;
 }
+
+/* Téléphones : icône au-dessus du libellé, chaque onglet prend la largeur de son mot, pour que le texte tienne en entier */
+@media (max-width: 600px) {
+    .modal-tabs {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        align-items: stretch !important;
+    }
+    .modal-tabs .modal-tab {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 4px !important;
+        padding: 8px 1px 6px !important;
+        font-size: 11px !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        text-align: center !important;
+    }
+    .modal-tabs .modal-tab .ui-icon--tab {
+        width: 20px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        flex: 0 0 auto;
+    }
+    .modal-tabs .modal-tab span {
+        overflow-wrap: normal;
+    }
+    .modal-tabs .modal-tab[data-tab="autres"] span {
+        max-width: 64px;
+    }
+}
+@media (max-width: 380px) {
+    .modal-tabs .modal-tab {
+        font-size: 10px !important;
+        letter-spacing: -0.1px;
+    }
+}
