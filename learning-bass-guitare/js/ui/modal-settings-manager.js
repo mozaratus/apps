@@ -141,6 +141,7 @@ class ModalSettingsManager {
             modal.style.display = 'none';
             console.log('✅ Modale fermée');
         }
+        if (window.Batterie) window.Batterie.arreterEcoute();
         // Paramètres quittés : on cesse de détecter/afficher la fréquence.
         // Le micro (AudioIN) reste volontairement actif.
         if (typeof stopDiapasonVisualization === 'function') {
@@ -186,6 +187,17 @@ class ModalSettingsManager {
         }
 
         this.syncTabIcons();
+
+        // Onglet Batterie (js/batterie.js) : construit à la première ouverture, écoute d'essai coupée en le quittant
+        if (window.Batterie) {
+            if (tabName === 'batterie') {
+                const host = document.getElementById('batterie-host');
+                if (host && !host.hasChildNodes()) window.Batterie.construireReglages(host);
+                window.Batterie.majBoutonEcoute();
+            } else {
+                window.Batterie.arreterEcoute();
+            }
+        }
         
         // Gérer la visualisation audio pour l'onglet diapason
         if (tabName === 'diapa') {

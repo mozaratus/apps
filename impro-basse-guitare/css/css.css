@@ -862,6 +862,29 @@ body.edit-accord-open .app-brand-title {
   margin: 0 8px;
   color: #fff;
 }
+/* Placé sous .speedLabels, dans la colonne du tempo */
+.ihmPlay .nav-practice-controls {
+  margin: 3px 0 0;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.ihmPlay .nav-practice-controls .np-rhythm-btn { max-width: 100%; }
+/* Écrans larges : le menu de rythme passe à gauche du tempo, à la même hauteur */
+@media (min-width: 900px) {
+  .ihmPlay #rythmeControls {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 12px 0 0;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  /* colonne étroite : vignette du rythme plus courte pour laisser lire le nom */
+  .ihmPlay .np-rhythm-btn { gap: 4px; padding: 0 5px; }
+  .ihmPlay .np-pic { width: 36px; flex: 0 0 36px; gap: 2px; }
+}
 .np-rhythm { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .np-rhythm-btn {
   display: flex;
@@ -1037,10 +1060,35 @@ body.edit-accord-open .app-brand-title {
   text-overflow: ellipsis;
 }
 
-/* Portrait : remplacer le titre par l'icône de l'app */
+/* Portrait : le titre reste en texte, plus petit, placé à droite de la tonalité
+   (--brand-left est calculé en JS d'après la largeur réelle de #tonalite). */
 @media (orientation: portrait) {
-  .app-brand-title .app-brand-text { display: none; }
-  .app-brand-title .app-brand-icon { display: block; }
+  .app-brand-title {
+    left: var(--brand-left, 230px);
+    right: auto;
+    transform: none;
+    max-width: none !important;
+    justify-content: flex-start;
+    text-align: left;
+    top: var(--brand-top, 2px);
+    font-size: 15px !important;
+    line-height: 1;
+    white-space: normal;
+  }
+  .app-brand-title .app-brand-text { overflow: visible; }
+  .app-brand-title .app-brand-l2 { display: block; white-space: nowrap; }
+  /* Clé de sol moins envahissante sur petit écran */
+  #tonalite .tonalite-clef { font-size: 1.5em; line-height: 1; }
+}
+
+/* Sous 600px le bouton Tuto descend en bas de l'écran : le titre peut alors se caler à droite.
+   Au-dessus, il reste collé à la tonalité pour ne pas passer derrière le bouton Tuto (en haut à droite). */
+@media (orientation: portrait) and (max-width: 600px) {
+  .app-brand-title {
+    right: 8px;
+    justify-content: flex-end;
+    text-align: right;
+  }
 }
 
 @media (max-width: 700px) {

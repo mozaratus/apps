@@ -732,6 +732,14 @@ const JouePratique = {
     // Jouer l'accord au piano (à chaque coup du rythme)
     this.jouerAccord(entry.accord);
 
+    // Durée du coup selon le tempo CHOISI (lu à chaque coup : le curseur agit en direct)
+    const dureeMs = this.calculerDureeAccord(entry.beats);
+
+    // 🥁 Batterie (js/batterie.js) : programme les coups de batterie de ce coup d'accord
+    if (window.Batterie && typeof Batterie.surCoup === 'function') {
+      try { Batterie.surCoup(entry, dureeMs, this.partoche.length); } catch (e) { console.warn('⚠️ Batterie:', e); }
+    }
+
     // Manche : seulement quand l'accord change (inutile de le redessiner à chaque coup)
     if (this._dernierAccordManche !== entry.accordIndex) {
       this.mettreAJourManche(entry.accord);
@@ -744,8 +752,6 @@ const JouePratique = {
       PratiqueControls.setActiveHit(entry.coupIndex);
     }
 
-    // Durée du coup selon le tempo CHOISI (lu à chaque coup : le curseur agit en direct)
-    const dureeMs = this.calculerDureeAccord(entry.beats);
     this.timerId = setTimeout(() => {
       this.prochainAccord();
     }, dureeMs);
@@ -1145,6 +1151,7 @@ const JouePratique = {
     this.isPratiqueActive = false;
     this.isPratiqueEnPause = false;
     this.isPratiqueStopped = true; // 🎯 Marquer comme arrêtée
+    if (window.Batterie && typeof Batterie.surArret === 'function') Batterie.surArret();
     
     if (this.timerId) {
       clearTimeout(this.timerId);
@@ -1231,6 +1238,7 @@ const JouePratique = {
     }
     console.log('🔍 [PAUSE] Début de la pause du mode pratique');
     this.isPratiqueEnPause = true; // 🎯 CORRECTION : Utiliser isPratiqueEnPause
+    if (window.Batterie && typeof Batterie.surArret === 'function') Batterie.surArret();
     if (this.timerId) {
       clearTimeout(this.timerId);
       this.annulerPreview();
@@ -1252,6 +1260,7 @@ const JouePratique = {
   resume() {
     console.log('🔍 [RESUME] Début de la reprise du mode pratique');
     this.isPratiqueEnPause = false; // 🎯 CORRECTION : Utiliser isPratiqueEnPause
+    if (window.Batterie && typeof Batterie.surDepart === 'function') Batterie.surDepart();
     
     // 🎯 RÉAFFICHER la barre pratique intégrée à #topExo
     this.activerModePratiqueVisuel();
@@ -1432,6 +1441,7 @@ const JouePratique = {
     this.isPratiqueActive = false;
     this.isPratiqueEnPause = false;
     this.isPratiqueStopped = true; // 🎯 Marquer comme arrêtée
+    if (window.Batterie && typeof Batterie.surArret === 'function') Batterie.surArret();
 
     if (this.timerId) {
       clearTimeout(this.timerId);
@@ -1477,6 +1487,7 @@ const JouePratique = {
     
     // 🎯 CORRECTION : Réinitialiser l'état de pause
     this.isPratiqueEnPause = false;
+    if (window.Batterie && typeof Batterie.surDepart === 'function') Batterie.surDepart();
     
     // 🎯 LANCER LE DÉCOMPTE
     if (typeof Decompte !== 'undefined' && typeof Decompte.start === 'function') {

@@ -29,6 +29,7 @@
 
     <!-- CSS pour les modales des paramètres -->
     <link rel="stylesheet" href="css/modal-settings.css?v=20261214">
+    <link rel="stylesheet" href="css/batterie.css?v=20261215c">
     <link rel="stylesheet" href="autres-apps/autres-apps.css?v=20261214i">
     <link rel="stylesheet" href="css/modal-instruments.css">
     <link rel="stylesheet" href="css/modal-audio.css">
@@ -83,6 +84,7 @@
                         data-translate="settings.modal.audio">Audio</span></button>
                 <button class="modal-tab" onclick="switchTab('diapa')" data-tab="diapa" data-icon-active="img/ui-icons/diapasonBlanc.png" data-icon-inactive="img/ui-icons/diapasonNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/diapasonNoir.png" alt="" aria-hidden="true"> <span
                         data-translate="settings.modal.diapason">Diapason</span></button>
+                <button class="modal-tab" onclick="switchTab('batterie')" data-tab="batterie" data-icon-active="img/ui-icons/drum.png" data-icon-inactive="img/ui-icons/drumNoir.png"><img class="ui-icon ui-icon--tab" src="img/ui-icons/drumNoir.png" alt="" aria-hidden="true"> <span id="batterieTabLabel">Batterie</span></button>
                 <button class="modal-tab" onclick="switchTab('autres')" data-tab="autres"><svg class="ui-icon ui-icon--tab aa-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg> <span data-aa-text="tabLabel"></span></button>
             </div>
 
@@ -206,6 +208,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Onglet Batterie (js/batterie.js construit le contenu à la première ouverture) -->
+                <div id="batterie-tab" class="modal-tab-content">
+                    <div id="batterie-host"></div>
                 </div>
 
                 <!-- Onglet Mes autres apps (module commun : autres-apps/) -->
@@ -358,9 +365,10 @@
     <script src="js/ihm/Ihm_score.js"></script>
 
     <script src="js/exercises/joueExo.js"></script>
-    <script src="js/ui/pratique-controls.js"></script>
+    <script src="js/ui/pratique-controls.js?v=20261215c"></script>
     <script src="js/ui/pratique-intro.js"></script>
-    <script src="js/exercises/jouePratique.js"></script>
+    <script src="js/exercises/jouePratique.js?v=20261215"></script>
+    <script src="js/batterie.js?v=20261215d"></script>
     <script src="js/audio/audioMidiPlay.js"></script>
 
     <script src="js/navigation/gestionMenu.js"></script>
@@ -676,7 +684,7 @@
     <script src="js/ui/modal-settings.js"></script>
 
     <!-- Nouveaux gestionnaires modulaires -->
-    <script src="js/ui/modal-settings-manager.js?v=3"></script>
+    <script src="js/ui/modal-settings-manager.js?v=4"></script>
 
     <!-- Mes autres apps (module commun aux 5 apps) -->
     <script src="autres-apps/autres-apps-data.js?v=20261214i"></script>

@@ -8,7 +8,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
-  <link href="css/css.css?v=20261129-4" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/css.css?v=20261215-5" rel="stylesheet" type="text/css" media="screen">
   <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/partoche.css" rel="stylesheet" type="text/css" media="screen">
@@ -25,7 +25,7 @@
   <link href="css/ihm_menuBtn.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/manche.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/controls.css?v=20261125" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/responsive.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/responsive.css?v=20261215-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/tutoriel.css?v=20261130-4" rel="stylesheet" type="text/css" media="screen">
 
   <link href="js/rightBox/rightBox.css" rel="stylesheet" type="text/css" media="screen">
@@ -39,7 +39,7 @@
   <link href="autres-apps/autres-apps.css?v=20261214i" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/batterie.css?v=20261214-2" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/batterie.css?v=20261215-1" rel="stylesheet" type="text/css" media="screen">
 
   <!-- <link href="php/total.min.css" rel="stylesheet" type="text/css" media="screen"> -->
 
@@ -87,7 +87,7 @@
   <script src="js/ihm/Ihm_globale.js"></script>
 
   <script src="js/audioMidiPlay.js?v=20261214-b"></script>
-  <script src="js/batterie.js?v=20261214-4"></script>
+  <script src="js/batterie.js?v=20261215-1"></script>
   <script src="js/jam-options.js?v=20261214"></script>
 
   <script src="js/gestionMenu.js"></script>
@@ -204,8 +204,9 @@
                 <span id="speedspan">60</span>
                 <div class="dureeP_div"></div>
               </div>
+              <!-- Rythme des accords : toujours visible, juste sous le tempo -->
+              <div id="rythmeControls" class="nav-practice-controls"></div>
             </div>
-            <div id="rythmeControls" class="nav-practice-controls"></div>
             <span id='disquette' class='cliclic'><img src="img/icone/cloodUpLd.svg" width="30" /></span>
           </div>
           <div class="octave-controls">
@@ -298,7 +299,7 @@
 
     <div id="appBrandTitle" class="app-brand-title" aria-label="Impro Jam – Basse &amp; Guitare">
       <img class="app-brand-icon" src="img/icon-192x192.png" alt="" aria-hidden="true">
-      <span class="app-brand-text">Impro Jam – Basse &amp; Guitare</span>
+      <span class="app-brand-text">Impro Jam – <span class="app-brand-l2">Basse &amp; Guitare</span></span>
     </div>
 
     <div id="ridoRightBox" class="ridoRightBox" style="right: -320px;">
@@ -417,6 +418,62 @@
   <script>
     // Tutoriel
     // TutorielTextes.setLang('en');
+
+    // La partition (#paartoche_div) s'étire jusqu'en bas de l'écran quand il reste de la place.
+    // Elle ne rétrécit jamais sous la hauteur prévue par le CSS.
+    (function () {
+      var hauteurCss = null;
+      function etirerPartoche() {
+        var p = document.getElementById('paartoche_div');
+        var sec = document.getElementById('seq_sec');
+        if (!p || !sec) return;
+        // revenir à la hauteur d'origine (CSS ou fixée par windowEvent.js) avant de mesurer
+        if (p.style.height !== (p.dataset.hauteurEtiree || '')) p.dataset.hauteurOrigine = p.style.height || '';
+        p.style.removeProperty('height');
+        p.style.removeProperty('max-height');
+        if (p.dataset.hauteurOrigine) p.style.height = p.dataset.hauteurOrigine;
+        var rP = p.getBoundingClientRect(), rS = sec.getBoundingClientRect();
+        if (!rP.height) return;
+        hauteurCss = rP.height;
+        var dessous = Math.max(0, rS.bottom - rP.bottom);           // marge du cadre sous la partition
+        var marge = window.innerWidth <= 600 ? 64 : 12;            // sous 600px, le bouton Tuto est en bas
+        var dispo = Math.floor(window.innerHeight - rP.top - dessous - marge);
+        p.dataset.hauteurEtiree = p.style.height;
+        if (dispo > hauteurCss) {
+          p.style.setProperty('height', dispo + 'px', 'important');
+          p.dataset.hauteurEtiree = dispo + 'px';
+          p.style.setProperty('max-height', 'none', 'important');
+          p.style.setProperty('overflow-y', 'auto');
+        }
+      }
+      var minuterie = null;
+      function planifier() { clearTimeout(minuterie); minuterie = setTimeout(etirerPartoche, 120); }
+      window.addEventListener('load', function () { etirerPartoche(); setTimeout(etirerPartoche, 800); });
+      window.addEventListener('resize', planifier);
+      window.addEventListener('orientationchange', function () { setTimeout(etirerPartoche, 400); });
+    })();
+
+    // Titre de l'app : en portrait, il se place juste à droite de la tonalité
+    (function () {
+      function placerTitre() {
+        var ton = document.getElementById('tonalite');
+        var titre = document.getElementById('appBrandTitle');
+        if (!ton || !titre) return;
+        var r = ton.getBoundingClientRect();
+        if (r.width > 0) {
+          titre.style.setProperty('--brand-left', Math.round(r.right + 10) + 'px');
+          // centrer verticalement le titre sur la tonalité
+          titre.style.setProperty('--brand-top', Math.round(r.top + r.height / 2 - 20) + 'px');
+        }
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        placerTitre();
+        var ton = document.getElementById('tonalite');
+        if (ton && window.ResizeObserver) new ResizeObserver(placerTitre).observe(ton);
+        window.addEventListener('resize', placerTitre);
+        window.addEventListener('orientationchange', function () { setTimeout(placerTitre, 300); });
+      }, { once: true });
+    })();
 
     window.addEventListener('DOMContentLoaded', function () {
       window.setTimeout(function () {

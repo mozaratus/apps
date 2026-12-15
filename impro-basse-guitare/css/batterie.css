@@ -59,7 +59,7 @@
 .bat-nom { font-size: 12px; text-align: center; min-height: 30px; display: flex; align-items: center; color: #fff; }
 .bat-drum .volume-slider { width: 100%; flex: none; height: 5px; max-height: 5px; margin: 8px 0; padding: 0; }
 .bat-pc { font-size: 11px; color: #bbb; }
-.bat-master { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.bat-master { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .bat-master label { min-width: 120px; font-size: 12px; display: flex; align-items: center; gap: 6px; color: #fff; }
 .bat-master .volume-slider { flex: 1; }
 

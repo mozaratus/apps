@@ -7,7 +7,7 @@
  * - 8 styles (Clic, Rock, Pop, Blues, Funk, Bossa, Jazz, Ballade), écrits sur une mesure de 4/4 :
  *   16 cases = doubles croches, 12 cases = croches en triolet (ternaire), 4 cases = noires.
  *   Dans chaque case : X = accent, x = normal, g = doux (note fantôme), . = rien.
- * - Chaque style a une mesure de « break » jouée sur la dernière mesure de la grille.
+ * - Chaque style a 4 breaks, tirés au hasard (jamais le même deux fois de suite), joués sur la dernière mesure de la grille.
  * - Un crash marque le début de chaque tour de grille.
  * - Le décompte (4 temps avant le 1er accord) est joué aux baguettes (claves).
  *
@@ -65,25 +65,60 @@
   var STYLES = [
     { id: 'rock', bpm: 100, steps: 16, chord: 'pulsation',
       lanes: { hh: 'X.x.X.x.X.x.X.x.', snare: '....X.......X...', kick: 'X.......X.x.....' },
-      brk:   { hh: 'X.x.X.x.........', snare: '....X...XxXx....', tomh: '............Xx..', toml: '..............XX', kick: 'X.......X.......' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { hh: 'X.x.X.x.........', snare: '....X...XxXx....', tomh: '............Xx..', toml: '..............XX', kick: 'X.......X.......' },
+        { hh: 'X.x.X.x.X.x.....', snare: '....X.......XXXX', kick: 'X.......X.x.....' },
+        { hh: 'X.x.X.x.........', snare: '....X...Xx......', tomh: '..........Xx....', toml: '............XxXx', kick: 'X.......X.......' },
+        { hh: 'X.x.X.x.X.......', snare: '....X.....X..X.X', kick: 'X.......X..X..X.' }
+      ] },
     { id: 'pop', bpm: 105, steps: 16, chord: 'pop',
       lanes: { hh: 'x.g.x.g.x.g.x.g.', snare: '....X.......X...', kick: 'X.....x.X.......' },
-      brk:   { hh: 'x.g.x.g.x.g.....', snare: '....X.......XxXX', kick: 'X.....x.X.......' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { hh: 'x.g.x.g.x.g.....', snare: '....X.......XxXX', kick: 'X.....x.X.......' },
+        { hh: 'x.g.x.g.x.......', snare: '....X...X.XxX.X.', kick: 'X.....x.X.......' },
+        { hh: 'x.g.x.g.........', snare: '....X...........', tomh: '........X.x.....', toml: '............X.XX', kick: 'X.....x.X.......' },
+        { hh: 'x.g.x.g.x.g.x...', hho: '..............X.', snare: '....X.......X...', kick: 'X.....x.X...X.x.' }
+      ] },
     { id: 'blues', bpm: 85, steps: 12, chord: 'pulsation',
       lanes: { ride: 'X.xx.xX.xx.x', snare: '...X.....X..', kick: 'X..g..X..g..', hhp: '...x.....x..' },
-      brk:   { ride: 'X.xx.x......', snare: '...X..xxXxxX', kick: 'X..g..X.....', hhp: '...x........' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { ride: 'X.xx.x......', snare: '...X..xxXxxX', kick: 'X..g..X.....', hhp: '...x........' },
+        { ride: 'X.xx.xX.....', snare: '...X.....xxX', kick: 'X..g..X.....', hhp: '...x........' },
+        { ride: 'X.xx.x......', snare: '...X........', tomh: '......XxX...', toml: '.........XxX', kick: 'X..g..X.....', hhp: '...x........' },
+        { ride: 'X.xx.x......', snare: '...X..X..X..', kick: 'X..g..X..X..', hhp: '...x........' }
+      ] },
     { id: 'funk', bpm: 95, steps: 16, chord: 'pop',
       lanes: { hh: 'XgxgXgxgXgxgXg.g', hho: '..............x.', snare: '....X..g.g..X..g', kick: 'X.....x...X..x..' },
-      brk:   { hh: 'XgxgXgxg........', snare: '....X..g.g..XxX.', toml: '...............X', kick: 'X.....x...X.....' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { hh: 'XgxgXgxg........', snare: '....X..g.g..XxX.', toml: '...............X', kick: 'X.....x...X.....' },
+        { hh: 'XgxgXgxgXgxg....', snare: '....X..g.g..X.XX', kick: 'X.....x...X.....' },
+        { hh: 'XgxgXgxg........', snare: '....X..g.gXx....', tomh: '............Xx..', toml: '..............XX', kick: 'X.....x...X.....' },
+        { hh: 'XgxgXgxgXg......', hho: '..........x.....', snare: '....X..g.g..X..X', kick: 'X.....x...X.X.x.' }
+      ] },
     { id: 'bossa', bpm: 120, steps: 16, chord: 'tresillo',
       lanes: { hh: 'x.g.x.g.x.g.x.g.', cross: 'X..x..x...X..x..', kick: 'x..gX..gx..gX..g', hhp: '....x.......x...' },
-      brk:   { hh: 'x.g.x.g.x.g.....', cross: 'X..x..x.........', tomh: '........x...x...', toml: '..........x...X.', kick: 'x..gX..gx..gX...' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { hh: 'x.g.x.g.x.g.....', cross: 'X..x..x.........', tomh: '........x...x...', toml: '..........x...X.', kick: 'x..gX..gx..gX...' },
+        { hh: 'x.g.x.g.x.g.x...', cross: 'X..x..x...X..x..', toml: '..............x.', kick: 'x..gX..gx..gX...' },
+        { hh: 'x.g.x.g.........', cross: 'X..x..x.........', tomh: '........x..x....', toml: '..............x.', kick: 'x..gX..gx..gX...' },
+        { hh: 'x.g.x.g.x.g.....', cross: 'X..x..x...X.x.x.', kick: 'x..gX..gx..gX...' }
+      ] },
     { id: 'jazz', bpm: 120, steps: 12, chord: 'deuxBlanches',
       lanes: { ride: 'x..X.xx..X.x', hhp: '...X.....X..', kick: 'g.....g.....', snare: '........g...' },
-      brk:   { ride: 'x..X.x......', hhp: '...X........', snare: '......x.xX.X', kick: '...........X' } },
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { ride: 'x..X.x......', hhp: '...X........', snare: '......x.xX.X', kick: '...........X' },
+        { ride: 'x..X.xx.....', hhp: '...X........', snare: '......g.xx.X', kick: '...........X' },
+        { ride: 'x..X.x......', hhp: '...X........', snare: '......x.....', tomh: '........xX..', toml: '...........X', kick: 'g.....g.....' },
+        { ride: 'x..X.xx..X..', hhp: '...X.....X..', snare: '...........X', kick: '..........gX' }
+      ] },
     { id: 'ballade', bpm: 70, steps: 16, chord: 'tenue',
       lanes: { ride: 'x.g.x.g.x.g.x.g.', cross: '....X.......X...', kick: 'x.......g.......' },
-      brk:   { ride: 'x.g.x.g.x.......', cross: '....X...........', tomh: '........x.x.....', toml: '............x.xX', kick: 'x...............' } }
+      brk: [ // plusieurs breaks, tirés au hasard (jamais deux fois le même de suite)
+        { ride: 'x.g.x.g.x.......', cross: '....X...........', tomh: '........x.x.....', toml: '............x.xX', kick: 'x...............' },
+        { ride: 'x.g.x.g.x.g.....', cross: '....X...........', snare: '............g.gx', kick: 'x.......g.......' },
+        { ride: 'x.g.x.g.........', cross: '....X...........', tomh: '........x...x...', toml: '..........x...x.', kick: 'x...............' },
+        { ride: 'x.g.x.g.x.......', cross: '....X.......X...', toml: '..........x.....', kick: 'x.......g.....x.' }
+      ] }
   ];
 
   // ---------------------------------------------------------------- Textes (8 langues)
@@ -377,6 +412,27 @@
     }
   }
 
+  // ---------------------------------------------------------------- Breaks
+  // Chaque style a plusieurs breaks : on en tire un au hasard à chaque mesure de break,
+  // sans rejouer celui de la fois précédente (sinon le même break en boucle fatigue l'oreille).
+  var dernierBreak = {};   // id du style -> indice du dernier break joué
+  var breakCle = null, breakChoisi = null;
+  function tirerBreak(st) {
+    var liste = Array.isArray(st.brk) ? st.brk : [st.brk];
+    var i = 0;
+    if (liste.length > 1) {
+      do { i = Math.floor(Math.random() * liste.length); } while (i === dernierBreak[st.id]);
+    }
+    dernierBreak[st.id] = i;
+    return liste[i];
+  }
+  /** Le break de la mesure identifiée par cle (le même pour tous les temps de cette mesure). */
+  function breakPour(st, cle) {
+    cle = st.id + '|' + cle;
+    if (cle !== breakCle) { breakCle = cle; breakChoisi = tirerBreak(st); }
+    return breakChoisi;
+  }
+
   // ---------------------------------------------------------------- Pendant la pratique
   var tour = 0;
 
@@ -411,7 +467,7 @@
     }
     // Break sur la dernière mesure. Grille d'une seule mesure : un tour sur deux.
     var enBreak = !!st.brk && (nbMesures > 1 ? mesure === nbMesures - 1 : tour % 2 === 0);
-    jouerTemps(enBreak ? st.brk : st.lanes, st.steps, beat, maintenant, dureeTemps);
+    jouerTemps(enBreak ? breakPour(st, tour + ':' + mesure) : st.lanes, st.steps, beat, maintenant, dureeTemps);
   }
 
   /**
@@ -452,7 +508,7 @@
     while (ecoute.next < c.currentTime + 0.12) {
       var parTemps = st.steps / 4;
       if (ecoute.step === 0 && ecoute.mesure % 4 === 0 && st.brk) jouerVoix('crash', 'X', ecoute.next);
-      var lanes = (st.brk && ecoute.mesure % 4 === 3) ? st.brk : st.lanes; // break toutes les 4 mesures
+      var lanes = (st.brk && ecoute.mesure % 4 === 3) ? breakPour(st, 'ecoute:' + ecoute.mesure) : st.lanes; // break toutes les 4 mesures
       for (var voix in lanes) {
         var n = lanes[voix].charAt(ecoute.step);
         if (n && n !== '.') jouerVoix(voix, n, ecoute.next);
@@ -549,6 +605,16 @@
     // 4. Volumes
     var s4 = el('div', 'settings-section');
     s4.appendChild(el('h3', null, ico('speaker') + ' <span>' + esc(T.volTitle) + '</span>'));
+    // Volume général en tête de la partie Volumes
+    var mast = el('div', 'bat-master');
+    mast.appendChild(el('label', null, '<img class="ui-icon ui-icon--label" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> ' + esc(T.master)));
+    var mr = el('input', 'volume-slider'); mr.type = 'range'; mr.min = 0; mr.max = 100; mr.value = reglages.master;
+    mr.setAttribute('aria-label', T.master);
+    var mpc = el('span', 'bat-pc', reglages.master + '%');
+    mr.oninput = function () { setMaster(+mr.value); };
+    els.master = mr; els.masterPc = mpc;
+    mast.appendChild(mr); mast.appendChild(mpc);
+    s4.appendChild(mast);
     var kit = el('div', 'bat-kit');
     els.drums = {};
     ELEMENTS.forEach(function (e) {
@@ -569,15 +635,6 @@
       els.drums[e] = d;
     });
     s4.appendChild(kit);
-    var mast = el('div', 'bat-master');
-    mast.appendChild(el('label', null, '<img class="ui-icon ui-icon--label" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> ' + esc(T.master)));
-    var mr = el('input', 'volume-slider'); mr.type = 'range'; mr.min = 0; mr.max = 100; mr.value = reglages.master;
-    mr.setAttribute('aria-label', T.master);
-    var mpc = el('span', 'bat-pc', reglages.master + '%');
-    mr.oninput = function () { setMaster(+mr.value); };
-    els.master = mr; els.masterPc = mpc;
-    mast.appendChild(mr); mast.appendChild(mpc);
-    s4.appendChild(mast);
     s4.appendChild(el('div', 'bat-hint', esc(T.volHint)));
     partie.appendChild(s4);
 

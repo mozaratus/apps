@@ -616,6 +616,8 @@
 #seq_sec header .partition-header-tools .ihmPlay {
   position: relative !important;
   inset: auto !important;
+  /* calé en haut : le menu de rythme ajouté dessous ne doit pas faire remonter le curseur de BPM */
+  align-self: flex-start;
   flex: 0 1 clamp(100px, 30vw, 320px);
   width: auto !important;
   min-width: 90px;
@@ -712,14 +714,10 @@
 }
 
 /* Petits écrans : bandeau partition plus compact
-   - masquer le sélecteur de rythme global (accessible par accord)
+   - le sélecteur de rythme reste visible (sous le tempo, dans .ihmPlay)
    - disquette en HAUT à droite de l'écran (tout en haut)
    - laisser de la place pour éviter le chevauchement avec ihmPlay */
 @media (max-width: 900px), (max-height: 520px) {
-  #rythmeControls {
-    display: none !important;
-  }
-
   #seq_sec header .partition-header-tools {
     padding-right: 46px !important;
   }
@@ -806,4 +804,12 @@
   bottom: 0 !important;
   height: auto !important;
   justify-content: flex-end;
+}
+
+/* Écrans larges : le menu de rythme est à gauche du tempo (voir css.css),
+   on lui réserve la place pour que le titre de la partition ne passe pas dessous */
+@media (min-width: 900px) {
+  #seq_sec header .partition-header-tools .ihmPlay {
+    margin-left: 160px;
+  }
 }

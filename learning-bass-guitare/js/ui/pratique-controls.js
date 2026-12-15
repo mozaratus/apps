@@ -13,6 +13,8 @@
  * Un rythme = tableau de durées en TEMPS (noire = 1) dont la somme vaut 4 :
  *   0.5 croche · 1 noire · 1.5 noire pointée · 2 blanche · 3 blanche pointée · 4 ronde
  *
+ * 3) Une liste des styles de batterie (js/batterie.js), dont « Sans batterie ».
+ *
  * API (window.PratiqueControls) :
  *   init()            construit / rafraîchit les contrôles dans #navPratiqueControls
  *   getBpm()          tempo courant
@@ -50,7 +52,9 @@
         it: { tempo: 'Tempo', unit: 'BPM', rhythm: 'Ritmo degli accordi', names: { balancier: 'Dondolio', pulsation: 'Pulsazione', deuxBlanches: 'Due minime', tresillo: 'Tresillo', pop: 'Pop', tenue: 'Accordo tenuto' } },
         zh: { tempo: '速度', unit: 'BPM', rhythm: '和弦节奏', names: { balancier: '摇摆', pulsation: '脉冲', deuxBlanches: '两个二分音符', tresillo: '特雷西略', pop: '流行', tenue: '持续和弦' } },
         hi: { tempo: 'टेम्पो', unit: 'BPM', rhythm: 'कॉर्ड लय', names: { balancier: 'झूला', pulsation: 'पल्स', deuxBlanches: 'दो हाफ नोट', tresillo: 'त्रेसिलो', pop: 'पॉप', tenue: 'स्थिर कॉर्ड' } },
-        ar: { tempo: 'الإيقاع', unit: 'BPM', rhythm: 'إيقاع التوافقات', names: { balancier: 'تأرجح', pulsation: 'نبض', deuxBlanches: 'نوتتان بيضاوان', tresillo: 'تريسيّو', pop: 'بوب', tenue: 'توافق ممتد' } }
+        ar: { tempo: 'الإيقاع', unit: 'BPM', rhythm: 'إيقاع التوافقات', names: { balancier: 'تأرجح', pulsation: 'نبض', deuxBlanches: 'نوتتان بيضاوان', tresillo: 'تريسيّو', pop: 'بوب', tenue: 'توافق ممتد' } },
+        ja: { tempo: 'テンポ', unit: 'BPM', rhythm: 'コードのリズム', names: { balancier: 'スウェイ', pulsation: 'パルス', deuxBlanches: '2分音符×2', tresillo: 'トレシーロ', pop: 'ポップ', tenue: 'ホールド' } },
+        ru: { tempo: 'Темп', unit: 'BPM', rhythm: 'Ритм аккордов', names: { balancier: 'Качание', pulsation: 'Пульс', deuxBlanches: 'Две половинные', tresillo: 'Тресильо', pop: 'Поп', tenue: 'Долгий аккорд' } }
     };
 
     let bpm = BPM_DEFAULT;
@@ -161,6 +165,7 @@
 
     function openList() {
         if (!els.btn || !listEl) return;
+        closeDrumList();
         // Marquer l'option courante
         Array.prototype.forEach.call(listEl.children, function (li) {
             li.setAttribute('aria-selected', li.dataset.id === rythmeId ? 'true' : 'false');
@@ -185,16 +190,118 @@
         if (sel) sel.focus();
     }
 
-    function choose(id) {
+    function setRythme(id) {
+        if (!RYTHMES.some(function (r) { return r.id === id; })) return;
         const changed = id !== rythmeId;
         rythmeId = id;
         store(KEY_RYTHME, id);
         renderTrigger();
-        closeList();
-        if (els.btn) els.btn.focus();
         if (changed && window.JouePratique && typeof window.JouePratique.surChangementRythme === 'function') {
             window.JouePratique.surChangementRythme();
         }
+    }
+
+    function choose(id) {
+        setRythme(id);
+        closeList();
+        if (els.btn) els.btn.focus();
+    }
+
+    // ---------- batterie (styles fournis par js/batterie.js) ----------
+    let drumListEl = null;
+    let drumListOpen = false;
+
+    function drumStyles() { return (window.Batterie && Batterie.getStyles) ? Batterie.getStyles() : []; }
+    function drumTitle() { return (window.Batterie && Batterie.texte) ? Batterie.texte('styleTitle') : 'Batterie'; }
+    function drumCurrent() {
+        const id = (window.Batterie && Batterie.getStyle) ? Batterie.getStyle() : null;
+        return drumStyles().find(function (st) { return st.id === id; }) || null;
+    }
+    function makeDrumPic(st) {
+        const pic = document.createElement('span');
+        pic.className = 'np-drum-pic' + (st && st.id === 'aucune' ? ' is-off' : '');
+        pic.setAttribute('aria-hidden', 'true');
+        pic.innerHTML = '<img class="ui-icon np-drum-ico" src="img/ui-icons/drum.png" alt="">';
+        return pic;
+    }
+
+    function renderDrumTrigger() {
+        if (!els.drumBtn) return;
+        const cur = drumCurrent();
+        const pic = makeDrumPic(cur);
+        els.drumPic.replaceWith(pic);
+        els.drumPic = pic;
+        els.drumName.textContent = cur ? cur.nom : '';
+    }
+
+    function closeDrumList() {
+        if (!drumListOpen) return;
+        drumListOpen = false;
+        if (drumListEl) drumListEl.hidden = true;
+        if (els.drumBtn) els.drumBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function buildDrumList() {
+        if (drumListEl) { drumListEl.remove(); }
+        drumListEl = document.createElement('ul');
+        drumListEl.className = 'np-rhythm-list np-drum-list';
+        drumListEl.setAttribute('role', 'listbox');
+        drumListEl.setAttribute('aria-label', drumTitle());
+        drumListEl.hidden = true;
+        drumStyles().forEach(function (st) {
+            const li = document.createElement('li');
+            li.className = 'np-rhythm-option';
+            li.setAttribute('role', 'option');
+            li.dataset.id = st.id;
+            li.tabIndex = -1;
+            const pic = document.createElement('span');
+            pic.className = 'bat-pic np-drum-bars';
+            pic.setAttribute('aria-hidden', 'true');
+            pic.innerHTML = st.picto || '';
+            const name = document.createElement('span');
+            name.className = 'np-opt-name';
+            name.textContent = st.nom;
+            li.append(pic, name);
+            li.addEventListener('click', function () { chooseDrum(st.id); });
+            li.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseDrum(st.id); }
+                else if (e.key === 'ArrowDown' && li.nextElementSibling) { e.preventDefault(); li.nextElementSibling.focus(); }
+                else if (e.key === 'ArrowUp' && li.previousElementSibling) { e.preventDefault(); li.previousElementSibling.focus(); }
+            });
+            drumListEl.appendChild(li);
+        });
+        document.body.appendChild(drumListEl);
+    }
+
+    function openDrumList() {
+        if (!els.drumBtn || !drumListEl) return;
+        closeList();
+        const cur = drumCurrent();
+        Array.prototype.forEach.call(drumListEl.children, function (li) {
+            li.setAttribute('aria-selected', cur && li.dataset.id === cur.id ? 'true' : 'false');
+        });
+        drumListEl.hidden = false;
+        drumListOpen = true;
+        els.drumBtn.setAttribute('aria-expanded', 'true');
+        const rect = els.drumBtn.getBoundingClientRect();
+        const w = Math.max(rect.width, 180);
+        const h = drumListEl.offsetHeight;
+        let left = Math.min(rect.left, window.innerWidth - w - 8);
+        left = Math.max(8, left);
+        let top = rect.bottom + 4;
+        if (top + h > window.innerHeight - 8 && rect.top - h - 4 > 8) top = rect.top - h - 4;
+        drumListEl.style.minWidth = w + 'px';
+        drumListEl.style.left = left + 'px';
+        drumListEl.style.top = top + 'px';
+        const sel = drumListEl.querySelector('[aria-selected="true"]');
+        if (sel) sel.focus();
+    }
+
+    function chooseDrum(id) {
+        closeDrumList();
+        // Batterie.choisirStyle() peut changer le rythme des accords (option « adapter ») puis appelle majStyle()
+        if (window.Batterie && Batterie.choisirStyle) Batterie.choisirStyle(id);
+        if (els.drumBtn) els.drumBtn.focus();
     }
 
     // ---------- construction ----------
@@ -263,6 +370,33 @@
         host.append(tempo, rhythm);
         els = { slider: slider, bpmVal: bpmVal, btn: btn, pic: pic, name: name };
 
+        // Batterie
+        if (window.Batterie) {
+            const drum = document.createElement('div');
+            drum.className = 'np-rhythm np-drum';
+            const dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'np-rhythm-btn np-drum-btn';
+            dBtn.setAttribute('aria-haspopup', 'listbox');
+            dBtn.setAttribute('aria-expanded', 'false');
+            dBtn.setAttribute('aria-label', drumTitle());
+            dBtn.title = drumTitle();
+            const dPic = makeDrumPic(drumCurrent());
+            const dName = document.createElement('span');
+            dName.className = 'np-rhythm-name';
+            const dCaret = caret.cloneNode(true);
+            dBtn.append(dPic, dName, dCaret);
+            dBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (drumListOpen) closeDrumList(); else openDrumList();
+            });
+            drum.appendChild(dBtn);
+            host.appendChild(drum);
+            els.drumBtn = dBtn; els.drumPic = dPic; els.drumName = dName;
+            buildDrumList();
+            renderDrumTrigger();
+        }
+
         buildList();
         applyBpmToUi();
         renderTrigger();
@@ -271,19 +405,24 @@
 
     // Fermeture de la liste : clic ailleurs, Échap, défilement/redimensionnement
     document.addEventListener('pointerdown', function (e) {
-        if (!listOpen) return;
-        if (listEl && listEl.contains(e.target)) return;
-        if (els.btn && els.btn.contains(e.target)) return;
-        closeList();
+        if (listOpen && !(listEl && listEl.contains(e.target)) && !(els.btn && els.btn.contains(e.target))) closeList();
+        if (drumListOpen && !(drumListEl && drumListEl.contains(e.target)) && !(els.drumBtn && els.drumBtn.contains(e.target))) closeDrumList();
     }, true);
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && listOpen) { closeList(); if (els.btn) els.btn.focus(); }
+        if (e.key !== 'Escape') return;
+        if (listOpen) { closeList(); if (els.btn) els.btn.focus(); }
+        if (drumListOpen) { closeDrumList(); if (els.drumBtn) els.drumBtn.focus(); }
     });
-    window.addEventListener('resize', closeList);
+    window.addEventListener('resize', function () { closeList(); closeDrumList(); });
 
     // ---------- API ----------
     function init() {
         loadSaved();
+        // Le rythme des accords suit le style de batterie (la liste des rythmes est masquée)
+        if (window.Batterie && typeof Batterie.rythmeDuStyle === 'function') {
+            const r = Batterie.rythmeDuStyle();
+            if (r && RYTHMES.some(function (x) { return x.id === r; })) { rythmeId = r; store(KEY_RYTHME, r); }
+        }
         // Reconstruit à chaque entrée en pratique : prend en compte un changement de langue.
         built = build();
         return built;
@@ -299,6 +438,7 @@
     function reset() {
         setActiveHit(-1);
         closeList();
+        closeDrumList();
     }
 
     // Garde-fou de cohérence : chaque rythme doit faire 4 temps (4/4).
@@ -314,6 +454,14 @@
         getBpm: function () { return bpm; },
         getBeats: function () { return findRythme(rythmeId).beats.slice(); },
         getRythmeId: function () { return rythmeId; },
+        /** Change le rythme des accords sans passer par la liste (utilisé par la batterie). */
+        setRythmeId: setRythme,
+        /** Nom traduit d'un rythme. */
+        getNom: function (id) { return t().names[findRythme(id).id]; },
+        /** Pictogramme d'un rythme (traits proportionnels aux durées). */
+        makePicId: function (id) { return makePic(findRythme(id).beats); },
+        /** Le style de batterie a changé (depuis les Paramètres ou la liste) : met à jour le bouton. */
+        majStyle: function () { if (built) { buildDrumList(); renderDrumTrigger(); } },
         RYTHMES: RYTHMES
     };
 
