@@ -3,6 +3,13 @@
 <head>
 	<meta charset='utf-8'>
 	<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'>
+	<script>
+		// iPhone seulement : la page occupe tout l'écran et css/statusbar-fix.css réserve la place
+		// de la caméra. Sur Android, Capacitor réserve déjà cette place : ne rien y changer.
+		if (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios') {
+			document.querySelector("meta[name='viewport']").content += ',viewport-fit=cover';
+		}
+	</script>
 	<meta name="theme-color" content="#00ff00">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,7 +32,7 @@
 	<link rel='manifest' href='manifest.json'>
 	<link rel='stylesheet' href='global.css'>
 	<link rel='stylesheet' href='build/bundle.css?v=1.0.12'>
-	<link rel='stylesheet' href='css/statusbar-fix.css?v=1.0.12'>
+	<link rel='stylesheet' href='css/statusbar-fix.css?v=1.0.13'>
 	<link rel='stylesheet' href='autres-apps/autres-apps.css?v=20261214i'>
 
 	<!-- Mes autres apps (module commun aux 5 apps) : chargé avant le bundle -->

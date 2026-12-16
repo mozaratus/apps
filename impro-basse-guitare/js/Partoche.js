@@ -1372,6 +1372,17 @@ Partoche.detectionNoteCommuneSouligne = function () {
   Partoche.detecteTonalite();
   tonalite.innerHTML = "<span class='tonalite-clef' aria-hidden='true'>&#119070;</span>" +
     "<span class='tonalite-label'>" + Manche.lesGammes[Partoche.nbDieze].gamme + "</span>";
+  // Grille surtout faite d'accords de 7e de dominante (blues...) : la tonalité majeure/mineure
+  // déduite n'a pas de sens (ex. "DM / Bm" pour un blues en A). On masque alors l'étiquette.
+  var nbDom7 = 0;
+  Partoche.partoche_arr.forEach(function (acc) { if ([2, 6, 7, 8, 9].indexOf(Number(acc.numMode)) >= 0) nbDom7++; });
+  var grilleBlues = Partoche.partoche_arr.length > 0 && nbDom7 * 2 > Partoche.partoche_arr.length;
+  if (grilleBlues && Partoche.showGamme_b) {
+    Ihm_Manche.cacheToutes_Gamme_Notes();
+    tonalite.style.color = "#ddd";
+    Partoche.showGamme_b = false;
+  }
+  tonalite.style.visibility = grilleBlues ? "hidden" : "";
   // Ihm_Manche.afficheGamme();
   // Ihm_Manche.clignotage_gamme_Notes();
 

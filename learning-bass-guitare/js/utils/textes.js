@@ -2258,7 +2258,7 @@ class LanguageManager {
                     }
                 },
                 "app": {
-                    "brandTitle": "Coach Basse : Gammes & Accords"
+                    "brandTitle": "Coach Manche : Basse & Guitare"
                 }
             },
             "en": {
@@ -2328,7 +2328,7 @@ class LanguageManager {
                     }
                 },
                 "app": {
-                    "brandTitle": "Bass Coach: Scales & Chords"
+                    "brandTitle": "Fretboard Coach: Bass & Guitar"
                 }
             },
             "es": {
@@ -2427,7 +2427,7 @@ class LanguageManager {
                     "top": "Top"
                 },
                 "app": {
-                    "brandTitle": "Coach de Bajo: Escalas y Acordes"
+                    "brandTitle": "Coach Mástil: Bajo y Guitarra"
                 },
                 "common": {
                     "ready": "Listo"
@@ -2595,7 +2595,7 @@ class LanguageManager {
                     "top": "Top"
                 },
                 "app": {
-                    "brandTitle": "Bass-Coach: Tonleitern & Akkorde"
+                    "brandTitle": "Griffbrett-Coach Bass/Gitarre"
                 },
                 "common": {
                     "ready": "Bereit"
@@ -2734,7 +2734,7 @@ class LanguageManager {
                     }
                 },
                 "app": {
-                    "brandTitle": "Coach Basso: Scale e Accordi"
+                    "brandTitle": "Coach Manico: Basso/Chitarra"
                 }
             }
         };

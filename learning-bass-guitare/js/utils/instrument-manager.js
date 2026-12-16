@@ -11,6 +11,15 @@
     
     console.log('🎸 InstrumentManager chargé');
     
+    // Violon et banjo retirés le 16/12/2026 : un ancien choix enregistré repasse en basse 4 cordes
+    try {
+        var ancienChoix = localStorage.getItem('choixInstrument');
+        if (ancienChoix === 'choixIns_V' || ancienChoix === 'choixIns_Bj') {
+            localStorage.setItem('choixInstrument', 'choixIns_B4');
+            localStorage.setItem('selectedInstrument', 'B4');
+        }
+    } catch (e) {}
+
     // Configuration des instruments
     const INSTRUMENTS_CONFIG = {
         'B4': {
@@ -36,18 +45,6 @@
             nbCordes: 6,
             nomCordes_arr: ['E', 'A', 'D', 'G', 'B', 'E'],
             nomCordesValMidi_arr: [40, 45, 50, 55, 59, 64]
-        },
-        'V': {
-            name: 'Violon',
-            nbCordes: 4,
-            nomCordes_arr: ['G', 'D', 'A', 'E'],
-            nomCordesValMidi_arr: [55, 62, 69, 76]
-        },
-        'Bj': {
-            name: 'Banjo',
-            nbCordes: 5,
-            nomCordes_arr: ['G', 'D', 'G', 'B', 'D'],
-            nomCordesValMidi_arr: [55, 62, 67, 71, 74]
         }
     };
     
