@@ -63,3 +63,13 @@ main {
 	border-radius:9px;
 	border:1px solid #666; */
 }
+
+/* Mise en page du texte (toutes langues, toutes tailles d'écran) :
+   lignes équilibrées, jamais un mot seul sur la dernière ligne.
+   Les espaces insécables sont ajoutés par typographie() dans src/i18n/index.js. */
+p, li, legend, label, .message, .stats, .duree {
+	text-wrap: pretty;
+}
+h1, h2, h3, button, .message, .stats {
+	text-wrap: balance;
+}

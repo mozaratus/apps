@@ -329,7 +329,7 @@ class LanguageManager {
                             active: "Microphone actif",
                             connecting: "Connexion...",
                             error: "Erreur Microphone",
-                            waitingForSound: "Microphone actif - en attente de signal"
+                            waitingForSound: "Microphone actif"
                         },
                         tuner: {
                             idle: "Commencer à jouer",
@@ -594,7 +594,7 @@ class LanguageManager {
                             active: "Microphone active",
                             connecting: "Connecting...",
                             error: "Microphone error",
-                            waitingForSound: "Microphone active - waiting for sound"
+                            waitingForSound: "Microphone active"
                         },
                         tuner: {
                             idle: "Start playing",
@@ -765,7 +765,7 @@ class LanguageManager {
                             active: "Micrófono activo",
                             connecting: "Conectando...",
                             error: "Error de micrófono",
-                            waitingForSound: "Micrófono conectado - esperando sonido"
+                            waitingForSound: "Micrófono activo"
                         },
                         tuner: {
                             idle: "Empieza a tocar",
@@ -934,7 +934,7 @@ class LanguageManager {
                             active: "Mikrofon aktiv",
                             connecting: "Verbindung...",
                             error: "Mikrofonfehler",
-                            waitingForSound: "Mikrofon verbunden - wartet auf Signal"
+                            waitingForSound: "Mikrofon aktiv"
                         },
                         tuner: {
                             idle: "Spiele los",
@@ -1174,7 +1174,7 @@ class LanguageManager {
                             active: "الميكروفون نشط",
                             connecting: "جارٍ الاتصال...",
                             error: "خطأ في الميكروفون",
-                            waitingForSound: "الميكروفون نشط - في انتظار الإشارة"
+                            waitingForSound: "الميكروفون نشط"
                         },
                         tuner: {
                             idle: "ابدأ العزف",
@@ -1416,7 +1416,7 @@ class LanguageManager {
                             active: "माइक्रोफ़ोन सक्रिय",
                             connecting: "कनेक्ट हो रहा है...",
                             error: "माइक्रोफ़ोन त्रुटि",
-                            waitingForSound: "माइक्रोफ़ोन सक्रिय - सिग्नल की प्रतीक्षा"
+                            waitingForSound: "माइक्रोफ़ोन सक्रिय"
                         },
                         tuner: {
                             idle: "बजाना शुरू करें",
@@ -1658,7 +1658,7 @@ class LanguageManager {
                             active: "Microfono attivo",
                             connecting: "Connessione...",
                             error: "Errore microfono",
-                            waitingForSound: "Microfono attivo - in attesa di segnale"
+                            waitingForSound: "Microfono attivo"
                         },
                         tuner: {
                             idle: "Inizia a suonare",
@@ -1900,7 +1900,7 @@ class LanguageManager {
                             active: "マイク有効",
                             connecting: "接続中...",
                             error: "マイクエラー",
-                            waitingForSound: "マイク有効 - 信号を待機中"
+                            waitingForSound: "マイク有効"
                         },
                         tuner: {
                             idle: "演奏を開始",
@@ -2142,7 +2142,7 @@ class LanguageManager {
                             active: "Микрофон активен",
                             connecting: "Подключение...",
                             error: "Ошибка микрофона",
-                            waitingForSound: "Микрофон активен - ожидание сигнала"
+                            waitingForSound: "Микрофон активен"
                         },
                         tuner: {
                             idle: "Начните играть",

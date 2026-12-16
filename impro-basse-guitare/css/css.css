@@ -1094,3 +1094,72 @@ body.edit-accord-open .app-brand-title {
 @media (max-width: 700px) {
   .app-brand-title { max-width: calc(100% - 140px); font-size: 19px; }
 }
+
+/* Titre de l'app et bouton « Démarrer le tutoriel » DERRIÈRE le manche (#manche_sec, z-index 10) :
+   sur les écrans bas, le manche passe devant au lieu d'être recouvert. */
+.app-brand-title {
+  z-index: 5;
+}
+#tutorialStartButton {
+  z-index: 6 !important;
+}
+
+/* ===== Styles de batterie en couleur (palette de RythmeClic) =====
+   Chaque style a sa teinte : liseré, nom et rectangles de durée prennent sa couleur. */
+.np-rhythm-option, .np-rhythm-btn { --st-h: 45; }
+[data-id="rock"], .np-rhythm-btn[data-style="rock"]       { --st-h: 275; }
+[data-id="pop"], .np-rhythm-btn[data-style="pop"]         { --st-h: 12; }
+[data-id="blues"], .np-rhythm-btn[data-style="blues"]     { --st-h: 215; }
+[data-id="funk"], .np-rhythm-btn[data-style="funk"]       { --st-h: 300; }
+[data-id="bossa"], .np-rhythm-btn[data-style="bossa"]     { --st-h: 150; }
+[data-id="jazz"], .np-rhythm-btn[data-style="jazz"]       { --st-h: 48; }
+[data-id="ballade"], .np-rhythm-btn[data-style="ballade"] { --st-h: 190; }
+
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option {
+  border-left: 5px solid hsl(var(--st-h) 70% 55%);
+  margin: 3px 0;
+  background: linear-gradient(90deg, hsl(var(--st-h) 70% 55% / 0.22), hsl(var(--st-h) 70% 55% / 0.04) 70%);
+}
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option .np-opt-name {
+  color: hsl(var(--st-h) 90% 80%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option:hover,
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option:focus {
+  background: linear-gradient(90deg, hsl(var(--st-h) 70% 55% / 0.38), hsl(var(--st-h) 70% 55% / 0.1) 75%);
+}
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option[aria-selected="true"] {
+  background: linear-gradient(90deg, hsl(var(--st-h) 70% 55% / 0.55), hsl(var(--st-h) 70% 55% / 0.18) 80%);
+  box-shadow: inset 0 0 0 2px hsl(var(--st-h) 85% 72%);
+}
+.np-rhythm-list:not(.np-chord-rhythm-list) .np-rhythm-option[aria-selected="true"] .np-opt-name { color: #fff; }
+.np-rhythm-btn[data-style] {
+  border-color: hsl(var(--st-h) 80% 72%);
+  background: linear-gradient(180deg, hsl(var(--st-h) 70% 55% / 0.55), hsl(var(--st-h) 70% 40% / 0.4));
+}
+
+/* Rectangles de durée : coins droits, petit effet de verre (reflet + ombre portée discrète) */
+.np-hit {
+  border-radius: 0;
+  opacity: 1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(255, 255, 255, 0) 52%),
+    hsl(var(--st-h, 45) 70% 62%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.np-pic-muted .np-hit,
+.accMemo .rythmeAccord .np-hit {
+  border-radius: 0;
+}
+.np-hit.is-active, .np-hit.is-playing {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.3) 48%, rgba(255, 255, 255, 0) 52%),
+    #ffd54f;
+  box-shadow: 0 0 6px 1px rgba(255, 213, 79, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.accMemo .rythmeAccord:not(.is-default) .np-hit:not(.is-active):not(.is-playing) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.25) 48%, rgba(255, 255, 255, 0) 52%),
+    #e8e8ec;
+  opacity: 1;
+}

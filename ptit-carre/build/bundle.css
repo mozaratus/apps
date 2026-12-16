@@ -325,49 +325,6 @@
         }
     }
 
-    .case.svelte-15s740v {
-        display: flex;
-        align-items: center;
-        /* display: inline-block; */
-        position: absolute;
-        width: 0px;
-        height: 0px;
-        transform: rotate(-90deg) scale(0);
-        transition: transform 0.5s ease-in-out;
-        /* background-color: rgba(255, 255, 255, 0.4);
-        border: 1px solid #fff; */
-    }
-
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        display: inline-block;
-        position: absolute;
-        z-index: 500;
-        /* width: 100%;
-        height: 100%;
-        left: 0%;
-        top: 0%; */
-        /* border: 1px solid #000; */
-        width: 70%;
-        height: 70%;
-        left: 15%;
-        top: 15%;
-        border-radius: 50%;
-        pointer-events: none;
-        /* background-color: rgba(255, 255, 255, 0.3); */
-    }
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
-        z-index: 1200;
-    }
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        z-index: 50000;
-    }
-
-    .case.dernier-trait.svelte-15s740v {
-        cursor: pointer;
-    }
-
-
     :root {
         /* Couleurs principales des joueurs */
         --joueur1: #00ff00;
@@ -845,6 +802,49 @@
             animation: none;
         }
     }
+
+    .case.svelte-15s740v {
+        display: flex;
+        align-items: center;
+        /* display: inline-block; */
+        position: absolute;
+        width: 0px;
+        height: 0px;
+        transform: rotate(-90deg) scale(0);
+        transition: transform 0.5s ease-in-out;
+        /* background-color: rgba(255, 255, 255, 0.4);
+        border: 1px solid #fff; */
+    }
+
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        display: inline-block;
+        position: absolute;
+        z-index: 500;
+        /* width: 100%;
+        height: 100%;
+        left: 0%;
+        top: 0%; */
+        /* border: 1px solid #000; */
+        width: 70%;
+        height: 70%;
+        left: 15%;
+        top: 15%;
+        border-radius: 50%;
+        pointer-events: none;
+        /* background-color: rgba(255, 255, 255, 0.3); */
+    }
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
+        z-index: 1200;
+    }
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        z-index: 50000;
+    }
+
+    .case.dernier-trait.svelte-15s740v {
+        cursor: pointer;
+    }
+
 
   .modal-fin-partie.svelte-rjqlvg {
     position: fixed;

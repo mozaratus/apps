@@ -172,13 +172,13 @@ class DiapasonVisualization {
                     } else {
                         this.updateDisplay('--', '--', 0);
                         this.statusText.textContent = window.LanguageManager?.get('settings.diapason.status.waitingForSound')
-                            || 'Microphone actif - en attente de signal';
+                            || 'Microphone actif';
                         this.statusText.className = 'status-text active';
                     }
                 } else {
                     this.updateDisplay('--', '--', 0);
                     this.statusText.textContent = window.LanguageManager?.get('settings.diapason.status.waitingForSound')
-                        || 'Microphone actif - en attente de signal';
+                        || 'Microphone actif';
                     this.statusText.className = 'status-text active';
                 }
             }

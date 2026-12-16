@@ -409,7 +409,7 @@
 
 #topExo .nav-play-control img {
     display: block;
-    width: 24px;
+    width: 30px;
     height: auto;
 }
 
@@ -622,7 +622,7 @@
     }
 
     #topExo .nav-play-control img {
-        width: 22px;
+        width: 28px;
     }
 
     /* Mode pratique : la barre ne garde que retour + étape pratique + play */
@@ -875,5 +875,13 @@
 
     #topExo {
         z-index: 1000 !important;
+    }
+}
+
+/* Portrait : le manche descend un peu pour laisser la place au bandeau
+   « Écoute et regarde / À toi de jouer » et au nom de l'exercice, sans chevauchement */
+@media (orientation: portrait) {
+    #manche_sec {
+        margin-top: clamp(48px, 6.5vh, 96px) !important;
     }
 }

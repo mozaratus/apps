@@ -122,6 +122,8 @@
         els.pic = newPic;
         const st = styleCourant();
         els.name.textContent = st ? st.nom : t().names[r.id];
+        // Couleur du style de batterie (même palette que RythmeClic, voir css.css)
+        if (st) els.btn.dataset.style = st.id; else delete els.btn.dataset.style;
     }
 
     function closeList() {

@@ -377,3 +377,17 @@ background: repeating-linear-gradient(
     position: absolute !important;
     z-index: 1000 !important;
 }
+/* Lettre bien au centre du cercle, quelle que soit la police du téléphone
+   (avant : décalage fixe « top » réglé pour une seule police, lettres un peu basses sur Android) */
+#manche_sec .cercleNote {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+#manche_sec .cercleNote .nomNote {
+    position: static !important;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+}

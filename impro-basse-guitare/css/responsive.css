@@ -848,3 +848,27 @@
     font-size: 13px !important;
   }
 }
+
+/* ===== Menu des rythmes À DROITE du curseur de BPM (écrans assez larges) =====
+   Le bloc tempo devient une grille : [curseur + libellés] | [menu des rythmes].
+   Sur un écran étroit (téléphone en portrait), le menu reste sous le tempo. */
+@media (min-width: 560px) {
+  #seq_sec header .partition-header-tools .ihmPlay {
+    display: grid !important;
+    grid-template-columns: minmax(90px, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    align-items: center;
+    flex: 0 1 clamp(260px, 50vw, 560px);
+  }
+  #seq_sec header .partition-header-tools .ihmPlay #speedPartoche_range { grid-column: 1; grid-row: 1; }
+  #seq_sec header .partition-header-tools .ihmPlay .speedLabels { grid-column: 1; grid-row: 2; }
+  #seq_sec header .partition-header-tools .ihmPlay #rythmeControls {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: static;
+    transform: none;
+    margin: 0;
+    align-self: center;
+  }
+}

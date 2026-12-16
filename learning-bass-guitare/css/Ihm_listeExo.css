@@ -480,9 +480,14 @@
   text-shadow: 0 0 4px #ffb347, 0 0 12px rgba(255, 140, 40, 0.75), 0 0 26px rgba(255, 90, 20, 0.45);
   line-height: 1.3;
   pointer-events: none;
-  z-index: 1000;
+  /* Derrière les exercices : quand on fait défiler, les cartes passent devant le titre */
+  z-index: 0;
   white-space: nowrap;
   overflow: visible;
+}
+
+#listeExos_div .exo_cadre > * {
+  z-index: 1;
 }
 
 @media (max-width: 700px) {
