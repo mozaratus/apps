@@ -463,24 +463,21 @@
     color: #ffd29a;
 }
 
-/* ---------- Cartes : Body Hz (gris clair, partitions, sarcelle) ---------- */
+/* ---------- Cartes : Body Hz (ciel bleu, comme l'app en mode jour) ---------- */
 .aa-root .aa-app--bodyhz .aa-poster {
-    border: 1px solid #b9b9b9;
+    border: 1px solid #8fc3e6;
     border-radius: 12px;
-    background-color: #eeeeee;
-    background-image: url('img/tex-bodyhz.png');
-    background-size: 150px 150px;
-    box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+    background: linear-gradient(to bottom, #a9d5f1 0%, #d9edf9 45%, #fbfdf8 100%);
 }
 .aa-root .aa-app--bodyhz .aa-name {
-    font-family: 'Dosis', 'Segoe UI', Roboto, Arial, sans-serif;
-    font-weight: 500;
-    font-size: 2rem;
-    color: #333333 !important;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: #12456b !important;
 }
-.aa-root .aa-app--bodyhz .aa-green { color: #2a5468; }
-.aa-root .aa-app--bodyhz .aa-red { color: #3a9b4a; }
-.aa-root .aa-app--bodyhz .aa-sub { color: #555555 !important; }
+.aa-root .aa-app--bodyhz .aa-green { color: #155a8a; }
+.aa-root .aa-app--bodyhz .aa-red { color: #1f6b2e; }
+.aa-root .aa-app--bodyhz .aa-sub { color: #2f4a5c !important; }
 .aa-root .aa-app--bodyhz .aa-shot {
     border: 6px solid #ffffff;
     border-radius: 12px;

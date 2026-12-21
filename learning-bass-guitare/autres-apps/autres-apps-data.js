@@ -7,7 +7,7 @@ window.AUTRES_APPS_DATA = {
       "id": "rythmeclic",
       "packageId": "com.rythmeclic.app",
       "published": false,
-      "image": "img/rythmeclic.webp",
+      "image": "img/rythmeclic.webp?v=20261221",
       "name": "RythmeClic",
       "tagA": {
         "fr": "Tape",
@@ -50,7 +50,7 @@ window.AUTRES_APPS_DATA = {
       "id": "impro",
       "packageId": "com.impro.basseguitare",
       "published": false,
-      "image": "img/impro.webp",
+      "image": "img/impro.webp?v=20261221",
       "name": "Impro Jam – Basse & Guitare",
       "tagA": {
         "fr": "Improvise",
@@ -93,7 +93,7 @@ window.AUTRES_APPS_DATA = {
       "id": "coach",
       "packageId": "com.learningstrings.bass",
       "published": false,
-      "image": "img/coach.webp",
+      "image": "img/coach.webp?v=20261221",
       "name": "Coach Manche : Basse & Guitare",
       "tagA": {
         "fr": "Maîtrise",
@@ -136,7 +136,7 @@ window.AUTRES_APPS_DATA = {
       "id": "ptitcarre",
       "packageId": "com.ptitcarre.app",
       "published": false,
-      "image": "img/ptitcarre.webp",
+      "image": "img/ptitcarre.webp?v=20261221",
       "name": "P’tit Carré",
       "tagA": {
         "fr": "Ferme le plus",
@@ -179,7 +179,7 @@ window.AUTRES_APPS_DATA = {
       "id": "bodyhz",
       "packageId": "fr.bodyhz.app",
       "published": false,
-      "image": "img/bodyhz.webp",
+      "image": "img/bodyhz.webp?v=20261221",
       "name": "Body Hz Binaural",
       "tagA": {
         "fr": "Détends-toi",
