@@ -25,6 +25,9 @@ class TranslationApplier {
         
         // Observer les changements dans le DOM pour appliquer les traductions aux nouveaux éléments
         this.setupObserver();
+
+        // Langue changée dans les paramètres : on retraduit tout de suite
+        window.addEventListener('languageChanged', () => this.applyAllTranslations());
         
         this.isInitialized = true;
         console.log('✅ Applicateur de traductions initialisé');

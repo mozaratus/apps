@@ -126,6 +126,27 @@
         if (st) els.btn.dataset.style = st.id; else delete els.btn.dataset.style;
     }
 
+    /**
+     * Place une liste déroulante sous ou au-dessus de son bouton (audit design du 16/12/2026) :
+     * du côté où elle tient en entier, sinon du côté qui a le plus de place,
+     * avec une hauteur limitée à cette place (la liste défile alors).
+     */
+    function placeList(list, rect) {
+        list.style.maxHeight = '';
+        var below = window.innerHeight - rect.bottom - 12;
+        var above = rect.top - 12;
+        var h = list.offsetHeight || 200;
+        if (h <= below) return rect.bottom + 4;
+        if (h <= above) return rect.top - h - 4;
+        if (above > below) {
+            list.style.maxHeight = above + 'px';
+            h = list.offsetHeight;
+            return rect.top - h - 4;
+        }
+        list.style.maxHeight = below + 'px';
+        return rect.bottom + 4;
+    }
+
     function closeList() {
         if (!listOpen) return;
         listOpen = false;
@@ -177,12 +198,10 @@
         els.btn.setAttribute('aria-expanded', 'true');
         const rect = els.btn.getBoundingClientRect();
         const w = Math.max(rect.width, 210);
-        const h = listEl.offsetHeight;
         let left = Math.min(rect.left, window.innerWidth - w - 8);
         left = Math.max(8, left);
-        let top = rect.bottom + 4;
-        if (top + h > window.innerHeight - 8 && rect.top - h - 4 > 8) top = rect.top - h - 4;
         listEl.style.minWidth = w + 'px';
+        const top = placeList(listEl, rect);
         listEl.style.left = left + 'px';
         listEl.style.top = top + 'px';
         const sel = listEl.querySelector('[aria-selected="true"]');
@@ -312,12 +331,10 @@
         chordListOpen = true;
         var rect = anchorEl.getBoundingClientRect();
         var w = Math.max(rect.width, 210);
-        var h = chordListEl.offsetHeight || 200;
         var left = Math.min(rect.left, window.innerWidth - w - 8);
         left = Math.max(8, left);
-        var top = rect.bottom + 4;
-        if (top + h > window.innerHeight - 8 && rect.top - h - 4 > 8) top = rect.top - h - 4;
         chordListEl.style.minWidth = w + 'px';
+        var top = placeList(chordListEl, rect);
         chordListEl.style.left = left + 'px';
         chordListEl.style.top = top + 'px';
         var selEl = chordListEl.querySelector('[aria-selected="true"]');

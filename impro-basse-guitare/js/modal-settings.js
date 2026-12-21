@@ -85,19 +85,39 @@
     }
   }
 
-  function openSettingsModal(tabName) {
-    var element = getModal();
-    if (!element) return;
-    element.style.display = 'block';
+  /** Libellés posés par ce fichier (onglets Batterie et Mes autres apps) et drapeaux des langues */
+  function majLibelles(element) {
     // Libellé et contenu de l'onglet « Mes autres apps » dans la langue courante
     var batLabel = document.getElementById('batterieTabLabel');
     if (batLabel && window.Batterie) batLabel.textContent = Batterie.texte('tab');
     var batVol = document.getElementById('batterieVolLabel'); // onglet Audio : ex « Métronome »
     if (batVol && window.Batterie) batVol.textContent = Batterie.texte('tab');
+    if (window.AccordeurImpro) window.AccordeurImpro.construire(); // onglet Accordeur
     if (window.AutresApps) {
       window.AutresApps.applyLabels(element);
       window.AutresApps.render(document.getElementById('autres-apps-host'));
     }
+  }
+
+  function majLangues() {
+    var hote = document.getElementById('langue-host');
+    if (!hote || !window.LangueMenu || !window.LanguageDetector) return;
+    window.LangueMenu.render(hote, {
+      langues: LanguageDetector.supportedLanguages,
+      courante: function () { return (window.TutorielTextes && TutorielTextes.currentLang) || 'fr'; },
+      choisir: function (code) {
+        LanguageDetector.chooseLanguage(code);
+        majLibelles(getModal());
+      }
+    });
+  }
+
+  function openSettingsModal(tabName) {
+    var element = getModal();
+    if (!element) return;
+    element.style.display = 'block';
+    majLibelles(element);
+    majLangues();
     switchTab(tabName || 'instruments');
     // Évite le conflit : le tuto ne doit pas être lancé par-dessus les paramètres
     var tbtn = document.getElementById('tutorialStartButton');

@@ -119,6 +119,7 @@ class ModalSettingsManager {
                 window.AutresApps.applyLabels(modal);
                 window.AutresApps.render(document.getElementById('autres-apps-host'));
             }
+            this.afficheLangues();
             this.syncTabIcons();
             console.log('✅ Modale ouverte');
             // Si l'onglet Diapason était resté actif, relancer l'accordeur
@@ -130,6 +131,28 @@ class ModalSettingsManager {
         } else {
             console.log('❌ Élément settingsModal non trouvé');
         }
+    }
+
+    /** Drapeaux des langues, sous les instruments (langue/langue-menu.js) */
+    afficheLangues() {
+        const hote = document.getElementById('langue-host');
+        if (!hote || !window.LangueMenu || !window.LanguageManager) return;
+        window.LangueMenu.render(hote, {
+            langues: window.LanguageManager.getSupportedLanguages(),
+            courante: () => window.LanguageManager.currentLanguage,
+            choisir: (code) => {
+                window.LanguageManager.setLanguage(code);
+                if (window.AutresApps) {
+                    window.AutresApps.applyLabels(document.getElementById('settingsModal'));
+                    window.AutresApps.render(document.getElementById('autres-apps-host'));
+                }
+                // Les noms des exercices sont écrits à la création de la liste : on la refait
+                if (typeof Ihm_listeExo !== 'undefined' && typeof Ihm_listeExo.genereHTML === 'function') {
+                    Ihm_listeExo.genereHTML(true);
+                }
+                this.syncMicrophoneReadyState();
+            }
+        });
     }
 
     /**
@@ -527,25 +550,23 @@ class ModalSettingsManager {
      * Joue un son de test pour la basse
      */
     playBassTestSound(volumePercent, audioContext, oscillator, gainNode) {
-        // Utiliser le vrai son de basse Soundfont
-        if (typeof Soundfont !== 'undefined' && typeof Soundfont.instrument === 'function') {
-            // Créer un contexte audio si nécessaire
+        // Vrai son de basse (js/audio/sampler.js), dans le contexte audio de l'app
+        // quand il existe : pas de rechargement des sons à chaque mouvement du curseur
+        if (typeof Sampler !== 'undefined') {
             if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                audioContext = (typeof AMP !== 'undefined' && AMP.actx) ||
+                    new (window.AudioContext || window.webkitAudioContext)();
             }
-            
-            // Charger et jouer le son de basse
-            Soundfont.instrument(audioContext, 'acoustic_bass').then(function(bass) {
-                // Jouer la note G1 (note de basse)
-                bass.volume = volumePercent;
-                bass.play('G1', audioContext.currentTime, { duration: 1.0 });
-            }).catch(function(error) {
-                console.warn('⚠️ Erreur chargement basse Soundfont:', error);
-                // Fallback vers son synthétique
+
+            Sampler.instrument(audioContext, 'basse').then((bass) => {
+                // Note G1, au même volume que les notes jouées sur le manche
+                bass.play('G1', audioContext.currentTime, { gain: volumePercent, duration: 1.0 });
+            }).catch((error) => {
+                console.warn('⚠️ Erreur chargement basse:', error);
+                // Repli : son synthétique
                 this.playSyntheticBassSound(volumePercent, audioContext, oscillator, gainNode);
             });
         } else {
-            // Fallback si Soundfont n'est pas disponible
             this.playSyntheticBassSound(volumePercent, audioContext, oscillator, gainNode);
         }
     }

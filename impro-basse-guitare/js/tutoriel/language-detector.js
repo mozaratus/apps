@@ -174,6 +174,25 @@
       document.dispatchEvent(event);
     },
 
+    /** Langue choisie par le joueur dans les paramètres (null : on suit celle du téléphone) */
+    getChosenLanguage: function () {
+      try {
+        const choisie = localStorage.getItem('improBasseGuitare_langueChoisie');
+        return this.supportedLanguages.includes(choisie) ? choisie : null;
+      } catch (e) {
+        return null;
+      }
+    },
+
+    chooseLanguage: function (languageCode) {
+      try {
+        localStorage.setItem('improBasseGuitare_langueChoisie', languageCode);
+      } catch (e) {
+        console.warn('[LANG] Impossible de sauvegarder la langue choisie:', e);
+      }
+      this.setLanguage(languageCode);
+    },
+
     /**
      * Récupère la langue sauvegardée
      */
@@ -259,6 +278,13 @@
      */
     detectSystemLanguage: function (saveToStorage = true) {
       console.log('[LANG] Début de la détection de langue...');
+
+      // Langue choisie dans les paramètres : elle passe avant celle du téléphone
+      const choisie = this.getChosenLanguage();
+      if (choisie) {
+        this.setLanguage(choisie, saveToStorage);
+        return;
+      }
       
       let detectedLang = null;
       

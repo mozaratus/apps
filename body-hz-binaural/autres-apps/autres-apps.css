@@ -607,3 +607,83 @@
 /* RythmeClic et P'tit Carré : encre du carnet (le body de RythmeClic est en blanc). */
 .aa-root.aa-in-rythmeclic,
 .aa-root.aa-in-ptitcarre { color: #2b2f3a; }
+
+/* ---------- Signature « Ozaratam – 2026 », gravée dans le fond ----------
+   La gravure est faite par les filtres SVG ajoutés par autres-apps.js (#aa-grave-clair,
+   #aa-grave-sombre) : fond du creux légèrement assombri, ombre portée par le bord gauche,
+   lumière sur le bord droit de chaque lettre. Un reflet éclaire aussi le fond des creux vers
+   la fin de la signature. Le texte prend ainsi la matière de n'importe quel fond (carnet,
+   bois, ardoise, gris…). Sans filtres SVG, des ombres de texte imitent la même gravure. */
+.aa-root .aa-signature {
+    --aa-sig-creux: rgba(0, 0, 0, 0.13);
+    --aa-sig-levre: rgba(0, 0, 0, 0.34);
+    --aa-sig-lumiere: rgba(255, 255, 255, 0.9);
+    --aa-sig-reflet: rgba(255, 255, 255, 0.55);
+    margin: 30px 0 8px;
+    padding: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-family: var(--aa-sans);
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 1;
+}
+
+.aa-root .aa-engrave {
+    position: relative;
+    display: inline-block;
+    /* compense l'espacement ajouté après la dernière lettre, pour rester centré */
+    padding-inline-start: 0.24em;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.aa-root .aa-engrave-txt {
+    color: transparent;
+    text-shadow:
+        0.6px 0.4px 0 var(--aa-sig-creux),
+        -0.5px -0.4px 0 var(--aa-sig-levre),
+        0.9px 0.3px 0 var(--aa-sig-lumiere);
+}
+
+.aa-root .aa-engrave::after {
+    content: attr(data-aa-sig);
+    content: attr(data-aa-sig) / '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-inline-start: 0.24em;
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(90deg, transparent 30%, var(--aa-sig-reflet) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: none;
+}
+
+/* Fonds sombres (Coach, Impro) : creux plus profond, lumière plus douce */
+.aa-root.aa-in-coach .aa-signature,
+.aa-root.aa-in-impro .aa-signature {
+    --aa-sig-creux: rgba(0, 0, 0, 0.32);
+    --aa-sig-levre: rgba(0, 0, 0, 0.55);
+    --aa-sig-lumiere: rgba(255, 255, 255, 0.2);
+    --aa-sig-reflet: rgba(255, 255, 255, 0.22);
+}
+
+/* Navigateurs qui appliquent les filtres SVG au HTML : vraie gravure (ombre et lumière à l'intérieur des lettres) */
+@supports (filter: url(#aa-grave-clair)) {
+    .aa-root .aa-engrave-txt {
+        color: #000;
+        text-shadow: none;
+        filter: url(#aa-grave-clair);
+    }
+    .aa-root.aa-in-coach .aa-engrave-txt,
+    .aa-root.aa-in-impro .aa-engrave-txt {
+        filter: url(#aa-grave-sombre);
+    }
+}

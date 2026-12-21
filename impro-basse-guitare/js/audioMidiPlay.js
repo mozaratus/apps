@@ -72,6 +72,7 @@ function AMP() {}
 
 AMP.trsp_val = 24;
 AMP.volumeMidi = 2.4;
+AMP.volumeBasse = 2.4; // notes jouées sur le manche (curseur « Basse / Guitare » des réglages)
 AMP.volumeMetronome = .6;
 AMP.metroSound = {};
 // le bouton déclenche arpège ou accord ou rien.
@@ -111,7 +112,8 @@ AMP.ensurePiano = function() {
   try { if (!AMP.actx) AMP.actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
   if (!AMP.instruPiano || typeof AMP.instruPiano.then !== 'function') {
     try {
-      AMP.instruPiano = Soundfont.instrument(AMP.actx, './soundfont/asset/acoustic_grand_piano-ogg.js');
+      AMP.instruPiano = Sampler.instrument(AMP.actx, 'piano');
+      AMP.instruPiano.catch(function () { AMP.instruPiano = null; });
     } catch (e) {
       AMP.instruPiano = null;
     }
@@ -123,7 +125,8 @@ AMP.ensureBass = function() {
   try { if (!AMP.actx) AMP.actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
   if (!AMP.instruBass || typeof AMP.instruBass.then !== 'function') {
     try {
-      AMP.instruBass = Soundfont.instrument(AMP.actx, './soundfont/asset/acoustic_bass-ogg.js');
+      AMP.instruBass = Sampler.instrument(AMP.actx, 'basse');
+      AMP.instruBass.catch(function () { AMP.instruBass = null; });
     } catch (e) {
       AMP.instruBass = null;
     }
@@ -153,8 +156,7 @@ AMP.sonParInstr = function() {
         case "choixIns_G":
         case "choixIns_V":
         case "choixIns_Bj":
-          AMP.instruMonof = new Soundfont.instrument(AMP.actx,
-            './soundfont/asset/acoustic_bass-ogg.js');
+          AMP.instruMonof = Sampler.instrument(AMP.actx, 'basse');
           break;
           // case "choixIns_G":
           //     AMP.instruMonof = new Soundfont.instrument(AMP.actx,
@@ -837,7 +839,7 @@ AMP.joueUneNote = function(hauteurNote) {
   var note = hauteurNote + AMP.trsp_val;
   // AMP.instruBass
   AMP.instruMonof.then(function(bass) {
-    bass.play(note, AMP.actx.currentTime, { gain: AMP.volumeMidi }).stop(AMP.actx.currentTime + .75);
+    bass.play(note, AMP.actx.currentTime, { gain: AMP.volumeBasse }).stop(AMP.actx.currentTime + .75);
   })
 };
 
@@ -847,7 +849,7 @@ AMP.joueUneNoteDuree = function(hauteurNote, duree) {
   var note = hauteurNote + AMP.trsp_val;
   // AMP.instruBass
   AMP.instruMonof.then(function(bass) {
-    bass.play(note, AMP.actx.currentTime, { gain: AMP.volumeMidi }).stop(AMP.actx.currentTime + duree);
+    bass.play(note, AMP.actx.currentTime, { gain: AMP.volumeBasse }).stop(AMP.actx.currentTime + duree);
   });
 };
 

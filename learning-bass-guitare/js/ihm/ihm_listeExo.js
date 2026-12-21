@@ -306,7 +306,7 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
         labelColorClass = 'exo-label--harmonic-diminished';
       } else if (['7', '7M', 'M7'].includes(plainExerciseName)) {
         labelColorClass = 'exo-label--harmonic-seventh';
-      } else if (/^(?:min|7m|m7)$/i.test(plainExerciseName)) {
+      } else if (/^(?:min|7m|m7)$/i.test(plainExerciseName) || /^[A-G][#b]?m$/.test(plainExerciseName)) {
         labelColorClass = 'exo-label--harmonic-minor';
       } else {
         labelColorClass = 'exo-label--harmonic-major';

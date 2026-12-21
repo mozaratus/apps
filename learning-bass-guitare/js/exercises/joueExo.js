@@ -751,6 +751,13 @@ JoueExo.generationArray = function () {
         
         console.log(`🔧 Niveau exercice ${numExo}: ${JoueExo.niveau}, nbRepeat: ${nbRepeat}`);
         const exerciseNotes = JoueExo.buildExerciseArray(numExo, nbRepeat);
+
+        // Exercices guitare donnés en tablature (js/exercises/exos-guitare.js) :
+        // positions exactes, pas de recherche automatique sur le manche.
+        if (JoueExo.exoS[numExo] && JoueExo.exoS[numExo].tabPos && Manche.nomInstrument === 'choixIns_G'
+            && typeof JoueExo.remplirDepuisTab === 'function' && JoueExo.remplirDepuisTab(numExo, exerciseNotes.length)) {
+            continue;
+        }
         
         // DEBUG : Voir ce que contient exerciseNotes
         console.log('🔍 DEBUG generationArray - exerciseNotes:', exerciseNotes);
@@ -1108,8 +1115,48 @@ JoueExo.generationArray = function () {
     for (let numExo = 0; numExo < JoueExo.exoS.length; numExo++) {
         const phraseLength = JoueExo.exoS[numExo]?.notes_arr?.length;
         JoueExo.assignFingerings(JoueExo.exoAccENCours_arr[numExo], phraseLength);
+        // Exercices guitare : doigté de la forme d'accord, quand il est donné
+        const tabPos = JoueExo.exoS[numExo] && JoueExo.exoS[numExo].tabPos;
+        if (tabPos && Manche.nomInstrument === 'choixIns_G' && tabPos.some(p => p.doigt !== undefined)) {
+            (JoueExo.exoAccENCours_arr[numExo] || []).forEach((n, i) => {
+                const p = tabPos[i % tabPos.length];
+                if (n && p) n.doigt = p.fret > 0 ? (p.doigt || n.doigt) : null;
+            });
+        }
     }
 }
+
+/**
+ * Remplit l'exercice numExo à partir de sa tablature (exercices guitare).
+ * Les répétitions suivent buildExerciseArray : la phrase est rejouée,
+ * et le premier son est ajouté à la fin pour les accords décomposés.
+ */
+JoueExo.remplirDepuisTab = function (numExo, longueur) {
+    const exo = JoueExo.exoS[numExo];
+    const tab = exo && exo.tabPos;
+    if (!tab || !tab.length || !Manche.frette_corde_notes_arr) return false;
+    const cases = [];
+    for (let i = 0; i < longueur; i++) {
+        const p = tab[i % tab.length];
+        const c = JoueExo.indexCordeGuitare(p.corde);
+        const cell = Manche.frette_corde_notes_arr[p.fret] && Manche.frette_corde_notes_arr[p.fret][c];
+        if (!cell) return false;
+        cases.push({ corde: c, fret: p.fret, note: cell.note, noteOctave: cell.noteOctave });
+    }
+    if (!JoueExo.audioNotes_arr) JoueExo.audioNotes_arr = [];
+    if (!JoueExo.compareNotes_arr) JoueExo.compareNotes_arr = [];
+    JoueExo.exoAccENCours_arr[numExo] = [];
+    JoueExo.audioNotes_arr[numExo] = [];
+    JoueExo.compareNotes_arr[numExo] = [];
+    JoueExo.notes_arr[numExo] = [];
+    cases.forEach(function (k, i) {
+        JoueExo.exoAccENCours_arr[numExo][i] = { corde: k.corde, fret: k.fret, note: k.note };
+        JoueExo.audioNotes_arr[numExo][i] = k.noteOctave;
+        JoueExo.compareNotes_arr[numExo][i] = k.note;
+        JoueExo.notes_arr[numExo][i] = k.note;
+    });
+    return true;
+};
 
 /**
  * 

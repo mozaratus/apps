@@ -452,6 +452,7 @@
     if (temps < 0) {
       var b = temps + 4;
       jouerVoix('clic', b === 0 ? 'X' : 'x', maintenant);
+      if (window.PlaySkin) PlaySkin.temps(maintenant, c, b === 0);
       return;
     }
 
@@ -461,6 +462,7 @@
     var tGrille = ((temps % nbTemps) + nbTemps) % nbTemps; // à la fin de la grille, le pointeur vaut le total : on revient à 0
     var mesure = Math.floor(tGrille / 4), beat = tGrille % 4;
     var st = style();
+    if (window.PlaySkin) PlaySkin.temps(maintenant, c, beat === 0); // le bouton ▶ bat la mesure
 
     if (mesure === 0 && beat === 0) {
       tour++;
@@ -680,6 +682,7 @@
     appliquerRythme();
     majTextes();
     if (window.PratiqueControls && PratiqueControls.majStyle) PratiqueControls.majStyle();
+    if (window.PlaySkin) PlaySkin.appliquer(); // habit du bouton ▶ selon le style
   }
 
   // Allumage des images et des points de temps, calé sur l'horloge audio

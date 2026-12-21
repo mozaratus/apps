@@ -403,3 +403,24 @@
     
     /* Actions microphone supprimées */
 } 
+/* Crédits des sons d'instruments (bas de l'onglet Audio) */
+#settingsModal .sons-credit {
+    margin: 16px 8px 24px;
+    color: #E0E0E0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    padding-left: 24px; /* l'icône reste à gauche, le texte s'aligne */
+}
+
+/* Groupes insécables : pas de mot seul en fin de ligne */
+#settingsModal .sons-credit span {
+    white-space: nowrap;
+}
+
+#settingsModal .sons-credit img {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    margin: 0 2px 0 -24px;
+}

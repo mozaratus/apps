@@ -390,7 +390,7 @@ class ModalSettings {
                     <span>${window.t ? window.t('instruments.bass5') : 'Basse 5 Cordes'}</span>
                 </div>
                 <div class='unSelectCase' id="choixIns_G">
-                    <img src="img/accueil/guitare.png" alt="" />
+                    <img src="img/accueil/guitare-couleur.svg" alt="" />
                     <span>${window.t ? window.t('instruments.guitar') : 'Guitare'}</span>
                 </div>
             </div>

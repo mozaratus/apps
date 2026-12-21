@@ -1,0 +1,276 @@
+/* =====================================================================
+   Habillages du bouton ▶ (js/ui/play-skin.js)
+   Chargé après audit-2026-12-16.css.
+   Couches : fond de l'habit (le bouton) < .ps-fx1 < .ps-fx2 < symbole ▶/■ (::after).
+   Seuls transform et opacity sont animés (léger pour la batterie du téléphone).
+   ===================================================================== */
+
+.ps-on {
+    --ps-tilt: -6deg;
+    --ps-scale: 1;
+    --ps-k: 1;            /* vitesse des animations : plus vif pendant la lecture */
+    --ps-glow: rgba(0, 188, 212, .7);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ---------- Le gros bouton de la barre de lecture ---------- */
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on,
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on:hover,
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.playing {
+    background-size: 100% 100% !important;
+    background-position: 0 0 !important;
+    background-repeat: no-repeat !important;
+    transform: rotate(var(--ps-tilt)) scale(var(--ps-scale)) !important;
+    transition: transform .14s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s ease !important;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 18px var(--ps-glow) !important;
+}
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on:hover,
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on:focus-visible { --ps-scale: 1.06; }
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.playing { --ps-k: .6; box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 24px var(--ps-glow) !important; }
+
+/* Battement : petit rebond sur chaque temps, plus marqué sur le 1er */
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.ps-temps { --ps-scale: 1.07; transition-duration: .05s !important; }
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.ps-temps1 { --ps-scale: 1.14; transition-duration: .05s !important; }
+
+/* Symbole ▶ / ■ au-dessus des effets (disque blanc + symbole noir : lisible sur tous les habits) */
+.btnJoueExo.playStop.ps-on::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: url("../img/icone/coach-play.svg") center / 32px 32px no-repeat;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+    pointer-events: none;
+}
+.btnJoueExo.playStop.ps-on.playing::after { background-image: url("../img/icone/coach-stop.svg"); }
+.btnJoueExo.playStop.ps-on::before { content: none !important; }
+
+/* Couches d'effets */
+.ps-on > .ps-fx {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+}
+.ps-on > .ps-fx2 { z-index: 2; }
+
+/* ===================== Classique (Clic) : l'ancien dégradé ===================== */
+.ps-classique { background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c) !important; }
+.ps-classique > .ps-fx { display: none; }
+
+/* ===================== Feu (Rock) ===================== */
+.ps-feu {
+    --ps-tilt: -7deg;
+    --ps-glow: rgba(255, 110, 20, .85);
+    background: linear-gradient(to top, #6e0900 0%, #c42300 38%, #ff6a00 72%, #ffa21a 100%) !important;
+}
+.ps-feu > .ps-fx1 {          /* langues de flammes */
+    left: -8%; right: -8%; bottom: -4%; height: 92%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23fff3b0'/%3E%3Cstop offset='.45' stop-color='%23ffc21a'/%3E%3Cstop offset='1' stop-color='%23ff5a00' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 100 C2 80 10 70 8 52 C16 62 20 70 22 78 C24 58 30 40 26 18 C38 34 44 52 44 70 C48 60 52 52 50 40 C60 54 62 66 60 78 C66 64 72 50 70 30 C82 46 86 64 84 80 C88 74 92 68 94 60 C98 72 100 86 100 100 Z'/%3E%3C/svg%3E") 0 100% / 100% 100% no-repeat;
+    transform-origin: 50% 100%;
+    animation: ps-flamme calc(.8s * var(--ps-k)) ease-in-out infinite alternate;
+}
+.ps-feu > .ps-fx2 {          /* braises qui montent */
+    left: 0; right: 0; bottom: 0; height: 100%;
+    background:
+        radial-gradient(circle at 25% 80%, #fff2a0 0 1.6px, transparent 2.4px),
+        radial-gradient(circle at 62% 92%, #ffd04d 0 1.4px, transparent 2.2px),
+        radial-gradient(circle at 80% 70%, #fff2a0 0 1.2px, transparent 2px),
+        radial-gradient(circle at 40% 60%, #ffb020 0 1.2px, transparent 2px);
+    animation: ps-braises calc(1.8s * var(--ps-k)) linear infinite;
+}
+@keyframes ps-flamme {
+    0%   { transform: translateY(6%) scaleY(.86) skewX(-3deg); opacity: .85; }
+    50%  { transform: translateY(0) scaleY(1.02) skewX(2deg); opacity: 1; }
+    100% { transform: translateY(-4%) scaleY(1.1) skewX(-1deg); opacity: .92; }
+}
+@keyframes ps-braises {
+    0%   { transform: translateY(20%); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(-70%); opacity: 0; }
+}
+
+/* ===================== Vagues (Bossa) ===================== */
+.ps-vagues {
+    --ps-tilt: 5deg;
+    --ps-glow: rgba(40, 190, 255, .8);
+    background: linear-gradient(to bottom, #b9f3ff 0%, #4cc3f0 42%, #0b63b5 100%) !important;
+}
+.ps-vagues > .ps-fx1,
+.ps-vagues > .ps-fx2 {
+    left: 0; bottom: 0; width: 200%;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+}
+.ps-vagues > .ps-fx1 {
+    height: 58%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q12.5 0 25 12 T50 12 T75 12 T100 12 V40 H0Z' fill='%231fa3e6' fill-opacity='.75'/%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    animation: ps-houle calc(3.2s * var(--ps-k)) linear infinite;
+}
+.ps-vagues > .ps-fx2 {
+    height: 40%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q12.5 26 25 14 T50 14 T75 14 T100 14 V40 H0Z' fill='%23084c94' fill-opacity='.8'/%3E%3Cpath d='M0 14 Q12.5 26 25 14 T50 14 T75 14 T100 14' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    animation: ps-houle calc(2.2s * var(--ps-k)) linear infinite reverse;
+}
+@keyframes ps-houle {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ===================== Nuit bleue (Blues) ===================== */
+.ps-nuit {
+    --ps-tilt: -4deg;
+    --ps-glow: rgba(90, 130, 255, .85);
+    background: radial-gradient(circle at 72% 22%, #4a6be0 0%, #1d2f86 50%, #0a1238 100%) !important;
+}
+.ps-nuit > .ps-fx1 {          /* étoiles qui scintillent */
+    inset: 0;
+    background:
+        radial-gradient(circle at 16% 20%, #fff 0 1.2px, transparent 2px),
+        radial-gradient(circle at 80% 14%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 88% 78%, #cfe0ff 0 1.2px, transparent 2px),
+        radial-gradient(circle at 12% 84%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 50% 8%, #cfe0ff 0 .9px, transparent 1.6px);
+    animation: ps-scintille calc(2.4s * var(--ps-k)) ease-in-out infinite alternate;
+}
+.ps-nuit > .ps-fx2 {          /* fumée bleue qui passe */
+    left: -60%; top: 10%; width: 220%; height: 80%;
+    background: radial-gradient(ellipse 30% 40% at 30% 60%, rgba(140, 180, 255, .45), transparent 70%),
+                radial-gradient(ellipse 25% 35% at 70% 40%, rgba(120, 90, 220, .4), transparent 70%);
+    animation: ps-fumee calc(7s * var(--ps-k)) ease-in-out infinite alternate;
+}
+@keyframes ps-scintille {
+    0%   { opacity: .35; }
+    100% { opacity: 1; }
+}
+@keyframes ps-fumee {
+    from { transform: translateX(-12%); }
+    to   { transform: translateX(14%); }
+}
+
+/* ===================== Disco (Funk) ===================== */
+.ps-disco {
+    --ps-tilt: 6deg;
+    --ps-glow: rgba(255, 60, 172, .85);
+    background: #22103f !important;
+}
+.ps-disco > .ps-fx1 {          /* roue de couleurs qui tourne */
+    left: -40%; top: -40%; width: 180%; height: 180%;
+    background: conic-gradient(from 0deg, #ff3cac, #ffcc00, #2bd9fe, #8f5bff, #ff3cac);
+    animation: ps-tourne calc(4s * var(--ps-k)) linear infinite;
+}
+.ps-disco > .ps-fx2 {          /* facettes de boule à facettes */
+    inset: 0;
+    background:
+        linear-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px) 0 0 / 8px 8px,
+        linear-gradient(90deg, rgba(255, 255, 255, .22) 1px, transparent 1px) 0 0 / 8px 8px;
+    animation: ps-scintille calc(1.2s * var(--ps-k)) steps(2) infinite alternate;
+}
+@keyframes ps-tourne { to { transform: rotate(360deg); } }
+
+/* ===================== Cuivre (Jazz) ===================== */
+.ps-cuivre {
+    --ps-tilt: -3deg;
+    --ps-glow: rgba(255, 200, 80, .8);
+    background: linear-gradient(135deg, #6b420a 0%, #c48a22 30%, #f6dc8c 50%, #c48a22 70%, #5c3808 100%) !important;
+}
+.ps-cuivre > .ps-fx1 {          /* reflet qui glisse sur le métal */
+    top: -20%; left: -100%; width: 300%; height: 140%;
+    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .85) 50%, transparent 58%);
+    animation: ps-reflet calc(3.4s * var(--ps-k)) ease-in-out infinite;
+}
+.ps-cuivre > .ps-fx2 { display: none; }
+@keyframes ps-reflet {
+    0%, 35% { transform: translateX(-30%); }
+    75%, 100% { transform: translateX(30%); }
+}
+
+/* ===================== Bonbon (Pop) ===================== */
+.ps-bonbon {
+    --ps-tilt: 4deg;
+    --ps-glow: rgba(255, 110, 170, .85);
+    background: linear-gradient(135deg, #ff4f9a 0%, #ff8e8e 50%, #ffcf5c 100%) !important;
+}
+.ps-bonbon > .ps-fx1 {          /* rayures de sucre d'orge */
+    left: -50%; top: 0; width: 200%; height: 100%;
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .26) 0 5px, transparent 5px 12px);
+    animation: ps-rayures calc(2.6s * var(--ps-k)) linear infinite;
+}
+.ps-bonbon > .ps-fx2 {          /* bulles */
+    inset: 0;
+    background:
+        radial-gradient(circle at 22% 85%, rgba(255, 255, 255, .85) 0 3px, transparent 3.6px),
+        radial-gradient(circle at 74% 95%, rgba(255, 255, 255, .7) 0 2.2px, transparent 2.8px),
+        radial-gradient(circle at 50% 100%, rgba(255, 255, 255, .75) 0 2.6px, transparent 3.2px);
+    animation: ps-braises calc(2.2s * var(--ps-k)) ease-in infinite;
+}
+@keyframes ps-rayures {
+    from { transform: translateX(0); }
+    to   { transform: translateX(17px); }  /* une période de rayure en diagonale */
+}
+
+/* ===================== Aurore (Ballade) ===================== */
+.ps-aurore {
+    --ps-tilt: -5deg;
+    --ps-glow: rgba(110, 255, 200, .7);
+    background: linear-gradient(160deg, #0e1636 0%, #1f2b5e 100%) !important;
+}
+.ps-aurore > .ps-fx1 {          /* voile de lumière qui ondule */
+    left: -60%; top: -10%; width: 220%; height: 120%;
+    background:
+        radial-gradient(ellipse 30% 55% at 35% 45%, rgba(70, 255, 180, .8), transparent 70%),
+        radial-gradient(ellipse 28% 50% at 62% 55%, rgba(160, 110, 255, .75), transparent 70%);
+    animation: ps-voile calc(5.5s * var(--ps-k)) ease-in-out infinite alternate;
+}
+.ps-aurore > .ps-fx2 {
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 15%, #fff 0 .9px, transparent 1.6px),
+        radial-gradient(circle at 85% 25%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 78% 88%, #fff 0 .8px, transparent 1.5px);
+    animation: ps-scintille calc(3s * var(--ps-k)) ease-in-out infinite alternate;
+}
+@keyframes ps-voile {
+    0%   { transform: translateX(-10%) skewX(-8deg) scaleY(.9); }
+    100% { transform: translateX(12%) skewX(8deg) scaleY(1.08); }
+}
+
+/* ===================== Choix de l'habit (Paramètres > Batterie) ===================== */
+#settingsModal .ps-reglages h3 { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+.ps-titre-ico {
+    width: 22px; height: 22px; flex: 0 0 auto; display: inline-block;
+    background: url("../img/icone/coach-play.svg") center / contain no-repeat;
+}
+.ps-modes { margin-bottom: 10px; }
+.ps-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ps-choix {
+    border: 2px solid transparent; background: rgba(255, 255, 255, .06); color: #fff;
+    border-radius: 8px; padding: 8px 4px 6px; font: inherit; font-size: 13px; line-height: 1.2;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    min-height: 48px;
+}
+.ps-choix:focus-visible, .ps-modes button:focus-visible { outline: 3px solid #ffc107; outline-offset: 2px; }
+#settingsModal .ps-aide { color: #c8c8c8; font-size: 12px; margin-top: 8px; }
+.ps-choix.on { border-color: #007bff; background: rgba(0, 123, 255, .18); }
+.ps-choix.auto { border-color: rgba(255, 255, 255, .55); border-style: dashed; }
+.ps-nom { text-align: center; hyphens: none; white-space: nowrap; font-size: clamp(11px, 3.4vw, 13px); }
+.ps-mini {
+    display: block; width: 40px; height: 40px; border-radius: 10px;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5);
+    transform: rotate(var(--ps-tilt));
+}
+.ps-mini::after {
+    content: ""; position: absolute; inset: 0; z-index: 3;
+    background: url("../img/icone/coach-play.svg") center / 24px 24px no-repeat;
+}
+
+/* ---------- Moins d'animations demandé par le téléphone : habits fixes ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ps-on > .ps-fx { animation: none !important; }
+    #seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.ps-temps,
+    #seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.ps-on.ps-temps1 { --ps-scale: 1; }
+}

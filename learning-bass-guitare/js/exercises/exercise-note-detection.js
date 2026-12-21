@@ -261,17 +261,12 @@ class ExerciseNoteDetection {
         console.log(`   🎵 Notes jouées par l'utilisateur:`, notesInWindow.map(n => `${n.note} (${Math.round(n.frequency)}Hz)`).join(', ') || 'Aucune note détectée');
         console.log(`   📊 Total notes détectées dans l'exercice: ${this.allDetectedNotes.length}`);
         
-        // Chercher une correspondance (avec flexibilité d'octave)
-        let isCorrect = false;
-        let bestMatch = null;
-        
-        for (const detected of notesInWindow) {
-            if (this.isNoteMatch(detected.note, expectedNote)) {
-                isCorrect = true;
-                    bestMatch = detected;
-                    break;
-            }
-        }
+        // Décision (voir evaluerFenetre) : la bonne note doit être tenue un minimum
+        // et dominer la fenêtre, pas seulement apparaître une fois au milieu d'autres.
+        const verdict = this.evaluerFenetre(notesInWindow, expectedNote);
+        let isCorrect = verdict.ok;
+        let bestMatch = verdict.exemple;
+        console.log(`   📏 Tenue ${verdict.tenueMs} ms (mini ${verdict.tenueMini} ms), part ${Math.round(verdict.part * 100)} % (mini ${Math.round(verdict.partMini * 100)} %), mode ${verdict.mode}`);
         
         // NOUVEAU : Afficher le résultat de la comparaison
         console.log(`🎯 RÉSULTAT DE LA COMPARAISON:`);
@@ -328,6 +323,52 @@ class ExerciseNoteDetection {
     }
 
     /**
+     * Mode de validation :
+     *  - « normale » (par défaut) : la note attendue doit être tenue au moins
+     *    150 ms d'affilée (ou 20 % du temps de la note si le tempo est rapide)
+     *    ET représenter au moins 35 % des instants où une note est entendue.
+     *    Une erreur d'octave reste acceptée.
+     *  - « souple » : ancien comportement (la note apparaît au moins une fois).
+     * localStorage.setItem('coach_validation', 'souple') pour revenir à l'ancien mode.
+     */
+    getMode() {
+        try {
+            const m = localStorage.getItem('coach_validation');
+            if (m === 'souple' || m === 'normale') return m;
+        } catch (_e) { /* stockage indisponible */ }
+        return 'normale';
+    }
+
+    evaluerFenetre(notesInWindow, expectedNote) {
+        const mode = this.getMode();
+        const duree = (this.currentNoteEndTime && this.currentNoteStartTime)
+            ? this.currentNoteEndTime - this.currentNoteStartTime : 1000;
+        const tenueMini = Math.round(Math.min(150, duree * 0.2));
+        const partMini = 0.35;
+        const entendues = (notesInWindow || []).filter(n => n && n.note && n.frequency > 0);
+        let bonnes = 0, tenue = 0, debutSerie = null, precedent = null, exemple = null;
+        for (const n of entendues) {
+            if (this.isNoteMatch(n.note, expectedNote)) {
+                bonnes++;
+                if (!exemple) exemple = n;
+                if (debutSerie === null) debutSerie = n.timestamp;
+                // une série continue tant que les instants se suivent (trou < 120 ms)
+                if (precedent !== null && n.timestamp - precedent > 120) debutSerie = n.timestamp;
+                tenue = Math.max(tenue, n.timestamp - debutSerie + 16);
+                precedent = n.timestamp;
+            } else {
+                debutSerie = null;
+                precedent = null;
+            }
+        }
+        const part = entendues.length ? bonnes / entendues.length : 0;
+        const ok = mode === 'souple'
+            ? bonnes > 0
+            : (tenue >= tenueMini && part >= partMini);
+        return { ok, exemple, tenueMs: tenue, tenueMini, part, partMini, mode };
+    }
+
+    /**
      * NOUVEAU : Obtenir les notes détectées dans la fenêtre de temps d'une note
      */
     getNotesInTimeWindow(noteIndex) {
@@ -345,7 +386,7 @@ class ExerciseNoteDetection {
     }
 
     /**
-     * NOUVEAU : Comparaison flexible des notes (accepte les octaves)
+     * NOUVEAU : Comparaison flexible des notes (accepte les octaves et enharmoniques)
      */
     isNoteMatch(detectedNote, expectedNote) {
         // CORRECTION : Vérifier que les paramètres ne sont pas undefined
@@ -354,11 +395,17 @@ class ExerciseNoteDetection {
             return false;
         }
         
-        // Extraire la note de base (sans octave)
-        const detectedBase = detectedNote.replace(/\d+$/, '');
-        const expectedBase = expectedNote.replace(/\d+$/, '');
+        // Extraire la note de base (sans octave) et normaliser les enharmoniques (bémols -> dièses)
+        const enharmonics = {
+            Db: 'C#', Eb: 'D#', Fb: 'E', Gb: 'F#', Ab: 'G#', Bb: 'A#', Cb: 'B',
+            'E#': 'F', 'B#': 'C'
+        };
+        const normalizeBase = (n) => {
+            const base = String(n).trim().replace(/-?\d+$/, '');
+            return enharmonics[base] || base;
+        };
         
-        return detectedBase === expectedBase;
+        return normalizeBase(detectedNote) === normalizeBase(expectedNote);
     }
 
     /**
@@ -443,7 +490,7 @@ class ExerciseNoteDetection {
         }
         
         // Fallback: méthode locale simple
-        const A4 = 440;
+        const A4 = (typeof window !== 'undefined' && window.LS_REF_A4) ? window.LS_REF_A4 : 440;
         const A4_INDEX = 69;
         if (!frequency || frequency <= 0) return null;
         

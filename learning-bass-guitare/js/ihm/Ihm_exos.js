@@ -928,10 +928,20 @@ Ihm_exo.handleExerciseNote = function (noteIndex) {
                 exerciseNoteDetection.comparePreviousNote();
             }
             
-            // Définir la fenêtre de temps pour la note actuelle
+            // Définir la fenêtre de temps pour la note actuelle selon sa durée réelle dans la timeline
             const currentTime = Date.now();
             const crocheMs = Math.round(60000 / (JoueExo.speedBpm || 60) / 2);
-            const noteDuration = crocheMs * 2; // 2 croches par note
+            let crochesNote = 2; // 2 croches par défaut
+            const tl = Ihm_exo.completeTimeline;
+            const tlIdx = noteIndex + 4;
+            if (Array.isArray(tl) && tlIdx >= 0 && tlIdx + 1 < tl.length) {
+                const diff = tl[tlIdx + 1] - tl[tlIdx];
+                if (diff > 0) crochesNote = diff;
+            } else if (Array.isArray(tl) && tlIdx >= 1 && tlIdx < tl.length) {
+                const diffPrev = tl[tlIdx] - tl[tlIdx - 1];
+                if (diffPrev > 0) crochesNote = diffPrev;
+            }
+            const noteDuration = crocheMs * crochesNote;
             
             exerciseNoteDetection.setCurrentNoteTimeWindow(currentTime, currentTime + noteDuration);
             console.log(`⏰ Fenêtre de temps définie pour note ${noteIndex + 1}: ${currentTime} - ${currentTime + noteDuration}`);

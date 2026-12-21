@@ -694,8 +694,9 @@ AudioIN.noteFromPitch = function (frequency) {
     // if (!frequency || frequency > 20000) {
     //     return "";
     // }
-    // 432 ? 440
-    var noteNum = Math.round(48 + 12 * (Math.log(frequency / 440) / Math.log(2))) % 12;
+    // Référence choisie par l'utilisateur : La = 440 Hz ou 432 Hz
+    var a4 = window.LS_REF_A4 || 440;
+    var noteNum = Math.round(48 + 12 * (Math.log(frequency / a4) / Math.log(2))) % 12;
     if (noteNum >= 0) {
         return { "nom": Manche.noteStrings[noteNum], "num": noteNum }
     } else {

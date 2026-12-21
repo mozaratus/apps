@@ -33,15 +33,19 @@
 	<link rel='stylesheet' href='css/polices.css'>
 	<link rel='manifest' href='manifest.json'>
 	<link rel='stylesheet' href='global.css'>
-	<link rel='stylesheet' href='build/bundle.css?v=1.0.12'>
+	<link rel='stylesheet' href='build/bundle.css?v=1.0.13'>
 	<link rel='stylesheet' href='css/statusbar-fix.css?v=1.0.13'>
-	<link rel='stylesheet' href='autres-apps/autres-apps.css?v=20261214i'>
+	<link rel='stylesheet' href='autres-apps/autres-apps.css?v=20261220sig'>
 
 	<!-- Mes autres apps (module commun aux 5 apps) : chargé avant le bundle -->
 	<script src='autres-apps/autres-apps-data.js?v=20261214i'></script>
-	<script src='autres-apps/autres-apps.js?v=20261214i'></script>
+	<script src='autres-apps/autres-apps.js?v=20261220sig'></script>
 
-	<script defer src='build/bundle.js?v=1.0.12'></script>
+	<!-- Menu de langue par drapeaux : chargé avant le bundle -->
+	<link rel='stylesheet' href='langue/langue-menu.css?v=1'>
+	<script src='langue/langue-menu.js?v=1'></script>
+
+	<script defer src='build/bundle.js?v=1.0.13'></script>
 	<script src='js/statusbar-config.js?v=1.0.12'></script>
 	<script>
 		// Service Worker temporairement désactivé pour éviter les problèmes de cache

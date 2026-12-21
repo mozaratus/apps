@@ -36,7 +36,7 @@ class DiapasonManager {
             const gainNode = audioContext.createGain();
             
             // Configurer l'oscillateur
-            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(window.LS_REF_A4 || 440, audioContext.currentTime);
             oscillator.type = 'sine';
             
             // Configurer le gain

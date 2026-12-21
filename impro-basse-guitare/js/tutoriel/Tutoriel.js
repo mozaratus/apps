@@ -36,6 +36,93 @@
     savedInlineStyles: {},
     tonaliteBlinkInterval: null,
     noteNameBlinkInterval: null,
+    // Audit design du 16/12/2026 : tuto rapide (4 étapes) puis choix « Commencer à jouer » / « Voir le tuto complet »
+    mode: 'quick',
+    quickEndBox: null,
+
+    getQuickSteps() {
+      const montrerJeu = () => {
+        if (window.SettingsModal && typeof SettingsModal.close === 'function') SettingsModal.close();
+        const totaleDiv = document.querySelector('#totale_div');
+        if (totaleDiv && totaleDiv.style.display === 'none') totaleDiv.style.display = '';
+      };
+      return [
+        { target: '#disquette', highlight: '#disquette', message: () => TutorielTextes.getQuick('morceau'), action: montrerJeu, onEnter: montrerJeu },
+        { target: 'button.btnJoueExo', highlight: 'button.btnJoueExo', message: () => TutorielTextes.getQuick('lecture'), action: montrerJeu, onEnter: montrerJeu },
+        { target: '#manche_sec', highlight: '#manche_sec', message: () => TutorielTextes.getQuick('notes'), action: montrerJeu, onEnter: montrerJeu },
+        {
+          target: '#settingsModal #audio-tab .volume-controls',
+          highlight: '#settingsModal #audio-tab .volume-controls',
+          message: () => TutorielTextes.getQuick('volumes'),
+          action: () => {
+            if (window.SettingsModal) SettingsModal.open('audio');
+            setTimeout(() => {
+              Tutoriel.drawCurrentStep();
+              // La bulle ne doit pas cacher les curseurs : sous le bloc s'il y a la place, sinon au-dessus
+              const box = document.querySelector('#tutorialMessageBox');
+              const zone = document.querySelector('#settingsModal #audio-tab .volume-controls');
+              if (!box || !zone) return;
+              const r = zone.getBoundingClientRect();
+              const h = box.offsetHeight;
+              const top = (r.bottom + 12 + h <= window.innerHeight) ? r.bottom + 12 : Math.max(8, r.top - h - 12);
+              box.style.top = top + 'px';
+              box.style.bottom = 'auto';
+            }, 150);
+          }
+        },
+        { target: null, message: null, action: null, highlight: null }
+      ];
+    },
+
+    showQuickEnd() {
+      this.hideQuickEnd();
+      if (window.SettingsModal && typeof SettingsModal.close === 'function') SettingsModal.close();
+      const box = document.createElement('div');
+      box.id = 'tutorialQuickEnd';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-labelledby', 'tutorialQuickEndTitle');
+      const titre = document.createElement('p');
+      titre.id = 'tutorialQuickEndTitle';
+      titre.className = 'tqe-titre';
+      titre.textContent = TutorielTextes.getQuick('fin');
+      const jouer = document.createElement('button');
+      jouer.type = 'button';
+      jouer.className = 'tqe-jouer';
+      jouer.textContent = TutorielTextes.getQuick('jouer');
+      jouer.addEventListener('click', () => {
+        this.hideQuickEnd();
+        // « Commencer à jouer » lance le morceau, comme le bouton ▶
+        if (!document.body.classList.contains('is-playing')) {
+          const play = document.querySelector('button.btnJoueExo');
+          if (play) play.click();
+        }
+      });
+      const complet = document.createElement('button');
+      complet.type = 'button';
+      complet.className = 'tqe-complet';
+      complet.textContent = TutorielTextes.getQuick('complet');
+      complet.addEventListener('click', () => {
+        this.hideQuickEnd();
+        this.start('full');
+      });
+      const boutons = document.createElement('div');
+      boutons.className = 'tqe-boutons';
+      boutons.appendChild(jouer);
+      boutons.appendChild(complet);
+      box.appendChild(titre);
+      box.appendChild(boutons);
+      document.body.appendChild(box);
+      this.quickEndBox = box;
+      jouer.focus();
+    },
+
+    hideQuickEnd() {
+      if (this.quickEndBox) {
+        this.quickEndBox.remove();
+        this.quickEndBox = null;
+      }
+    },
 
     // Étape Tonalité : allume/éteint les notes de la gamme chaque seconde.
     startTonaliteBlink: function () {
@@ -237,7 +324,13 @@
         z-index: 10001;
       `;
       this.startButton.addEventListener('click', () => {
-        this.start();
+        // 1re fois : tuto rapide. Ensuite : tuto complet, avec toutes les étapes.
+        let dejaVu = false;
+        try { dejaVu = localStorage.getItem('impro_tutoRapideVu') === '1'; } catch (e) {}
+        if (!dejaVu) {
+          try { localStorage.setItem('impro_tutoRapideVu', '1'); } catch (e) {}
+        }
+        this.start(dejaVu ? 'full' : 'quick');
         this.startButton.style.display = 'none';
       });
       document.body.appendChild(this.startButton);
@@ -602,9 +695,12 @@
       }
     },
 
-    start() {
+    start(mode) {
       // console.log('[TUTO] Démarrage du tutoriel...');
       this.clearAllTimeouts();
+      this.hideQuickEnd();
+      this.mode = mode === 'full' ? 'full' : 'quick';
+      this.steps = this.mode === 'full' ? TutorielSteps.steps : this.getQuickSteps();
 
       // S'assurer qu'aucune fenêtre de paramètres / modale n'est ouverte avant de lancer le tuto
       if (window.SettingsModal && typeof SettingsModal.close === 'function') {
@@ -627,6 +723,13 @@
       this.highlightBox.style.display = 'block';
       this.navButton.style.display = 'block';
       this.closeButton.style.display = 'flex';
+      // Tuto rapide : la croix devient un bouton « Passer » bien visible, à gauche
+      document.body.classList.toggle('tuto-rapide', this.mode === 'quick');
+      if (this.mode === 'quick') {
+        this.closeButton.textContent = TutorielTextes.getQuick('passer');
+      } else {
+        this.closeButton.innerHTML = '&times;';
+      }
       this.startButton.style.display = 'none';
 
       // Pendant le tutoriel, on bloque les clics dans la modale de paramètres
@@ -665,6 +768,8 @@
       this.messageBox.style.display = 'none';
       this.navButton.style.display = 'none';
       this.closeButton.style.display = 'none';
+      this.closeButton.innerHTML = '&times;';
+      document.body.classList.remove('tuto-rapide');
       document.body.classList.remove('tutorial-active');
 
       const tutoFini = localStorage.getItem('improBasseGuitare_tutoFini') || localStorage.getItem('tutoFini');
@@ -685,6 +790,7 @@
 
       // Réinitialiser le texte du bouton
       this.navButton.textContent = TutorielTextes.getText('next', 'button');
+      this.steps = TutorielSteps.steps;
     },
 
     restoreOriginalStates: function () {
@@ -836,7 +942,9 @@
           localStorage.removeItem('tutoFini');
         } catch (e) {}
 
+        const finRapide = this.mode === 'quick';
         this.stop();
+        if (finRapide) this.showQuickEnd();
         return;
       }
 

@@ -1,0 +1,82 @@
+/* Menu de langue par drapeaux (langue-menu.js). Chaque app règle ses couleurs avec les variables --lm-*. */
+.lm-carte {
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 2px solid var(--lm-bord, rgba(255, 255, 255, 0.2));
+    border-radius: var(--lm-rayon, 12px);
+    background: var(--lm-fond, rgba(255, 255, 255, 0.08));
+    color: var(--lm-texte, #fff);
+    font-size: 16px;
+    line-height: 1.3;
+}
+.lm-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.lm-titre { display: inline-flex; align-items: center; font-weight: 700; }
+.lm-globe { width: 22px; height: 22px; margin-inline-end: 7px; }
+.lm-nom { padding: 2px 11px; border-radius: 999px; background: var(--lm-pastille, rgba(255, 255, 255, 0.18)); font-size: 15px; font-weight: 700; }
+.lm-drapeaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); grid-gap: 8px; }
+.lm-carte .lm-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 7px 4px 5px;
+    border: 2px solid var(--lm-bord, rgba(255, 255, 255, 0.25));
+    border-radius: var(--lm-rayon-btn, 10px);
+    background: var(--lm-btn, rgba(0, 0, 0, 0.2));
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.lm-carte .lm-btn.lm-actif {
+    border-color: var(--lm-accent, #ffd54f);
+    background: var(--lm-btn-actif, rgba(255, 213, 79, 0.22));
+    box-shadow: 0 0 0 2px var(--lm-accent, #ffd54f);
+}
+.lm-carte .lm-btn:focus-visible, .lm-fermer:focus-visible { outline: 3px solid #1976d2; outline-offset: 3px; }
+.lm-drapeau { display: block; width: 33px; height: 22px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.lm-code { margin-top: 5px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.lm-fond {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 160000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(10, 20, 40, 0.6);
+}
+.lm-fenetre { box-sizing: border-box; width: 420px; max-width: 100%; padding: 16px; border-radius: var(--lm-rayon-fenetre, 16px); background: var(--lm-fenetre, #fff); }
+.lm-fermer {
+    display: block;
+    min-height: 46px;
+    margin: 14px 0 0 auto;
+    padding: 8px 22px;
+    border: 0;
+    border-radius: 23px;
+    background: var(--lm-fermer, #2e7d32);
+    color: var(--lm-fermer-texte, #fff);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* P'tit Carré : style carnet */
+.lm-carnet { --lm-texte: #27313d; --lm-bord: #27313d; --lm-fond: transparent; --lm-btn: #fff; --lm-btn-actif: #fff3c4; --lm-accent: #27313d; --lm-pastille: #ffd54f; --lm-rayon: 0; --lm-rayon-btn: 0; --lm-rayon-fenetre: 0; --lm-fenetre: #fdfdf9; font-family: 'Outfit', 'Segoe UI', Roboto, Arial, sans-serif; }
+.lm-carnet .lm-fenetre { border: 3px solid #27313d; box-shadow: 6px 6px 0 #27313d; }
+.lm-carnet .lm-carte { padding: 0; border: 0; }
+.lm-carnet .lm-fermer { border: 3px solid #27313d; border-radius: 0; background: #ffd54f; color: #27313d; box-shadow: 4px 4px 0 #27313d; }
+
+/* Body Hz : clair le jour, bleu nuit la nuit */
+.lm-bodyhz { --lm-texte: #17364a; --lm-bord: rgba(32, 126, 189, 0.4); --lm-fond: transparent; --lm-btn: #fff; --lm-btn-actif: #dff0fb; --lm-accent: #207ebd; --lm-pastille: #dff0fb; --lm-fenetre: #f7fbfe; font-family: var(--police); }
+.lm-bodyhz .lm-carte { padding: 0; border: 0; }
+body.nuit .lm-bodyhz { --lm-texte: #e6ebf5; --lm-bord: rgba(218, 203, 147, 0.4); --lm-btn: rgba(255, 255, 255, 0.08); --lm-btn-actif: rgba(218, 203, 147, 0.22); --lm-accent: #dacb93; --lm-pastille: rgba(218, 203, 147, 0.25); --lm-fenetre: #121c44; --lm-fermer: #dacb93; --lm-fermer-texte: #14183a; }
+
+/* Impro et Coach : dans l'onglet Instruments des paramètres, à la suite des autres cartes */
+.lm-impro, .lm-coach { margin: 16px 12px 20px; }
+.lm-impro { --lm-accent: #4caf50; --lm-btn-actif: rgba(76, 175, 80, 0.28); }
+.lm-coach { --lm-accent: #ff9a3c; --lm-btn-actif: rgba(255, 154, 60, 0.22); }

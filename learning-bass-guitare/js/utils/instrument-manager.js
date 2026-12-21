@@ -115,6 +115,11 @@
         
         // Redessiner le manche
         redrawManche();
+
+        // Liste d'exercices propre à la guitare (js/exercises/exos-guitare.js)
+        if (typeof JoueExo !== 'undefined' && typeof JoueExo.appliquerListeInstrument === 'function') {
+            try { JoueExo.appliquerListeInstrument(instrument, true); } catch (e) { /* liste inchangée */ }
+        }
         
         // 🎯 RÉGÉNÉRER les données des miniCadres pour le nouveau nombre de cordes
         if (typeof Ihm_exo !== 'undefined' && typeof Ihm_exo.updateMiniCadres === 'function') {

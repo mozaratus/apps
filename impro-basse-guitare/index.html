@@ -47,14 +47,19 @@
 
   <!-- Modale des paramètres (Instruments / Audio) -->
   <link href="css/modal-settings.css?v=20261215c" rel="stylesheet" type="text/css" media="screen">
-  <link href="autres-apps/autres-apps.css?v=20261214i" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/accordeur.css?v=1" rel="stylesheet" type="text/css" media="screen">
+  <link href="autres-apps/autres-apps.css?v=20261220sig" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
   <link href="css/batterie.css?v=20261215-1" rel="stylesheet" type="text/css" media="screen">
+  <!-- Audit design du 16/12/2026 -->
+  <link href="css/audit-2026-12-16.css?v=4" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/play-skins.css?v=1" rel="stylesheet" type="text/css" media="screen">
 
   <!-- <link href="php/total.min.css" rel="stylesheet" type="text/css" media="screen"> -->
 
-  <script src="soundfont/soundfont-player.min.js" type="text/javascript"></script>
+  <script src="js/accordeur/reference-pitch.js?v=1"></script>
+  <script src="js/sampler.js?v=1" type="text/javascript"></script>
   <script src="js/cordova-file-storage.js"></script>
 
 
@@ -65,10 +70,14 @@
   <script src="js/windowEvent.js?v=20261130-2"></script>
 
   <script src="js/rightBox/rightBox.js?v=20261214-1"></script>
-  <script src="js/modal-settings.js?v=20261214-3"></script>
+  <script src="js/modal-settings.js?v=20261221-1"></script>
+  <script src="js/accordeur/pitch-detect.js?v=1"></script>
+  <script src="js/accordeur/accordeur.js?v=1"></script>
   <!-- Mes autres apps (module commun aux 5 apps) -->
+  <link href="langue/langue-menu.css?v=1" rel="stylesheet" type="text/css">
+  <script src="langue/langue-menu.js?v=1"></script>
   <script src="autres-apps/autres-apps-data.js?v=20261214i"></script>
-  <script src="autres-apps/autres-apps.js?v=20261214i"></script>
+  <script src="autres-apps/autres-apps.js?v=20261220sig"></script>
   <script>
     window.AutresApps.init({
       current: 'impro',
@@ -97,22 +106,25 @@
 
   <script src="js/ihm/Ihm_globale.js"></script>
 
-  <script src="js/audioMidiPlay.js?v=20261215-2"></script>
-  <script src="js/batterie.js?v=20261215-2"></script>
+  <script src="js/audioMidiPlay.js?v=20261216-sons2"></script>
+  <script src="js/batterie.js?v=20261220"></script>
+  <script src="js/ui/play-skin.js?v=1"></script>
   <script src="js/jam-options.js?v=20261214"></script>
 
   <script src="js/gestionMenu.js"></script>
 
   <!-- Détection de langue -->
-  <script src="js/tutoriel/language-detector.js"></script>
+  <script src="js/tutoriel/language-detector.js?v=20261221"></script>
   
   <!-- Tutoriel -->
 
   <script src="js/tutoriel/ui.js"></script>
 
-  <script src="js/tutoriel/textes.js?v=20261214-2"></script>
+  <script src="js/tutoriel/textes.js?v=20261221-1"></script>
   <script src="js/tutoriel/steps.js?v=20261214-1"></script>
-  <script src="js/tutoriel/Tutoriel.js?v=20261130-7"></script>
+  <script src="js/tutoriel/Tutoriel.js?v=20261216-9"></script>
+  <!-- Audit design du 16/12/2026 -->
+  <script src="js/audit-2026-12-16.js?v=3"></script>
 
   <link rel="icon" href="img/FT_icones32.png" type="image/png" />
 </head>
@@ -335,9 +347,10 @@
         </div>
 
         <div class="modal-tabs">
-          <button class="modal-tab active" data-tab="instruments" onclick="switchTab('instruments')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span data-i18n="instruments"></span></button>
+          <button class="modal-tab active" data-tab="instruments" onclick="switchTab('instruments')"><img class="ui-icon ui-icon--tab" src="img/accueil/guitare-couleur.svg" alt="" aria-hidden="true"> <span data-i18n="instruments"></span></button>
           <button class="modal-tab" data-tab="audio" onclick="switchTab('audio')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/mic.png" alt="" aria-hidden="true"> <span data-i18n="audio"></span></button>
           <button class="modal-tab" data-tab="batterie" onclick="switchTab('batterie')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> <span id="batterieTabLabel">Batterie</span></button>
+          <button class="modal-tab" data-tab="accordeur" onclick="switchTab('accordeur')"><img class="ui-icon ui-icon--tab" src="img/ui-icons/diapasonBlanc.png" alt="" aria-hidden="true"> <span id="accordeurTabLabel">Accordeur</span></button>
           <button class="modal-tab" data-tab="autres" onclick="switchTab('autres')"><svg class="ui-icon ui-icon--tab aa-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg> <span data-aa-text="tabLabel"></span></button>
         </div>
 
@@ -354,7 +367,7 @@
                   <span data-i18n="bass5"></span>
                 </div>
                 <div class="instrument-card unSelectCase" id="choixIns_G" data-instrument="G" onclick="selectInstrument('G')">
-                  <img src="img/accueil/guitare.png" alt="" data-i18n-alt="guitar" />
+                  <img src="img/accueil/guitare-couleur.svg" alt="" data-i18n-alt="guitar" />
                   <span data-i18n="guitar"></span>
                 </div>
               </div>
@@ -374,6 +387,8 @@
               </div>
             </div>
           </div>
+          <!-- Menu de langue (langue/langue-menu.js) -->
+          <div id="langue-host" class="lm-impro"></div>
         </div>
 
         <div id="audio-tab" class="modal-tab-content">
@@ -400,11 +415,23 @@
               <label class="jam-option"><input type="checkbox" id="jamOpt_sansFondamentale" /> <span data-i18n="jamRootless"></span></label>
             </div>
           </div>
+          <!-- Crédits des sons d'instruments (licence CC BY 3.0 : mention obligatoire) -->
+          <p class="sons-credit" style="margin:12px 8px 28px;font-size:13px;line-height:1.6;color:#c8c8c8;text-align:left">
+            <span style="white-space:nowrap"><img src="img/ui-icons/piano.png" alt="Piano" style="width:18px;height:18px;vertical-align:-3px"> Salamander Grand Piano</span> <span style="white-space:nowrap">(Alexander Holm, CC BY 3.0)</span><br>
+            <span style="white-space:nowrap"><img src="img/ui-icons/guitar.png" alt="Bass" style="width:18px;height:18px;vertical-align:-3px"> tonejs-instruments</span> <span style="white-space:nowrap">(Nicholaus Brosowsky, CC BY 3.0)</span>
+          </p>
         </div>
 
         <!-- Onglet Batterie (js/batterie.js construit le contenu à la première ouverture) -->
         <div id="batterie-tab" class="modal-tab-content">
           <div id="batterie-host"></div>
+          <!-- Habillage du bouton ▶ (js/ui/play-skin.js) -->
+          <div id="playSkin-host"></div>
+        </div>
+
+        <!-- Onglet Accordeur (js/accordeur/accordeur.js) : micro, La 440/432 Hz, cordes à écouter -->
+        <div id="accordeur-tab" class="modal-tab-content">
+          <div id="accordeur-host"></div>
         </div>
 
         <!-- Onglet Mes autres apps (module commun : autres-apps/) -->

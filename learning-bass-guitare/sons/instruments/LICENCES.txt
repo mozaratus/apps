@@ -1,0 +1,15 @@
+Sons des instruments (basse, guitare et piano) – Coach Manche : Basse & Guitare
+
+Piano : Salamander Grand Piano V3, Alexander Holm
+  Licence Creative Commons Attribution 3.0 (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+  Source : https://github.com/sfzinstruments/SalamanderGrandPiano
+  Fichiers repris de https://github.com/Tonejs/audio (dossier salamander)
+
+Basse électrique et guitare nylon : « tonejs-instruments », Nicholaus Brosowsky
+  Licence Creative Commons Attribution 3.0 (CC BY 3.0)
+  https://github.com/nbrosowsky/tonejs-instruments
+
+Modifications : silence de début retiré, durée raccourcie (piano 7 s, basse et guitare 4,9 s)
+avec un fondu de fin, réencodage OGG Vorbis (Opus pour la guitare). Une note sur trois ; les autres
+notes sont recalculées par le lecteur (js/audio/sampler.js).

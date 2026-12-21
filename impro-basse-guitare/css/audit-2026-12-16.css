@@ -1,0 +1,349 @@
+/* =====================================================================
+   Audit design du 16/12/2026 (Impro Jam)
+   Chargé en dernier : surcharges ciblées uniquement.
+   ===================================================================== */
+
+/* ---------- Colonne de gauche : boutons de 44 px les uns sous les autres ----------
+   ▶, ♯, ♭, puis l'octave (O4) avec ▲ et ▼. */
+#seq_sec header #cadreSpeedPlay_div {
+    position: absolute !important;
+    left: 4px !important;
+    top: 6px !important;
+    width: 56px !important;
+    height: auto !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: 56px;
+    justify-items: center;
+    gap: 6px !important;
+    justify-content: start;
+    z-index: 20;
+}
+
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop {
+    position: relative !important;
+    justify-self: center;
+    left: 0 !important;
+    top: 0 !important;
+    width: 56px !important;
+    height: 56px !important;
+    margin-bottom: 10px !important; /* respiration : ▶ se détache de ♯ ♭ */
+    border: 3px solid #FFFFFF !important;
+    border-radius: 14px !important;
+    background-size: 34px 34px, auto !important;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 188, 212, 0.7) !important;
+    transform: rotate(-6deg) !important; /* légère inclinaison : le bouton principal ne ressemble à aucun autre */
+}
+
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop:hover,
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop:focus-visible {
+    transform: rotate(-6deg) scale(1.06) !important;
+}
+
+#seq_sec header #cadreSpeedPlay_div .btnJoueExo.playStop.playing {
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 171, 140, 0.85) !important;
+}
+
+#seq_sec header .btnTranspUp,
+#seq_sec header .btnTranspDwn,
+#seq_sec header .btnOctaveUp,
+#seq_sec header .btnOctaveDwn {
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    transform: none !important;
+    border-radius: 10px;
+    /* secondaires : fond un peu transparent, ils passent derrière ▶ */
+    background-color: rgba(240, 240, 240, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+#seq_sec header .btnTranspUp::before {
+    font-size: 22px !important;
+}
+
+#seq_sec header .btnTranspDwn::before {
+    width: 13px !important;
+    height: 20px !important;
+}
+
+#seq_sec header .btnOctaveUp::before,
+#seq_sec header .btnOctaveDwn::before {
+    width: 16px !important;
+    height: 11px !important;
+}
+
+#seq_sec header .octave-controls {
+    position: absolute !important;
+    left: 4px !important;
+    top: 168px !important;
+    width: 56px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    display: grid !important;
+    grid-template-columns: 56px;
+    justify-items: center;
+    gap: 6px !important;
+    z-index: 20;
+}
+
+#seq_sec header #octaveDisplay {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 16px !important;
+    color: #FFFFFF;
+    text-align: center;
+    cursor: help;
+}
+
+/* La partition et l'en-tête laissent la place à la colonne */
+#seq_sec #paartoche_div {
+    margin-left: 66px !important;
+}
+
+#seq_sec header .partition-header-tools {
+    margin-left: 66px;
+}
+
+/* Infobulles de la colonne : à droite du bouton, au-dessus de tout (le bouton survolé passe devant ses voisins) */
+#seq_sec header #cadreSpeedPlay_div .app-tooltip:hover,
+#seq_sec header #cadreSpeedPlay_div .app-tooltip:focus-visible,
+#seq_sec header .octave-controls .app-tooltip:hover,
+#seq_sec header .octave-controls .app-tooltip:focus-visible {
+    z-index: 50 !important;
+}
+
+#seq_sec header #cadreSpeedPlay_div .app-tooltip:hover::after,
+#seq_sec header #cadreSpeedPlay_div .app-tooltip:focus-visible::after,
+#seq_sec header .octave-controls .app-tooltip:hover::after,
+#seq_sec header .octave-controls .app-tooltip:focus-visible::after {
+    top: 50% !important;
+    left: calc(100% + 8px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    z-index: 51;
+    font-size: 13px !important;
+    white-space: nowrap;
+}
+
+/* Pendant la lecture, l'octave reste masquée (comme avant) */
+body.is-playing #seq_sec header .octave-controls {
+    display: none !important;
+}
+
+/* Le nom du morceau ne doit pas être tronqué (« II… ») */
+#seq_sec header .partition-header-tools #titreP {
+    flex: 0 0 auto;
+    min-width: max-content;
+}
+
+#seq_sec header .partition-header-tools .ihmPlay {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/* ---------- Nom de l'accord en grand en bas de la carte ---------- */
+#paartoche_div .accMemo.audit-named .col1 .uneNote:last-child,
+#paartoche_div .accMemo.audit-named .col3 .uneNote:last-child {
+    visibility: hidden;
+}
+
+#paartoche_div .accMemo.audit-named .col1,
+#paartoche_div .accMemo.audit-named .col3 {
+    padding-bottom: 6px !important;
+    box-sizing: border-box;
+}
+
+#paartoche_div .accMemo h4.audit-chord-name span {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    display: inline !important;
+}
+
+#paartoche_div .accMemo h4.audit-chord-name {
+    font-size: 15px !important;
+    line-height: 1.15 !important;
+    padding: 2px 2px 1px !important;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0;
+}
+
+#paartoche_div .accMemo h4.audit-chord-name .audit-chord-root {
+    color: inherit;
+}
+
+/* Infobulle « O4 » */
+#seq_sec header #octaveDisplay {
+    position: relative;
+    overflow: visible !important;
+}
+
+#seq_sec header .octave-controls:hover,
+#seq_sec header .octave-controls:focus-within {
+    z-index: 100000;
+}
+
+#seq_sec header #octaveDisplay.app-tooltip:hover::after,
+#seq_sec header #octaveDisplay.app-tooltip:focus-visible::after {
+    font-size: 13px;
+    max-width: 220px;
+}
+
+/* ---------- Bouton « Démarrer le tutoriel » : vert plus sobre, contraste 5,1:1 ----------
+   (le vert vif reste utilisé pendant le tutoriel pour encadrer les éléments) */
+#tutorialStartButton {
+    background-color: #2E7D32 !important;
+    color: #FFFFFF !important;
+    z-index: 60 !important; /* devant la partition (z-index 50), sous les fenêtres */
+    border: 2px solid #FFFFFF !important;
+}
+
+/* Son infobulle répétait le texte du bouton : retirée */
+#tutorialStartButton.app-tooltip:hover::after,
+#tutorialStartButton.app-tooltip:focus-visible::after {
+    content: none !important;
+    display: none !important;
+}
+
+#tutorialStartButton:hover,
+#tutorialStartButton:focus-visible {
+    background-color: #1B5E20 !important;
+}
+
+/* ---------- Menus des rythmes : plus compacts sur les écrans peu hauts ---------- */
+@media (max-height: 520px) {
+    .np-rhythm-list .np-rhythm-option {
+        min-height: 34px;
+        padding: 3px 10px;
+        margin: 2px 0 !important;
+        font-size: 13px;
+    }
+}
+
+/* ---------- Réglages : la fenêtre tient dans les écrans bas (640 × 360) ---------- */
+@media (max-height: 480px) {
+    #settingsModal .modal-content {
+        min-height: 0 !important;
+        max-height: calc(100vh - 16px) !important;
+        margin: 8px auto !important;
+        overflow-y: auto;
+    }
+}
+
+/* ---------- Fin du tuto rapide : deux choix ---------- */
+#tutorialQuickEnd {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 10003;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 24px));
+    padding: 20px 20px 22px;
+    border: 2px solid #4CAF50;
+    border-radius: 12px;
+    background: rgba(20, 20, 20, 0.96);
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+#tutorialQuickEnd .tqe-titre {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+#tutorialQuickEnd .tqe-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+#tutorialQuickEnd button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: 700 15px/1.2 Arial, sans-serif;
+    cursor: pointer;
+}
+
+#tutorialQuickEnd .tqe-jouer {
+    border: 0;
+    background: #2E7D32;
+    color: #FFFFFF;
+}
+
+#tutorialQuickEnd .tqe-complet {
+    border: 2px solid #FFFFFF;
+    background: transparent;
+    color: #FFFFFF;
+}
+
+#tutorialQuickEnd button:focus-visible {
+    outline: 3px solid #FFD54F;
+    outline-offset: 2px;
+}
+
+/* L'infobulle de l'octave (texte long) garde une largeur fixe et passe à la ligne */
+#seq_sec header .octave-controls #octaveDisplay.app-tooltip:hover::after,
+#seq_sec header .octave-controls #octaveDisplay.app-tooltip:focus-visible::after {
+    white-space: normal;
+    width: 220px;
+}
+
+/* ---------- Tuto rapide : bouton « Passer » bien visible, à gauche ; « Suivant » à droite ---------- */
+body.tuto-rapide #tutorialCloseButton {
+    left: 20px !important;
+    right: auto !important;
+    width: auto !important;
+    min-width: 96px;
+    height: 44px !important;
+    padding: 0 18px !important;
+    border: 2px solid #FFFFFF !important;
+    background-color: #B3261E !important;
+    font: 700 16px/1 Arial, sans-serif !important;
+}
+
+body.tuto-rapide #tutorialNavButton {
+    right: 20px !important;
+    min-height: 44px;
+    font-size: 16px !important;
+}
+
+@media (max-width: 600px) {
+    body.tuto-rapide #tutorialCloseButton {
+        left: 14px !important;
+    }
+    body.tuto-rapide #tutorialNavButton {
+        right: 14px !important;
+        max-width: calc(100vw - 150px);
+    }
+}
+
+/* « Suivant » du tutoriel : même vert sobre que « Démarrer le tutoriel » (contraste 5,1:1) */
+#tutorialNavButton {
+    background-color: #2E7D32 !important;
+}
+
+#tutorialNavButton:hover,
+#tutorialNavButton:focus-visible {
+    background-color: #1B5E20 !important;
+}
+
+/* ---------- Accord en cours : contour épais crème (le vert reste réservé au cadre du tutoriel) ---------- */
+.accMemo.is-playing .boite,
+.accMemo.is-playing:not(.reorder-selected):hover .boite {
+    border: 3px solid #FFFFFF !important;
+    box-shadow: 0 0 0 4px #FFF3C4, 0 0 16px rgba(255, 243, 196, 0.85) !important;
+}

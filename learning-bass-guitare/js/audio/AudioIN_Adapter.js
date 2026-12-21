@@ -266,6 +266,9 @@ const AudioIN_Adapter = {
                     if (ok) {
                         // Raccorder les références d'analyse pour compatibilité
                         this.analyserNode = audioManager.microphoneAnalyzer || null;
+                        // Analyseur dédié à la mesure de la note (l'autre, 256 points,
+                        // sert au vumètre et ne suffit pas pour les notes graves).
+                        this.branchePitchAnalyser(audioManager);
                         this.audioContext = audioManager.audioContext || null;
                         this.microphone_stream = audioManager.microphoneStream || null;
                         this.ok_b = true;
@@ -330,7 +333,44 @@ const AudioIN_Adapter = {
     /**
      * Fonctions de compatibilité pour les calculs de fréquence
      */
+    branchePitchAnalyser: function(audioManager) {
+        try {
+            const ctx = audioManager && audioManager.audioContext;
+            const source = audioManager && audioManager.microphoneSource;
+            if (!ctx || !source || typeof PitchDetect === 'undefined') return;
+            if (this.pitchAnalyser && this.pitchAnalyser.context === ctx) {
+                try { source.connect(this.pitchAnalyser); } catch (_e) {}
+                return;
+            }
+            const an = ctx.createAnalyser();
+            an.fftSize = 4096;               // ≈ 85 ms : assez pour 2 périodes du Si grave (31 Hz)
+            an.smoothingTimeConstant = 0;
+            source.connect(an);
+            this.pitchAnalyser = an;
+            this.pitchBuffer = new Float32Array(an.fftSize);
+            this.rate = ctx.sampleRate / an.fftSize;
+        } catch (e) {
+            console.warn('⚠️ Analyseur de note indisponible :', e);
+            this.pitchAnalyser = null;
+        }
+    },
+
+    /**
+     * Mesure de la note jouée (YIN, voir js/audio/pitch-detect.js).
+     * amplitude = niveau du signal en dB (0 = maximum, -60 ≈ très faible).
+     */
+    mesureNote: function() {
+        const an = this.pitchAnalyser;
+        if (!an || typeof PitchDetect === 'undefined') return null;
+        an.getFloatTimeDomainData(this.pitchBuffer);
+        const r = PitchDetect.detect(this.pitchBuffer, an.context.sampleRate);
+        return { freq: r.freq || 0, amplitude: r.rmsDb, clarity: r.clarity };
+    },
+
     calculateHertz: function() {
+        // Nouvelle mesure (fiable sur les notes graves) quand elle est disponible
+        const mesure = this.mesureNote();
+        if (mesure) return mesure;
         // Si on a un analyser valide (AudioIN ou AudioManager), calculer localement
         try {
             let analyser = this.analyserNode || (window.AudioManager && window.AudioManager.microphoneAnalyzer) || null;
@@ -386,10 +426,15 @@ const AudioIN_Adapter = {
                 const info = this.calculateHertz();
                 const freq = info && info.freq ? info.freq : 0;
                 const amp = info && (typeof info.amplitude === 'number') ? info.amplitude : -Infinity;
+                // Rien de net (silence, bruit) : on l'indique, au lieu de garder la dernière note
+                // indéfiniment (elle était comptée comme « jouée » pendant les silences).
+                if (this.pitchAnalyser && (!freq || amp < -70)) {
+                    this.freq_actu = { freq: 0, amplitude: amp, t: Date.now() };
+                }
                 // Seuils prudents
-                if (amp > -100 && freq > 50 && freq < 2000) {
+                if (amp > -100 && freq > 28 && freq < 2000 && (!this.pitchAnalyser || amp >= -70)) {
                     // Mettre à jour compatibilité
-                    this.freq_actu = { freq: freq, amplitude: amp };
+                    this.freq_actu = { freq: freq, amplitude: amp, t: Date.now() };
                     if (window.Manche) {
                         const noteInfo = (window.AudioManager && typeof window.AudioManager.frequencyToNote === 'function')
                             ? window.AudioManager.frequencyToNote(freq)
@@ -417,7 +462,7 @@ const AudioIN_Adapter = {
     
     // Fallback local simple si AudioManager.frequencyToNote n'est pas dispo
     frequencyToNoteLocal: function(frequency) {
-        const A4 = 440;
+        const A4 = window.LS_REF_A4 || 440; // La de référence (440 ou 432 Hz)
         const A4_INDEX = 69;
         if (!frequency || frequency <= 0) return '--';
         const noteNumber = Math.round(12 * Math.log2(frequency / A4) + A4_INDEX);
@@ -526,7 +571,7 @@ const AudioIN_Adapter = {
      * Convertir une fréquence en note
      */
     frequencyToNote: function(frequency) {
-        const A4 = 440;
+        const A4 = window.LS_REF_A4 || 440; // La de référence (440 ou 432 Hz)
         const A4_INDEX = 69;
         
         if (frequency <= 0) {

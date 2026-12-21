@@ -4,19 +4,24 @@
 <head>
 	<meta charset='utf-8'>
 	<meta name='viewport' content='width=device-width,initial-scale=1'>
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' file:; script-src 'self' 'unsafe-inline' 'unsafe-eval' file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com;">
+	<meta name="theme-color" content="#207ebd">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' file:; script-src 'self' 'unsafe-inline' 'unsafe-eval' file:; style-src 'self' 'unsafe-inline' ; font-src 'self' data:;">
 
 	<title>Body Hz Binaural</title>
 
 	<link rel='icon' type='image/png' sizes='192x192' href='icon-192.png'>
 	<link rel='apple-touch-icon' href='icon-192.png'>
-	<link rel='stylesheet' href='global.css'>
-	<link rel='stylesheet' href='build/bundle.css'>
-	<link rel='stylesheet' href='autres-apps/autres-apps.css?v=20261214i'>
+	<link rel='stylesheet' href='global.css?v=20261221'>
+	<link rel='stylesheet' href='build/bundle.css?v=20261221e'>
+	<link rel='stylesheet' href='autres-apps/autres-apps.css?v=20261220sig'>
 
 	<!-- Mes autres apps (module commun aux 5 apps) : chargé avant le bundle -->
 	<script src='autres-apps/autres-apps-data.js?v=20261214i'></script>
-	<script src='autres-apps/autres-apps.js?v=20261214i'></script>
+	<script src='autres-apps/autres-apps.js?v=20261220sig'></script>
+
+	<!-- Menu de langue par drapeaux -->
+	<link rel='stylesheet' href='langue/langue-menu.css?v=1'>
+	<script src='langue/langue-menu.js?v=1'></script>
 
 	<!-- Charger Cordova uniquement dans l'application native. -->
 	<script>
@@ -26,7 +31,7 @@
 			document.head.appendChild(cordovaScript);
 		}
 	</script>
-	<script defer src='build/bundle.js'></script>
+	<script defer src='build/bundle.js?v=20261221e'></script>
 
 </head>
 

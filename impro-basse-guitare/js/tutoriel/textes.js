@@ -7,24 +7,24 @@
   window.TutorielTextes = {
     "fr": {
       "steps": [
-        { "num": 0, "message": "Cliquez ici pour ouvrir les paramètres", "highlight": "Bouton paramètres" },
-        { "num": 1, "message": "Sélectionnez votre instrument :\n• Basse 4 cordes\n• Basse 5 cordes\n• Guitare", "highlight": "Liste des instruments" },
-        { "num": 2, "message": "Choisissez l'affichage du manche :\n• Gaucher\n• Droitier", "highlight": "Gaucher / Droitier" },
+        { "num": 0, "message": "Touche ici pour ouvrir les réglages", "highlight": "Bouton paramètres" },
+        { "num": 1, "message": "Choisis ton instrument :\n• Basse 4 cordes\n• Basse 5 cordes\n• Guitare", "highlight": "Liste des instruments" },
+        { "num": 2, "message": "Choisis l'affichage du manche :\n• Gaucher\n• Droitier", "highlight": "Gaucher / Droitier" },
         { "num": 3, "message": "Réglages audio :\n• Volume accord / piano\n• Volume batterie", "highlight": "Réglages audio" },
-        { "num": 4, "message": "Tonalité :\ncliquer pour afficher\nles notes de la gamme\nsur le manche", "highlight": "Sélecteur de tonalité" },
-        { "num": 5, "message": "Double-cliquez une note éclairée sur le manche\npour basculer entre son nom\net sa position dans l'accord.", "highlight": "Note / position" },
-        { "num": 6, "message": "Clic long pour activer le mode déplacement", "highlight": "Accord" },
-        { "num": 6, "message": "Rythme de l'accord :\ncliquer pour choisir un rythme\npropre à cet accord\n(ou garder le rythme global)", "highlight": "Rythme de l'accord" },
+        { "num": 4, "message": "Tonalité :\ntouche pour afficher\nles notes de la gamme\nsur le manche", "highlight": "Sélecteur de tonalité" },
+        { "num": 5, "message": "Touche deux fois une note éclairée\npour passer de son nom\nà sa place dans l'accord.", "highlight": "Note / position" },
+        { "num": 6, "message": "Appui long pour déplacer l'accord", "highlight": "Accord" },
+        { "num": 6, "message": "Rythme de l'accord :\ntouche pour choisir un rythme\npropre à cet accord\n(ou garder le rythme global)", "highlight": "Rythme de l'accord" },
         { "num": 7, "message": "Modifier un accord", "highlight": "Modifier accord" },
         { "num": 8, "message": "Modifier la fondamentale et\n le type d'accord", "highlight": "Modifier fondamentale et\n  type d'accord" },
         { "num": 9, "message": "Vitesse de lecture", "highlight": "Curseur vitesse" },
-        { "num": 10, "message": "• Bouton play\n• Augmenter d'un 1/2 ton\n• Baisser d'un 1/2 ton", "highlight": "Bouton play et transposition" },
-        { "num": 11, "message": "Augmenter d'un octave\nBaisser d'un octave", "highlight": "Boutons octave" },
+        { "num": 10, "message": "• Bouton lecture\n• Monter d'un demi-ton\n• Descendre d'un demi-ton", "highlight": "Bouton play et transposition" },
+        { "num": 11, "message": "Monter d'une octave\nDescendre d'une octave", "highlight": "Boutons octave" },
         { "num": 12, "message": "Sauvegarder", "highlight": "Bouton sauvegarde" },
         { "num": 13, "message": "Créer une nouvelle partition vierge", "highlight": "Nouvelle partition" },
         { "num": 14, "message": "Enregistrer le morceau actuel sous un nouveau nom", "highlight": "Enregistrer sous" },
         { "num": 15, "message": "Réinitialiser les 3 morceaux par défaut", "highlight": "Réinitialiser les presets" },
-        { "num": 16, "message": "Exporter ou importer\nvos morceaux.", "highlight": "Boutons export/import" },
+        { "num": 16, "message": "Exporter ou importer\ntes morceaux.", "highlight": "Boutons export/import" },
         { "num": 17, "message": "Supprimer une partition ou modifier son nom.", "highlight": "Edition partition" }
       ],
       "buttons": {
@@ -35,21 +35,21 @@
         "addChord": "Ajouter un accord",
         "reorderHintTitle": "Déplacement d'un accord :",
         "reorderHint1": "Appui long sur un accord pour le sélectionner.",
-        "reorderHint2": "Puis touchez une flèche orange pour le placer.",
+        "reorderHint2": "Puis touche une flèche orange pour le placer.",
         "stopTutorial": "Arrêter le tutoriel",
         "placeHere": "Placer ici"
       }
     },
     "en": {
       "steps": [
-        { "num": 0, "message": "Click here to open settings", "highlight": "Settings button" },
+        { "num": 0, "message": "Tap here to open settings", "highlight": "Settings button" },
         { "num": 1, "message": "Select your instrument:\n• 4-string bass\n• 5-string bass\n• Guitar", "highlight": "Instrument list" },
         { "num": 2, "message": "Choose the neck display:\n• Left-handed\n• Right-handed", "highlight": "Left / Right-handed" },
         { "num": 3, "message": "Audio settings:\n• Chord / piano volume\n• Drums volume", "highlight": "Audio settings" },
-        { "num": 4, "message": "Key:\nclick to show\nthe scale notes\non the neck", "highlight": "Key selector" },
-        { "num": 5, "message": "Double-click a lit note on the neck\nto switch between its note name\nand its position in the chord.", "highlight": "Note / chord position" },
+        { "num": 4, "message": "Key:\ntap to show\nthe scale notes\non the neck", "highlight": "Key selector" },
+        { "num": 5, "message": "Double-tap a lit note on the neck\nto switch between its note name\nand its position in the chord.", "highlight": "Note / chord position" },
         { "num": 6, "message": "Long-press to activate move mode", "highlight": "Chord" },
-        { "num": 6, "message": "Chord rhythm:\nclick to choose a rhythm\nfor this chord\n(or keep the global rhythm)", "highlight": "Chord rhythm" },
+        { "num": 6, "message": "Chord rhythm:\ntap to choose a rhythm\nfor this chord\n(or keep the global rhythm)", "highlight": "Chord rhythm" },
         { "num": 7, "message": "Edit a chord", "highlight": "Edit chord" },
         { "num": 8, "message": "Edit the root and\n chord type", "highlight": "Edit root & chord type" },
         { "num": 9, "message": "Playback speed", "highlight": "Speed slider" },
@@ -77,14 +77,14 @@
     },
     "it": {
       "steps": [
-        { "num": 0, "message": "Clicca qui per aprire le impostazioni", "highlight": "Pulsante impostazioni" },
+        { "num": 0, "message": "Tocca qui per aprire le impostazioni", "highlight": "Pulsante impostazioni" },
         { "num": 1, "message": "Seleziona il tuo strumento:\n• Basso a 4 corde\n• Basso a 5 corde\n• Chitarra", "highlight": "Lista strumenti" },
         { "num": 2, "message": "Scegli la visualizzazione del manico:\n• Mancino\n• Destrorso", "highlight": "Mancino / Destrorso" },
         { "num": 3, "message": "Impostazioni audio:\n• Volume accordo / pianoforte\n• Volume batteria", "highlight": "Impostazioni audio" },
-        { "num": 4, "message": "Tonalità:\nclicca per mostrare\nle note della scala\nsul manico", "highlight": "Selettore tonalità" },
-        { "num": 5, "message": "Fai doppio clic su una nota accesa sul manico\nper passare dal nome della nota\nalla sua posizione nell'accordo.", "highlight": "Nota / posizione" },
+        { "num": 4, "message": "Tonalità:\ntocca per mostrare\nle note della scala\nsul manico", "highlight": "Selettore tonalità" },
+        { "num": 5, "message": "Tocca due volte una nota accesa sul manico\nper passare dal nome della nota\nalla sua posizione nell'accordo.", "highlight": "Nota / posizione" },
         { "num": 6, "message": "Pressione prolungata per attivare la modalità spostamento", "highlight": "Accordo" },
-        { "num": 6, "message": "Ritmo dell'accordo:\nclicca per scegliere un ritmo\nper questo accordo\n(o mantieni il ritmo globale)", "highlight": "Ritmo dell'accordo" },
+        { "num": 6, "message": "Ritmo dell'accordo:\ntocca per scegliere un ritmo\nper questo accordo\n(o mantieni il ritmo globale)", "highlight": "Ritmo dell'accordo" },
         { "num": 7, "message": "Modifica un accordo", "highlight": "Modifica accordo" },
         { "num": 8, "message": "Modifica la fondamentale e\ntipo di accordo", "highlight": "Modifica tonica & tipo accordo" },
         { "num": 9, "message": "Velocità di riproduzione", "highlight": "Cursore velocità" },
@@ -112,14 +112,14 @@
     },
     "de": {
       "steps": [
-        { "num": 0, "message": "Klicken Sie hier, um die Einstellungen zu öffnen", "highlight": "Einstellungen‑Button" },
+        { "num": 0, "message": "Tippe hier, um die Einstellungen zu öffnen", "highlight": "Einstellungen‑Button" },
         { "num": 1, "message": "Wählen Sie Ihr Instrument:\n• 4-saitiger Bass\n• 5-saitiger Bass\n• Gitarre", "highlight": "Instrumentenliste" },
         { "num": 2, "message": "Wähle die Griffbrett-Ansicht:\n• Linkshänder\n• Rechtshänder", "highlight": "Links- / Rechtshänder" },
         { "num": 3, "message": "Audioeinstellungen:\n• Akkord-/Klavierlautstärke\n• Schlagzeuglautstärke", "highlight": "Audioeinstellungen" },
-        { "num": 4, "message": "Tonart:\nKlicken, um die\nTonleiternoten\nauf dem Griffbrett zu zeigen", "highlight": "Tonart‑Wähler" },
-        { "num": 5, "message": "Doppelklicke auf eine leuchtende Note auf dem Griffbrett,\num zwischen dem Notennamen\nund ihrer Position im Akkord zu wechseln.", "highlight": "Note / Position" },
+        { "num": 4, "message": "Tonart:\nTippen, um die\nTonleiternoten\nauf dem Griffbrett zu zeigen", "highlight": "Tonart‑Wähler" },
+        { "num": 5, "message": "Tippe zweimal auf eine leuchtende Note auf dem Griffbrett,\num zwischen dem Notennamen\nund ihrer Position im Akkord zu wechseln.", "highlight": "Note / Position" },
         { "num": 6, "message": "Lange drücken, um den Verschiebemodus zu aktivieren", "highlight": "Akkord" },
-        { "num": 6, "message": "Akkord-Rhythmus:\nKlicken, um einen Rhythmus\nfür diesen Akkord zu wählen\n(oder den globalen Rhythmus behalten)", "highlight": "Akkord-Rhythmus" },
+        { "num": 6, "message": "Akkord-Rhythmus:\nTippen, um einen Rhythmus\nfür diesen Akkord zu wählen\n(oder den globalen Rhythmus behalten)", "highlight": "Akkord-Rhythmus" },
         { "num": 7, "message": "Einen Akkord bearbeiten", "highlight": "Akkord bearbeiten" },
         { "num": 8, "message": "Den Grundton und\ndie Akkordart ändern", "highlight": "Grundton & Akkordtyp ändern" },
         { "num": 9, "message": "Wiedergabegeschwindigkeit", "highlight": "Geschwindigkeitsschieberegler" },
@@ -147,14 +147,14 @@
     },
     "es": {
       "steps": [
-        { "num": 0, "message": "Haz clic aquí para abrir los ajustes", "highlight": "Botón de ajustes" },
+        { "num": 0, "message": "Toca aquí para abrir los ajustes", "highlight": "Botón de ajustes" },
         { "num": 1, "message": "Selecciona tu instrumento:\n• Bajo de 4 cuerdas\n• Bajo de 5 cuerdas\n• Guitarra", "highlight": "Lista de instrumentos" },
         { "num": 2, "message": "Elige la vista del mástil:\n• Zurdo\n• Diestro", "highlight": "Zurdo / Diestro" },
         { "num": 3, "message": "Ajustes de audio:\n• Volumen acorde / piano\n• Volumen batería", "highlight": "Ajustes de audio" },
-        { "num": 4, "message": "Tonalidad:\nhaz clic para mostrar\nlas notas de la escala\nen el mástil", "highlight": "Selector de tonalidad" },
-        { "num": 5, "message": "Haz doble clic en una nota iluminada del mástil\npara alternar entre el nombre de la nota\ny su posición en el acorde.", "highlight": "Nota / posición" },
+        { "num": 4, "message": "Tonalidad:\ntoca para mostrar\nlas notas de la escala\nen el mástil", "highlight": "Selector de tonalidad" },
+        { "num": 5, "message": "Toca dos veces una nota iluminada del mástil\npara alternar entre el nombre de la nota\ny su posición en el acorde.", "highlight": "Nota / posición" },
         { "num": 6, "message": "Mantén pulsado para activar el modo de movimiento", "highlight": "Acorde" },
-        { "num": 6, "message": "Ritmo del acorde:\nhaz clic para elegir un ritmo\npara este acorde\n(o mantener el ritmo global)", "highlight": "Ritmo del acorde" },
+        { "num": 6, "message": "Ritmo del acorde:\ntoca para elegir un ritmo\npara este acorde\n(o mantener el ritmo global)", "highlight": "Ritmo del acorde" },
         { "num": 7, "message": "Editar un acorde", "highlight": "Editar acorde" },
         { "num": 8, "message": "Editar la tónica y\nel tipo de acorde", "highlight": "Editar tónica y tipo de acorde" },
         { "num": 9, "message": "Velocidad de reproducción", "highlight": "Control deslizante de velocidad" },
@@ -290,7 +290,7 @@
   // Étape « Batterie » (onglet Batterie des réglages). Texte à part pour ne pas décaler
   // les index numériques des autres étapes (getText(n)).
   window.TutorielTextes.batterie = {
-    fr: "Batterie :\n• Choisissez un style (rock, funk, bossa…)\n• Écoutez-le et réglez le volume\n  de chaque élément\n• Le style donne le rythme des accords",
+    fr: "Batterie :\n• Choisis un style (rock, funk, bossa…)\n• Écoute-le et règle le volume\n  de chaque élément\n• Le style donne le rythme des accords",
     en: "Drums:\n• Choose a style (rock, funk, bossa…)\n• Listen to it and set the volume\n  of each piece\n• The style sets the chord rhythm",
     it: "Batteria:\n• Scegli uno stile (rock, funk, bossa…)\n• Ascoltalo e regola il volume\n  di ogni elemento\n• Lo stile dà il ritmo degli accordi",
     de: "Schlagzeug:\n• Wähle einen Stil (Rock, Funk, Bossa…)\n• Hör ihn dir an und stelle die Lautstärke\n  jedes Instruments ein\n• Der Stil bestimmt den Akkordrhythmus",
@@ -299,6 +299,64 @@
     hi: "ड्रम:\n• एक स्टाइल चुनें (रॉक, फ़ंक, बोसा…)\n• उसे सुनें और हर हिस्से की\n  आवाज़ सेट करें\n• स्टाइल से कॉर्ड की लय तय होती है",
     ar: "الطبول:\n• اختر أسلوبًا (روك، فانك، بوسا…)\n• استمع إليه واضبط مستوى صوت\n  كل عنصر\n• الأسلوب يحدد إيقاع الأكوردات"
   };
+  // Tuto rapide (audit design du 16/12/2026) : 3 étapes, puis « Commencer à jouer » ou « Voir le tuto complet »
+  window.TutorielTextes.quick = {
+    fr: {
+      morceau: "Choisis un morceau :\ntouche le nuage pour ouvrir\nla liste des morceaux.",
+      lecture: "Lance la lecture :\nles accords défilent\navec la batterie.",
+      notes: "Joue les notes allumées\nsur le manche : elles suivent\nl'accord en cours.",
+      volumes: "Règle les volumes :\npiano, basse et batterie\nont chacun leur curseur.",
+      fin: "Tu connais l'essentiel !",
+      jouer: "Commencer à jouer",
+      passer: "Passer",
+      complet: "Voir le tuto complet"
+    },
+    en: {
+      morceau: "Pick a song:\ntap the cloud to open\nthe song list.",
+      lecture: "Start playback:\nthe chords play along\nwith the drums.",
+      notes: "Play the lit notes\non the neck: they follow\nthe current chord.",
+      volumes: "Set the volumes:\npiano, bass and drums\neach have their own slider.",
+      fin: "You know the basics!",
+      jouer: "Start playing",
+      passer: "Skip",
+      complet: "See the full tutorial"
+    },
+    es: {
+      morceau: "Elige una canción:\ntoca la nube para abrir\nla lista de canciones.",
+      lecture: "Inicia la reproducción:\nlos acordes suenan\ncon la batería.",
+      notes: "Toca las notas iluminadas\nen el mástil: siguen\nel acorde actual.",
+      volumes: "Ajusta los volúmenes:\npiano, bajo y batería\ntienen cada uno su control.",
+      fin: "¡Ya sabes lo esencial!",
+      jouer: "Empezar a tocar",
+      passer: "Saltar",
+      complet: "Ver el tutorial completo"
+    },
+    de: {
+      morceau: "Wähle einen Song:\ntippe auf die Wolke,\num die Liste zu öffnen.",
+      lecture: "Starte die Wiedergabe:\ndie Akkorde laufen\nmit dem Schlagzeug.",
+      notes: "Spiele die leuchtenden Töne\nauf dem Griffbrett: Sie folgen\ndem aktuellen Akkord.",
+      volumes: "Stell die Lautstärken ein:\nKlavier, Bass und Schlagzeug\nhaben je einen eigenen Regler.",
+      fin: "Du kennst das Wichtigste!",
+      jouer: "Loslegen",
+      passer: "Überspringen",
+      complet: "Ganzes Tutorial ansehen"
+    },
+    it: {
+      morceau: "Scegli un brano:\ntocca la nuvola per aprire\nl'elenco dei brani.",
+      lecture: "Avvia la riproduzione:\ngli accordi scorrono\ncon la batteria.",
+      notes: "Suona le note accese\nsul manico: seguono\nl'accordo in corso.",
+      volumes: "Regola i volumi:\npianoforte, basso e batteria\nhanno ciascuno il proprio cursore.",
+      fin: "Ora sai l'essenziale!",
+      jouer: "Inizia a suonare",
+      passer: "Salta",
+      complet: "Vedi il tutorial completo"
+    }
+  };
+  window.TutorielTextes.getQuick = function (cle) {
+    const lang = this.quick[this.currentLang] || this.quick.en;
+    return lang[cle] || this.quick.fr[cle] || '';
+  };
+
   window.TutorielTextes.getBatterie = function () {
     return this.batterie[this.currentLang] || this.batterie.fr;
   };
@@ -449,6 +507,12 @@
   // Fonction pour récupérer la langue sauvegardée
   TutorielTextes.getSavedLanguage = function () {
     try {
+      // Langue choisie dans les paramètres : elle passe avant tout
+      const choisie = window.LanguageDetector && LanguageDetector.getChosenLanguage && LanguageDetector.getChosenLanguage();
+      if (choisie && this[choisie]) {
+        return choisie;
+      }
+
       // Essayer d'abord la clé du LanguageDetector
       let savedLang = localStorage.getItem('app_language');
       if (savedLang && this[savedLang]) {

@@ -180,6 +180,27 @@
         document.addEventListener('keydown', onKey);
     }
 
+    /* Signature « Ozaratam – 2026 » : espaces insécables pour ne jamais couper la ligne. */
+    var SIGNATURE = 'Ozaratam\u00a0\u2013\u00a02026';
+    function signatureHtml() {
+        ensureEngraveFilters();
+        return '<p class="aa-signature" dir="ltr" lang="fr">' +
+            '<span class="aa-engrave" data-aa-sig="' + esc(SIGNATURE) + '"><span class="aa-engrave-txt">' + esc(SIGNATURE) + '</span></span>' +
+            '</p>';
+    }
+
+    /* Filtres SVG de la gravure (ajoutés une seule fois dans la page) : fond du creux légèrement
+       assombri, ombre portée par le bord gauche, lumière sur le bord droit de chaque lettre.
+       « clair » pour les fonds clairs, « sombre » pour Coach et Impro. */
+    var ENGRAVE_FILTERS = '<filter id="aa-grave-clair" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB"><feFlood flood-color="#000" flood-opacity=".16"/><feComposite in2="SourceAlpha" operator="in" result="creux"/><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1.2" dy="0.6"/><feGaussianBlur stdDeviation="0.6"/><feComposite in2="SourceAlpha" operator="in" result="o3"/><feFlood flood-color="#000" flood-opacity=".5"/><feComposite in2="o3" operator="in" result="ombre"/><feOffset in="inv" dx="-1" dy="-0.2"/><feGaussianBlur stdDeviation="0.5"/><feComposite in2="SourceAlpha" operator="in" result="l3"/><feFlood flood-color="#fff" flood-opacity=".75"/><feComposite in2="l3" operator="in" result="lum"/><feOffset in="SourceAlpha" dx="0.7" dy="0.35"/><feComposite in2="SourceAlpha" operator="out" result="b2"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="b2" operator="in" result="bord"/><feMerge><feMergeNode in="creux"/><feMergeNode in="ombre"/><feMergeNode in="lum"/><feMergeNode in="bord"/></feMerge></filter><filter id="aa-grave-sombre" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB"><feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="SourceAlpha" operator="in" result="creux"/><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1.2" dy="0.6"/><feGaussianBlur stdDeviation="0.6"/><feComposite in2="SourceAlpha" operator="in" result="o3"/><feFlood flood-color="#000" flood-opacity=".7"/><feComposite in2="o3" operator="in" result="ombre"/><feOffset in="inv" dx="-1" dy="-0.2"/><feGaussianBlur stdDeviation="0.5"/><feComposite in2="SourceAlpha" operator="in" result="l3"/><feFlood flood-color="#fff" flood-opacity=".32"/><feComposite in2="l3" operator="in" result="lum"/><feOffset in="SourceAlpha" dx="0.7" dy="0.35"/><feComposite in2="SourceAlpha" operator="out" result="b2"/><feFlood flood-color="#fff" flood-opacity=".26"/><feComposite in2="b2" operator="in" result="bord"/><feMerge><feMergeNode in="creux"/><feMergeNode in="ombre"/><feMergeNode in="lum"/><feMergeNode in="bord"/></feMerge></filter>';
+    function ensureEngraveFilters() {
+        if (document.getElementById('aa-grave-clair')) return;
+        var holder = document.createElement('div');
+        holder.innerHTML = '<svg width="0" height="0" aria-hidden="true" focusable="false" ' +
+            'style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + ENGRAVE_FILTERS + '</defs></svg>';
+        document.body.appendChild(holder.firstChild);
+    }
+
     function render(container) {
         if (!container) return;
         var apps = (DATA.apps || []).filter(function (a) { return a.id !== config.current; });
@@ -196,6 +217,8 @@
         if (DATA.developerUrl) {
             html += '<button type="button" class="aa-all" data-aa-url="' + esc(DATA.developerUrl) + '">' + esc(t('allApps')) + '</button>';
         }
+        // Signature de l'auteur, gravée dans le fond (voir .aa-signature dans autres-apps.css)
+        html += signatureHtml();
         html += '</div>';
         container.innerHTML = html;
         var fb = container.querySelector('[data-aa-feedback]');

@@ -28,6 +28,7 @@
 		display: flex;
 		justify-content: center;
 		padding: 18px 12px 28px;
+		gap: 14px;
 	}
 
 	/* en paysage : même axe que le jeu (voir centrerPaysage dans Plateau.svelte) */
@@ -70,6 +71,73 @@
 		width: 20px;
 		height: 20px;
 		fill: currentColor;
+	}
+
+	.langue-btn.svelte-1n46o8q {
+		padding: 8px 14px;
+	}
+
+	.langue-btn.svelte-1n46o8q svg.lm-drapeau {
+		width: 33px;
+		height: 22px;
+	}
+
+	/* Règle du jeu (premier lancement) */
+	.regle-fond.svelte-1n46o8q {
+		position: fixed;
+		inset: 0;
+		z-index: 150000;
+		display: grid;
+		place-items: center;
+		padding: 16px;
+		background: rgba(16, 24, 45, 0.55);
+	}
+
+	.regle-carte.svelte-1n46o8q {
+		box-sizing: border-box;
+		width: min(420px, 100%);
+		padding: 22px 22px 24px;
+		border: 3px solid #27313d;
+		background: #fdfdf9;
+		color: #27313d;
+		box-shadow: 6px 6px 0 #27313d;
+		font-family: "Outfit", "Segoe UI", Roboto, Arial, sans-serif;
+		text-align: center;
+	}
+
+	.regle-carte.svelte-1n46o8q h2:where(.svelte-1n46o8q) {
+		margin: 0 0 10px;
+		font: 700 2rem/1.1 "Caveat", cursive;
+	}
+
+	.regle-carte.svelte-1n46o8q p:where(.svelte-1n46o8q) {
+		margin: 0 0 18px;
+		font-size: 1.05rem;
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+
+	.regle-ok.svelte-1n46o8q {
+		min-height: 46px;
+		padding: 8px 22px;
+		border: 3px solid #27313d;
+		background: #ffd54f;
+		color: #27313d;
+		box-shadow: 4px 4px 0 #27313d;
+		font: 700 1.05rem "Outfit", sans-serif;
+		cursor: pointer;
+	}
+
+	.regle-ok.svelte-1n46o8q:focus-visible {
+		outline: 3px solid #1976d2;
+		outline-offset: 3px;
+	}
+
+	/* tablette debout : le bouton reste sous le jeu, le tout centré en hauteur */
+	@media (orientation: portrait) and (min-width: 601px) {
+		.autres-apps-zone.svelte-1n46o8q {
+			margin-bottom: auto;
+		}
 	}
 
 	@keyframes svelte-1n46o8q-splash-fade-out {
@@ -277,6 +345,22 @@
             align-self: start;
         }
     }
+    /* tablette debout : jeu et bouton « Mes autres apps » centrés en hauteur */
+    @media (orientation: portrait) and (min-width: 601px) {
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .cadreJeu.svelte-10jibq1 {
+            margin: auto auto 0 !important;
+        }
+        .cadreJeu.svelte-10jibq1 nav.ihm {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
     /* téléphone couché : panneau plus étroit et plus bas, pour que tout tienne sans défiler */
     @media (orientation: landscape) and (min-width: 440px) and (max-height: 480px) {
         .cadreJeu.svelte-10jibq1 {
@@ -324,6 +408,49 @@
             margin: 0 auto !important;
         }
     }
+
+    .case.svelte-15s740v {
+        display: flex;
+        align-items: center;
+        /* display: inline-block; */
+        position: absolute;
+        width: 0px;
+        height: 0px;
+        transform: rotate(-90deg) scale(0);
+        transition: transform 0.5s ease-in-out;
+        /* background-color: rgba(255, 255, 255, 0.4);
+        border: 1px solid #fff; */
+    }
+
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        display: inline-block;
+        position: absolute;
+        z-index: 500;
+        /* width: 100%;
+        height: 100%;
+        left: 0%;
+        top: 0%; */
+        /* border: 1px solid #000; */
+        width: 70%;
+        height: 70%;
+        left: 15%;
+        top: 15%;
+        border-radius: 50%;
+        pointer-events: none;
+        /* background-color: rgba(255, 255, 255, 0.3); */
+    }
+    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
+        z-index: 1200;
+    }
+    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
+        z-index: 50000;
+    }
+
+    .case.dernier-trait.svelte-15s740v {
+        cursor: pointer;
+    }
+
 
     :root {
         /* Couleurs principales des joueurs */
@@ -487,7 +614,7 @@
         border-radius: 16px 4px 16px 4px;
         transform: rotate(-1.5deg);
     }
-    nav.ihm.svelte-2e5cl1 .box.nbLignes:where(.svelte-2e5cl1) label:where(.svelte-2e5cl1) {
+    nav.ihm.svelte-2e5cl1 .box.nbLignes:where(.svelte-2e5cl1) .nbLignes-inner:where(.svelte-2e5cl1) {
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
@@ -496,23 +623,6 @@
     nav.ihm.svelte-2e5cl1 .nbLignes:where(.svelte-2e5cl1) .icon:where(.svelte-2e5cl1) {
         width: 26px;
         height: 22px;
-    }
-    nav.ihm.svelte-2e5cl1 input[type="number"]:where(.svelte-2e5cl1) {
-        width: 3.2em;
-        height: 30px;
-        padding: 0 4px;
-        border: 2.5px solid var(--ink);
-        border-radius: 0;
-        background: #fff3b8;
-        color: var(--ink);
-        font: 700 1.1rem 'Outfit', sans-serif;
-        text-align: center;
-        transition: background 0.12s, box-shadow 0.12s;
-    }
-    nav.ihm.svelte-2e5cl1 input[type="number"]:where(.svelte-2e5cl1):focus {
-        outline: none;
-        background: #fff;
-        box-shadow: 3px 3px 0 #f0b429;
     }
 
     /* mode de jeu : le choix actif est jaune et ressort, l'autre est gris et enfoncé */
@@ -729,9 +839,9 @@
         nav.ihm.svelte-2e5cl1 .ihm-title:where(.svelte-2e5cl1) { font-size: 2.4rem; margin-bottom: 0; }
         /* taille de grille + mode de jeu tiennent sur une seule ligne, sans se toucher */
         nav.ihm.svelte-2e5cl1 .box:where(.svelte-2e5cl1) { min-height: 40px; padding: 3px 9px; }
-        nav.ihm.svelte-2e5cl1 .box.nbLignes:where(.svelte-2e5cl1) label:where(.svelte-2e5cl1) { gap: 6px; }
+        nav.ihm.svelte-2e5cl1 .box.nbLignes:where(.svelte-2e5cl1) .nbLignes-inner:where(.svelte-2e5cl1) { gap: 6px; }
         nav.ihm.svelte-2e5cl1 .nbLignes:where(.svelte-2e5cl1) .icon:where(.svelte-2e5cl1) { width: 22px; }
-        nav.ihm.svelte-2e5cl1 input[type="number"]:where(.svelte-2e5cl1) { width: 2.7em; }
+        nav.ihm.svelte-2e5cl1 .taille-grille:where(.svelte-2e5cl1) { min-width: 1.6em; }
         nav.ihm.svelte-2e5cl1 .box.modeJeu:where(.svelte-2e5cl1) { padding: 5px; }
         nav.ihm.svelte-2e5cl1 .radio-group:where(.svelte-2e5cl1) { gap: 6px; }
         .mode-btn.svelte-2e5cl1 { min-width: 42px; padding: 2px 7px; gap: 3px; }
@@ -776,7 +886,7 @@
         nav.ihm.svelte-2e5cl1 .ihm-title:where(.svelte-2e5cl1) { flex: 0 1 auto; font-size: 1.75rem; white-space: nowrap; }
         nav.ihm.svelte-2e5cl1 .box:where(.svelte-2e5cl1) { min-height: 36px; }
         nav.ihm.svelte-2e5cl1 .box.nbLignes:where(.svelte-2e5cl1) { padding: 1px 7px; }
-        nav.ihm.svelte-2e5cl1 input[type="number"]:where(.svelte-2e5cl1) { width: 2.4em; height: 28px; }
+        nav.ihm.svelte-2e5cl1 .pm-btn:where(.svelte-2e5cl1) { width: 30px; height: 30px; }
         nav.ihm.svelte-2e5cl1 .box.modeJeu:where(.svelte-2e5cl1) { padding: 4px; }
         .mode-btn.svelte-2e5cl1 { height: 32px; }
         nav.ihm.svelte-2e5cl1 .feature-buttons:where(.svelte-2e5cl1) { flex: 0 0 auto; gap: 8px; }
@@ -798,53 +908,302 @@
         nav.ihm.svelte-2e5cl1 .points:where(.svelte-2e5cl1),
         nav.ihm.svelte-2e5cl1 .box:where(.svelte-2e5cl1).tour,
         nav.ihm.svelte-2e5cl1 .box.ia.thinking:where(.svelte-2e5cl1)::before,
-        .attention-bouton.svelte-2e5cl1 {
+        nav.ihm.svelte-2e5cl1 .box.nouveau:where(.svelte-2e5cl1),
+        nav.ihm.svelte-2e5cl1 .box.nouveau:where(.svelte-2e5cl1) label:where(.svelte-2e5cl1) {
             animation: none;
         }
     }
-
-    .case.svelte-15s740v {
-        display: flex;
+    /* ---- Arrivée des boutons Aide / Départ prérempli : rebond, puis trois pulsations ---- */
+    nav.ihm.svelte-2e5cl1 .box.nouveau:where(.svelte-2e5cl1) {
+        animation: svelte-2e5cl1-bouton-arrive 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    }
+    nav.ihm.svelte-2e5cl1 .box.nouveau:where(.svelte-2e5cl1) label:where(.svelte-2e5cl1) {
+        animation: svelte-2e5cl1-bouton-pulse 1s ease-out 0.7s 3;
+    }
+    @keyframes svelte-2e5cl1-bouton-arrive {
+        0% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
+        60% { opacity: 1; transform: scale(1.35) rotate(6deg); }
+        100% { opacity: 1; transform: none; }
+    }
+    @keyframes svelte-2e5cl1-bouton-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 196, 0, 0.95), 3px 3px 0 var(--ink); }
+        100% { box-shadow: 0 0 0 16px rgba(255, 196, 0, 0), 3px 3px 0 var(--ink); }
+    }
+    /* ---- Fenêtre de découverte (une seule fois par bouton) ---- */
+    .decouverte-fond {
+        position: fixed;
+        inset: 0;
+        z-index: 150000;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: rgba(16, 24, 45, 0.55);
+        animation: svelte-2e5cl1-decouverte-fondu 0.25s ease-out both;
+    }
+    .decouverte-carte {
+        box-sizing: border-box;
+        width: min(400px, 100%);
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        padding: 20px 22px 22px;
+        border: 3px solid #27313d;
+        background: #fdfdf9;
+        color: #27313d;
+        box-shadow: 6px 6px 0 #27313d;
+        font-family: "Outfit", "Segoe UI", Roboto, Arial, sans-serif;
+        text-align: center;
+        animation: svelte-2e5cl1-bouton-arrive 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+    .decouverte-icone {
+        display: inline-flex;
         align-items: center;
-        /* display: inline-block; */
-        position: absolute;
-        width: 0px;
-        height: 0px;
-        transform: rotate(-90deg) scale(0);
-        transition: transform 0.5s ease-in-out;
-        /* background-color: rgba(255, 255, 255, 0.4);
-        border: 1px solid #fff; */
-    }
-
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v),
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        display: inline-block;
-        position: absolute;
-        z-index: 500;
-        /* width: 100%;
-        height: 100%;
-        left: 0%;
-        top: 0%; */
-        /* border: 1px solid #000; */
-        width: 70%;
-        height: 70%;
-        left: 15%;
-        top: 15%;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border: 3px solid #27313d;
         border-radius: 50%;
-        pointer-events: none;
-        /* background-color: rgba(255, 255, 255, 0.3); */
+        background: #e3f2fd;
+        color: #27313d;
+        box-shadow: 3px 3px 0 #27313d;
     }
-    .case.svelte-15s740v .fondAide:where(.svelte-15s740v) {
-        z-index: 1200;
+    .decouverte-icone.prerempli {
+        background: #fff3b8;
     }
-    .case.svelte-15s740v .fondVictoire:where(.svelte-15s740v) {
-        z-index: 50000;
+    .decouverte-carte h2 {
+        margin: 10px 0 8px;
+        font: 700 1.9rem/1.1 "Caveat", cursive;
+        text-wrap: balance;
     }
-
-    .case.dernier-trait.svelte-15s740v {
+    .decouverte-carte p {
+        margin: 0 0 18px;
+        font-size: 1.05rem;
+        line-height: 1.45;
+        text-wrap: balance;
+    }
+    .decouverte-carte p.decouverte-astuce {
+        margin-top: -8px;
+        padding: 10px 12px;
+        border: 2px dashed #27313d;
+        background: #fff3b8;
+        font-size: 1rem;
+    }
+    .decouverte-ok {
+        min-height: 46px;
+        padding: 8px 22px;
+        border: 3px solid #27313d;
+        background: #ffd54f;
+        color: #27313d;
+        box-shadow: 4px 4px 0 #27313d;
+        font: 700 1.05rem "Outfit", sans-serif;
         cursor: pointer;
     }
+    .decouverte-ok:focus-visible {
+        outline: 3px solid #1976d2;
+        outline-offset: 3px;
+    }
+    /* Case « Ne plus afficher » : discrète, sous le bouton, dans le style crayonné de l'app */
+    .decouverte-nplus {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: max-content;
+        max-width: 100%;
+        min-height: 44px;
+        margin: 10px auto 0;
+        text-align: left;
+        padding: 0 6px;
+        color: #4a4f57;
+        font: 500 0.95rem "Outfit", sans-serif;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .decouverte-nplus input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+    }
+    .decouverte-coche {
+        flex: none;
+        position: relative;
+        width: 20px;
+        height: 20px;
+        box-sizing: border-box;
+        border: 2px solid #4a4f57;
+        border-radius: 4px;
+        background: #fff;
+        transition: background-color 0.15s;
+    }
+    .decouverte-nplus input:checked + .decouverte-coche {
+        background: #ffd54f;
+        border-color: #27313d;
+    }
+    .decouverte-nplus input:checked + .decouverte-coche::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 1px;
+        width: 5px;
+        height: 10px;
+        border: solid #27313d;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+    }
+    .decouverte-nplus input:focus-visible + .decouverte-coche {
+        outline: 3px solid #1976d2;
+        outline-offset: 2px;
+    }
+    .decouverte-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    /* Téléphone couché (peu de hauteur) : fenêtre plus large et plus basse, sans grande icône */
+    @media (max-height: 480px) {
+        .decouverte-fond {
+            padding: 8px;
+        }
+        .decouverte-carte {
+            width: min(600px, 100%);
+            max-height: calc(100vh - 16px);
+            padding: 12px 20px 10px;
+        }
+        .decouverte-icone {
+            display: none;
+        }
+        .decouverte-carte h2 {
+            margin: 0 0 4px;
+            font-size: 1.6rem;
+        }
+        .decouverte-carte p {
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+        .decouverte-carte p.decouverte-astuce {
+            margin-top: -2px;
+            padding: 6px 10px;
+        }
+        .decouverte-actions {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            column-gap: 24px;
+        }
+        .decouverte-nplus {
+            margin: 0;
+        }
+    }
+    @keyframes svelte-2e5cl1-decouverte-fondu {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .decouverte-fond,
+        .decouverte-carte {
+            animation: none;
+        }
+    }
+    /* ---- Audit design du 16/12/2026 ---- */
+    /* Taille de la grille : − 3 + au lieu d'un champ de saisie */
+    nav.ihm.svelte-2e5cl1 .pm-btn:where(.svelte-2e5cl1) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 2.5px solid var(--ink);
+        border-radius: 0;
+        background: #fff3b8;
+        color: var(--ink);
+        font: 700 1.35rem/1 'Outfit', sans-serif;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    nav.ihm.svelte-2e5cl1 .pm-btn:where(.svelte-2e5cl1):hover:not(:disabled) {
+        background: #ffd54f;
+    }
+    nav.ihm.svelte-2e5cl1 .pm-btn:where(.svelte-2e5cl1):focus-visible {
+        outline: 3px solid #1976d2;
+        outline-offset: 2px;
+    }
+    nav.ihm.svelte-2e5cl1 .pm-btn:where(.svelte-2e5cl1):disabled {
+        background: #eceae2;
+        color: #6b6b6b;
+        cursor: default;
+    }
+    nav.ihm.svelte-2e5cl1 .taille-grille:where(.svelte-2e5cl1) {
+        min-width: 1.8em;
+        color: var(--ink);
+        font: 700 1.2rem/1 'Outfit', sans-serif;
+        text-align: center;
+    }
 
+    /* À qui le tour */
+    nav.ihm.svelte-2e5cl1 .tour-label:where(.svelte-2e5cl1) {
+        flex: 0 0 auto;
+        width: 100%;
+        order: 3;
+        margin: -4px 0 0;
+        color: #fff;
+        font: 700 1.05rem/1.2 'Outfit', sans-serif;
+        text-align: center;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    nav.ihm.svelte-2e5cl1 .tour-label:where(.svelte-2e5cl1)::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 7px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: #3fae5a;
+        vertical-align: 0;
+    }
+    nav.ihm.svelte-2e5cl1 .tour-label.tour-j2:where(.svelte-2e5cl1)::before {
+        border-radius: 0;
+        background: #d7312e;
+    }
+
+    /* Bouton « Apps » compact : seulement sur téléphone couché */
+    nav.ihm.svelte-2e5cl1 .apps-mini:where(.svelte-2e5cl1) {
+        display: none;
+    }
+    @media (orientation: landscape) and (min-width: 440px) and (max-height: 480px) {
+        nav.ihm.svelte-2e5cl1 .tour-label:where(.svelte-2e5cl1) {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        nav.ihm.svelte-2e5cl1 .apps-mini:where(.svelte-2e5cl1) {
+            display: inline-flex;
+            order: 4;
+            gap: 6px;
+            min-height: 34px;
+            padding: 2px 10px;
+            font: 700 0.95rem/1 'Outfit', sans-serif;
+            cursor: pointer;
+        }
+        nav.ihm.svelte-2e5cl1 .apps-mini:where(.svelte-2e5cl1) svg:where(.svelte-2e5cl1) {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+        nav.ihm.svelte-2e5cl1 .langue-mini:where(.svelte-2e5cl1) svg.lm-drapeau {
+            width: 27px;
+            height: 18px;
+        }
+        nav.ihm.svelte-2e5cl1 .apps-mini:where(.svelte-2e5cl1):hover {
+            background: #ffd54f;
+        }
+        .autres-apps-zone {
+            display: none !important;
+        }
+    }
 
   .modal-fin-partie.svelte-rjqlvg {
     position: fixed;

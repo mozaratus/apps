@@ -25,7 +25,8 @@
     const OK_ZONE = 5;          // tolérance "accordé" : ±5 cents
     const BLUE_HALF = 5;        // demi-largeur de la zone fixe (en cents)
 
-    const A4 = 440;
+    // La de référence choisi dans l'onglet (440 Hz ou 432 Hz), voir reference-pitch.js
+    function refA4() { return window.LS_REF_A4 || 440; }
     const A4_MIDI = 69;
     const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
@@ -174,6 +175,7 @@
         if (!freq || !isFinite(freq) || freq <= 0) { reset(); return; }
 
         // Note la plus proche et écart en cents
+        const A4 = refA4();
         const midi = Math.round(12 * Math.log2(freq / A4)) + A4_MIDI;
         const ref = A4 * Math.pow(2, (midi - A4_MIDI) / 12);
         const cents = 1200 * Math.log2(freq / ref);

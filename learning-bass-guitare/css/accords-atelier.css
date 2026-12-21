@@ -1,0 +1,328 @@
+/* Atelier d'accords (guitare) : rubrique de la liste + écran d'exercice */
+
+/* ---- Rubrique dans la liste ---- */
+#listeExos_div .acc-rubrique { margin-top: 10px; }
+#listeExos_div .acc-row label.acc-nom {
+    cursor: pointer;
+    touch-action: manipulation;
+    box-sizing: border-box;
+    width: 132px;
+    min-height: 30px;
+    padding: 5px;
+    font-size: 16px;
+    line-height: 20px;
+    border-color: #dbe3f0;
+    white-space: nowrap;
+}
+#listeExos_div .acc-row label.acc-nom:focus-visible,
+#listeExos_div .acc-niv:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+}
+.acc-mini {
+    box-sizing: border-box;
+    width: 180px;
+    height: 58px;
+    justify-content: center;
+    display: inline-flex !important;
+    gap: 4px;
+    align-items: center;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: #273141;
+    border: 1px solid #586478;
+    box-shadow: 2px 2px 5px #000;
+}
+#listeExos_div .acc-niv {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border: 1px solid #a8b4c7;
+    border-top-left-radius: 3px;
+    background: #626b7b;
+    cursor: default;
+    overflow: hidden;
+}
+#listeExos_div .acc-niv img { position: relative; z-index: 1; filter: grayscale(1) opacity(.5); }
+#listeExos_div .acc-niv--ouvert { cursor: pointer; }
+#listeExos_div .acc-niv--ouvert img { filter: none; }
+#listeExos_div .acc-niv--ouvert[data-niv="0"] { background: #9bb4d3; }
+#listeExos_div .acc-niv--ouvert[data-niv="1"] { background: #b5a0d0; }
+#listeExos_div .acc-niv--ouvert[data-niv="2"] { background: #8fbfbd; }
+#listeExos_div .acc-niv--ouvert[data-niv="3"] { background: #d4b98a; }
+#listeExos_div .acc-niv .numTxt {
+    position: absolute; left: 3px; top: 1px; z-index: 2;
+    font-size: 13px; color: #111; font-weight: 600;
+}
+#listeExos_div .acc-niv:not(.acc-niv--ouvert)::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 20px;
+    height: 20px;
+    background: url(../img/ui-icons/lock.png) center / contain no-repeat;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7));
+    z-index: 3;
+}
+.acc-niv__jauge {
+    position: absolute; left: 0; bottom: 0; width: 6px; z-index: 2;
+    background: #2fbf71;
+}
+@media screen and (max-width: 530px) {
+    #listeExos_div .acc-niv { width: 50px; height: 50px; }
+    #listeExos_div .acc-niv img { width: 40px; }
+}
+
+/* ---- Manche d'accord (même style que le manche de l'app) ---- */
+.acc-manche { display: block; width: 100%; height: auto; overflow: visible; }
+.acc-manche .acc-m-sillet { fill: hsl(50, 30%, 78%); }
+.acc-manche .acc-m-frette { fill: hsl(50, 30%, 60%); stroke: rgba(0, 0, 0, .7); stroke-width: .6; }
+.acc-manche .acc-m-diams { fill: rgba(10, 10, 10, .5); stroke: hsla(50, 30%, 70%, .5); stroke-width: 1; }
+.acc-manche .acc-m-note { stroke: #000; stroke-width: 1; filter: drop-shadow(2px 2px 1.5px rgba(0, 0, 0, .9)); }
+.acc-manche .acc-m-doigt { fill: #000; font: 800 16px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-manche .acc-m-vide { fill: rgba(20, 22, 28, .85); stroke-width: 3; }
+.acc-manche .acc-m-nomvide { fill: #f2f2f4; font: 700 12px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-manche .acc-m-x { fill: #ff8a80; font: 700 20px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-manche .acc-m-lbl { fill: #b9bcc6; font: 600 15px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-manche .acc-m-x--mini { font-size: 13px; }
+.acc-manche .acc-m-num { fill: #9aa0ad; font: 600 14px/1 system-ui, sans-serif; text-anchor: middle; }
+.acc-manche .acc-m-num--fort { fill: #e2e4ea; font-weight: 800; }
+.acc-mini .acc-manche--mini { width: auto; height: 50px; flex: 0 1 auto; min-width: 0; }
+.acc-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 6px; font-size: .9em; }
+.acc-note { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.acc-note__pt { width: .9em; height: .9em; border-radius: 50%; border: 1px solid #000; box-shadow: 1px 1px 1px #000; }
+.acc-note__role { color: #c9cbd3; }
+.acc-legende > span { white-space: nowrap; }
+
+/* ---- Écran de l'atelier (façon mode basse : barre #topExo en haut + manche dessous) ---- */
+body.acc-ouvert { overflow: hidden; }
+.acc-atelier {
+    position: fixed;
+    inset: 0;
+    z-index: 200000;
+    display: flex;
+    flex-direction: column;
+    color: #f2f2f4;
+    background: radial-gradient(120% 90% at 50% 0%, #1a2235 0%, #121622 55%, #0c0e15 100%);
+    font-family: inherit;
+    font-size: clamp(14px, 2.1vmin, 18px);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.acc-atelier[hidden] { display: none; }
+
+/* Barre supérieure : calquée sur #topExo */
+.acc-haut.acc-top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    padding: 8px 12px;
+    background: rgba(15, 18, 26, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+.acc-nav-bloc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 10px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+.acc-nav-accord { gap: 10px; }
+.acc-nom-grand {
+    font-size: 1.55em;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffd54a;
+    text-shadow: 0 0 10px rgba(255, 213, 74, 0.35);
+}
+.acc-sous-titre { font-size: .85em; color: #c9cbd3; }
+.acc-sous-titre > span { white-space: nowrap; }
+
+.acc-carte--suivant {
+    gap: 6px;
+    padding: 2px 8px;
+    opacity: .9;
+}
+.acc-carte--suivant .acc-manche--mini { width: 76px; height: 36px; min-width: 0; }
+.acc-petit-titre { font-size: .78em; color: #9aa0ad; text-transform: uppercase; letter-spacing: .04em; }
+.acc-nom-moyen { font-size: 1.05em; font-weight: 700; line-height: 1; color: #fff; }
+
+.acc-nav-prog {
+    flex: 1 1 auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+.acc-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 1.05em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    white-space: nowrap;
+}
+
+.acc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f2f2f4;
+    font: inherit;
+    font-size: .95em;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.acc-btn:hover { filter: brightness(1.1); }
+.acc-btn:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+.acc-btn--principal {
+    background: linear-gradient(135deg, #2780e3, #1a5fb4);
+    border-color: rgba(120, 190, 255, 0.55);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(39, 128, 227, 0.4);
+}
+/* Bouton retour identique à #topExo .nav-close-btn */
+.acc-retour {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+    box-shadow: 0 0 12px rgba(0, 188, 212, 0.42);
+}
+.acc-retour img { display: block; width: 22px; height: auto; }
+.acc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Bandeau de statut sous le menu (façon #exercisePhaseLabel + #activeExerciseTitle) */
+.acc-status-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 12px 2px;
+    flex-shrink: 0;
+}
+.acc-msg {
+    margin: 0;
+    padding: 2px 16px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid rgba(255, 196, 107, 0.55);
+    border-radius: 999px;
+    background: rgba(15, 18, 26, 0.82);
+    color: #fff6e0;
+    font-size: .95em;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.acc-msg.is-ok { border-color: #3ec877; color: #7ee2a8; }
+.acc-msg.is-ko { border-color: #ff8a80; color: #ffb4ab; }
+.acc-exo-badge {
+    position: absolute;
+    right: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(15, 18, 26, 0.78);
+    color: #fff;
+    font-size: .82em;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+/* Zone du manche dessous (large et centré comme #manche_sec) */
+.acc-centre.acc-manche-zone {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    overflow: hidden;
+}
+.acc-carte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    transition: border-color .2s, background-color .2s;
+}
+.acc-carte--courant .acc-manche {
+    width: min(92vw, calc((100vh - 210px) * 2.35), 900px);
+    min-width: 240px;
+}
+.acc-carte--courant.is-ok { border-color: #3ec877; background: rgba(62, 200, 119, 0.1); }
+.acc-carte--courant.is-ko { border-color: #ff8a80; background: rgba(255, 138, 128, 0.1); }
+
+.acc-temps { display: flex; gap: 6px; }
+.acc-temps__pt { width: .75em; height: .75em; border-radius: 50%; background: #444a5a; border: 1px solid #8a8d97; }
+.acc-temps__pt.is-on { background: #ffd479; border-color: #ffd479; box-shadow: 0 0 6px rgba(255, 212, 121, 0.7); }
+.acc-pastilles { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.acc-pastille {
+    min-width: 1.9em; padding: 2px 5px; border-radius: 6px; text-align: center;
+    font-size: .8em; font-weight: 600; background: #222836; border: 1px solid #4e5669; color: #d2d4dc;
+}
+.acc-pastille.is-cour { border-color: #ffd479; color: #fff; background: #31394d; }
+.acc-pastille.is-ok { background: #1f6f47; border-color: #3ec877; color: #fff; }
+.acc-pastille.is-ko { background: #6d2b2b; border-color: #ff8a80; border-style: dashed; color: #fff; text-decoration: line-through; }
+
+/* Pied de page compact : notes de l'accord + légende */
+.acc-bas {
+    padding: 4px 12px 8px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(10, 12, 18, 0.6);
+    flex-shrink: 0;
+}
+.acc-legende { margin: 4px 0 0; font-size: .82em; color: #b9bcc6; }
+
+@media (max-width: 820px) {
+    .acc-exo-badge { display: none; }
+    .acc-btn-lbl { display: none; }
+    .acc-nav-prog { order: 10; flex-basis: 100%; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+    .acc-haut.acc-top-nav { padding: 4px 8px; gap: 6px; }
+    .acc-status-bar { padding: 4px 8px 0; }
+    .acc-bas { padding: 2px 8px 4px; }
+    .acc-legende { display: none; }
+    .acc-carte { padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .acc-carte, .acc-btn { transition: none; }
+}

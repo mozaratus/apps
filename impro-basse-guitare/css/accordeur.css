@@ -1,0 +1,226 @@
+/* ========================================
+   ACCORDEUR À DISQUE ROTATIF (onglet Diapason)
+   Palette sombre : la modale des paramètres est sombre (#333)
+   ======================================== */
+
+.tuner-dial {
+    --td-text: #f2f2f4;
+    --td-scale: #c7e0c3;
+    --td-scale-text: #d2d4dc;
+    --td-needle: #f2f2f4;
+    --td-zone: #2b7be0;
+    --td-zone-ok: #3ec877;
+    --td-halo: rgba(43, 123, 224, .28);
+    --td-halo-ok: rgba(62, 200, 119, .3);
+
+    max-width: 440px;
+    margin: 8px auto 0;
+    padding: 8px 12px;
+    text-align: center;
+    color: var(--td-text);
+}
+
+.tuner-dial svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.tuner-dial .td-note {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+.tuner-dial .td-hz {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 2px;
+    color: var(--td-scale-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.tuner-dial .td-msg {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-top: 6px;
+    min-height: 1.8em;
+}
+
+.tuner-dial .td-tick {
+    stroke: var(--td-scale);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.tuner-dial .td-label {
+    fill: var(--td-scale-text);
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.tuner-dial .td-ring {
+    fill: none;
+    stroke: var(--td-scale);
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.tuner-dial .td-zone,
+.tuner-dial .td-halo {
+    transition: fill .2s, stroke .2s;
+}
+
+.tuner-dial .td-zone {
+    fill: none;
+    stroke: var(--td-zone);
+    stroke-width: 12;
+}
+
+.tuner-dial .td-halo {
+    fill: var(--td-halo);
+}
+
+.tuner-dial.ok .td-zone {
+    stroke: var(--td-zone-ok);
+}
+
+.tuner-dial.ok .td-halo {
+    fill: var(--td-halo-ok);
+}
+
+.tuner-dial .td-needle {
+    fill: var(--td-needle);
+}
+
+/* Onglet Diapason : interrupteur 440 / 432 Hz et cordes à écouter */
+.ref-pitch {
+    max-width: 440px;
+    margin: 4px auto 10px;
+    padding: 0 12px;
+    text-align: center;
+    color: #f2f2f4;
+}
+.ref-pitch__titre {
+    margin: 0 0 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #d2d4dc;
+}
+.ref-pitch__switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #1f2024;
+    border: 1px solid #6b6e78;
+}
+.ref-pitch__opt {
+    min-height: 44px;
+    min-width: 128px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #e6e7ec;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.ref-pitch__opt.is-on {
+    background: #1a68c9;
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
+.ref-pitch__opt:focus-visible,
+.ref-pitch__corde:focus-visible {
+    outline: 3px solid #ffd479;
+    outline-offset: 2px;
+}
+.ref-pitch__la {
+    font-weight: 500;
+    opacity: .9;
+}
+.ref-pitch__cordes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+.ref-pitch__corde {
+    min-width: 52px;
+    min-height: 52px;
+    padding: 4px 6px;
+    border-radius: 12px;
+    border: 1px solid #8a8d97;
+    background: #2a2b30;
+    color: #f2f2f4;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+.ref-pitch__corde:active,
+.ref-pitch__corde.is-playing {
+    border-color: #3ec877;
+    animation: refPitchPulse 2.4s ease-out 1;
+}
+.ref-pitch__nom {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.ref-pitch__nom sub {
+    font-size: .7em;
+    font-weight: 600;
+}
+.ref-pitch__hz {
+    font-size: .78rem;
+    color: #c9cbd3;
+    font-variant-numeric: tabular-nums;
+}
+.ref-pitch__aide {
+    margin: 10px auto 0;
+    max-width: 30em;
+    font-size: .9rem;
+    line-height: 1.35;
+    color: #d2d4dc;
+    text-wrap: pretty;
+}
+@keyframes refPitchPulse {
+    0% { box-shadow: 0 0 0 0 rgba(62, 200, 119, .6); }
+    100% { box-shadow: 0 0 0 14px rgba(62, 200, 119, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ref-pitch__corde.is-playing { animation: none; }
+}
+
+/* Onglet Accordeur d'Impro */
+.accordeur { text-align: center; padding: 8px 4px 16px; }
+.accordeur-micro {
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 2px solid #1a68c9;
+    background: #1a68c9;
+    color: #fff;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.accordeur-micro.is-on { background: transparent; border-color: #3ec877; color: #bff0d3; }
+.accordeur-micro:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+.accordeur-micro .ui-icon { width: 20px; height: 20px; }
+.accordeur-prive { margin: 6px auto 0; font-size: .85rem; color: #b9bcc6; max-width: 30em; }

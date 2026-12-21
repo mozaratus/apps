@@ -1,4 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200&family=Nova+Square&family=Roboto&family=Vina+Sans&family=Taviraj&family=Edu+SA+Beginner&display=swap');
+/* Une seule police dans toute l'app : Outfit, embarquée (licence SIL OFL), donc la même sans réseau. */
+@font-face {
+	font-family: 'Outfit';
+	font-weight: 400 500;
+	font-display: swap;
+	src: url(autres-apps/fonts/outfit-500.woff2) format('woff2');
+}
+@font-face {
+	font-family: 'Outfit';
+	font-weight: 600 700;
+	font-display: swap;
+	src: url(autres-apps/fonts/outfit-700.woff2) format('woff2');
+}
 
 * {
 	box-sizing: border-box;
@@ -7,6 +19,7 @@
 	color-scheme: only light;
 }
 :root {
+	--police: 'Outfit', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--fond-clair-trsp:rgba(255,255,255,0.7);
 	--fond-sombre-trsp:rgba(0,0,0,0.7);
 }
@@ -23,18 +36,52 @@ body {
 	margin: 0;
 	padding: 0px;
 	box-sizing: border-box;
-	font-family: "Nova Squuare", "Dosis", "Edu SA Beginner", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-	font-size: 12px;
+	font-family: var(--police);
+	font-size: 16px;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-around;
 	background-image: url(cuirRouge.png);
 	background-attachment: fixed;
 }
+/* ---------- Mode jour / nuit (src/jourNuit.js) ---------- */
+/* Le ciel est un calque fixe sous la page : il ne bouge pas au défilement, même sur Android. */
+body.jour,
+body.nuit {
+	background-image: none;
+}
 body.jour {
-	background-color: #eee;
+	background-color: #dcebf5;
 	color: #333;
-	background-image:url(solf.jpg);
+}
+body.nuit {
+	background-color: #05081a;
+	color: #e6ebf5;
+}
+body.jour::before,
+body.nuit::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+/* Jour : le bleu de vln2020, qui s'éclaircit vers le bas, et quelques nuages en haut */
+body.jour::before {
+	background:
+		url(jourNuit/cielNuage.png) center top / auto 300px repeat-x,
+		linear-gradient(to bottom,
+			rgb(32, 126, 189) 0%,
+			rgb(32, 126, 189) 10%,
+			rgba(32, 126, 189, 0.5) 40%,
+			rgba(255, 255, 255, 0.8) 60%,
+			rgba(255, 255, 255, 0.8) 100%) #fff;
+}
+/* Nuit : ciel noir bleuté et étoiles (bg_sombe000.png) */
+body.nuit::before {
+	background:
+		url(jourNuit/bg_sombe000.png) 0 0 / 880px 304px repeat,
+		linear-gradient(to bottom, #000 0%, #03050f 40%, #0a1230 100%);
 }
 
 a {
@@ -55,8 +102,7 @@ label {
 }
 
 input, button, select, textarea {
-	/* font-family: inherit;
-	font-size: inherit; */
+	font-family: inherit;
 	padding: 1px;
 	margin: 0;
 	background: transparent;
@@ -84,4 +130,10 @@ button:not(:disabled):active {
 
 button:focus {
 	border-color: #666;
+}
+
+/* « Mes autres apps » (module commun) : la police de l'app */
+body .aa-in-bodyhz,
+body .aa-panel-in-bodyhz .aa-panel-header h2 {
+	font-family: var(--police);
 }

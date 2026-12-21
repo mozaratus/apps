@@ -73,14 +73,9 @@ AMP.init = function () {
 
 AMP.initSound = function () {
     // AMP.actx = new AudioContext();
-    // electric_bass_finger-ogg.js
-    //   w Soundfont.instrument(AMP.actx, './soundfont/asset/acoustic_bass-ogg.js');
-
-    AMP.instruBass = new Soundfont.instrument(AMP.actx,
-        './soundfont/asset/acoustic_bass-ogg.js');
-
-    AMP.instruPiano = new Soundfont.instrument(AMP.actx,
-        './soundfont/asset/acoustic_grand_piano-ogg.js');
+    // Vrais échantillons livrés dans l'app (js/audio/sampler.js)
+    AMP.instruBass = Sampler.instrument(AMP.actx, 'basse');
+    AMP.instruPiano = Sampler.instrument(AMP.actx, 'piano');
     //
     AMP.sonParInstr();
 }
@@ -203,38 +198,8 @@ AMP.sonParInstr = function (force) {
     
     function loadInstruments() {
         try {
-            let instrumentPath = '';
-            let remoteName = 'acoustic_bass';
-
-            switch (Manche.nomInstrument) {
-                case "choixIns_B4":
-                case "choixIns_B5":
-                case "choixIns_B6":
-                    instrumentPath = './soundfont/asset/acoustic_bass-ogg.js';
-                    remoteName = 'acoustic_bass';
-                    console.log('✅ Instrument bass sélectionné');
-                    break;
-                case "choixIns_G":
-                    instrumentPath = './soundfont/asset/acoustic_guitar_nylon-ogg.js';
-                    remoteName = 'acoustic_guitar_nylon';
-                    console.log('✅ Instrument guitare sélectionné');
-                    break;
-                case "choixIns_V":
-                    instrumentPath = './soundfont/asset/viola-ogg.js';
-                    remoteName = 'viola';
-                    console.log('✅ Instrument violon sélectionné');
-                    break;
-                case "choixIns_Bj":
-                    instrumentPath = './soundfont/asset/banjo-ogg.js';
-                    remoteName = 'banjo';
-                    console.log('✅ Instrument banjo sélectionné');
-                    break;
-                default:
-                    console.warn("⚠️ Instrument non reconnu: " + Manche.nomInstrument);
-                    instrumentPath = './soundfont/asset/acoustic_bass-ogg.js';
-                    remoteName = 'acoustic_bass';
-                    console.log('✅ Instrument par défaut (bass) sélectionné');
-            }
+            // Violon et banjo retirés le 16/12/2026 : un ancien choix retombe sur la basse
+            const nomSon = (Manche.nomInstrument === 'choixIns_G') ? 'guitare' : 'basse';
 
             const withTimeout = (promise, ms, label) => {
                 let timer;
@@ -244,30 +209,20 @@ AMP.sonParInstr = function (force) {
                 ]).finally(() => clearTimeout(timer));
             };
 
-            const loadLocal = () => {
-                const p = Soundfont.instrument(AMP.actx, instrumentPath);
-                return withTimeout((p && typeof p.then === 'function') ? p : Promise.resolve(p), 8000, 'local');
-            };
-            const loadRemote = () => {
-                const p = Soundfont.instrument(AMP.actx, remoteName);
-                return withTimeout((p && typeof p.then === 'function') ? p : Promise.resolve(p), 12000, 'remote');
+            // Tout est livré dans l'app : aucun chargement depuis Internet
+            const charger = () => {
+                const p = Sampler.instrument(AMP.actx, nomSon);
+                return withTimeout(p, 8000, nomSon);
             };
 
             AMP.instruReady = false;
-            AMP._instrumentName = remoteName;
-            AMP.instruMonof = loadLocal().then(function(inst) {
+            AMP._instrumentName = nomSon;
+            AMP.instruMonof = charger().then(function(inst) {
                 AMP.instruReady = true;
-                console.log('✅ Instrument local chargé:', instrumentPath);
+                console.log('✅ Instrument chargé:', nomSon);
                 return inst;
             }).catch(function(err) {
-                console.warn('⚠️ Échec chargement instrument local, fallback distant:', err);
-                return loadRemote().then(function(inst) {
-                    AMP.instruReady = true;
-                    console.log('✅ Instrument distant chargé:', remoteName);
-                    return inst;
-                });
-            }).catch(function(err2) {
-                console.error('❌ Échec chargement instrument (local+distant):', err2);
+                console.error('❌ Échec chargement instrument:', nomSon, err);
                 AMP.instruReady = false;
                 return {
                     _fake: true,

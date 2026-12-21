@@ -56,7 +56,7 @@ class AudioManager {
      */
     frequencyToNote(frequency) {
         try {
-            const A4_FREQUENCY = 440;
+            const A4_FREQUENCY = window.LS_REF_A4 || 440; // La de référence (440 ou 432 Hz)
             const A4_MIDI_INDEX = 69;
             if (!frequency || !isFinite(frequency) || frequency <= 0) {
                 return { name: '', noteNumber: -1, frequency: 0, detune: 0 };
