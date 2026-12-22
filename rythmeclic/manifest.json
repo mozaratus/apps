@@ -1,0 +1,55 @@
+{
+  "name": "RythmeClic – Beat Trainer",
+  "short_name": "RythmeClic",
+  "description": "Jeu d'entraînement au rythme musical interactif",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#bb86fc",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "fr",
+  "categories": ["music", "education", "games"],
+  "icons": [
+    {
+      "src": "icons/rythmeclic.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/rythmeclic.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nouvelle Partie",
+      "short_name": "Jouer",
+      "description": "Commencer une nouvelle partie",
+      "url": "./?action=play",
+      "icons": [
+        {
+          "src": "icons/rythmeclic.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Historique",
+      "short_name": "Scores",
+      "description": "Voir l'historique des scores",
+      "url": "./?action=history",
+      "icons": [
+        {
+          "src": "icons/rythmeclic.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+} 

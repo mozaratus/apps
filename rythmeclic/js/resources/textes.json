@@ -1,0 +1,3593 @@
+{
+  "fr": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "Bienvenue dans RythmeClic !",
+        "message2": "Cliquez sur \"Activer le son\" pour commencer.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Activer le son"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Commencer",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Réglages",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historique"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Jeu en cours",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Retour",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Rejouer",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Réglages",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historique des scores",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Appuyez sur <b>la barre d'espace</b> en même temps<br>que le curseur passe sur la pastille bleue.",
+        "mobile": "Appuyez sur <b>le bouton ci-dessous</b> en même temps<br>que le curseur passe sur la pastille bleue.",
+        "tapButton": "TAP",
+        "general": "Touche l'écran quand l'aiguille passe sur un point vert.",
+        "generalDuo": "Touche l'écran quand l'aiguille passe sur un point vert ou rose."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Commencer le jeu",
+      "rhythmLabel": "Rythme :",
+      "feedback": {
+        "waiting": "Attendez le prochain temps...",
+        "expert": "Expert !",
+        "veryGood": "Très bien !",
+        "average": "Moyen",
+        "error": "Erreur"
+      },
+      "counter": {
+        "remaining": "Coups restants :"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Jeu",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Réglages",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historique"
+      },
+      "rhythms": {
+        "label": "Rythmes prédéfinis :",
+        "placeholder": "-- Choisir un rythme --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Sauvegarder",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Supprimer",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Rythmes prédéfinis"
+      },
+      "game": {
+        "nbTempsLabel": "Temps",
+        "nbCoupsLabel": "Coups"
+      },
+      "audio": {
+        "speedLabel": "Rapidité",
+        "vol1Label": "Volume Tchhh",
+        "vol2Label": "Volume Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Vitesse : {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Vitesse"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Nombre de coups : {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Nombre de coups"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Thème :",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Sombre",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Couleur",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Noir & Blanc"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Expert",
+        "veryGood": "Très Bien",
+        "average": "Moyen",
+        "error": "Erreur"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Rejouer",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Performance",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistiques",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Décalages en ms",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> Meilleurs Mondiaux"
+      },
+      "stats": {
+        "average": "Moyenne :",
+        "gamesPlayed": "Parties jouées :",
+        "globalAverage": "Moyenne globale :",
+        "standardDeviation": "Écart-type :"
+      },
+      "bestScore": "Meilleur score: --",
+      "offsets": {
+        "title": "Décalage (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "Effacer l'historique",
+      "recentGames": "5 dernières parties",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Recommencer",
+      "noRecentScores": "Aucun score récent",
+      "confirmClear": "Êtes-vous sûr de vouloir effacer tout l'historique des scores ?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistiques globales",
+        "gamesPlayed": "Parties jouées :",
+        "globalAverage": "Moyenne globale :",
+        "bestScore": "Meilleur score :",
+        "standardDeviation": "Écart-type :",
+        "minMax": "Min/Max :",
+        "noGames": "Aucune partie jouée encore"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Bossa-nova",
+      "rumba": "Rumba",
+      "samba": "Samba",
+      "custom1": "Rythme personnalisé 1",
+      "custom2": "Rythme personnalisé 2",
+      "custom3": "Rythme personnalisé 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() appelé",
+        "prepareGame": "prepareGame() appelé",
+        "mobileDetected": "Appareil mobile détecté",
+        "desktopDetected": "Appareil desktop détecté",
+        "horlogeFound": "Horloge trouvée, dessin en cours...",
+        "horlogeNotFound": "Horloge non trouvée !"
+      },
+      "console": {
+        "toggle": "Réduire/Agrandir",
+        "clear": "Effacer les logs",
+        "copy": "Copier les logs",
+        "fontPlus": "Augmenter la taille de police",
+        "fontMinus": "Diminuer la taille de police",
+        "close": "Fermer la console",
+        "resize": "Redimensionner"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() appelé avec:",
+        "applyRythme": "RythmesManager.applyRythme() appelé avec:",
+        "rythmeNotFound": "Rythme non trouvé:",
+        "rythmeFound": "Rythme trouvé:",
+        "nbTempsUpdated": "nb_temps mis à jour:",
+        "checkboxesFound": "Checkboxes trouvées:",
+        "checkboxChecked": "Checkbox {position} cochée",
+        "checkboxNotFound": "Checkbox {position} non trouvée",
+        "symbolsUpdated": "Mise à jour des symboles...",
+        "cadenceGenerated": "Génération de la cadence...",
+        "rythmeApplied": "Rythme \"{name}\" appliqué: {patternLength} temps forts sur {nbTemps}",
+        "navigationToGame": "Navigation vers la page de jeu..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() appelé",
+        "checkboxesFound": "Checkboxes trouvées:",
+        "tempsFortDetected": "Temps fort détecté à la position:",
+        "cadenceFinale": "Cadence finale:",
+        "horlogeCreation": "Création de l'horloge avec:",
+        "horlogeCreated": "Horloge créée et assignée à window.horloge",
+        "premierDelai": "Premier délai:",
+        "intervalleDeclenche": "Intervalle déclenché (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "Nouveau délai:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() appelé avec:",
+        "canvasNotFound": "Canvas non trouvé:",
+        "canvasFound": "Canvas trouvé:",
+        "proprietesInitialisees": "Propriétés initialisées:",
+        "horlogeConstruite": "Horloge construite avec succès",
+        "genereInfos": "genereInfos() appelé pour {nbPastille} pastilles",
+        "pastillePosition": "Pastille {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Positions des pastilles générées:",
+        "dessine": "Horloge.dessine() appelé",
+        "grandCercle": "Grand cercle dessiné, rayon:",
+        "dessinPastilles": "Dessin de {nb} pastilles",
+        "pastilleDetails": "Pastille {num}:",
+        "dessinTermine": "Dessin terminé",
+        "horlogeConstruiteSimple": "Horloge construite avec succès",
+        "dessineSimple": "Dessin de l'horloge",
+        "grandCercleSimple": "Grand cercle dessiné",
+        "dessinPastillesSimple": "Dessin des pastilles"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Fermer",
+        "settings": "Paramètres",
+        "levelUnknown": "Niveau ?",
+        "level": "Niveau {n}",
+        "shots": "{n} coups",
+        "tempo": "Tempo",
+        "ok": "OK",
+        "beat": "Temps {n}"
+      },
+      "game": {
+        "stop": "Stop",
+        "stopAria": "Arrêter et revenir à la liste des exercices",
+        "canvasAria": "Jeu de rythme",
+        "counter": "Coups restants : {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "Temps fort !",
+        "veryGood": "Très bien !",
+        "good": "Bien",
+        "average": "Moyen",
+        "offsetRecorded": "Écart enregistré",
+        "offsetRecordedMs": "Écart enregistré : {ms} ms",
+        "missedBeat": "Temps fort manqué"
+      },
+      "results": {
+        "trialOut": "Essai {n} : <strong>OUT</strong> (temps fort manqué)",
+        "trialLine": "Essai {n} : <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "avance",
+        "late": "retard",
+        "onTime": "pile",
+        "valid": "Valide",
+        "wrong": "Faux",
+        "invalid": "Non valide"
+      },
+      "user": {
+        "resetDone": "Progression réinitialisée."
+      },
+      "level": {
+        "settingsTitle": "Réglages",
+        "levelsTitle": "Les trois niveaux",
+        "levelsHelp": "Pour choisir un niveau, touche son icône à côté d'un exercice.",
+        "toleranceNote": "Le 1er temps fort de démarrage n'est jamais compté comme erreur. En Débutant, un temps fort manqué ne compte pas non plus.",
+        "validate": "Valider",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "Manqué",
+        "missedNoPenalty": "Sans pénalité",
+        "firstBeat": "1er temps",
+        "notCounted": "Non compté (démarrage)",
+        "early": "En avance",
+        "late": "En retard",
+        "onTime": "Pile",
+        "wrongMissed": "Faux / Manqué",
+        "noClick": "Aucun clic détecté.",
+        "intro": "Prêt ? Lance l'exercice.",
+        "startExercise": "Commencer l'exercice",
+        "success": "Niveau réussi !",
+        "failure": "Niveau non validé",
+        "tickInterval": "Intervalle tic",
+        "absAverage": "Moyenne absolue",
+        "stdDev": "Écart-type",
+        "detail": "Détail des écarts ({n} essais) :",
+        "offset": "Écart",
+        "position": "Position",
+        "next": "Niveau suivant",
+        "replay": "Rejouer",
+        "retry": "Réessayer",
+        "errorsCount": " • Erreurs : {total}/{max} max",
+        "errorsMax": " • {max} erreurs max",
+        "goal": "Objectif ({label}) : ≤ {ms} ms{errors}",
+        "myBest": "Ton record : {ms} ms",
+        "noMyBest": "Pas encore de record sur cet exercice",
+        "bravo": {
+          "top": [
+            "Incroyable ! {ms} ms d'écart moyen, c'est le niveau d'un vrai batteur.",
+            "Quelle précision ! {ms} ms : à l'oreille, c'est parfait.",
+            "Impressionnant : {ms} ms. Un métronome humain !",
+            "Superbe ! À {ms} ms du temps, tu ne fais qu'un avec le rythme."
+          ],
+          "bien": [
+            "Bravo, {ms} ms d'écart moyen : c'est très bien joué !",
+            "Excellent ! Moins de 50 ms, tu as vraiment le rythme dans la peau.",
+            "Très belle partie : {ms} ms, peu de gens font aussi bien.",
+            "Super régulier ! {ms} ms, ça groove.",
+            "Félicitations ! À {ms} ms, personne n'entend la différence."
+          ],
+          "moyen": [
+            "Bien joué ! {ms} ms, tu tiens le rythme. Les 50 ms sont à ta portée.",
+            "Bonne base : {ms} ms. Encore quelques parties et ça va se resserrer.",
+            "Tu es sur la bonne voie : {ms} ms d'écart moyen.",
+            "Pas mal du tout ! Détends ta main et laisse-toi porter par le son."
+          ],
+          "dur": [
+            "Ne lâche rien : le rythme vient en jouant, chaque essai compte.",
+            "C'est un exercice difficile. Écoute d'abord, tape ensuite, ça va venir.",
+            "Tout le monde commence par là ! Compte à voix haute, ça aide beaucoup.",
+            "Courage ! Bats la mesure du pied, ta main suivra."
+          ],
+          "presque": [
+            "Tu y es presque ! Ta précision est déjà très bonne : {ms} ms.",
+            "Si près du but ! {ms} ms d'écart moyen, garde cette précision jusqu'au bout.",
+            "Belle précision : {ms} ms. Encore un essai et c'est dans la poche."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "Tu as tendance à taper en avance ({ms} ms en moyenne). Écoute le clic et attends-le un peu.",
+            "Tu devances le clic de {ms} ms en moyenne. Respire, il arrive !",
+            "Tu pars un peu tôt ({ms} ms en moyenne). Laisse le son venir à toi."
+          ],
+          "late": [
+            "Tu as tendance à taper en retard ({ms} ms en moyenne). Anticipe un tout petit peu le clic.",
+            "Tu suis le clic de {ms} ms en moyenne. Devine-le au lieu de l'attendre.",
+            "Tu arrives un peu tard ({ms} ms en moyenne). Sens venir le temps et tape avec lui."
+          ],
+          "centered": [
+            "Bien centré : tes écarts s'équilibrent autour du temps ({ms} ms en moyenne).",
+            "Bel équilibre : ni en avance, ni en retard ({ms} ms en moyenne)."
+          ]
+        },
+        "errorsMax1": " • 1 erreur max",
+        "errorsMax0": " • Aucune erreur permise",
+        "introDuo": "Tape les deux voix : à deux mains, c'est plus facile, mais un seul doigt marche aussi.",
+        "voicesLabel": "Nombre de voix",
+        "duoOffer": "Gagné à 1 voix ! Essaie à 2 voix.",
+        "voicesChoice": "Choisis 1 ou 2 voix :",
+        "playMode": "Jouer à {mode}",
+        "symbolPerfect": "Dans le mille : moins de 5 ms",
+        "symbolGood": "Très bien : moins de 20 ms",
+        "languageLabel": "Langue"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Débutant",
+          "description": "150 ms • 2 erreurs max"
+        },
+        "pro": {
+          "label": "Pro",
+          "description": "110 ms • 1 erreur max"
+        },
+        "expert": {
+          "label": "Expert",
+          "description": "75 ms • 0 erreur tolérée"
+        }
+      },
+      "apps": {
+        "tabLevel": "Niveau"
+      },
+      "exercises": {
+        "title": "Tous les exercices",
+        "continue": "Continuer : {name}",
+        "play": "Jouer {name} en {label}",
+        "playBest": "Rejouer {name} en {label} (meilleur score : {ms} ms)",
+        "locked": "{label} : réussis d'abord le niveau précédent",
+        "legendPrecision": "Précision :",
+        "legendBest": "Meilleur score",
+        "rhythms": {
+          "rock": "Rock",
+          "bossa-nova": "Bossa-nova",
+          "rumba": "Rumba",
+          "samba": "Samba",
+          "valse": "Valse",
+          "shuffle": "Shuffle",
+          "tresillo": "Tresillo",
+          "charleston": "Charleston",
+          "tango": "Tango",
+          "cha-cha": "Cha-cha-cha",
+          "clave-son": "Clave son",
+          "clave-rumba": "Clave rumba",
+          "funk": "Funk",
+          "afro-68": "Afro 6/8",
+          "cinq-temps": "Cinq temps (5/4)",
+          "balkan": "Balkan (7/8)"
+        },
+        "modeSimple": "1 voix",
+        "modeDuo": "2 voix",
+        "modeLabel": "Nombre de voix à taper",
+        "simpleHint": "La batterie joue avec toi : tape le rythme du grand cercle.",
+        "duoHint": "La grosse caisse (ou un autre élément) s'ajoute sur un petit cercle. Tape les deux voix, à deux mains ou avec un seul doigt."
+      },
+      "drums": {
+        "kick": "Grosse caisse",
+        "snare": "Caisse claire",
+        "cross": "Cross-stick",
+        "cowbell": "Cloche",
+        "claves": "Claves",
+        "ride": "Ride",
+        "bigCircle": "grand cercle",
+        "smallCircle": "petit cercle"
+      }
+    }
+  },
+  "en": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "Welcome to RythmeClic!",
+        "message2": "Click \"Activate Sound\" to start.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Activate Sound"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Start",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Settings",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> History"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Game in Progress",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Back",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Restart",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Settings",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Score History",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Press <b>spacebar</b> when<br>the cursor passes over the blue dot.",
+        "mobile": "Press <b>the button below</b> when<br>the cursor passes over the blue dot.",
+        "tapButton": "TAP",
+        "general": "Tap the screen when the hand passes a green dot.",
+        "generalDuo": "Tap the screen when the hand passes a green or pink dot."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Start the game",
+      "rhythmLabel": "Rhythm:",
+      "feedback": {
+        "waiting": "Wait for the next beat...",
+        "expert": "Expert!",
+        "veryGood": "Very Good!",
+        "average": "Average",
+        "error": "Error"
+      },
+      "counter": {
+        "remaining": "Remaining hits:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Game",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Settings",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> History"
+      },
+      "rhythms": {
+        "label": "Preset rhythms:",
+        "placeholder": "-- Choose a rhythm --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Save",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Delete",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Preset rhythms"
+      },
+      "game": {
+        "nbTempsLabel": "Number of beats:",
+        "nbCoupsLabel": "Number of hits:"
+      },
+      "audio": {
+        "speedLabel": "Speed",
+        "vol1Label": "Volume Tchhh",
+        "vol2Label": "Volume Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Speed levels: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Speed levels"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Number of hits: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Number of hits"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Theme:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Dark",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Color",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Black & White"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Expert",
+        "veryGood": "Very Good",
+        "average": "Average",
+        "error": "Error"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Restart",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Performance",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistics",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Offsets in ms",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> World's best"
+      },
+      "stats": {
+        "average": "Average:",
+        "gamesPlayed": "Games played:",
+        "globalAverage": "Overall average:",
+        "standardDeviation": "Standard deviation:"
+      },
+      "bestScore": "Best score: --",
+      "offsets": {
+        "title": "Offset (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "Clear History",
+      "recentGames": "Last 5 games",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Restart",
+      "noRecentScores": "No recent scores",
+      "confirmClear": "Are you sure you want to clear the whole score history?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Overall statistics",
+        "gamesPlayed": "Games played:",
+        "globalAverage": "Overall average:",
+        "bestScore": "Best score:",
+        "standardDeviation": "Standard deviation:",
+        "minMax": "Min/Max:",
+        "noGames": "No games played yet"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Bossa-nova",
+      "rumba": "Rumba",
+      "samba": "Samba",
+      "custom1": "Custom rhythm 1",
+      "custom2": "Custom rhythm 2",
+      "custom3": "Custom rhythm 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() called",
+        "prepareGame": "prepareGame() called",
+        "mobileDetected": "Mobile device detected",
+        "desktopDetected": "Desktop device detected",
+        "horlogeFound": "Clock found, drawing...",
+        "horlogeNotFound": "Clock not found!"
+      },
+      "console": {
+        "toggle": "Collapse/Expand",
+        "clear": "Clear logs",
+        "copy": "Copy logs",
+        "fontPlus": "Increase font size",
+        "fontMinus": "Decrease font size",
+        "close": "Close console",
+        "resize": "Resize"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() called with:",
+        "applyRythme": "RythmesManager.applyRythme() called with:",
+        "rythmeNotFound": "Rhythm not found:",
+        "rythmeFound": "Rhythm found:",
+        "nbTempsUpdated": "nb_temps updated:",
+        "checkboxesFound": "Checkboxes found:",
+        "checkboxChecked": "Checkbox {position} checked",
+        "checkboxNotFound": "Checkbox {position} not found",
+        "symbolsUpdated": "Updating symbols...",
+        "cadenceGenerated": "Generating the cadence...",
+        "rythmeApplied": "Rhythm \"{name}\" applied: {patternLength} strong beats out of {nbTemps}",
+        "navigationToGame": "Navigating to the game page..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() called",
+        "checkboxesFound": "Checkboxes found:",
+        "tempsFortDetected": "Strong beat detected at position:",
+        "cadenceFinale": "Final cadence:",
+        "horlogeCreation": "Creating the clock with:",
+        "horlogeCreated": "Clock created and assigned to window.horloge",
+        "premierDelai": "First delay:",
+        "intervalleDeclenche": "Interval triggered (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "New delay:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() called with:",
+        "canvasNotFound": "Canvas not found:",
+        "canvasFound": "Canvas found:",
+        "proprietesInitialisees": "Properties initialized:",
+        "horlogeConstruite": "Clock built successfully",
+        "genereInfos": "genereInfos() called for {nbPastille} dots",
+        "pastillePosition": "Dot {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Dot positions generated:",
+        "dessine": "Horloge.dessine() called",
+        "grandCercle": "Large circle drawn, radius:",
+        "dessinPastilles": "Drawing {nb} dots",
+        "pastilleDetails": "Dot {num}:",
+        "dessinTermine": "Drawing finished",
+        "horlogeConstruiteSimple": "Clock built successfully",
+        "dessineSimple": "Drawing the clock",
+        "grandCercleSimple": "Large circle drawn",
+        "dessinPastillesSimple": "Drawing the dots"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Close",
+        "settings": "Settings",
+        "levelUnknown": "Level ?",
+        "level": "Level {n}",
+        "shots": "{n} hits",
+        "tempo": "Tempo",
+        "ok": "OK",
+        "beat": "Beat {n}"
+      },
+      "game": {
+        "stop": "Stop",
+        "stopAria": "Stop and go back to the exercise list",
+        "canvasAria": "Rhythm game",
+        "counter": "Hits left: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "Strong beat!",
+        "veryGood": "Very good!",
+        "good": "Good",
+        "average": "Fair",
+        "offsetRecorded": "Offset recorded",
+        "offsetRecordedMs": "Offset recorded: {ms} ms",
+        "missedBeat": "Strong beat missed"
+      },
+      "results": {
+        "trialOut": "Try {n}: <strong>OUT</strong> (strong beat missed)",
+        "trialLine": "Try {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "early",
+        "late": "late",
+        "onTime": "on time",
+        "valid": "Valid",
+        "wrong": "Wrong",
+        "invalid": "Not valid"
+      },
+      "user": {
+        "resetDone": "Progress reset."
+      },
+      "level": {
+        "settingsTitle": "Settings",
+        "levelsTitle": "The three levels",
+        "levelsHelp": "To choose a level, tap its icon next to an exercise.",
+        "toleranceNote": "The first starting strong beat is never counted as an error. In Beginner, a missed strong beat doesn't count either.",
+        "validate": "Confirm",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "Missed",
+        "missedNoPenalty": "No penalty",
+        "firstBeat": "1st beat",
+        "notCounted": "Not counted (start)",
+        "early": "Early",
+        "late": "Late",
+        "onTime": "On time",
+        "wrongMissed": "Wrong / Missed",
+        "noClick": "No tap detected.",
+        "intro": "Ready? Start the exercise.",
+        "startExercise": "Start the exercise",
+        "success": "Level passed!",
+        "failure": "Level not passed",
+        "tickInterval": "Tick interval",
+        "absAverage": "Absolute average",
+        "stdDev": "Standard deviation",
+        "detail": "Offset details ({n} tries):",
+        "offset": "Offset",
+        "position": "Position",
+        "next": "Next level",
+        "replay": "Play again",
+        "retry": "Try again",
+        "errorsCount": " • Errors: {total}/{max} max",
+        "errorsMax": " • {max} errors max",
+        "goal": "Goal ({label}): ≤ {ms} ms{errors}",
+        "myBest": "Your best: {ms} ms",
+        "noMyBest": "No personal best on this exercise yet",
+        "bravo": {
+          "top": [
+            "Incredible! {ms} ms average offset: that's real drummer level.",
+            "What precision! {ms} ms: to the ear, it's perfect.",
+            "Impressive: {ms} ms. A human metronome!",
+            "Superb! Only {ms} ms from the beat, you and the rhythm are one."
+          ],
+          "bien": [
+            "Well done, {ms} ms average offset: great playing!",
+            "Excellent! Under 50 ms, you've really got rhythm.",
+            "Lovely round: {ms} ms, few people do this well.",
+            "Super steady! {ms} ms, that grooves.",
+            "Congratulations! At {ms} ms, nobody can hear the difference."
+          ],
+          "moyen": [
+            "Nice work! {ms} ms, you're holding the rhythm. 50 ms is within reach.",
+            "Good foundation: {ms} ms. A few more rounds and it will tighten up.",
+            "You're on the right track: {ms} ms average offset.",
+            "Not bad at all! Relax your hand and let the sound carry you."
+          ],
+          "dur": [
+            "Keep going: rhythm comes with playing, every try counts.",
+            "This is a tough exercise. Listen first, tap second, it will come.",
+            "Everyone starts here! Counting out loud helps a lot.",
+            "Hang in there! Tap your foot and your hand will follow."
+          ],
+          "presque": [
+            "Almost there! Your precision is already very good: {ms} ms.",
+            "So close! {ms} ms average offset, keep that precision to the end.",
+            "Great precision: {ms} ms. One more try and it's yours."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "You tend to tap early ({ms} ms on average). Listen for the click and wait for it a little.",
+            "You're ahead of the click by {ms} ms on average. Breathe, it's coming!",
+            "You start a bit early ({ms} ms on average). Let the sound come to you."
+          ],
+          "late": [
+            "You tend to tap late ({ms} ms on average). Anticipate the click a tiny bit.",
+            "You follow the click by {ms} ms on average. Predict it instead of waiting for it.",
+            "You arrive a bit late ({ms} ms on average). Feel the beat coming and tap with it."
+          ],
+          "centered": [
+            "Well centred: your offsets balance out around the beat ({ms} ms on average).",
+            "Nice balance: neither early nor late ({ms} ms on average)."
+          ]
+        },
+        "errorsMax1": " • 1 error max",
+        "errorsMax0": " • No errors allowed",
+        "introDuo": "Tap both voices: two hands make it easier, but one finger works too.",
+        "voicesLabel": "Number of voices",
+        "duoOffer": "Won with 1 voice! Try 2 voices.",
+        "voicesChoice": "Choose 1 or 2 voices:",
+        "playMode": "Play with {mode}",
+        "symbolPerfect": "Bullseye: under 5 ms",
+        "symbolGood": "Great: under 20 ms",
+        "languageLabel": "Language"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Beginner",
+          "description": "150 ms • max 2 errors"
+        },
+        "pro": {
+          "label": "Pro",
+          "description": "110 ms • max 1 error"
+        },
+        "expert": {
+          "label": "Expert",
+          "description": "75 ms • no errors allowed"
+        }
+      },
+      "apps": {
+        "tabLevel": "Level"
+      },
+      "exercises": {
+        "title": "All exercises",
+        "continue": "Continue: {name}",
+        "play": "Play {name} at {label}",
+        "playBest": "Replay {name} at {label} (best score: {ms} ms)",
+        "locked": "{label}: pass the previous level first",
+        "legendPrecision": "Precision:",
+        "legendBest": "Best score",
+        "rhythms": {
+          "rock": "Rock",
+          "bossa-nova": "Bossa nova",
+          "rumba": "Rumba",
+          "samba": "Samba",
+          "valse": "Waltz",
+          "shuffle": "Shuffle",
+          "tresillo": "Tresillo",
+          "charleston": "Charleston",
+          "tango": "Tango",
+          "cha-cha": "Cha-cha-cha",
+          "clave-son": "Son clave",
+          "clave-rumba": "Rumba clave",
+          "funk": "Funk",
+          "afro-68": "Afro 6/8",
+          "cinq-temps": "Five beats (5/4)",
+          "balkan": "Balkan (7/8)"
+        },
+        "modeSimple": "1 voice",
+        "modeDuo": "2 voices",
+        "modeLabel": "Number of voices to tap",
+        "simpleHint": "The drums play along: tap the rhythm of the big circle.",
+        "duoHint": "The kick drum (or another piece) joins on a small circle. Tap both voices, with two hands or a single finger."
+      },
+      "drums": {
+        "kick": "Kick drum",
+        "snare": "Snare",
+        "cross": "Cross-stick",
+        "cowbell": "Cowbell",
+        "claves": "Claves",
+        "ride": "Ride",
+        "bigCircle": "big circle",
+        "smallCircle": "small circle"
+      }
+    }
+  },
+  "es": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "¡Bienvenido a RythmeClic!",
+        "message2": "Haz clic en \"Activar sonido\" para empezar.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Activar sonido"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Empezar",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Ajustes",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historial"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Partida en curso",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Volver",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Repetir",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menú"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Ajustes",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historial de puntuaciones",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Pulsa <b>la barra espaciadora</b> cuando<br>el cursor pase sobre el punto azul.",
+        "mobile": "Pulsa <b>el botón de abajo</b> cuando<br>el cursor pase sobre el punto azul.",
+        "tapButton": "TAP",
+        "general": "Toca la pantalla cuando la aguja pase por un punto verde.",
+        "generalDuo": "Toca la pantalla cuando la aguja pase por un punto verde o rosa."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Empezar el juego",
+      "rhythmLabel": "Ritmo:",
+      "feedback": {
+        "waiting": "Espera el siguiente tiempo...",
+        "expert": "¡Experto!",
+        "veryGood": "¡Muy bien!",
+        "average": "Medio",
+        "error": "Error"
+      },
+      "counter": {
+        "remaining": "Golpes restantes:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Juego",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Ajustes",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Historial"
+      },
+      "rhythms": {
+        "label": "Ritmos predefinidos:",
+        "placeholder": "-- Elegir un ritmo --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Guardar",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Eliminar",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Ritmos predefinidos"
+      },
+      "game": {
+        "nbTempsLabel": "Tiempos",
+        "nbCoupsLabel": "Golpes"
+      },
+      "audio": {
+        "speedLabel": "Velocidad",
+        "vol1Label": "Volumen Tchhh",
+        "vol2Label": "Volumen Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Velocidad: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Velocidad"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Número de golpes: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Número de golpes"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Tema:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Oscuro",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Color",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Blanco y negro"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Experto",
+        "veryGood": "Muy bien",
+        "average": "Medio",
+        "error": "Error"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Repetir",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menú"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Rendimiento",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Estadísticas",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Desfases en ms",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> Mejores mundiales"
+      },
+      "stats": {
+        "average": "Media:",
+        "gamesPlayed": "Partidas jugadas:",
+        "globalAverage": "Media global:",
+        "standardDeviation": "Desviación típica:"
+      },
+      "bestScore": "Mejor puntuación: --",
+      "offsets": {
+        "title": "Desfase (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "Borrar historial",
+      "recentGames": "Últimas 5 partidas",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Reiniciar",
+      "noRecentScores": "Ninguna puntuación reciente",
+      "confirmClear": "¿Seguro que quieres borrar todo el historial de puntuaciones?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Estadísticas globales",
+        "gamesPlayed": "Partidas jugadas:",
+        "globalAverage": "Media global:",
+        "bestScore": "Mejor puntuación:",
+        "standardDeviation": "Desviación típica:",
+        "minMax": "Mín/Máx:",
+        "noGames": "Aún no se ha jugado ninguna partida"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Bossa-nova",
+      "rumba": "Rumba",
+      "samba": "Samba",
+      "custom1": "Ritmo personalizado 1",
+      "custom2": "Ritmo personalizado 2",
+      "custom3": "Ritmo personalizado 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() llamado",
+        "prepareGame": "prepareGame() llamado",
+        "mobileDetected": "Dispositivo móvil detectado",
+        "desktopDetected": "Dispositivo de escritorio detectado",
+        "horlogeFound": "Reloj encontrado, dibujando...",
+        "horlogeNotFound": "¡Reloj no encontrado!"
+      },
+      "console": {
+        "toggle": "Reducir/Ampliar",
+        "clear": "Borrar registros",
+        "copy": "Copiar registros",
+        "fontPlus": "Aumentar tamaño de fuente",
+        "fontMinus": "Disminuir tamaño de fuente",
+        "close": "Cerrar consola",
+        "resize": "Redimensionar"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() llamado con:",
+        "applyRythme": "RythmesManager.applyRythme() llamado con:",
+        "rythmeNotFound": "Ritmo no encontrado:",
+        "rythmeFound": "Ritmo encontrado:",
+        "nbTempsUpdated": "nb_temps actualizado:",
+        "checkboxesFound": "Checkboxes encontradas:",
+        "checkboxChecked": "Checkbox {position} marcada",
+        "checkboxNotFound": "Checkbox {position} no encontrada",
+        "symbolsUpdated": "Actualizando símbolos...",
+        "cadenceGenerated": "Generando cadencia...",
+        "rythmeApplied": "Ritmo \"{name}\" aplicado: {patternLength} tiempos fuertes de {nbTemps}",
+        "navigationToGame": "Navegando a la página de juego..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() llamado",
+        "checkboxesFound": "Checkboxes encontradas:",
+        "tempsFortDetected": "Tiempo fuerte detectado en la posición:",
+        "cadenceFinale": "Cadencia final:",
+        "horlogeCreation": "Creando reloj con:",
+        "horlogeCreated": "Reloj creado y asignado a window.horloge",
+        "premierDelai": "Primer retraso:",
+        "intervalleDeclenche": "Intervalo disparado (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "Nuevo retraso:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() llamado con:",
+        "canvasNotFound": "Canvas no encontrado:",
+        "canvasFound": "Canvas encontrado:",
+        "proprietesInitialisees": "Propiedades inicializadas:",
+        "horlogeConstruite": "Reloj construido con éxito",
+        "genereInfos": "genereInfos() llamado para {nbPastille} pastillas",
+        "pastillePosition": "Pastilla {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Posiciones de pastillas generadas:",
+        "dessine": "Horloge.dessine() llamado",
+        "grandCercle": "Círculo grande dibujado, radio:",
+        "dessinPastilles": "Dibujando {nb} pastillas",
+        "pastilleDetails": "Pastilla {num}:",
+        "dessinTermine": "Dibujo terminado",
+        "horlogeConstruiteSimple": "Reloj construido con éxito",
+        "dessineSimple": "Dibujo del reloj",
+        "grandCercleSimple": "Círculo grande dibujado",
+        "dessinPastillesSimple": "Dibujo de pastillas"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Cerrar",
+        "settings": "Ajustes",
+        "levelUnknown": "Nivel ?",
+        "level": "Nivel {n}",
+        "shots": "{n} golpes",
+        "tempo": "Tempo",
+        "ok": "OK",
+        "beat": "Tiempo {n}"
+      },
+      "game": {
+        "stop": "Stop",
+        "stopAria": "Parar y volver a la lista de ejercicios",
+        "canvasAria": "Juego de ritmo",
+        "counter": "Golpes restantes: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "¡Tiempo fuerte!",
+        "veryGood": "¡Muy bien!",
+        "good": "Bien",
+        "average": "Regular",
+        "offsetRecorded": "Desfase registrado",
+        "offsetRecordedMs": "Desfase registrado: {ms} ms",
+        "missedBeat": "Tiempo fuerte perdido"
+      },
+      "results": {
+        "trialOut": "Intento {n}: <strong>OUT</strong> (tiempo fuerte perdido)",
+        "trialLine": "Intento {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "adelantado",
+        "late": "retrasado",
+        "onTime": "a tiempo",
+        "valid": "Válido",
+        "wrong": "Incorrecto",
+        "invalid": "No válido"
+      },
+      "user": {
+        "resetDone": "Progreso reiniciado."
+      },
+      "level": {
+        "settingsTitle": "Ajustes",
+        "levelsTitle": "Los tres niveles",
+        "levelsHelp": "Para elegir un nivel, toca su icono junto a un ejercicio.",
+        "toleranceNote": "El primer tiempo fuerte de arranque nunca cuenta como error. En Principiante, un tiempo fuerte perdido tampoco cuenta.",
+        "validate": "Confirmar",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "Perdido",
+        "missedNoPenalty": "Sin penalización",
+        "firstBeat": "1.er tiempo",
+        "notCounted": "No cuenta (arranque)",
+        "early": "Adelantado",
+        "late": "Retrasado",
+        "onTime": "A tiempo",
+        "wrongMissed": "Incorrecto / Perdido",
+        "noClick": "No se detectó ningún toque.",
+        "intro": "Confirma cuando estés listo para empezar el ejercicio.",
+        "startExercise": "Empezar el ejercicio",
+        "success": "¡Nivel superado!",
+        "failure": "Nivel no superado",
+        "tickInterval": "Intervalo de tic",
+        "absAverage": "Media absoluta",
+        "stdDev": "Desviación típica",
+        "detail": "Detalle de desfases ({n} intentos):",
+        "offset": "Desfase",
+        "position": "Posición",
+        "next": "Siguiente nivel",
+        "replay": "Volver a jugar",
+        "retry": "Reintentar",
+        "errorsCount": " • Errores: {total}/{max} máx.",
+        "errorsMax": " • {max} errores máx.",
+        "goal": "Objetivo ({label}): ≤ {ms} ms{errors}",
+        "myBest": "Tu récord: {ms} ms",
+        "noMyBest": "Todavía no tienes récord en este ejercicio",
+        "bravo": {
+          "top": [
+            "¡Increíble! {ms} ms de desfase medio, nivel de batería de verdad.",
+            "¡Qué precisión! {ms} ms: al oído, es perfecto.",
+            "Impresionante: {ms} ms. ¡Un metrónomo humano!",
+            "¡Soberbio! A {ms} ms del pulso, el ritmo y tú sois uno."
+          ],
+          "bien": [
+            "¡Bravo, {ms} ms de desfase medio: muy bien tocado!",
+            "¡Excelente! Menos de 50 ms, llevas el ritmo en la sangre.",
+            "Muy buena partida: {ms} ms, poca gente lo hace tan bien.",
+            "¡Súper regular! {ms} ms, eso tiene groove.",
+            "¡Enhorabuena! Con {ms} ms, nadie oye la diferencia."
+          ],
+          "moyen": [
+            "¡Bien hecho! {ms} ms, mantienes el ritmo. Los 50 ms están a tu alcance.",
+            "Buena base: {ms} ms. Unas partidas más y se irá ajustando.",
+            "Vas por buen camino: {ms} ms de desfase medio.",
+            "¡Nada mal! Relaja la mano y déjate llevar por el sonido."
+          ],
+          "dur": [
+            "No te rindas: el ritmo llega tocando, cada intento cuenta.",
+            "Es un ejercicio difícil. Primero escucha, luego toca, ya saldrá.",
+            "¡Todo el mundo empieza por aquí! Contar en voz alta ayuda mucho.",
+            "¡Ánimo! Marca el compás con el pie y la mano te seguirá."
+          ],
+          "presque": [
+            "¡Ya casi! Tu precisión ya es muy buena: {ms} ms.",
+            "¡Qué cerca! {ms} ms de desfase medio, mantén esa precisión hasta el final.",
+            "Buena precisión: {ms} ms. Un intento más y lo tienes."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "Tiendes a tocar adelantado ({ms} ms de media). Escucha el clic y espéralo un poco.",
+            "Te adelantas al clic {ms} ms de media. Respira, ¡ya llega!",
+            "Sales un poco pronto ({ms} ms de media). Deja que el sonido venga a ti."
+          ],
+          "late": [
+            "Tiendes a tocar atrasado ({ms} ms de media). Anticipa un poquito el clic.",
+            "Vas {ms} ms por detrás del clic de media. Adivínalo en vez de esperarlo.",
+            "Llegas un poco tarde ({ms} ms de media). Siente venir el pulso y toca con él."
+          ],
+          "centered": [
+            "Bien centrado: tus desfases se equilibran alrededor del pulso ({ms} ms de media).",
+            "Buen equilibrio: ni adelantado ni atrasado ({ms} ms de media)."
+          ]
+        },
+        "errorsMax1": " • 1 error máx.",
+        "errorsMax0": " • Ningún error permitido",
+        "introDuo": "Toca las dos voces: con dos manos es más fácil, pero un solo dedo también vale.",
+        "voicesLabel": "Número de voces",
+        "duoOffer": "¡Ganado con 1 voz! Prueba con 2 voces.",
+        "voicesChoice": "Elige 1 o 2 voces:",
+        "playMode": "Jugar con {mode}",
+        "symbolPerfect": "En el blanco: menos de 5 ms",
+        "symbolGood": "Muy bien: menos de 20 ms",
+        "languageLabel": "Idioma"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Principiante",
+          "description": "150 ms • máx. 2 errores"
+        },
+        "pro": {
+          "label": "Pro",
+          "description": "110 ms • máx. 1 error"
+        },
+        "expert": {
+          "label": "Experto",
+          "description": "75 ms • ningún error permitido"
+        }
+      },
+      "apps": {
+        "tabLevel": "Nivel"
+      },
+      "exercises": {
+        "title": "Todos los ejercicios",
+        "continue": "Continuar: {name}",
+        "play": "Jugar {name} en {label}",
+        "playBest": "Repetir {name} en {label} (mejor puntuación: {ms} ms)",
+        "locked": "{label}: supera primero el nivel anterior",
+        "legendPrecision": "Precisión:",
+        "legendBest": "Mejor puntuación",
+        "rhythms": {
+          "rock": "Rock",
+          "bossa-nova": "Bossa nova",
+          "rumba": "Rumba",
+          "samba": "Samba",
+          "valse": "Vals",
+          "shuffle": "Shuffle",
+          "tresillo": "Tresillo",
+          "charleston": "Charlestón",
+          "tango": "Tango",
+          "cha-cha": "Chachachá",
+          "clave-son": "Clave de son",
+          "clave-rumba": "Clave de rumba",
+          "funk": "Funk",
+          "afro-68": "Afro 6/8",
+          "cinq-temps": "Cinco tiempos (5/4)",
+          "balkan": "Balcánico (7/8)"
+        },
+        "modeSimple": "1 voz",
+        "modeDuo": "2 voces",
+        "modeLabel": "Número de voces que tocar",
+        "simpleHint": "La batería toca contigo: toca el ritmo del círculo grande.",
+        "duoHint": "El bombo (u otro elemento) se suma en un círculo pequeño. Toca las dos voces, con dos manos o con un solo dedo."
+      },
+      "drums": {
+        "kick": "Bombo",
+        "snare": "Caja",
+        "cross": "Cross-stick",
+        "cowbell": "Cencerro",
+        "claves": "Claves",
+        "ride": "Ride",
+        "bigCircle": "círculo grande",
+        "smallCircle": "círculo pequeño"
+      }
+    }
+  },
+  "de": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "Willkommen bei RythmeClic!",
+        "message2": "Klicke auf \"Ton aktivieren\", um zu beginnen.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Ton aktivieren"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Starten",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Einstellungen",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Verlauf"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Laufendes Spiel",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Zurück",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Neu starten",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menü"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Einstellungen",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Punkteverlauf",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Drücke <b>die Leertaste</b>, wenn<br>der Cursor über den blauen Punkt läuft.",
+        "mobile": "Drücke <b>die Taste unten</b>, wenn<br>der Cursor über den blauen Punkt läuft.",
+        "tapButton": "TAP",
+        "general": "Tippe auf den Bildschirm, wenn der Zeiger einen grünen Punkt erreicht.",
+        "generalDuo": "Tippe auf den Bildschirm, wenn der Zeiger einen grünen oder rosa Punkt erreicht."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Spiel starten",
+      "rhythmLabel": "Rhythmus:",
+      "feedback": {
+        "waiting": "Warte auf den nächsten Schlag...",
+        "expert": "Experte!",
+        "veryGood": "Sehr gut!",
+        "average": "Mittel",
+        "error": "Fehler"
+      },
+      "counter": {
+        "remaining": "Verbleibende Schläge:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Spiel",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Einstellungen",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Verlauf"
+      },
+      "rhythms": {
+        "label": "Vordefinierte Rhythmen:",
+        "placeholder": "-- Rhythmus wählen --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Speichern",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Löschen",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Vordefinierte Rhythmen"
+      },
+      "game": {
+        "nbTempsLabel": "Schläge",
+        "nbCoupsLabel": "Treffer"
+      },
+      "audio": {
+        "speedLabel": "Geschwindigkeit",
+        "vol1Label": "Lautstärke Tchhh",
+        "vol2Label": "Lautstärke Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Geschwindigkeit: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Geschwindigkeit"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Anzahl Treffer: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Anzahl Treffer"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Thema:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Dunkel",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Farbe",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Schwarz & Weiß"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Experte",
+        "veryGood": "Sehr gut",
+        "average": "Mittel",
+        "error": "Fehler"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Neu starten",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menü"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Leistung",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistiken",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Abweichungen in ms",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> Weltbesten"
+      },
+      "stats": {
+        "average": "Durchschnitt:",
+        "gamesPlayed": "Gespielte Partien:",
+        "globalAverage": "Gesamtdurchschnitt:",
+        "standardDeviation": "Standardabweichung:"
+      },
+      "bestScore": "Bestpunktzahl: --",
+      "offsets": {
+        "title": "Abweichung (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "Verlauf löschen",
+      "recentGames": "Letzte 5 Partien",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Neustart",
+      "noRecentScores": "Keine aktuellen Punkte",
+      "confirmClear": "Möchtest du wirklich den gesamten Punkteverlauf löschen?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Globale Statistiken",
+        "gamesPlayed": "Gespielte Partien:",
+        "globalAverage": "Gesamtdurchschnitt:",
+        "bestScore": "Bestpunktzahl:",
+        "standardDeviation": "Standardabweichung:",
+        "minMax": "Min/Max:",
+        "noGames": "Noch keine Partie gespielt"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Bossa-nova",
+      "rumba": "Rumba",
+      "samba": "Samba",
+      "custom1": "Benutzerdefinierter Rhythmus 1",
+      "custom2": "Benutzerdefinierter Rhythmus 2",
+      "custom3": "Benutzerdefinierter Rhythmus 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() aufgerufen",
+        "prepareGame": "prepareGame() aufgerufen",
+        "mobileDetected": "Mobiles Gerät erkannt",
+        "desktopDetected": "Desktop-Gerät erkannt",
+        "horlogeFound": "Uhr gefunden, wird gezeichnet...",
+        "horlogeNotFound": "Uhr nicht gefunden!"
+      },
+      "console": {
+        "toggle": "Verkleinern/Vergrößern",
+        "clear": "Logs löschen",
+        "copy": "Logs kopieren",
+        "fontPlus": "Schriftgröße erhöhen",
+        "fontMinus": "Schriftgröße verringern",
+        "close": "Konsole schließen",
+        "resize": "Größe ändern"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() aufgerufen mit:",
+        "applyRythme": "RythmesManager.applyRythme() aufgerufen mit:",
+        "rythmeNotFound": "Rhythmus nicht gefunden:",
+        "rythmeFound": "Rhythmus gefunden:",
+        "nbTempsUpdated": "nb_temps aktualisiert:",
+        "checkboxesFound": "Checkboxen gefunden:",
+        "checkboxChecked": "Checkbox {position} aktiviert",
+        "checkboxNotFound": "Checkbox {position} nicht gefunden",
+        "symbolsUpdated": "Symbole werden aktualisiert...",
+        "cadenceGenerated": "Kadenz wird generiert...",
+        "rythmeApplied": "Rhythmus \"{name}\" angewendet: {patternLength} Schläge von {nbTemps}",
+        "navigationToGame": "Navigation zur Spielseite..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() aufgerufen",
+        "checkboxesFound": "Checkboxen gefunden:",
+        "tempsFortDetected": "Starker Schlag erkannt an Position:",
+        "cadenceFinale": "Endgültige Kadenz:",
+        "horlogeCreation": "Uhr wird erstellt mit:",
+        "horlogeCreated": "Uhr erstellt und window.horloge zugewiesen",
+        "premierDelai": "Erste Verzögerung:",
+        "intervalleDeclenche": "Intervall ausgelöst (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "Neue Verzögerung:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() aufgerufen mit:",
+        "canvasNotFound": "Canvas nicht gefunden:",
+        "canvasFound": "Canvas gefunden:",
+        "proprietesInitialisees": "Eigenschaften initialisiert:",
+        "horlogeConstruite": "Uhr erfolgreich erstellt",
+        "genereInfos": "genereInfos() aufgerufen für {nbPastille} Plättchen",
+        "pastillePosition": "Plättchen {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Positionen der Plättchen generiert:",
+        "dessine": "Horloge.dessine() aufgerufen",
+        "grandCercle": "Großer Kreis gezeichnet, Radius:",
+        "dessinPastilles": "Zeichnen von {nb} Plättchen",
+        "pastilleDetails": "Plättchen {num}:",
+        "dessinTermine": "Zeichnen abgeschlossen",
+        "horlogeConstruiteSimple": "Uhr erfolgreich erstellt",
+        "dessineSimple": "Zeichnen der Uhr",
+        "grandCercleSimple": "Großer Kreis gezeichnet",
+        "dessinPastillesSimple": "Zeichnen der Plättchen"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Schließen",
+        "settings": "Einstellungen",
+        "levelUnknown": "Level ?",
+        "level": "Level {n}",
+        "shots": "{n} Schläge",
+        "tempo": "Tempo",
+        "ok": "OK",
+        "beat": "Schlag {n}"
+      },
+      "game": {
+        "stop": "Stopp",
+        "stopAria": "Beenden und zurück zur Übungsliste",
+        "canvasAria": "Rhythmusspiel",
+        "counter": "Verbleibende Schläge: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "Betonter Schlag!",
+        "veryGood": "Sehr gut!",
+        "good": "Gut",
+        "average": "Mittel",
+        "offsetRecorded": "Abweichung erfasst",
+        "offsetRecordedMs": "Abweichung erfasst: {ms} ms",
+        "missedBeat": "Betonter Schlag verpasst"
+      },
+      "results": {
+        "trialOut": "Versuch {n}: <strong>OUT</strong> (betonter Schlag verpasst)",
+        "trialLine": "Versuch {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "zu früh",
+        "late": "zu spät",
+        "onTime": "genau",
+        "valid": "Gültig",
+        "wrong": "Falsch",
+        "invalid": "Ungültig"
+      },
+      "user": {
+        "resetDone": "Fortschritt zurückgesetzt."
+      },
+      "level": {
+        "settingsTitle": "Einstellungen",
+        "levelsTitle": "Die drei Stufen",
+        "levelsHelp": "Tippe auf das Symbol neben einer Übung, um eine Stufe zu wählen.",
+        "toleranceNote": "Der erste betonte Startschlag zählt nie als Fehler. Als Anfänger zählt auch ein verpasster betonter Schlag nicht.",
+        "validate": "Bestätigen",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "Verpasst",
+        "missedNoPenalty": "Ohne Strafe",
+        "firstBeat": "1. Schlag",
+        "notCounted": "Nicht gezählt (Start)",
+        "early": "Zu früh",
+        "late": "Zu spät",
+        "onTime": "Genau",
+        "wrongMissed": "Falsch / Verpasst",
+        "noClick": "Kein Tippen erkannt.",
+        "intro": "Bestätige, wenn du bereit bist, die Übung zu starten.",
+        "startExercise": "Übung starten",
+        "success": "Level geschafft!",
+        "failure": "Level nicht geschafft",
+        "tickInterval": "Tick-Intervall",
+        "absAverage": "Absoluter Mittelwert",
+        "stdDev": "Standardabweichung",
+        "detail": "Abweichungen im Detail ({n} Versuche):",
+        "offset": "Abweichung",
+        "position": "Position",
+        "next": "Nächstes Level",
+        "replay": "Nochmal spielen",
+        "retry": "Erneut versuchen",
+        "errorsCount": " • Fehler: {total}/{max} max.",
+        "errorsMax": " • Max. {max} Fehler",
+        "goal": "Ziel ({label}): ≤ {ms} ms{errors}",
+        "myBest": "Deine Bestleistung: {ms} ms",
+        "noMyBest": "Noch keine Bestleistung für diese Übung",
+        "bravo": {
+          "top": [
+            "Unglaublich! {ms} ms Abweichung im Schnitt, du spielst wie ein Profi.",
+            "Was für eine Präzision! {ms} ms: Fürs Ohr ist das perfekt.",
+            "Beeindruckend: {ms} ms. Ein menschliches Metronom!",
+            "Großartig! Nur {ms} ms vom Schlag entfernt, du bist eins mit dem Rhythmus."
+          ],
+          "bien": [
+            "Bravo, {ms} ms Abweichung im Schnitt: sehr gut gespielt!",
+            "Ausgezeichnet! Unter 50 ms, du hast den Rhythmus im Blut.",
+            "Sehr schöne Runde: {ms} ms, das schaffen nur wenige.",
+            "Super gleichmäßig! {ms} ms, das groovt.",
+            "Glückwunsch! Bei {ms} ms hört niemand den Unterschied."
+          ],
+          "moyen": [
+            "Gut gemacht! {ms} ms, du hältst den Rhythmus. Die 50 ms sind in Reichweite.",
+            "Gute Grundlage: {ms} ms. Noch ein paar Runden und es wird genauer.",
+            "Du bist auf dem richtigen Weg: {ms} ms Abweichung im Schnitt.",
+            "Gar nicht schlecht! Lockere deine Hand und lass dich vom Klang tragen."
+          ],
+          "dur": [
+            "Bleib dran: Rhythmus kommt beim Spielen, jeder Versuch zählt.",
+            "Das ist eine schwere Übung. Erst hören, dann tippen, das wird schon.",
+            "So fangen alle an! Laut mitzählen hilft sehr.",
+            "Nur Mut! Tippe den Takt mit dem Fuß, deine Hand folgt."
+          ],
+          "presque": [
+            "Fast geschafft! Deine Präzision ist schon sehr gut: {ms} ms.",
+            "So nah dran! {ms} ms im Schnitt, halte diese Präzision bis zum Ende.",
+            "Schöne Präzision: {ms} ms. Noch ein Versuch und du hast es."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "Du tippst eher zu früh ({ms} ms im Schnitt). Hör auf den Klick und warte ein wenig.",
+            "Du bist dem Klick im Schnitt {ms} ms voraus. Atme durch, er kommt!",
+            "Du startest etwas früh ({ms} ms im Schnitt). Lass den Klang zu dir kommen."
+          ],
+          "late": [
+            "Du tippst eher zu spät ({ms} ms im Schnitt). Nimm den Klick ein kleines bisschen vorweg.",
+            "Du folgst dem Klick im Schnitt {ms} ms später. Ahne ihn voraus, statt zu warten.",
+            "Du kommst etwas spät ({ms} ms im Schnitt). Spüre den Schlag kommen und tippe mit ihm."
+          ],
+          "centered": [
+            "Gut zentriert: Deine Abweichungen gleichen sich um den Schlag aus ({ms} ms im Schnitt).",
+            "Schöne Balance: weder zu früh noch zu spät ({ms} ms im Schnitt)."
+          ]
+        },
+        "errorsMax1": " • Max. 1 Fehler",
+        "errorsMax0": " • Kein Fehler erlaubt",
+        "introDuo": "Tippe beide Stimmen: Mit zwei Händen ist es leichter, aber ein Finger geht auch.",
+        "voicesLabel": "Anzahl der Stimmen",
+        "duoOffer": "Mit 1 Stimme geschafft! Versuch 2 Stimmen.",
+        "voicesChoice": "Wähle 1 oder 2 Stimmen:",
+        "playMode": "Mit {mode} spielen",
+        "symbolPerfect": "Volltreffer: unter 5 ms",
+        "symbolGood": "Sehr gut: unter 20 ms",
+        "languageLabel": "Sprache"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Anfänger",
+          "description": "150 ms • max. 2 Fehler"
+        },
+        "pro": {
+          "label": "Profi",
+          "description": "110 ms • max. 1 Fehler"
+        },
+        "expert": {
+          "label": "Experte",
+          "description": "75 ms • kein Fehler erlaubt"
+        }
+      },
+      "apps": {
+        "tabLevel": "Niveau"
+      },
+      "exercises": {
+        "title": "Alle Übungen",
+        "continue": "Weiter: {name}",
+        "play": "{name} auf {label} spielen",
+        "playBest": "{name} auf {label} wiederholen (Bestwert: {ms} ms)",
+        "locked": "{label}: bestehe zuerst die vorherige Stufe",
+        "legendPrecision": "Genauigkeit:",
+        "legendBest": "Bestwert",
+        "rhythms": {
+          "rock": "Rock",
+          "bossa-nova": "Bossa Nova",
+          "rumba": "Rumba",
+          "samba": "Samba",
+          "valse": "Walzer",
+          "shuffle": "Shuffle",
+          "tresillo": "Tresillo",
+          "charleston": "Charleston",
+          "tango": "Tango",
+          "cha-cha": "Cha-Cha-Cha",
+          "clave-son": "Son-Clave",
+          "clave-rumba": "Rumba-Clave",
+          "funk": "Funk",
+          "afro-68": "Afro 6/8",
+          "cinq-temps": "Fünfertakt (5/4)",
+          "balkan": "Balkan (7/8)"
+        },
+        "modeSimple": "1 Stimme",
+        "modeDuo": "2 Stimmen",
+        "modeLabel": "Anzahl der Stimmen zum Tippen",
+        "simpleHint": "Das Schlagzeug spielt mit: Tippe den Rhythmus des großen Kreises.",
+        "duoHint": "Die Bassdrum (oder ein anderes Instrument) kommt auf einem kleinen Kreis dazu. Tippe beide Stimmen, mit zwei Händen oder einem Finger."
+      },
+      "drums": {
+        "kick": "Bassdrum",
+        "snare": "Snare",
+        "cross": "Cross-Stick",
+        "cowbell": "Kuhglocke",
+        "claves": "Claves",
+        "ride": "Ride",
+        "bigCircle": "großer Kreis",
+        "smallCircle": "kleiner Kreis"
+      }
+    }
+  },
+  "ar": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "مرحبًا بك في RythmeClic!",
+        "message2": "اضغط على \"تفعيل الصوت\" للبدء.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> تفعيل الصوت"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> ابدأ",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> الإعدادات",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> السجل"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> اللعبة جارية",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> رجوع",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> إعادة",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> القائمة"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> الإعدادات",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> سجل النتائج",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "اضغط على <b>شريط المسافة</b> في نفس<br>لحظة مرور المؤشر على النقطة الزرقاء.",
+        "mobile": "اضغط على <b>الزر أدناه</b> في نفس<br>لحظة مرور المؤشر على النقطة الزرقاء.",
+        "tapButton": "TAP",
+        "general": "المس الشاشة عندما يمرّ العقرب على نقطة خضراء.",
+        "generalDuo": "المس الشاشة عندما يمرّ العقرب على نقطة خضراء أو وردية."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> ابدأ اللعبة",
+      "rhythmLabel": "الإيقاع:",
+      "feedback": {
+        "waiting": "انتظر الضربة التالية...",
+        "expert": "خبير!",
+        "veryGood": "جيد جدًا!",
+        "average": "متوسط",
+        "error": "خطأ"
+      },
+      "counter": {
+        "remaining": "الضربات المتبقية:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> اللعبة",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> الإعدادات",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> السجل"
+      },
+      "rhythms": {
+        "label": "إيقاعات محددة مسبقًا:",
+        "placeholder": "-- اختر إيقاعًا --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> حفظ",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> حذف",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> إيقاعات محددة مسبقًا"
+      },
+      "game": {
+        "nbTempsLabel": "الأزمنة",
+        "nbCoupsLabel": "الضربات"
+      },
+      "audio": {
+        "speedLabel": "السرعة",
+        "vol1Label": "مستوى Tchhh",
+        "vol2Label": "مستوى Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> السرعة: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> السرعة"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> عدد الضربات: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> عدد الضربات"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> المظهر:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> داكن",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> ملون",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> أبيض وأسود"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "خبير",
+        "veryGood": "جيد جدًا",
+        "average": "متوسط",
+        "error": "خطأ"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> إعادة",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> القائمة"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> الأداء",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> الإحصائيات",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> الانحرافات بالمللي ثانية",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> أفضل النتائج العالمية"
+      },
+      "stats": {
+        "average": "المتوسط:",
+        "gamesPlayed": "الجولات الملعوبة:",
+        "globalAverage": "المتوسط العام:",
+        "standardDeviation": "الانحراف المعياري:"
+      },
+      "bestScore": "أفضل نتيجة: --",
+      "offsets": {
+        "title": "الانحراف (مللي ثانية)"
+      }
+    },
+    "history": {
+      "clearButton": "مسح السجل",
+      "recentGames": "آخر 5 جولات",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> إعادة",
+      "noRecentScores": "لا توجد نتائج حديثة",
+      "confirmClear": "هل أنت متأكد من رغبتك في مسح كل سجل النتائج؟",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> الإحصائيات العامة",
+        "gamesPlayed": "الجولات الملعوبة:",
+        "globalAverage": "المتوسط العام:",
+        "bestScore": "أفضل نتيجة:",
+        "standardDeviation": "الانحراف المعياري:",
+        "minMax": "الأدنى/الأعلى:",
+        "noGames": "لم تُلعب أي جولة بعد"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "بوسا نوفا",
+      "rumba": "رومبا",
+      "samba": "سامبا",
+      "custom1": "إيقاع مخصص 1",
+      "custom2": "إيقاع مخصص 2",
+      "custom3": "إيقاع مخصص 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "تم استدعاء showGamePage()",
+        "prepareGame": "تم استدعاء prepareGame()",
+        "mobileDetected": "تم اكتشاف جهاز محمول",
+        "desktopDetected": "تم اكتشاف جهاز مكتبي",
+        "horlogeFound": "تم العثور على الساعة، جارٍ الرسم...",
+        "horlogeNotFound": "لم يتم العثور على الساعة!"
+      },
+      "console": {
+        "toggle": "تصغير/تكبير",
+        "clear": "مسح السجلات",
+        "copy": "نسخ السجلات",
+        "fontPlus": "تكبير الخط",
+        "fontMinus": "تصغير الخط",
+        "close": "إغلاق وحدة التحكم",
+        "resize": "تغيير الحجم"
+      },
+      "rhythms": {
+        "chargerRythme": "تم استدعاء chargerRythme() بـ:",
+        "applyRythme": "تم استدعاء RythmesManager.applyRythme() بـ:",
+        "rythmeNotFound": "لم يتم العثور على الإيقاع:",
+        "rythmeFound": "تم العثور على الإيقاع:",
+        "nbTempsUpdated": "تم تحديث nb_temps:",
+        "checkboxesFound": "تم العثور على مربعات الاختيار:",
+        "checkboxChecked": "تم تحديد المربع {position}",
+        "checkboxNotFound": "لم يتم العثور على المربع {position}",
+        "symbolsUpdated": "جارٍ تحديث الرموز...",
+        "cadenceGenerated": "جارٍ توليد الإيقاع...",
+        "rythmeApplied": "تم تطبيق الإيقاع \"{name}\": {patternLength} ضربة قوية من {nbTemps}",
+        "navigationToGame": "الانتقال إلى صفحة اللعبة..."
+      },
+      "cadence": {
+        "genereCadence": "تم استدعاء genereCadence()",
+        "checkboxesFound": "تم العثور على مربعات الاختيار:",
+        "tempsFortDetected": "تم اكتشاف ضربة قوية في الموضع:",
+        "cadenceFinale": "الإيقاع النهائي:",
+        "horlogeCreation": "جارٍ إنشاء الساعة بـ:",
+        "horlogeCreated": "تم إنشاء الساعة وتعيينها إلى window.horloge",
+        "premierDelai": "التأخير الأول:",
+        "intervalleDeclenche": "تم تفعيل الفاصل الزمني (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "التأخير الجديد:"
+      },
+      "horloge": {
+        "constructor": "تم استدعاء Horloge.constructor() بـ:",
+        "canvasNotFound": "لم يتم العثور على Canvas:",
+        "canvasFound": "تم العثور على Canvas:",
+        "proprietesInitialisees": "تمت تهيئة الخصائص:",
+        "horlogeConstruite": "تم إنشاء الساعة بنجاح",
+        "genereInfos": "تم استدعاء genereInfos() لـ {nbPastille} قرص",
+        "pastillePosition": "القرص {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "تم توليد مواضع الأقراص:",
+        "dessine": "تم استدعاء Horloge.dessine()",
+        "grandCercle": "تم رسم الدائرة الكبيرة، نصف القطر:",
+        "dessinPastilles": "رسم {nb} أقراص",
+        "pastilleDetails": "القرص {num}:",
+        "dessinTermine": "اكتمل الرسم",
+        "horlogeConstruiteSimple": "تم إنشاء الساعة بنجاح",
+        "dessineSimple": "رسم الساعة",
+        "grandCercleSimple": "تم رسم الدائرة الكبيرة",
+        "dessinPastillesSimple": "رسم الأقراص"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "إغلاق",
+        "settings": "الإعدادات",
+        "levelUnknown": "المستوى ؟",
+        "level": "المستوى {n}",
+        "shots": "{n} ضربات",
+        "tempo": "الإيقاع",
+        "ok": "موافق",
+        "beat": "النبضة {n}"
+      },
+      "game": {
+        "stop": "إيقاف",
+        "stopAria": "إيقاف والعودة إلى قائمة التمارين",
+        "canvasAria": "لعبة الإيقاع",
+        "counter": "الضربات المتبقية: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "نبضة قوية!",
+        "veryGood": "جيد جدًا!",
+        "good": "جيد",
+        "average": "متوسط",
+        "offsetRecorded": "تم تسجيل الفارق",
+        "offsetRecordedMs": "تم تسجيل الفارق: {ms} مللي ثانية",
+        "missedBeat": "فاتتك النبضة القوية"
+      },
+      "results": {
+        "trialOut": "المحاولة {n}: <strong>OUT</strong> (فاتتك النبضة القوية)",
+        "trialLine": "المحاولة {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "مبكر",
+        "late": "متأخر",
+        "onTime": "في الوقت",
+        "valid": "صالح",
+        "wrong": "خطأ",
+        "invalid": "غير صالح"
+      },
+      "user": {
+        "resetDone": "تمت إعادة ضبط التقدم."
+      },
+      "level": {
+        "settingsTitle": "الإعدادات",
+        "levelsTitle": "المستويات الثلاثة",
+        "levelsHelp": "لاختيار مستوى، المس أيقونته بجانب التمرين.",
+        "toleranceNote": "لا تُحتسب النبضة القوية الأولى عند البدء خطأً أبدًا. وفي مستوى المبتدئ، لا تُحتسب النبضة القوية الفائتة أيضًا.",
+        "validate": "تأكيد",
+        "badge": "{label} • ≤ {ms} مللي ثانية • {errorsText}",
+        "missed": "فائت",
+        "missedNoPenalty": "دون عقوبة",
+        "firstBeat": "النبضة الأولى",
+        "notCounted": "غير محتسب (البداية)",
+        "early": "مبكر",
+        "late": "متأخر",
+        "onTime": "في الوقت",
+        "wrongMissed": "خطأ / فائت",
+        "noClick": "لم يتم رصد أي نقرة.",
+        "intro": "أكّد عندما تكون مستعدًا لبدء التمرين.",
+        "startExercise": "ابدأ التمرين",
+        "success": "تم اجتياز المستوى!",
+        "failure": "لم يتم اجتياز المستوى",
+        "tickInterval": "فاصل النبضات",
+        "absAverage": "المتوسط المطلق",
+        "stdDev": "الانحراف المعياري",
+        "detail": "تفاصيل الفوارق ({n} محاولات):",
+        "offset": "الفارق",
+        "position": "الموضع",
+        "next": "المستوى التالي",
+        "replay": "العب مجددًا",
+        "retry": "أعد المحاولة",
+        "errorsCount": " • الأخطاء: {total}/{max} حد أقصى",
+        "errorsMax": " • حد أقصى {max} أخطاء",
+        "goal": "الهدف ({label}): ≤ {ms} مللي ثانية{errors}",
+        "myBest": "أفضل نتيجة لك: {ms} مللي ثانية",
+        "noMyBest": "لا توجد لك نتيجة قياسية في هذا التمرين بعد",
+        "bravo": {
+          "top": [
+            "مذهل! متوسط الفارق {ms} مللي ثانية، مستوى عازف طبول حقيقي.",
+            "يا لها من دقة! {ms} مللي ثانية: للأذن، هذا مثالي.",
+            "مبهر: {ms} مللي ثانية. بندول إيقاع بشري!",
+            "رائع! على بعد {ms} مللي ثانية فقط من النبضة، أنت والإيقاع واحد."
+          ],
+          "bien": [
+            "أحسنت، متوسط الفارق {ms} مللي ثانية: أداء جيد جدًا!",
+            "ممتاز! أقل من 50 مللي ثانية، الإيقاع يجري في دمك.",
+            "جولة جميلة جدًا: {ms} مللي ثانية، قليلون من يصلون إلى ذلك.",
+            "ثبات رائع! {ms} مللي ثانية، هذا هو الإيقاع.",
+            "تهانينا! عند {ms} مللي ثانية لا أحد يسمع الفرق."
+          ],
+          "moyen": [
+            "عمل جيد! {ms} مللي ثانية، أنت تحافظ على الإيقاع. 50 مللي ثانية في متناولك.",
+            "أساس جيد: {ms} مللي ثانية. بضع جولات أخرى وستتحسن الدقة.",
+            "أنت على الطريق الصحيح: متوسط الفارق {ms} مللي ثانية.",
+            "ليس سيئًا أبدًا! أرخِ يدك ودع الصوت يقودك."
+          ],
+          "dur": [
+            "لا تستسلم: الإيقاع يأتي بالممارسة، وكل محاولة مهمة.",
+            "هذا تمرين صعب. استمع أولًا ثم انقر، وستنجح.",
+            "الجميع يبدأ من هنا! العدّ بصوت عالٍ يساعد كثيرًا.",
+            "تشجّع! اضرب الإيقاع بقدمك وستتبعها يدك."
+          ],
+          "presque": [
+            "أوشكت على النجاح! دقتك جيدة جدًا بالفعل: {ms} مللي ثانية.",
+            "قريب جدًا! {ms} مللي ثانية في المتوسط، حافظ على هذه الدقة حتى النهاية.",
+            "دقة جميلة: {ms} مللي ثانية. محاولة أخرى وستنجح."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "تميل إلى النقر مبكرًا ({ms} مللي ثانية في المتوسط). استمع إلى النقرة وانتظرها قليلًا.",
+            "تسبق النقرة بـ {ms} مللي ثانية في المتوسط. تنفّس، إنها قادمة!",
+            "تبدأ مبكرًا قليلًا ({ms} مللي ثانية في المتوسط). دع الصوت يأتي إليك."
+          ],
+          "late": [
+            "تميل إلى النقر متأخرًا ({ms} مللي ثانية في المتوسط). استبق النقرة قليلًا جدًا.",
+            "تتأخر عن النقرة بـ {ms} مللي ثانية في المتوسط. توقّعها بدلًا من انتظارها.",
+            "تصل متأخرًا قليلًا ({ms} مللي ثانية في المتوسط). اشعر بقدوم النبضة وانقر معها."
+          ],
+          "centered": [
+            "متوازن: فروقك تتوازن حول النبضة ({ms} مللي ثانية في المتوسط).",
+            "توازن جميل: لا مبكر ولا متأخر ({ms} مللي ثانية في المتوسط)."
+          ]
+        },
+        "errorsMax0": " • لا يُسمح بأي خطأ",
+        "errorsMax1": " • خطأ واحد كحد أقصى",
+        "introDuo": "انقر الصوتين: باليدين أسهل، لكن إصبعًا واحدًا يكفي أيضًا.",
+        "voicesLabel": "عدد الأصوات",
+        "duoOffer": "فزت بصوت واحد! جرّب صوتين.",
+        "voicesChoice": "اختر صوتًا واحدًا أو صوتين:",
+        "playMode": "العب بـ {mode}",
+        "symbolPerfect": "إصابة دقيقة: أقل من 5 ms",
+        "symbolGood": "ممتاز: أقل من 20 ms",
+        "languageLabel": "اللغة"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "مبتدئ",
+          "description": "150 مللي ثانية • خطآن كحد أقصى"
+        },
+        "pro": {
+          "label": "محترف",
+          "description": "110 مللي ثانية • خطأ واحد كحد أقصى"
+        },
+        "expert": {
+          "label": "خبير",
+          "description": "75 مللي ثانية • لا أخطاء مسموحة"
+        }
+      },
+      "apps": {
+        "tabLevel": "المستوى"
+      },
+      "exercises": {
+        "title": "كل التمارين",
+        "continue": "متابعة: {name}",
+        "play": "العب {name} بمستوى {label}",
+        "playBest": "أعد {name} بمستوى {label} (أفضل نتيجة: {ms} ms)",
+        "locked": "{label}: اجتز المستوى السابق أولًا",
+        "legendPrecision": "الدقة:",
+        "legendBest": "أفضل نتيجة",
+        "rhythms": {
+          "rock": "روك",
+          "bossa-nova": "بوسا نوفا",
+          "rumba": "رومبا",
+          "samba": "سامبا",
+          "valse": "فالس",
+          "shuffle": "شافل",
+          "tresillo": "تريسيو",
+          "charleston": "تشارلستون",
+          "tango": "تانغو",
+          "cha-cha": "تشا تشا تشا",
+          "clave-son": "كلافي سون",
+          "clave-rumba": "كلافي رومبا",
+          "funk": "فانك",
+          "afro-68": "أفرو 6/8",
+          "cinq-temps": "خمسة أزمنة (5/4)",
+          "balkan": "بلقاني (7/8)"
+        },
+        "modeSimple": "صوت واحد",
+        "modeDuo": "صوتان",
+        "modeLabel": "عدد الأصوات المطلوب نقرها",
+        "simpleHint": "الطبول تعزف معك: انقر إيقاع الدائرة الكبيرة.",
+        "duoHint": "يُضاف الطبل الجهير (أو عنصر آخر) على دائرة صغيرة. انقر الصوتين، بيدين أو بإصبع واحد."
+      },
+      "drums": {
+        "kick": "الطبل الجهير",
+        "snare": "طبل السنير",
+        "cross": "كروس ستيك",
+        "cowbell": "جرس",
+        "claves": "كلافيس",
+        "ride": "صنج رايد",
+        "bigCircle": "الدائرة الكبيرة",
+        "smallCircle": "الدائرة الصغيرة"
+      }
+    }
+  },
+  "hi": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "RythmeClic में आपका स्वागत है!",
+        "message2": "शुरू करने के लिए \"ध्वनि सक्रिय करें\" पर क्लिक करें।",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> ध्वनि सक्रिय करें"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> शुरू करें",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> सेटिंग्स",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> इतिहास"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> खेल जारी है",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> वापस",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> फिर से खेलें",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> मेनू"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> सेटिंग्स",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> स्कोर इतिहास",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "जब कर्सर नीले बिंदु पर से गुज़रे तो <b>स्पेसबार</b> दबाएँ।",
+        "mobile": "जब कर्सर नीले बिंदु पर से गुज़रे तो <b>नीचे दिया गया बटन</b> दबाएँ।",
+        "tapButton": "TAP",
+        "general": "जब सुई किसी हरे बिंदु पर पहुँचे, स्क्रीन पर टैप करें।",
+        "generalDuo": "जब सुई किसी हरे या गुलाबी बिंदु पर पहुँचे, स्क्रीन पर टैप करें।"
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> खेल शुरू करें",
+      "rhythmLabel": "लय:",
+      "feedback": {
+        "waiting": "अगली बीट की प्रतीक्षा करें...",
+        "expert": "विशेषज्ञ!",
+        "veryGood": "बहुत अच्छा!",
+        "average": "औसत",
+        "error": "त्रुटि"
+      },
+      "counter": {
+        "remaining": "शेष हिट:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> खेल",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> सेटिंग्स",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> इतिहास"
+      },
+      "rhythms": {
+        "label": "पूर्वनिर्धारित लय:",
+        "placeholder": "-- एक लय चुनें --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> सहेजें",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> हटाएँ",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> पूर्वनिर्धारित लय"
+      },
+      "game": {
+        "nbTempsLabel": "बीट्स",
+        "nbCoupsLabel": "हिट्स"
+      },
+      "audio": {
+        "speedLabel": "गति",
+        "vol1Label": "Tchhh वॉल्यूम",
+        "vol2Label": "Poom वॉल्यूम"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> गति: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> गति"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> हिट्स की संख्या: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> हिट्स की संख्या"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> थीम:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> गहरा",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> रंग",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> श्वेत-श्याम"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "विशेषज्ञ",
+        "veryGood": "बहुत अच्छा",
+        "average": "औसत",
+        "error": "त्रुटि"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> फिर से खेलें",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> मेनू"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> प्रदर्शन",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> आँकड़े",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> विचलन (ms)",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> विश्व के सर्वश्रेष्ठ"
+      },
+      "stats": {
+        "average": "औसत:",
+        "gamesPlayed": "खेले गए खेल:",
+        "globalAverage": "वैश्विक औसत:",
+        "standardDeviation": "मानक विचलन:"
+      },
+      "bestScore": "सर्वश्रेष्ठ स्कोर: --",
+      "offsets": {
+        "title": "विचलन (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "इतिहास साफ़ करें",
+      "recentGames": "अंतिम 5 खेल",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> पुनः प्रारंभ",
+      "noRecentScores": "कोई हालिया स्कोर नहीं",
+      "confirmClear": "क्या आप वाकई पूरा स्कोर इतिहास साफ़ करना चाहते हैं?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> वैश्विक आँकड़े",
+        "gamesPlayed": "खेले गए खेल:",
+        "globalAverage": "वैश्विक औसत:",
+        "bestScore": "सर्वश्रेष्ठ स्कोर:",
+        "standardDeviation": "मानक विचलन:",
+        "minMax": "न्यून/अधि:",
+        "noGames": "अभी तक कोई खेल नहीं खेला गया"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "बोसा-नोवा",
+      "rumba": "रंबा",
+      "samba": "सांबा",
+      "custom1": "कस्टम लय 1",
+      "custom2": "कस्टम लय 2",
+      "custom3": "कस्टम लय 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() कॉल किया गया",
+        "prepareGame": "prepareGame() कॉल किया गया",
+        "mobileDetected": "मोबाइल डिवाइस पता चला",
+        "desktopDetected": "डेस्कटॉप डिवाइस पता चला",
+        "horlogeFound": "घड़ी मिली, चित्र बनाया जा रहा है...",
+        "horlogeNotFound": "घड़ी नहीं मिली!"
+      },
+      "console": {
+        "toggle": "छोटा/बड़ा करें",
+        "clear": "लॉग साफ़ करें",
+        "copy": "लॉग कॉपी करें",
+        "fontPlus": "फ़ॉन्ट बड़ा करें",
+        "fontMinus": "फ़ॉन्ट छोटा करें",
+        "close": "कंसोल बंद करें",
+        "resize": "आकार बदलें"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() कॉल किया गया:",
+        "applyRythme": "RythmesManager.applyRythme() कॉल किया गया:",
+        "rythmeNotFound": "लय नहीं मिली:",
+        "rythmeFound": "लय मिली:",
+        "nbTempsUpdated": "nb_temps अपडेट किया गया:",
+        "checkboxesFound": "चेकबॉक्स मिले:",
+        "checkboxChecked": "चेकबॉक्स {position} चयनित",
+        "checkboxNotFound": "चेकबॉक्स {position} नहीं मिला",
+        "symbolsUpdated": "प्रतीक अपडेट हो रहे हैं...",
+        "cadenceGenerated": "कैडेंस उत्पन्न हो रहा है...",
+        "rythmeApplied": "लय \"{name}\" लागू: {patternLength} बीट्स {nbTemps} में से",
+        "navigationToGame": "खेल पृष्ठ पर जा रहे हैं..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() कॉल किया गया",
+        "checkboxesFound": "चेकबॉक्स मिले:",
+        "tempsFortDetected": "स्थिति पर मजबूत बीट पाई गई:",
+        "cadenceFinale": "अंतिम कैडेंस:",
+        "horlogeCreation": "घड़ी बनाई जा रही है:",
+        "horlogeCreated": "घड़ी बनाई गई और window.horloge को सौंपी गई",
+        "premierDelai": "पहला विलंब:",
+        "intervalleDeclenche": "इंटरवल ट्रिगर हुआ (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "नया विलंब:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() कॉल किया गया:",
+        "canvasNotFound": "Canvas नहीं मिला:",
+        "canvasFound": "Canvas मिला:",
+        "proprietesInitialisees": "गुण आरंभ किए गए:",
+        "horlogeConstruite": "घड़ी सफलतापूर्वक बनी",
+        "genereInfos": "genereInfos() {nbPastille} पास्टिल के लिए कॉल किया गया",
+        "pastillePosition": "पास्टिल {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "पास्टिल की स्थिति उत्पन्न:",
+        "dessine": "Horloge.dessine() कॉल किया गया",
+        "grandCercle": "बड़ा वृत्त खींचा गया, त्रिज्या:",
+        "dessinPastilles": "{nb} पास्टिल खींची जा रही हैं",
+        "pastilleDetails": "पास्टिल {num}:",
+        "dessinTermine": "चित्र पूरा हुआ",
+        "horlogeConstruiteSimple": "घड़ी सफलतापूर्वक बनी",
+        "dessineSimple": "घड़ी का चित्र",
+        "grandCercleSimple": "बड़ा वृत्त खींचा गया",
+        "dessinPastillesSimple": "पास्टिल खींची जा रही हैं"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "बंद करें",
+        "settings": "सेटिंग्स",
+        "levelUnknown": "स्तर ?",
+        "level": "स्तर {n}",
+        "shots": "{n} स्ट्रोक",
+        "tempo": "टेम्पो",
+        "ok": "ठीक है",
+        "beat": "बीट {n}"
+      },
+      "game": {
+        "stop": "रोकें",
+        "stopAria": "रोकें और अभ्यास सूची पर लौटें",
+        "canvasAria": "रिद्म गेम",
+        "counter": "शेष स्ट्रोक: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "मज़बूत बीट!",
+        "veryGood": "बहुत बढ़िया!",
+        "good": "अच्छा",
+        "average": "औसत",
+        "offsetRecorded": "अंतर दर्ज किया गया",
+        "offsetRecordedMs": "अंतर दर्ज: {ms} ms",
+        "missedBeat": "मज़बूत बीट छूट गई"
+      },
+      "results": {
+        "trialOut": "प्रयास {n}: <strong>OUT</strong> (मज़बूत बीट छूट गई)",
+        "trialLine": "प्रयास {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "जल्दी",
+        "late": "देर से",
+        "onTime": "समय पर",
+        "valid": "मान्य",
+        "wrong": "गलत",
+        "invalid": "अमान्य"
+      },
+      "user": {
+        "resetDone": "प्रगति रीसेट हो गई।"
+      },
+      "level": {
+        "settingsTitle": "सेटिंग्स",
+        "levelsTitle": "तीन स्तर",
+        "levelsHelp": "स्तर चुनने के लिए, अभ्यास के बगल में उसके आइकन को छुएँ।",
+        "toleranceNote": "शुरुआत की पहली मज़बूत बीट को कभी गलती नहीं गिना जाता। शुरुआती स्तर में छूटी हुई मज़बूत बीट भी नहीं गिनी जाती।",
+        "validate": "पुष्टि करें",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "छूटा",
+        "missedNoPenalty": "कोई दंड नहीं",
+        "firstBeat": "पहली बीट",
+        "notCounted": "नहीं गिना गया (शुरुआत)",
+        "early": "जल्दी",
+        "late": "देर से",
+        "onTime": "समय पर",
+        "wrongMissed": "गलत / छूटा",
+        "noClick": "कोई टैप नहीं मिला।",
+        "intro": "जब आप अभ्यास शुरू करने के लिए तैयार हों तो पुष्टि करें।",
+        "startExercise": "अभ्यास शुरू करें",
+        "success": "स्तर पूरा!",
+        "failure": "स्तर पूरा नहीं हुआ",
+        "tickInterval": "टिक अंतराल",
+        "absAverage": "निरपेक्ष औसत",
+        "stdDev": "मानक विचलन",
+        "detail": "अंतर का विवरण ({n} प्रयास):",
+        "offset": "अंतर",
+        "position": "स्थिति",
+        "next": "अगला स्तर",
+        "replay": "फिर से खेलें",
+        "retry": "फिर से कोशिश करें",
+        "errorsCount": " • त्रुटियाँ: {total}/{max} अधिकतम",
+        "errorsMax": " • अधिकतम {max} त्रुटियाँ",
+        "goal": "लक्ष्य ({label}): ≤ {ms} ms{errors}",
+        "myBest": "आपका सर्वश्रेष्ठ: {ms} ms",
+        "noMyBest": "इस अभ्यास में अभी आपका कोई रिकॉर्ड नहीं",
+        "bravo": {
+          "top": [
+            "अविश्वसनीय! औसत अंतर {ms} ms, यह असली ड्रमर का स्तर है।",
+            "क्या सटीकता है! {ms} ms: कानों के लिए यह एकदम सही है।",
+            "प्रभावशाली: {ms} ms। एक इंसानी मेट्रोनोम!",
+            "शानदार! ताल से सिर्फ़ {ms} ms दूर, आप और लय एक हैं।"
+          ],
+          "bien": [
+            "वाह, औसत अंतर {ms} ms: बहुत अच्छा खेला!",
+            "उत्कृष्ट! 50 ms से कम, लय आपके ख़ून में है।",
+            "बहुत सुंदर खेल: {ms} ms, कम लोग इतना अच्छा कर पाते हैं।",
+            "बेहद स्थिर! {ms} ms, इसमें ग्रूव है।",
+            "बधाई हो! {ms} ms पर किसी को फ़र्क सुनाई नहीं देता।"
+          ],
+          "moyen": [
+            "अच्छा काम! {ms} ms, आप लय बनाए हुए हैं। 50 ms आपकी पहुँच में है।",
+            "अच्छी नींव: {ms} ms। कुछ और खेल और यह बेहतर हो जाएगा।",
+            "आप सही रास्ते पर हैं: औसत अंतर {ms} ms।",
+            "बिल्कुल बुरा नहीं! हाथ ढीला छोड़ें और ध्वनि के साथ बहें।"
+          ],
+          "dur": [
+            "हार न मानें: लय खेलते-खेलते आती है, हर प्रयास मायने रखता है।",
+            "यह कठिन अभ्यास है। पहले सुनें, फिर टैप करें, हो जाएगा।",
+            "सब यहीं से शुरू करते हैं! ज़ोर से गिनने से बहुत मदद मिलती है।",
+            "हिम्मत रखें! पैर से ताल दें, हाथ साथ आ जाएगा।"
+          ],
+          "presque": [
+            "बस थोड़ा और! आपकी सटीकता पहले से बहुत अच्छी है: {ms} ms।",
+            "इतने करीब! औसतन {ms} ms, यह सटीकता अंत तक बनाए रखें।",
+            "बढ़िया सटीकता: {ms} ms। एक और प्रयास और हो जाएगा।"
+          ]
+        },
+        "tendency": {
+          "early": [
+            "आप अक्सर जल्दी टैप करते हैं (औसतन {ms} ms)। क्लिक सुनें और थोड़ा रुकें।",
+            "आप क्लिक से औसतन {ms} ms आगे हैं। साँस लें, वह आ रहा है!",
+            "आप थोड़ा जल्दी शुरू करते हैं (औसतन {ms} ms)। ध्वनि को अपने पास आने दें।"
+          ],
+          "late": [
+            "आप अक्सर देर से टैप करते हैं (औसतन {ms} ms)। क्लिक का थोड़ा पहले से अंदाज़ा लगाएँ।",
+            "आप क्लिक से औसतन {ms} ms पीछे हैं। इंतज़ार करने के बजाय उसका अंदाज़ा लगाएँ।",
+            "आप थोड़ी देर से पहुँचते हैं (औसतन {ms} ms)। ताल को आते महसूस करें और उसके साथ टैप करें।"
+          ],
+          "centered": [
+            "बढ़िया संतुलन: आपके अंतर ताल के आसपास बराबर हैं (औसतन {ms} ms)।",
+            "सुंदर संतुलन: न जल्दी, न देर (औसतन {ms} ms)।"
+          ]
+        },
+        "errorsMax1": " • अधिकतम 1 त्रुटि",
+        "errorsMax0": " • कोई त्रुटि नहीं",
+        "introDuo": "दोनों आवाज़ें टैप करें: दो हाथों से आसान है, पर एक उंगली भी चलेगी।",
+        "voicesLabel": "आवाज़ों की संख्या",
+        "duoOffer": "1 आवाज़ में जीत! अब 2 आवाज़ें आज़माएँ।",
+        "voicesChoice": "1 या 2 आवाज़ें चुनें:",
+        "playMode": "{mode} के साथ खेलें",
+        "symbolPerfect": "एकदम सटीक: 5 ms से कम",
+        "symbolGood": "बहुत बढ़िया: 20 ms से कम",
+        "languageLabel": "भाषा"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "शुरुआती",
+          "description": "150 ms • अधिकतम 2 त्रुटियाँ"
+        },
+        "pro": {
+          "label": "प्रो",
+          "description": "110 ms • अधिकतम 1 त्रुटि"
+        },
+        "expert": {
+          "label": "विशेषज्ञ",
+          "description": "75 ms • कोई त्रुटि नहीं"
+        }
+      },
+      "apps": {
+        "tabLevel": "स्तर"
+      },
+      "exercises": {
+        "title": "सभी अभ्यास",
+        "continue": "जारी रखें: {name}",
+        "play": "{name} को {label} स्तर पर खेलें",
+        "playBest": "{name} को {label} स्तर पर फिर से खेलें (सर्वश्रेष्ठ स्कोर: {ms} ms)",
+        "locked": "{label}: पहले पिछला स्तर पास करें",
+        "legendPrecision": "सटीकता:",
+        "legendBest": "सर्वश्रेष्ठ स्कोर",
+        "rhythms": {
+          "rock": "रॉक",
+          "bossa-nova": "बोसा-नोवा",
+          "rumba": "रंबा",
+          "samba": "सांबा",
+          "valse": "वाल्ट्ज़",
+          "shuffle": "शफ़ल",
+          "tresillo": "त्रेसियो",
+          "charleston": "चार्ल्सटन",
+          "tango": "टैंगो",
+          "cha-cha": "चा-चा-चा",
+          "clave-son": "सोन क्लावे",
+          "clave-rumba": "रंबा क्लावे",
+          "funk": "फ़ंक",
+          "afro-68": "अफ़्रो 6/8",
+          "cinq-temps": "पाँच ताल (5/4)",
+          "balkan": "बाल्कन (7/8)"
+        },
+        "modeSimple": "1 आवाज़",
+        "modeDuo": "2 आवाज़ें",
+        "modeLabel": "टैप करने वाली आवाज़ों की संख्या",
+        "simpleHint": "ड्रम आपके साथ बजते हैं: बड़े घेरे की लय टैप करें।",
+        "duoHint": "बास ड्रम (या कोई और हिस्सा) एक छोटे घेरे पर जुड़ता है। दोनों आवाज़ें टैप करें, दो हाथों से या एक ही उंगली से।"
+      },
+      "drums": {
+        "kick": "बास ड्रम",
+        "snare": "स्नेयर ड्रम",
+        "cross": "क्रॉस-स्टिक",
+        "cowbell": "काउबेल",
+        "claves": "क्लेव्स",
+        "ride": "राइड",
+        "bigCircle": "बड़ा घेरा",
+        "smallCircle": "छोटा घेरा"
+      }
+    }
+  },
+  "it": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "Benvenuto in RythmeClic!",
+        "message2": "Clicca su \"Attiva audio\" per iniziare.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Attiva audio"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Inizia",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Impostazioni",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Cronologia"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Partita in corso",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Indietro",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Ripeti",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Impostazioni",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Cronologia punteggi",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Premi <b>la barra spaziatrice</b> quando<br>il cursore passa sul punto blu.",
+        "mobile": "Premi <b>il pulsante qui sotto</b> quando<br>il cursore passa sul punto blu.",
+        "tapButton": "TAP",
+        "general": "Tocca lo schermo quando la lancetta passa su un punto verde.",
+        "generalDuo": "Tocca lo schermo quando la lancetta passa su un punto verde o rosa."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Inizia il gioco",
+      "rhythmLabel": "Ritmo:",
+      "feedback": {
+        "waiting": "Attendi il prossimo tempo...",
+        "expert": "Esperto!",
+        "veryGood": "Molto bene!",
+        "average": "Medio",
+        "error": "Errore"
+      },
+      "counter": {
+        "remaining": "Colpi rimanenti:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Gioco",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Impostazioni",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Cronologia"
+      },
+      "rhythms": {
+        "label": "Ritmi predefiniti:",
+        "placeholder": "-- Scegli un ritmo --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Salva",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Elimina",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Ritmi predefiniti"
+      },
+      "game": {
+        "nbTempsLabel": "Tempi",
+        "nbCoupsLabel": "Colpi"
+      },
+      "audio": {
+        "speedLabel": "Velocità",
+        "vol1Label": "Volume Tchhh",
+        "vol2Label": "Volume Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Velocità: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Velocità"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Numero di colpi: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Numero di colpi"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Tema:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Scuro",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Colore",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Bianco e nero"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Esperto",
+        "veryGood": "Molto bene",
+        "average": "Medio",
+        "error": "Errore"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Ripeti",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Menu"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Prestazioni",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistiche",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Scarti in ms",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> Migliori mondiali"
+      },
+      "stats": {
+        "average": "Media:",
+        "gamesPlayed": "Partite giocate:",
+        "globalAverage": "Media globale:",
+        "standardDeviation": "Deviazione standard:"
+      },
+      "bestScore": "Miglior punteggio: --",
+      "offsets": {
+        "title": "Scarto (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "Cancella cronologia",
+      "recentGames": "Ultime 5 partite",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Ricomincia",
+      "noRecentScores": "Nessun punteggio recente",
+      "confirmClear": "Sei sicuro di voler cancellare tutta la cronologia dei punteggi?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Statistiche globali",
+        "gamesPlayed": "Partite giocate:",
+        "globalAverage": "Media globale:",
+        "bestScore": "Miglior punteggio:",
+        "standardDeviation": "Deviazione standard:",
+        "minMax": "Min/Max:",
+        "noGames": "Nessuna partita ancora giocata"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Bossa-nova",
+      "rumba": "Rumba",
+      "samba": "Samba",
+      "custom1": "Ritmo personalizzato 1",
+      "custom2": "Ritmo personalizzato 2",
+      "custom3": "Ritmo personalizzato 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() chiamato",
+        "prepareGame": "prepareGame() chiamato",
+        "mobileDetected": "Dispositivo mobile rilevato",
+        "desktopDetected": "Dispositivo desktop rilevato",
+        "horlogeFound": "Orologio trovato, disegno in corso...",
+        "horlogeNotFound": "Orologio non trovato!"
+      },
+      "console": {
+        "toggle": "Riduci/Espandi",
+        "clear": "Cancella log",
+        "copy": "Copia log",
+        "fontPlus": "Aumenta dimensione carattere",
+        "fontMinus": "Riduci dimensione carattere",
+        "close": "Chiudi console",
+        "resize": "Ridimensiona"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() chiamato con:",
+        "applyRythme": "RythmesManager.applyRythme() chiamato con:",
+        "rythmeNotFound": "Ritmo non trovato:",
+        "rythmeFound": "Ritmo trovato:",
+        "nbTempsUpdated": "nb_temps aggiornato:",
+        "checkboxesFound": "Checkbox trovate:",
+        "checkboxChecked": "Checkbox {position} selezionata",
+        "checkboxNotFound": "Checkbox {position} non trovata",
+        "symbolsUpdated": "Aggiornamento simboli...",
+        "cadenceGenerated": "Generazione cadenza...",
+        "rythmeApplied": "Ritmo \"{name}\" applicato: {patternLength} tempi forti su {nbTemps}",
+        "navigationToGame": "Navigazione alla pagina di gioco..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() chiamato",
+        "checkboxesFound": "Checkbox trovate:",
+        "tempsFortDetected": "Tempo forte rilevato alla posizione:",
+        "cadenceFinale": "Cadenza finale:",
+        "horlogeCreation": "Creazione orologio con:",
+        "horlogeCreated": "Orologio creato e assegnato a window.horloge",
+        "premierDelai": "Primo ritardo:",
+        "intervalleDeclenche": "Intervallo attivato (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "Nuovo ritardo:"
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() chiamato con:",
+        "canvasNotFound": "Canvas non trovato:",
+        "canvasFound": "Canvas trovato:",
+        "proprietesInitialisees": "Proprietà inizializzate:",
+        "horlogeConstruite": "Orologio costruito con successo",
+        "genereInfos": "genereInfos() chiamato per {nbPastille} pastiglie",
+        "pastillePosition": "Pastiglia {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Posizioni delle pastiglie generate:",
+        "dessine": "Horloge.dessine() chiamato",
+        "grandCercle": "Cerchio grande disegnato, raggio:",
+        "dessinPastilles": "Disegno di {nb} pastiglie",
+        "pastilleDetails": "Pastiglia {num}:",
+        "dessinTermine": "Disegno terminato",
+        "horlogeConstruiteSimple": "Orologio costruito con successo",
+        "dessineSimple": "Disegno dell'orologio",
+        "grandCercleSimple": "Cerchio grande disegnato",
+        "dessinPastillesSimple": "Disegno delle pastiglie"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Chiudi",
+        "settings": "Impostazioni",
+        "levelUnknown": "Livello ?",
+        "level": "Livello {n}",
+        "shots": "{n} colpi",
+        "tempo": "Tempo",
+        "ok": "OK",
+        "beat": "Tempo {n}"
+      },
+      "game": {
+        "stop": "Stop",
+        "stopAria": "Ferma e torna all'elenco degli esercizi",
+        "canvasAria": "Gioco di ritmo",
+        "counter": "Colpi rimanenti: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "Tempo forte!",
+        "veryGood": "Molto bene!",
+        "good": "Bene",
+        "average": "Medio",
+        "offsetRecorded": "Scarto registrato",
+        "offsetRecordedMs": "Scarto registrato: {ms} ms",
+        "missedBeat": "Tempo forte mancato"
+      },
+      "results": {
+        "trialOut": "Tentativo {n}: <strong>OUT</strong> (tempo forte mancato)",
+        "trialLine": "Tentativo {n}: <strong>{ms} ms</strong> ({direction} - {status})",
+        "early": "in anticipo",
+        "late": "in ritardo",
+        "onTime": "a tempo",
+        "valid": "Valido",
+        "wrong": "Errato",
+        "invalid": "Non valido"
+      },
+      "user": {
+        "resetDone": "Progressi azzerati."
+      },
+      "level": {
+        "settingsTitle": "Impostazioni",
+        "levelsTitle": "I tre livelli",
+        "levelsHelp": "Per scegliere un livello, tocca la sua icona accanto a un esercizio.",
+        "toleranceNote": "Il primo tempo forte di partenza non viene mai contato come errore. In Principiante, anche un tempo forte mancato non conta.",
+        "validate": "Conferma",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "Mancato",
+        "missedNoPenalty": "Senza penalità",
+        "firstBeat": "1° tempo",
+        "notCounted": "Non contato (partenza)",
+        "early": "In anticipo",
+        "late": "In ritardo",
+        "onTime": "A tempo",
+        "wrongMissed": "Errato / Mancato",
+        "noClick": "Nessun tocco rilevato.",
+        "intro": "Conferma quando sei pronto a iniziare l'esercizio.",
+        "startExercise": "Inizia l'esercizio",
+        "success": "Livello superato!",
+        "failure": "Livello non superato",
+        "tickInterval": "Intervallo tic",
+        "absAverage": "Media assoluta",
+        "stdDev": "Deviazione standard",
+        "detail": "Dettaglio degli scarti ({n} tentativi):",
+        "offset": "Scarto",
+        "position": "Posizione",
+        "next": "Livello successivo",
+        "replay": "Gioca ancora",
+        "retry": "Riprova",
+        "errorsCount": " • Errori: {total}/{max} max",
+        "errorsMax": " • Max {max} errori",
+        "goal": "Obiettivo ({label}): ≤ {ms} ms{errors}",
+        "myBest": "Il tuo record: {ms} ms",
+        "noMyBest": "Ancora nessun record per questo esercizio",
+        "bravo": {
+          "top": [
+            "Incredibile! {ms} ms di scarto medio, livello da vero batterista.",
+            "Che precisione! {ms} ms: all'orecchio è perfetto.",
+            "Impressionante: {ms} ms. Un metronomo umano!",
+            "Superbo! A {ms} ms dal battito, tu e il ritmo siete una cosa sola."
+          ],
+          "bien": [
+            "Bravo, {ms} ms di scarto medio: suonato molto bene!",
+            "Eccellente! Meno di 50 ms, hai il ritmo nel sangue.",
+            "Bellissima partita: {ms} ms, pochi fanno così bene.",
+            "Super regolare! {ms} ms, questo è groove.",
+            "Complimenti! A {ms} ms nessuno sente la differenza."
+          ],
+          "moyen": [
+            "Ben fatto! {ms} ms, tieni il ritmo. I 50 ms sono alla tua portata.",
+            "Buona base: {ms} ms. Ancora qualche partita e migliorerà.",
+            "Sei sulla strada giusta: {ms} ms di scarto medio.",
+            "Niente male! Rilassa la mano e lasciati portare dal suono."
+          ],
+          "dur": [
+            "Non mollare: il ritmo arriva suonando, ogni tentativo conta.",
+            "È un esercizio difficile. Prima ascolta, poi batti, arriverà.",
+            "Tutti cominciano da qui! Contare ad alta voce aiuta molto.",
+            "Coraggio! Batti il tempo col piede e la mano seguirà."
+          ],
+          "presque": [
+            "Ci sei quasi! La tua precisione è già molto buona: {ms} ms.",
+            "A un passo! {ms} ms di scarto medio, mantieni questa precisione fino alla fine.",
+            "Bella precisione: {ms} ms. Ancora un tentativo ed è fatta."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "Tendi a battere in anticipo ({ms} ms in media). Ascolta il clic e aspettalo un po'.",
+            "Anticipi il clic di {ms} ms in media. Respira, arriva!",
+            "Parti un po' presto ({ms} ms in media). Lascia che il suono venga da te."
+          ],
+          "late": [
+            "Tendi a battere in ritardo ({ms} ms in media). Anticipa appena un po' il clic.",
+            "Segui il clic di {ms} ms in media. Intuiscilo invece di aspettarlo.",
+            "Arrivi un po' tardi ({ms} ms in media). Senti arrivare il battito e batti con lui."
+          ],
+          "centered": [
+            "Ben centrato: i tuoi scarti si bilanciano attorno al battito ({ms} ms in media).",
+            "Bell'equilibrio: né in anticipo né in ritardo ({ms} ms in media)."
+          ]
+        },
+        "errorsMax1": " • Max 1 errore",
+        "errorsMax0": " • Nessun errore ammesso",
+        "introDuo": "Tocca le due voci: con due mani è più facile, ma va bene anche un solo dito.",
+        "voicesLabel": "Numero di voci",
+        "duoOffer": "Vinto con 1 voce! Prova con 2 voci.",
+        "voicesChoice": "Scegli 1 o 2 voci:",
+        "playMode": "Gioca con {mode}",
+        "symbolPerfect": "Centro perfetto: meno di 5 ms",
+        "symbolGood": "Ottimo: meno di 20 ms",
+        "languageLabel": "Lingua"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Principiante",
+          "description": "150 ms • max 2 errori"
+        },
+        "pro": {
+          "label": "Pro",
+          "description": "110 ms • max 1 errore"
+        },
+        "expert": {
+          "label": "Esperto",
+          "description": "75 ms • nessun errore ammesso"
+        }
+      },
+      "apps": {
+        "tabLevel": "Livello"
+      },
+      "exercises": {
+        "title": "Tutti gli esercizi",
+        "continue": "Continua: {name}",
+        "play": "Gioca {name} a livello {label}",
+        "playBest": "Rigioca {name} a livello {label} (miglior punteggio: {ms} ms)",
+        "locked": "{label}: supera prima il livello precedente",
+        "legendPrecision": "Precisione:",
+        "legendBest": "Miglior punteggio",
+        "rhythms": {
+          "rock": "Rock",
+          "bossa-nova": "Bossa nova",
+          "rumba": "Rumba",
+          "samba": "Samba",
+          "valse": "Valzer",
+          "shuffle": "Shuffle",
+          "tresillo": "Tresillo",
+          "charleston": "Charleston",
+          "tango": "Tango",
+          "cha-cha": "Cha-cha-cha",
+          "clave-son": "Clave son",
+          "clave-rumba": "Clave rumba",
+          "funk": "Funk",
+          "afro-68": "Afro 6/8",
+          "cinq-temps": "Cinque tempi (5/4)",
+          "balkan": "Balcanico (7/8)"
+        },
+        "modeSimple": "1 voce",
+        "modeDuo": "2 voci",
+        "modeLabel": "Numero di voci da suonare",
+        "simpleHint": "La batteria suona con te: tocca il ritmo del cerchio grande.",
+        "duoHint": "La cassa (o un altro elemento) si aggiunge su un cerchio piccolo. Tocca le due voci, con due mani o con un solo dito."
+      },
+      "drums": {
+        "kick": "Cassa",
+        "snare": "Rullante",
+        "cross": "Cross-stick",
+        "cowbell": "Campanaccio",
+        "claves": "Claves",
+        "ride": "Ride",
+        "bigCircle": "cerchio grande",
+        "smallCircle": "cerchio piccolo"
+      }
+    }
+  },
+  "ja": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "RythmeClic へようこそ！",
+        "message2": "「サウンドを有効にする」をクリックして開始してください。",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> サウンドを有効にする"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> スタート",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> 設定",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> 履歴"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> プレイ中",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> 戻る",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> もう一度",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> メニュー"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> 設定",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> スコア履歴",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "カーソルが青い点を通過するときに<b>スペースバー</b>を押してください。",
+        "mobile": "カーソルが青い点を通過するときに<b>下のボタン</b>を押してください。",
+        "tapButton": "TAP",
+        "general": "針が緑の点を通るときに画面をタップしてね。",
+        "generalDuo": "針が緑かピンクの点を通るときに画面をタップしてね。"
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> ゲームを開始",
+      "rhythmLabel": "リズム：",
+      "feedback": {
+        "waiting": "次のビートを待っています...",
+        "expert": "エキスパート！",
+        "veryGood": "とても良い！",
+        "average": "平均",
+        "error": "エラー"
+      },
+      "counter": {
+        "remaining": "残りのヒット："
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> ゲーム",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> 設定",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> 履歴"
+      },
+      "rhythms": {
+        "label": "プリセットリズム：",
+        "placeholder": "-- リズムを選択 --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> 保存",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> 削除",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> プリセットリズム"
+      },
+      "game": {
+        "nbTempsLabel": "拍数",
+        "nbCoupsLabel": "ヒット数"
+      },
+      "audio": {
+        "speedLabel": "速度",
+        "vol1Label": "Tchhh 音量",
+        "vol2Label": "Poom 音量"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> 速度：{value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> 速度"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> ヒット数：{value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> ヒット数"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> テーマ：",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> ダーク",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> カラー",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> 白黒"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "エキスパート",
+        "veryGood": "とても良い",
+        "average": "平均",
+        "error": "エラー"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> もう一度",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> メニュー"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> パフォーマンス",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> 統計",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> ずれ (ms)",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> 世界最高記録"
+      },
+      "stats": {
+        "average": "平均：",
+        "gamesPlayed": "プレイ回数：",
+        "globalAverage": "全体平均：",
+        "standardDeviation": "標準偏差："
+      },
+      "bestScore": "ベストスコア：--",
+      "offsets": {
+        "title": "ずれ (ms)"
+      }
+    },
+    "history": {
+      "clearButton": "履歴を消去",
+      "recentGames": "最近の5ゲーム",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> やり直す",
+      "noRecentScores": "最近のスコアはありません",
+      "confirmClear": "スコア履歴をすべて消去してもよろしいですか？",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> 全体統計",
+        "gamesPlayed": "プレイ回数：",
+        "globalAverage": "全体平均：",
+        "bestScore": "ベストスコア：",
+        "standardDeviation": "標準偏差：",
+        "minMax": "最小/最大：",
+        "noGames": "まだゲームをプレイしていません"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "ボサノヴァ",
+      "rumba": "ルンバ",
+      "samba": "サンバ",
+      "custom1": "カスタムリズム 1",
+      "custom2": "カスタムリズム 2",
+      "custom3": "カスタムリズム 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "showGamePage() が呼ばれました",
+        "prepareGame": "prepareGame() が呼ばれました",
+        "mobileDetected": "モバイルデバイスを検出",
+        "desktopDetected": "デスクトップデバイスを検出",
+        "horlogeFound": "時計が見つかりました、描画中...",
+        "horlogeNotFound": "時計が見つかりません！"
+      },
+      "console": {
+        "toggle": "縮小/拡大",
+        "clear": "ログを消去",
+        "copy": "ログをコピー",
+        "fontPlus": "フォントを大きくする",
+        "fontMinus": "フォントを小さくする",
+        "close": "コンソールを閉じる",
+        "resize": "サイズ変更"
+      },
+      "rhythms": {
+        "chargerRythme": "chargerRythme() が呼ばれました：",
+        "applyRythme": "RythmesManager.applyRythme() が呼ばれました：",
+        "rythmeNotFound": "リズムが見つかりません：",
+        "rythmeFound": "リズムが見つかりました：",
+        "nbTempsUpdated": "nb_temps が更新されました：",
+        "checkboxesFound": "チェックボックスが見つかりました：",
+        "checkboxChecked": "チェックボックス {position} がチェックされました",
+        "checkboxNotFound": "チェックボックス {position} が見つかりません",
+        "symbolsUpdated": "シンボルを更新中...",
+        "cadenceGenerated": "ケイデンスを生成中...",
+        "rythmeApplied": "リズム \"{name}\" を適用：{patternLength} 拍 / {nbTemps}",
+        "navigationToGame": "ゲームページへ移動中..."
+      },
+      "cadence": {
+        "genereCadence": "genereCadence() が呼ばれました",
+        "checkboxesFound": "チェックボックスが見つかりました：",
+        "tempsFortDetected": "強拍を検出した位置：",
+        "cadenceFinale": "最終ケイデンス：",
+        "horlogeCreation": "時計を作成中：",
+        "horlogeCreated": "時計が作成され、window.horloge に割り当てられました",
+        "premierDelai": "最初の遅延：",
+        "intervalleDeclenche": "インターバルがトリガーされました (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "新しい遅延："
+      },
+      "horloge": {
+        "constructor": "Horloge.constructor() が呼ばれました：",
+        "canvasNotFound": "Canvas が見つかりません：",
+        "canvasFound": "Canvas が見つかりました：",
+        "proprietesInitialisees": "プロパティが初期化されました：",
+        "horlogeConstruite": "時計が正常に構築されました",
+        "genereInfos": "genereInfos() が {nbPastille} 個のパスティーユに対して呼ばれました",
+        "pastillePosition": "パスティーユ {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "パスティーユの位置が生成されました：",
+        "dessine": "Horloge.dessine() が呼ばれました",
+        "grandCercle": "大きな円が描かれました、半径：",
+        "dessinPastilles": "{nb} 個のパスティーユを描画中",
+        "pastilleDetails": "パスティーユ {num}:",
+        "dessinTermine": "描画が完了しました",
+        "horlogeConstruiteSimple": "時計が正常に構築されました",
+        "dessineSimple": "時計の描画",
+        "grandCercleSimple": "大きな円が描かれました",
+        "dessinPastillesSimple": "パスティーユの描画"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "閉じる",
+        "settings": "設定",
+        "levelUnknown": "レベル ?",
+        "level": "レベル {n}",
+        "shots": "{n} 打",
+        "tempo": "テンポ",
+        "ok": "OK",
+        "beat": "{n}拍目"
+      },
+      "game": {
+        "stop": "停止",
+        "stopAria": "停止して練習一覧に戻る",
+        "canvasAria": "リズムゲーム",
+        "counter": "残り: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "強拍！",
+        "veryGood": "とても良い！",
+        "good": "良い",
+        "average": "まあまあ",
+        "offsetRecorded": "ズレを記録",
+        "offsetRecordedMs": "ズレを記録: {ms} ms",
+        "missedBeat": "強拍を逃しました"
+      },
+      "results": {
+        "trialOut": "試行 {n}: <strong>OUT</strong>（強拍を逃しました）",
+        "trialLine": "試行 {n}: <strong>{ms} ms</strong>（{direction} - {status}）",
+        "early": "早い",
+        "late": "遅い",
+        "onTime": "ぴったり",
+        "valid": "有効",
+        "wrong": "ミス",
+        "invalid": "無効"
+      },
+      "user": {
+        "resetDone": "進行状況をリセットしました。"
+      },
+      "level": {
+        "settingsTitle": "設定",
+        "levelsTitle": "3つのレベル",
+        "levelsHelp": "レベルを選ぶには、練習の横にあるアイコンをタップします。",
+        "toleranceNote": "最初の強拍はミスとして数えられません。初心者では、逃した強拍も数えられません。",
+        "validate": "決定",
+        "badge": "{label} • ≤ {ms} ms • {errorsText}",
+        "missed": "ミス",
+        "missedNoPenalty": "ペナルティなし",
+        "firstBeat": "1拍目",
+        "notCounted": "カウントなし（開始）",
+        "early": "早い",
+        "late": "遅い",
+        "onTime": "ぴったり",
+        "wrongMissed": "ミス / 逃し",
+        "noClick": "タップが検出されませんでした。",
+        "intro": "準備ができたら決定して練習を始めましょう。",
+        "startExercise": "練習を始める",
+        "success": "レベルクリア！",
+        "failure": "レベル未達成",
+        "tickInterval": "ティック間隔",
+        "absAverage": "絶対平均",
+        "stdDev": "標準偏差",
+        "detail": "ズレの詳細（{n} 回）:",
+        "offset": "ズレ",
+        "position": "位置",
+        "next": "次のレベル",
+        "replay": "もう一度プレイ",
+        "retry": "もう一度",
+        "errorsCount": " • ミス: {total}/{max} 最大",
+        "errorsMax": " • 最大 {max} ミス",
+        "goal": "目標（{label}）: ≤ {ms} ms{errors}",
+        "myBest": "自己ベスト: {ms} ms",
+        "noMyBest": "この練習の自己ベストはまだありません",
+        "bravo": {
+          "top": [
+            "信じられない！平均のズレは {ms} ms、本物のドラマー級です。",
+            "すごい精度！{ms} ms は耳には完璧に聞こえます。",
+            "お見事：{ms} ms。まるで人間メトロノーム！",
+            "最高です！拍からわずか {ms} ms、リズムと一体です。"
+          ],
+          "bien": [
+            "ブラボー！平均のズレ {ms} ms、とても上手です！",
+            "素晴らしい！50 ms 未満、リズム感は本物です。",
+            "とても良い演奏：{ms} ms。ここまでできる人は多くありません。",
+            "とても安定しています！{ms} ms、グルーヴしています。",
+            "おめでとう！{ms} ms なら誰も違いに気づきません。"
+          ],
+          "moyen": [
+            "いい調子！{ms} ms、リズムに乗れています。50 ms はもうすぐです。",
+            "良い土台です：{ms} ms。あと何回か練習すれば、さらに縮まります。",
+            "順調です：平均のズレは {ms} ms。",
+            "なかなかです！手の力を抜いて、音に身を任せましょう。"
+          ],
+          "dur": [
+            "あきらめないで。リズムは続けるほど身につきます。",
+            "難しい練習です。まず聴いて、それからタップ。きっとできます。",
+            "誰もがここから始めます！声に出して数えるととても効果的です。",
+            "がんばって！足で拍をとれば、手もついてきます。"
+          ],
+          "presque": [
+            "あと少し！精度はもうとても良いです：{ms} ms。",
+            "惜しい！平均 {ms} ms、この精度を最後まで保ちましょう。",
+            "良い精度です：{ms} ms。もう一回でクリアできそうです。"
+          ]
+        },
+        "tendency": {
+          "early": [
+            "早めにタップする傾向があります（平均 {ms} ms）。クリックをよく聴いて、少し待ちましょう。",
+            "クリックより平均 {ms} ms 早いです。深呼吸して、音を待ちましょう。",
+            "少し早く出ています（平均 {ms} ms）。音が来るのを待ってみましょう。"
+          ],
+          "late": [
+            "遅れてタップする傾向があります（平均 {ms} ms）。クリックをほんの少し先読みしましょう。",
+            "クリックより平均 {ms} ms 遅れています。待つのではなく、予測しましょう。",
+            "少し遅れています（平均 {ms} ms）。拍が来るのを感じて、一緒にタップしましょう。"
+          ],
+          "centered": [
+            "よく合っています：ズレが拍の前後でつり合っています（平均 {ms} ms）。",
+            "良いバランス：早すぎず、遅すぎず（平均 {ms} ms）。"
+          ]
+        },
+        "errorsMax0": " • ミスなし",
+        "introDuo": "2つのパートをタップします。両手だと簡単ですが、指1本でも大丈夫です。",
+        "voicesLabel": "パートの数",
+        "duoOffer": "1パートでクリア！2パートに挑戦しよう。",
+        "voicesChoice": "1パートか2パートを選んでください：",
+        "playMode": "{mode}でプレイ",
+        "symbolPerfect": "ど真ん中：5 ms未満",
+        "symbolGood": "とても良い：20 ms未満",
+        "errorsMax1": " • 最大 1 ミス",
+        "languageLabel": "言語"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "初心者",
+          "description": "150 ms • 最大2ミス"
+        },
+        "pro": {
+          "label": "プロ",
+          "description": "110 ms • 最大1ミス"
+        },
+        "expert": {
+          "label": "エキスパート",
+          "description": "75 ms • ミス不可"
+        }
+      },
+      "apps": {
+        "tabLevel": "レベル"
+      },
+      "exercises": {
+        "title": "すべての練習",
+        "continue": "続ける：{name}",
+        "play": "{name} を{label}でプレイ",
+        "playBest": "{name} を{label}で再プレイ（ベストスコア：{ms} ms）",
+        "locked": "{label}：先に前のレベルをクリアしてください",
+        "legendPrecision": "精度：",
+        "legendBest": "ベストスコア",
+        "rhythms": {
+          "rock": "ロック",
+          "bossa-nova": "ボサノヴァ",
+          "rumba": "ルンバ",
+          "samba": "サンバ",
+          "valse": "ワルツ",
+          "shuffle": "シャッフル",
+          "tresillo": "トレシージョ",
+          "charleston": "チャールストン",
+          "tango": "タンゴ",
+          "cha-cha": "チャチャチャ",
+          "clave-son": "ソン・クラーベ",
+          "clave-rumba": "ルンバ・クラーベ",
+          "funk": "ファンク",
+          "afro-68": "アフロ 6/8",
+          "cinq-temps": "5拍子 (5/4)",
+          "balkan": "バルカン (7/8)"
+        },
+        "modeSimple": "1パート",
+        "modeDuo": "2パート",
+        "modeLabel": "タップするパートの数",
+        "simpleHint": "ドラムが一緒に演奏します。大きい円のリズムをタップしましょう。",
+        "duoHint": "バスドラム（または別の楽器）が小さい円に加わります。両手でも指1本でも、2つのパートをタップしましょう。"
+      },
+      "drums": {
+        "kick": "バスドラム",
+        "snare": "スネア",
+        "cross": "クロススティック",
+        "cowbell": "カウベル",
+        "claves": "クラベス",
+        "ride": "ライド",
+        "bigCircle": "大きい円",
+        "smallCircle": "小さい円"
+      }
+    }
+  },
+  "ru": {
+    "navigation": {
+      "pageTitle": "RythmeClic – Beat Trainer",
+      "welcome": {
+        "title": "RythmeClic",
+        "message1": "Добро пожаловать в RythmeClic!",
+        "message2": "Нажмите «Включить звук», чтобы начать.",
+        "activateButton": "<img class='ui-icon' src='img/ui-icons/speaker.png' alt=''> Включить звук"
+      },
+      "menu": {
+        "title": "RythmeClic",
+        "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Начать",
+        "settingsButton": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Настройки",
+        "historyButton": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> История"
+      },
+      "game": {
+        "title": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Игра идёт",
+        "backButton": "<img class='ui-icon' src='img/ui-icons/arrow-left.png' alt=''> Назад",
+        "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Заново",
+        "menuButton": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Меню"
+      },
+      "settings": {
+        "title": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Настройки",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      },
+      "history": {
+        "title": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> История результатов",
+        "closeButton": "<img class='ui-icon' src='img/ui-icons/close.png' alt=''>"
+      }
+    },
+    "game": {
+      "instructions": {
+        "pc": "Нажмите <b>пробел</b>, когда<br>курсор проходит над синей точкой.",
+        "mobile": "Нажмите <b>кнопку ниже</b>, когда<br>курсор проходит над синей точкой.",
+        "tapButton": "TAP",
+        "general": "Коснись экрана, когда стрелка проходит зелёную точку.",
+        "generalDuo": "Коснись экрана, когда стрелка проходит зелёную или розовую точку."
+      },
+      "startButton": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Начать игру",
+      "rhythmLabel": "Ритм:",
+      "feedback": {
+        "waiting": "Ждите следующего такта...",
+        "expert": "Эксперт!",
+        "veryGood": "Очень хорошо!",
+        "average": "Средне",
+        "error": "Ошибка"
+      },
+      "counter": {
+        "remaining": "Осталось ударов:"
+      }
+    },
+    "settings": {
+      "tabs": {
+        "game": "<img class='ui-icon' src='img/ui-icons/play-game.png' alt=''> Игра",
+        "settings": "<img class='ui-icon' src='img/ui-icons/gear.png' alt=''> Настройки",
+        "history": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> История"
+      },
+      "rhythms": {
+        "label": "Предустановленные ритмы:",
+        "placeholder": "-- Выбрать ритм --",
+        "saveButton": "<img class='ui-icon' src='img/ui-icons/save.png' alt=''> Сохранить",
+        "deleteButton": "<img class='ui-icon' src='img/ui-icons/trash.png' alt=''> Удалить",
+        "predefinedTitle": "<img class='ui-icon' src='img/ui-icons/note.png' alt=''> Предустановленные ритмы"
+      },
+      "game": {
+        "nbTempsLabel": "Доли",
+        "nbCoupsLabel": "Удары"
+      },
+      "audio": {
+        "speedLabel": "Скорость",
+        "vol1Label": "Громкость Tchhh",
+        "vol2Label": "Громкость Poom"
+      },
+      "levels": {
+        "speed": {
+          "title": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Скорость: {value} BPM",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Скорость"
+        },
+        "shots": {
+          "title": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Количество ударов: {value}",
+          "titleDefault": "<img class='ui-icon' src='img/ui-icons/target.png' alt=''> Количество ударов"
+        }
+      },
+      "theme": {
+        "label": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Тема:",
+        "dark": "<img class='ui-icon' src='img/ui-icons/moon.png' alt=''> Тёмная",
+        "default": "<img class='ui-icon' src='img/ui-icons/palette.png' alt=''> Цветная",
+        "monochrome": "<img class='ui-icon' src='img/ui-icons/circle-black.png' alt=''> Чёрно-белая"
+      }
+    },
+    "results": {
+      "legend": {
+        "expert": "Эксперт",
+        "veryGood": "Очень хорошо",
+        "average": "Средне",
+        "error": "Ошибка"
+      },
+      "actions": {
+        "restart": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Заново",
+        "menu": "<img class='ui-icon' src='img/ui-icons/home.png' alt=''> Меню"
+      },
+      "sections": {
+        "performance": "<img class='ui-icon' src='img/ui-icons/chart.png' alt=''> Результативность",
+        "statistics": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Статистика",
+        "offsets": "<img class='ui-icon' src='img/ui-icons/stopwatch.png' alt=''> Отклонения в мс",
+        "worldBest": "<img class='ui-icon' src='img/ui-icons/globe.png' alt=''> Лучшие в мире"
+      },
+      "stats": {
+        "average": "Среднее:",
+        "gamesPlayed": "Сыграно игр:",
+        "globalAverage": "Общее среднее:",
+        "standardDeviation": "Стандартное отклонение:"
+      },
+      "bestScore": "Лучший результат: --",
+      "offsets": {
+        "title": "Отклонение (мс)"
+      }
+    },
+    "history": {
+      "clearButton": "Очистить историю",
+      "recentGames": "Последние 5 игр",
+      "restartButton": "<img class='ui-icon' src='img/ui-icons/retry.png' alt=''> Перезапустить",
+      "noRecentScores": "Нет недавних результатов",
+      "confirmClear": "Вы уверены, что хотите очистить всю историю результатов?",
+      "globalStats": {
+        "title": "<img class='ui-icon' src='img/ui-icons/stats.png' alt=''> Общая статистика",
+        "gamesPlayed": "Сыграно игр:",
+        "globalAverage": "Общее среднее:",
+        "bestScore": "Лучший результат:",
+        "standardDeviation": "Стандартное отклонение:",
+        "minMax": "Мин/Макс:",
+        "noGames": "Ещё не сыграно ни одной игры"
+      }
+    },
+    "rhythms": {
+      "bossa-nova": "Боссанова",
+      "rumba": "Румба",
+      "samba": "Самба",
+      "custom1": "Пользовательский ритм 1",
+      "custom2": "Пользовательский ритм 2",
+      "custom3": "Пользовательский ритм 3"
+    },
+    "logs": {
+      "navigation": {
+        "showGamePage": "вызван showGamePage()",
+        "prepareGame": "вызван prepareGame()",
+        "mobileDetected": "Обнаружено мобильное устройство",
+        "desktopDetected": "Обнаружено настольное устройство",
+        "horlogeFound": "Часы найдены, идёт отрисовка...",
+        "horlogeNotFound": "Часы не найдены!"
+      },
+      "console": {
+        "toggle": "Свернуть/Развернуть",
+        "clear": "Очистить логи",
+        "copy": "Копировать логи",
+        "fontPlus": "Увеличить шрифт",
+        "fontMinus": "Уменьшить шрифт",
+        "close": "Закрыть консоль",
+        "resize": "Изменить размер"
+      },
+      "rhythms": {
+        "chargerRythme": "вызван chargerRythme() с:",
+        "applyRythme": "вызван RythmesManager.applyRythme() с:",
+        "rythmeNotFound": "Ритм не найден:",
+        "rythmeFound": "Ритм найден:",
+        "nbTempsUpdated": "nb_temps обновлён:",
+        "checkboxesFound": "Найдено чекбоксов:",
+        "checkboxChecked": "Чекбокс {position} отмечен",
+        "checkboxNotFound": "Чекбокс {position} не найден",
+        "symbolsUpdated": "Обновление символов...",
+        "cadenceGenerated": "Генерация каденции...",
+        "rythmeApplied": "Ритм \"{name}\" применён: {patternLength} сильных долей из {nbTemps}",
+        "navigationToGame": "Переход на страницу игры..."
+      },
+      "cadence": {
+        "genereCadence": "вызван genereCadence()",
+        "checkboxesFound": "Найдено чекбоксов:",
+        "tempsFortDetected": "Сильная доля обнаружена в позиции:",
+        "cadenceFinale": "Итоговая каденция:",
+        "horlogeCreation": "Создание часов с:",
+        "horlogeCreated": "Часы созданы и назначены window.horloge",
+        "premierDelai": "Первая задержка:",
+        "intervalleDeclenche": "Интервал сработал (genereCadence)",
+        "delaiRythme": "delaiRythme:",
+        "nouveauDelai": "Новая задержка:"
+      },
+      "horloge": {
+        "constructor": "вызван Horloge.constructor() с:",
+        "canvasNotFound": "Canvas не найден:",
+        "canvasFound": "Canvas найден:",
+        "proprietesInitialisees": "Свойства инициализированы:",
+        "horlogeConstruite": "Часы успешно построены",
+        "genereInfos": "вызван genereInfos() для {nbPastille} пастилок",
+        "pastillePosition": "Пастилка {num}: angle={angle}, x={x}, y={y}",
+        "positionsGenerees": "Позиции пастилок сгенерированы:",
+        "dessine": "вызван Horloge.dessine()",
+        "grandCercle": "Большой круг нарисован, радиус:",
+        "dessinPastilles": "Отрисовка {nb} пастилок",
+        "pastilleDetails": "Пастилка {num}:",
+        "dessinTermine": "Отрисовка завершена",
+        "horlogeConstruiteSimple": "Часы успешно построены",
+        "dessineSimple": "Отрисовка часов",
+        "grandCercleSimple": "Большой круг нарисован",
+        "dessinPastillesSimple": "Отрисовка пастилок"
+      }
+    },
+    "ui": {
+      "common": {
+        "close": "Закрыть",
+        "settings": "Настройки",
+        "levelUnknown": "Уровень ?",
+        "level": "Уровень {n}",
+        "shots": "{n} ударов",
+        "tempo": "Темп",
+        "ok": "OK",
+        "beat": "Доля {n}"
+      },
+      "game": {
+        "stop": "Стоп",
+        "stopAria": "Остановить и вернуться к списку упражнений",
+        "canvasAria": "Ритм-игра",
+        "counter": "Осталось ударов: {remaining}/{total}"
+      },
+      "feedback": {
+        "strongBeat": "Сильная доля!",
+        "veryGood": "Очень хорошо!",
+        "good": "Хорошо",
+        "average": "Средне",
+        "offsetRecorded": "Отклонение записано",
+        "offsetRecordedMs": "Отклонение записано: {ms} мс",
+        "missedBeat": "Сильная доля пропущена"
+      },
+      "results": {
+        "trialOut": "Попытка {n}: <strong>OUT</strong> (сильная доля пропущена)",
+        "trialLine": "Попытка {n}: <strong>{ms} мс</strong> ({direction} - {status})",
+        "early": "раньше",
+        "late": "позже",
+        "onTime": "точно",
+        "valid": "Засчитано",
+        "wrong": "Ошибка",
+        "invalid": "Не засчитано"
+      },
+      "user": {
+        "resetDone": "Прогресс сброшен."
+      },
+      "level": {
+        "settingsTitle": "Настройки",
+        "levelsTitle": "Три уровня",
+        "levelsHelp": "Чтобы выбрать уровень, нажми на его значок рядом с упражнением.",
+        "toleranceNote": "Первая сильная доля при старте никогда не считается ошибкой. На уровне «Новичок» пропущенная сильная доля тоже не считается.",
+        "validate": "Подтвердить",
+        "badge": "{label} • ≤ {ms} мс • {errorsText}",
+        "missed": "Пропуск",
+        "missedNoPenalty": "Без штрафа",
+        "firstBeat": "1-я доля",
+        "notCounted": "Не учитывается (старт)",
+        "early": "Раньше",
+        "late": "Позже",
+        "onTime": "Точно",
+        "wrongMissed": "Ошибка / Пропуск",
+        "noClick": "Нажатий не обнаружено.",
+        "intro": "Подтвердите, когда будете готовы начать упражнение.",
+        "startExercise": "Начать упражнение",
+        "success": "Уровень пройден!",
+        "failure": "Уровень не пройден",
+        "tickInterval": "Интервал тика",
+        "absAverage": "Средний модуль",
+        "stdDev": "Стандартное отклонение",
+        "detail": "Подробности отклонений ({n} попыток):",
+        "offset": "Отклонение",
+        "position": "Позиция",
+        "next": "Следующий уровень",
+        "replay": "Сыграть ещё",
+        "retry": "Повторить",
+        "errorsCount": " • Ошибки: {total}/{max} макс.",
+        "errorsMax": " • Макс. ошибок: {max}",
+        "goal": "Цель ({label}): ≤ {ms} мс{errors}",
+        "myBest": "Твой рекорд: {ms} мс",
+        "noMyBest": "На этом упражнении у тебя пока нет рекорда",
+        "bravo": {
+          "top": [
+            "Невероятно! Среднее отклонение {ms} мс: уровень настоящего барабанщика.",
+            "Какая точность! {ms} мс: на слух это идеально.",
+            "Впечатляет: {ms} мс. Живой метроном!",
+            "Великолепно! Всего {ms} мс от доли, ты и ритм едины."
+          ],
+          "bien": [
+            "Браво, среднее отклонение {ms} мс: отличная игра!",
+            "Отлично! Меньше 50 мс, ритм у тебя в крови.",
+            "Прекрасная игра: {ms} мс, мало у кого так получается.",
+            "Очень ровно! {ms} мс, это настоящий грув.",
+            "Поздравляем! При {ms} мс разницы никто не услышит."
+          ],
+          "moyen": [
+            "Хорошая работа! {ms} мс, ты держишь ритм. 50 мс уже близко.",
+            "Хорошая основа: {ms} мс. Ещё несколько игр, и станет точнее.",
+            "Ты на верном пути: среднее отклонение {ms} мс.",
+            "Совсем неплохо! Расслабь руку и доверься звуку."
+          ],
+          "dur": [
+            "Не сдавайся: ритм приходит с игрой, каждая попытка важна.",
+            "Это трудное упражнение. Сначала слушай, потом нажимай, всё получится.",
+            "Все с этого начинают! Считать вслух очень помогает.",
+            "Смелее! Отбивай такт ногой, и рука подхватит."
+          ],
+          "presque": [
+            "Почти получилось! Твоя точность уже очень хороша: {ms} мс.",
+            "Совсем близко! В среднем {ms} мс, сохрани эту точность до конца.",
+            "Отличная точность: {ms} мс. Ещё одна попытка, и всё выйдет."
+          ]
+        },
+        "tendency": {
+          "early": [
+            "Ты склонен нажимать раньше ({ms} мс в среднем). Слушай щелчок и чуть подожди его.",
+            "Ты опережаешь щелчок в среднем на {ms} мс. Выдохни, он уже идёт!",
+            "Ты начинаешь рановато ({ms} мс в среднем). Дай звуку прийти к тебе."
+          ],
+          "late": [
+            "Ты склонен нажимать позже ({ms} мс в среднем). Старайся чуть опередить щелчок.",
+            "Ты отстаёшь от щелчка в среднем на {ms} мс. Предугадывай его, а не жди.",
+            "Ты немного опаздываешь ({ms} мс в среднем). Почувствуй долю заранее и нажимай вместе с ней."
+          ],
+          "centered": [
+            "Хорошо по центру: отклонения уравновешиваются вокруг доли ({ms} мс в среднем).",
+            "Отличный баланс: ни рано, ни поздно ({ms} мс в среднем)."
+          ]
+        },
+        "errorsMax0": " • Без ошибок",
+        "introDuo": "Отстукивай оба голоса: двумя руками проще, но можно и одним пальцем.",
+        "voicesLabel": "Число голосов",
+        "duoOffer": "Пройдено с 1 голосом! Попробуй 2 голоса.",
+        "voicesChoice": "Выбери 1 или 2 голоса:",
+        "playMode": "Играть: {mode}",
+        "symbolPerfect": "В яблочко: меньше 5 ms",
+        "symbolGood": "Отлично: меньше 20 ms",
+        "errorsMax1": " • Макс. ошибок: 1",
+        "languageLabel": "Язык"
+      },
+      "difficulty": {
+        "debutant": {
+          "label": "Новичок",
+          "description": "150 мс • макс. 2 ошибки"
+        },
+        "pro": {
+          "label": "Профи",
+          "description": "110 мс • макс. 1 ошибка"
+        },
+        "expert": {
+          "label": "Эксперт",
+          "description": "75 мс • без ошибок"
+        }
+      },
+      "apps": {
+        "tabLevel": "Уровень"
+      },
+      "exercises": {
+        "title": "Все упражнения",
+        "continue": "Продолжить: {name}",
+        "play": "Играть {name} на уровне {label}",
+        "playBest": "Переиграть {name} на уровне {label} (лучший результат: {ms} мс)",
+        "locked": "{label}: сначала пройдите предыдущий уровень",
+        "legendPrecision": "Точность:",
+        "legendBest": "Лучший результат",
+        "rhythms": {
+          "rock": "Рок",
+          "bossa-nova": "Боссанова",
+          "rumba": "Румба",
+          "samba": "Самба",
+          "valse": "Вальс",
+          "shuffle": "Шаффл",
+          "tresillo": "Тресильо",
+          "charleston": "Чарльстон",
+          "tango": "Танго",
+          "cha-cha": "Ча-ча-ча",
+          "clave-son": "Сон-клаве",
+          "clave-rumba": "Румба-клаве",
+          "funk": "Фанк",
+          "afro-68": "Афро 6/8",
+          "cinq-temps": "Пять долей (5/4)",
+          "balkan": "Балканский (7/8)"
+        },
+        "modeSimple": "1 голос",
+        "modeDuo": "2 голоса",
+        "modeLabel": "Сколько голосов отстукивать",
+        "simpleHint": "Барабаны играют с тобой: отстукивай ритм большого круга.",
+        "duoHint": "Бочка (или другой инструмент) добавляется на малом круге. Отстукивай оба голоса двумя руками или одним пальцем."
+      },
+      "drums": {
+        "kick": "Бочка",
+        "snare": "Малый барабан",
+        "cross": "Кросс-стик",
+        "cowbell": "Ковбелл",
+        "claves": "Клавесы",
+        "ride": "Райд",
+        "bigCircle": "большой круг",
+        "smallCircle": "малый круг"
+      }
+    }
+  }
+}

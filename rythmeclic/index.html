@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Les couleurs sont choisies par l'app : le téléphone ne doit pas les inverser (mode sombre forcé) -->
+    <meta name="color-scheme" content="only light">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title id="page-title">RythmeClic – Beat Trainer</title>
+
+    <!-- Favicon principal - configuration optimisée pour Brave -->
+    <link rel="icon" type="image/png" href="icons/rythmeclic.png">
+    <link rel="shortcut icon" type="image/png" href="icons/rythmeclic.png">
+    <link rel="icon" href="icons/rythmeclic.png">
+    <link rel="icon" type="image/x-icon" href="icons/rythmeclic.png">
+    <link rel="icon" href="favicon.ico">
+    <link rel="shortcut icon" href="favicon.ico">
+    
+    <!-- Meta tags spécifiques pour Brave -->
+    <meta name="msapplication-TileImage" content="icons/rythmeclic.png">
+    <meta name="msapplication-TileColor" content="#1e3c72">
+    <meta name="msapplication-config" content="none">
+    
+    <!-- Icônes Apple Touch pour iOS -->
+    <link rel="apple-touch-icon" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="icons/rythmeclic.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="icons/rythmeclic.png">
+
+    <!-- Meta tags pour la splash screen -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RythmeClic">
+    <meta name="theme-color" content="#1e3c72">
+
+    <link rel="stylesheet" href="css/css.css?v=1.0.6-20261217c" />
+    <link rel="stylesheet" href="css/themes.css?v=1.0.1-1753795682" />
+    <link rel="stylesheet" href="css/mediaq.css?v=1.0.1-1753795682" />
+    <link rel="stylesheet" href="css/mobile-optimizations.css?v=1.0.1-1753795682" />
+    <!-- id : évite que level-ui.js recharge ce fichier sans numéro de version -->
+    <link id="levels-css" rel="stylesheet" href="css/levels.css?v=1.0.54-20261222a" />
+    <link rel="stylesheet" href="autres-apps/autres-apps.css?v=20261221b" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+
+
+<!-- « demarrage » : rien du jeu n'est montré tant que la liste des exercices n'est pas affichée (voir levels.css) -->
+<body class="demarrage">
+
+    
+
+    
+    <!-- Page principale avec onglets -->
+    <div id="page-main" class="page active">
+        <!-- Contenu des onglets -->
+        <div class="tab-content">
+            <!-- Onglet Jeu/Résultats -->
+            <div id="tab-game" class="tab-panel active">
+                <!-- Vue Jeu -->
+                <div id="game-view" class="game-view">
+                    <div class="game-instructions">
+                        <p class="textPC hidden">
+                            <span id="instructionPC" data-i18n-html="game.instructions.pc"></span>
+                        </p>
+                        <p class="textTablette hidden">
+                            <span id="instructionTab" data-i18n-html="game.instructions.mobile"></span>
+                        </p>
+                        <p class="textGeneral" id="instructionGeneral">
+                            <!-- Le texte sera chargé dynamiquement via le système d'internationalisation -->
+                        </p>
+                    </div>
+
+                    <div class="game-canvas-container">
+                        <canvas id="canvas" width="420" height="420" data-i18n-aria="ui.game.canvasAria" tabindex="0"></canvas>
+                    </div>
+                    
+                    <div class="game-info">
+                        <div class="compteur"></div>
+                        <div class="msg" aria-live="polite"></div>
+                        
+                        <!-- Interface de jeu -->
+                        <div id="game-counter" class="game-counter" style="display: none;">
+                            
+                        </div>
+                        
+                        <div id="feedback-zone" class="feedback-zone" style="display: none;">
+                            <!-- Le feedback sera affiché ici -->
+                        </div>
+                        
+                        <button id="startGamePlayBtn" class="primary-btn" style="margin-top: 20px;">
+                            <span data-i18n-html="game.startButton"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <!-- Bouton TAP supprimé - utilisation de la zone de clic à la place -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone de clic pour le jeu -->
+    <div id="zoneClic"></div>
+
+    <!-- Zone d'info utilisateur et niveau -->
+    <div id="user-level-info" style="position:fixed;top:10px;left:10px;z-index:1000;background:#222;color:#fff;padding:8px 16px;border-radius:8px;font-size:1.1em;box-shadow:0 2px 8px rgba(0,0,0,0.15);font-weight:bold;letter-spacing:0.5px;">
+      <span id="user-level-label"></span>
+    </div>
+
+    <!-- Bouton d'accès aux paramètres en haut à droite -->
+    <button id="open-settings-btn" class="top-settings-btn" type="button" data-i18n-aria="ui.common.settings">
+      <img class="ui-icon" src="img/ui-icons/gear.png" alt=""> <span data-i18n="ui.common.settings"></span>
+    </button>
+
+    <!-- Pendant une partie, « Stop » prend la place des paramètres (voir body.en-partie) -->
+    <button id="stop-game-btn" class="stop-game-btn" type="button" data-i18n-aria="ui.game.stopAria">
+      <span class="stop-game-carre" aria-hidden="true"></span><span data-i18n="ui.game.stop"></span>
+    </button>
+
+    <!-- Sons : Virtuosity Drums (CC0, voir audio/LICENCE_Virtuosity_Drums_CC0.txt)
+         Temps fort = cross-stick, temps faible = charleston fermée douce -->
+    <audio preload="auto" id="pocTop">
+        <source src="audio/temps_fort.wav?v=20261214" type="audio/wav" />
+        <source src="audio/temps_fort.ogg?v=20261214" type="audio/ogg" />
+        <source src="audio/temps_fort.mp3?v=20261214" type="audio/mpeg" />
+    </audio>
+
+    <audio preload="auto" id="ch">
+        <source src="audio/temps_faible.wav?v=20261214" type="audio/wav" />
+        <source src="audio/temps_faible.ogg?v=20261214" type="audio/ogg" />
+        <source src="audio/temps_faible.mp3?v=20261214" type="audio/mpeg" />
+    </audio>
+
+    <!-- Scripts avec timestamp pour forcer le rechargement du cache -->
+    <script src="js/performance-optimizer.js?v=1.0.3-20261215b"></script>
+    <script src="js/resources/text-manager.js?v=1.0.17-20261221f"></script>
+    <script src="autres-apps/autres-apps-data.js?v=20261221b"></script>
+    <script src="autres-apps/autres-apps.js?v=20261220sig"></script>
+    <script>
+        // Onglet « Mes autres apps » des réglages : RythmeClic ne s'affiche pas elle-même
+        window.AutresApps.init({
+            current: 'rythmeclic',
+            getLang: function () { return window.textManager ? window.textManager.currentLanguage : 'fr'; }
+        });
+    </script>
+    <script src="js/ui/game-instructions-loader.js?v=1.0.1-1753812800"></script>
+    <script src="js/error-handler.js?v=1.0.1-1753812800"></script>
+    <script src="js/son-aiguille.js?v=20261221f"></script>
+    <script src="js/moteur-rythme.js?v=20261221e"></script>
+    <script src="js/ui/icones-batterie.js?v=20261217e"></script>
+    <script src="js/class.Horloge.js?v=1.0.8-20261220s"></script>
+    <!-- Nouveaux modules modulaires -->
+    <script type="module" src="js/main.js?v=20261221f"></script>
+    <script type="module" src="js/ui/event-handlers.js?v=20261215e"></script>
+    <script type="module" src="js/ui/navigation.js?v=1.0.2-20261221f"></script>
+    
+    <script type="module">
+        import { LevelIntegration } from './js/ui/level-integration.js?v=20261221f';
+        // Démarrer le système de niveaux une fois le DOM chargé :
+        // l'appli s'ouvre sur la grille « Tous les exercices », l'utilisateur choisit son rythme.
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.textManager?.load(); // les textes d'abord, sinon la grille s'affiche sans traduction
+            LevelIntegration.init();
+            LevelIntegration.showExercisePicker();
+        });
+    </script>
+    <script>
+        // Sécurité : si la liste des exercices ne s'affiche pas (erreur), le jeu redevient visible
+        setTimeout(function () { document.body.classList.remove('demarrage'); }, 6000);
+    </script>
+</body>
+
+</html>

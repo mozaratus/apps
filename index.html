@@ -1,5 +1,372 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=http://vivement.la.nature.free.fr/partage/">
-<title>Applications – Vivement la Nature</title></head>
-<body><p><a href="http://vivement.la.nature.free.fr/partage/">Voir la page des applications</a></p></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <link rel="icon" type="image/png" href="images/icon-learning-bass-guitare.png?v=1">
+  <link rel="apple-touch-icon" href="images/icon-learning-bass-guitare.png?v=1">
+
+  <!-- SEO principal -->
+  <title>Applications Android à tester : musique, jeux, sons binauraux et apprentissage de la basse</title>
+  <meta name="description" content="Testez 5 applications Android avant leur sortie sur le Play Store : RythmeClic – Beat Trainer, Impro Jam – Basse &amp; Guitare, P'tit Carré, Body Hz Binaural et Coach Manche : Basse &amp; Guitare. Téléchargement direct, sans publicité.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mozaratus.github.io/apps/">
+
+  <!-- Partage sur les réseaux (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Applications Android à tester : musique, jeux, sons binauraux et basse">
+  <meta property="og:description" content="5 applications Android à tester avant leur sortie sur le Play Store : entraînement rythmique, improvisation sur grille d'accords, jeu de carrés, battements binauraux et apprentissage du manche.">
+  <meta property="og:url" content="https://mozaratus.github.io/apps/">
+  <meta property="og:image" content="https://mozaratus.github.io/apps/images/apps/impro-jam-visuel.jpg">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Données structurées pour Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Applications Android à tester",
+    "itemListElement": [
+      {
+        "@type": "SoftwareApplication",
+        "position": 1,
+        "name": "RythmeClic – Beat Trainer",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.0.17",
+        "description": "Entraînez votre précision rythmique : choisissez un exercice, tapez en mesure et consultez vos écarts et vos meilleurs scores.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 2,
+        "name": "Impro Jam – Basse & Guitare",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.0.10",
+        "description": "Créez votre grille d'accords et improvisez dessus : le manche affiche les notes de l'accord et de la gamme.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 3,
+        "name": "P'tit Carré",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.0",
+        "description": "Le jeu des petits carrés (Dots and Boxes) : tracez des traits et fermez plus de carrés que l'IA ou votre adversaire, de 3×3 à 20×20.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 4,
+        "name": "Body Hz Binaural",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.0.0",
+        "description": "Outil d'exploration sonore : fréquences réglables, battements binauraux et ambiances sonores.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 5,
+        "name": "Coach Manche : Basse & Guitare",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.0.2",
+        "description": "Apprenez le manche de la basse ou de la guitare : notes, gammes, arpèges et accords, exercices avec écoute au micro, métronome et diapason.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #10182d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px 48px;
+      background: radial-gradient(ellipse at top, #283957 0, #10182d 58%);
+    }
+    main { width: min(100%, 980px); margin: 0 auto; }
+    header {
+      margin-bottom: 28px;
+      padding: 20px 24px;
+      color: #fff;
+      border: 1px solid #52627a;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+    }
+    .eyebrow { margin: 0 0 8px; color: #ffe066; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(1.45rem, 3.6vw, 2rem); font-weight: 750; line-height: 1.2; letter-spacing: -.01em; }
+    .intro { margin: 12px 0 0; color: #e3ecff; line-height: 1.6; }
+    .intro-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 22px; margin: 14px 0 0; padding: 0; color: #e3ecff; font-size: .92rem; line-height: 1.5; list-style: none; }
+    .intro-apps li { display: flex; }
+    .app-chip { --c: #ffe066; flex: 1; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--c), transparent 55%); border-left: 3px solid var(--c); border-radius: 10px; background: rgb(16 24 45 / 32%); color: inherit; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
+    .app-chip:hover, .app-chip:focus-visible { background: rgb(16 24 45 / 55%); border-color: var(--c); transform: translateY(-1px); }
+    .app-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+    .chip--rythme { --c: #ffe066; } .chip--impro { --c: #f2c879; } .chip--carre { --c: #67d7e8; } .chip--body { --c: #ff9cbd; } .chip--learning { --c: #ffb36b; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .app-chip { transition: none; } }
+    .app-card { scroll-margin-top: 16px; }
+    .intro-apps img { flex: none; width: 30px; height: 30px; border-radius: 7px; object-fit: cover; box-shadow: 0 2px 6px rgb(0 0 0 / 30%); }
+    .intro-apps b { color: #fff; }
+    .test-box { margin: 18px 0 0; padding: 14px 16px; border: 1px solid rgb(255 224 102 / 45%); border-radius: 12px; background: rgb(16 24 45 / 35%); color: #e3ecff; font-size: .94rem; line-height: 1.55; }
+    .test-box h2 { margin: 0 0 6px; color: #ffe066; font-size: 1.02rem; }
+    .test-box ul { margin: 6px 0 0; padding-left: 20px; }
+    .test-box li { margin: 2px 0; }
+    .app-list { display: grid; gap: 18px; }
+    .feedback-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 18px; color: #fff; font-weight: 700; text-underline-offset: 4px; }
+    .app-card {
+      --accent: #ffe066; --ink: #fff; --surface: #15294a; --button: #1e3c72;
+      position: relative; isolation: isolate; overflow: hidden;
+      display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: center;
+      padding: 22px; border: 1px solid color-mix(in srgb, var(--accent), transparent 30%); border-radius: 18px;
+      color: var(--ink); background-color: var(--surface); box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+    }
+    .app-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(105deg, color-mix(in srgb, var(--surface), transparent 3%), color-mix(in srgb, var(--surface), transparent 20%)), var(--texture); background-size: cover; background-position: center; opacity: .92; }
+    .app-card--rythme { --accent:#ffe066; --ink:#fff; --surface:#14294e; --button:#1e3c72; --texture:none; }
+    .app-card--impro { --accent:#f2c879; --ink:#fff9ec; --surface:#402817; --button:#75451f; --texture:url("images/texture-impro-bois.jpg"); }
+    .app-card--carre { --accent:#67d7e8; --ink:#f1fbff; --surface:#10182d; --button:#176b83; --texture:url("images/texture-ptit-carre.png"); }
+    .app-card--body { --accent:#ff9cbd; --ink:#fff2f6; --surface:#401b35; --button:#a83265; --texture:url("images/texture-body-hz.png"); }
+    .app-card--learning { --accent:#ffb36b; --ink:#fff4ea; --surface:#1d2033; --button:#8a4b1c; --texture:none; }
+    /* Cartes avec visuel de présentation (bandeau 1024×500) et captures */
+    .app-card--visuel { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+    .app-visuel { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
+    .app-image { display: block; width: 100%; height: 240px; object-fit: contain; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
+    .app-content { min-width: 0; }
+    .app-content h2 { margin: 0; color: var(--accent); font-size: 1.55rem; line-height: 1.2; text-shadow: 0 2px 8px #000; }
+    .former-name { margin: 4px 0 0; color: color-mix(in srgb, var(--ink), transparent 30%); font-size: .84rem; font-style: italic; }
+    .version { margin: 6px 0 14px; color: color-mix(in srgb, var(--ink), transparent 20%); font-size: .88rem; }
+    .short-description { margin: 0 0 10px; font-weight: 700; line-height: 1.5; }
+    .description, .notice { margin: 0 0 14px; color: var(--ink); line-height: 1.6; }
+    .notice { padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, var(--surface), #000 18%); font-size: .92rem; }
+    .news { margin: 0 0 14px; padding: 10px 14px 10px 30px; border-radius: 10px; background: color-mix(in srgb, var(--surface), #000 22%); color: var(--ink); font-size: .92rem; line-height: 1.5; }
+    .news-title { margin: 0 0 4px -16px; color: var(--accent); font-weight: 750; font-size: .86rem; letter-spacing: .06em; text-transform: uppercase; list-style: none; }
+    .shots { display: flex; gap: 8px; margin: 0 0 14px; padding-bottom: 6px; overflow-x: auto; }
+    .shots a { flex: none; display: block; border-radius: 8px; outline-offset: 2px; }
+    .shots img { display: block; height: 120px; width: auto; border-radius: 8px; box-shadow: 0 3px 10px rgb(0 0 0 / 35%); }
+    .shots--portrait img { height: 170px; }
+    .shots-hint { margin: -8px 0 14px; font-size: .8rem; opacity: .75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .download { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 10px 17px; border: 1px solid color-mix(in srgb, var(--accent), transparent 25%); border-radius: 10px; background: var(--button); color: #fff; font-weight: 750; text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgb(0 0 0 / 25%); }
+    .download:hover, .download:focus-visible { background: var(--accent); color: #172033; }
+    .download--web { background: color-mix(in srgb, var(--surface), #fff 12%); border-style: dashed; }
+    .web-hint { margin: 10px 0 0; color: var(--ink); font-size: .82rem; line-height: 1.45; opacity: .85; }
+    .description, .short-description, .notice, .news li, .web-hint, .intro, .intro-apps span, .test-box li, footer p { text-wrap: pretty; }
+    .app-content h2 { text-wrap: balance; }
+    .apk-name { margin: 8px 0 0; color: var(--ink); font-size: .82rem; }
+    code { font-size: .95em; }
+    footer { margin-top: 22px; padding: 16px; color: #e0e7f2; font-size: .88rem; line-height: 1.5; text-align: center; }
+    @media (max-width: 640px) {
+      body { padding: 18px 12px 30px; }
+      header { padding: 20px; }
+      .app-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; scroll-margin-top: 12px; }
+      .intro-apps { gap: 6px; }
+      .app-chip { padding: 7px 10px; }
+      .app-image { height: 220px; }
+      .shots img { height: 96px; }
+      .shots--portrait img { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Versions de test · 22 décembre 2026</p>
+      <h1>Cinq apps Android à tester avant leur sortie</h1>
+      <p class="intro">Elles arrivent bientôt sur le Play Store. D’ici là, j’ai besoin de vos yeux et de vos oreilles : installez‑les, jouez avec, et dites‑moi ce qui coince.</p>
+      <ul class="intro-apps">
+        <li><a class="app-chip chip--rythme" href="#app-rythme"><img src="images/apps/icone-rythmeclic.png" alt="" width="30" height="30"><span><b>RythmeClic – Beat Trainer</b> : entraînement au rythme et à la précision.</span></a></li>
+        <li><a class="app-chip chip--impro" href="#app-impro"><img src="images/apps/icone-impro-jam.png" alt="" width="30" height="30"><span><b>Impro Jam – Basse &amp; Guitare</b> : improviser sur sa grille d’accords.</span></a></li>
+        <li><a class="app-chip chip--carre" href="#app-carre"><img src="images/apps/icone-ptit-carre.png" alt="" width="30" height="30"><span><b>P’tit Carré</b> : le jeu des carrés, contre l’IA ou à deux.</span></a></li>
+        <li><a class="app-chip chip--body" href="#app-body"><img src="images/apps/icone-body-hz.png" alt="" width="30" height="30"><span><b>Body Hz Binaural</b> : fréquences, battements binauraux et ambiances sonores.</span></a></li>
+        <li><a class="app-chip chip--learning" href="#app-learning"><img src="images/apps/icone-coach-basse.png" alt="" width="30" height="30"><span><b>Coach Manche : Basse &amp; Guitare</b> : apprendre le manche avec des exercices guidés.</span></a></li>
+      </ul>
+
+      <div class="test-box">
+        <h2>Ce que vous pouvez vérifier pour moi</h2>
+        <ul>
+          <li>Si votre téléphone est réglé dans une autre langue que le français : l’app s’affiche‑t‑elle bien dans cette langue ? Un texte oublié, mal traduit ou qui déborde ?</li>
+          <li>Un écran mal affiché sur votre modèle de téléphone (texte coupé, bouton hors de l’écran…) ?</li>
+          <li>Un plantage, un son qui ne part pas, un bouton qui ne réagit pas ?</li>
+        </ul>
+      </div>
+
+      <p class="intro">Sur iPhone ou iPad, vous pouvez essayer les versions Web directement dans le navigateur, sans téléchargement.</p>
+      <a class="feedback-link" href="http://vivement.la.nature.free.fr/partage/retour.php">Signaler un bug ou donner votre avis →</a>
+    </header>
+
+    <section class="app-list" aria-label="Applications disponibles">
+      <article id="app-rythme" class="app-card app-card--rythme app-card--visuel">
+        <img class="app-visuel" src="images/apps/rythmeclic-visuel.jpg" width="1024" height="500" alt="RythmeClic : tape en mesure, vois ta précision, progresse">
+        <div class="app-content">
+          <h2>RythmeClic – Beat Trainer&nbsp;: entraînement au rythme et à la précision</h2>
+          <p class="version">Version 1.0.17 · Android · test&nbsp;du&nbsp;22/12/2026</p>
+          <p class="short-description">Tapez en mesure, voyez votre précision, battez votre score.</p>
+          <p class="description">Choisissez un des 16 rythmes (rock, bossa&#8209;nova, samba, valse, funk, tango…) et un tempo de 60 à 300 BPM, suivez le compte à rebours puis tapez en mesure. RythmeClic vous montre si vous êtes en avance ou en retard. Sans compte ni classement en ligne&nbsp;: vos meilleurs scores restent sur votre téléphone.</p>
+          <div class="shots shots--portrait" aria-label="Captures d’écran de RythmeClic">
+            <a href="images/apps/rythmeclic-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/rythmeclic-capture-1.jpg" loading="lazy" alt="Choisis ton exercice : 5 tempos par rythme, 3 niveaux de précision"></a>
+            <a href="images/apps/rythmeclic-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/rythmeclic-capture-2.jpg" loading="lazy" alt="Tape en mesure : chaque coup mesuré à la milliseconde"></a>
+            <a href="images/apps/rythmeclic-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/rythmeclic-capture-3.jpg" loading="lazy" alt="Un conseil à chaque partie : ton écart et le détail de chaque coup"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <ul class="news">
+            <li class="news-title">Quoi de neuf</li>
+            <li>Son et animation bien calés sur le rythme, même sur un téléphone ancien.</li>
+            <li>Trois niveaux de précision par exercice : Débutant, Pro et&nbsp;Expert.</li>
+            <li>Fenêtre de choix des exercices plus claire, boutons plus faciles à toucher.</li>
+            <li>Affichage revu pour les petits écrans.</li>
+            <li>Application traduite, la langue du téléphone est détectée&nbsp;automatiquement.</li>
+          </ul>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/latest/download/rythmeclic.apk" aria-label="Télécharger pour Android : RythmeClic">Télécharger pour Android</a>
+            <a class="download download--web" href="./rythmeclic/" target="_blank" rel="noopener">Ouvrir la version Web</a>
+          </div>
+          <p class="web-hint">Version web : pour iPhone, iPad ou pour essayer sans&nbsp;installer.</p>
+        </div>
+      </article>
+
+      <article id="app-impro" class="app-card app-card--impro app-card--visuel">
+        <img class="app-visuel" src="images/apps/impro-jam-visuel.jpg" width="1024" height="500" alt="Impro Jam – Basse et Guitare : crée ta grille d’accords, improvise sur le manche">
+        <div class="app-content">
+          <h2>Impro Jam – Basse &amp; Guitare&nbsp;: improviser sur sa grille d’accords</h2>
+          <p class="former-name">Anciennement « Impro Basse Guitare »</p>
+          <p class="version">Version 1.0.10 · Android · test&nbsp;du&nbsp;22/12/2026</p>
+          <p class="short-description">Choisissez vos accords, le manche vous montre où jouer.</p>
+          <p class="description">Créez votre progression d’accords (Maj, min, 7, M7, -7/5b… sur toutes les fondamentales) puis lancez la lecture : la batterie donne le rythme et le manche affiche les notes de l’accord en cours et celles de la gamme pour improviser sans vous perdre. Basse 4 ou 5 cordes ou guitare, droitier ou gaucher, tempo réglable. Vos grilles sont enregistrées sur le téléphone et peuvent être importées ou exportées.</p>
+          <div class="shots" aria-label="Captures d’écran d’Impro Jam">
+            <a href="images/apps/impro-jam-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/impro-jam-capture-1.jpg" loading="lazy" alt="Crée ta progression d’accords"></a>
+            <a href="images/apps/impro-jam-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/impro-jam-capture-2.jpg" loading="lazy" alt="Choisis tes accords en un geste"></a>
+            <a href="images/apps/impro-jam-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/impro-jam-capture-3.jpg" loading="lazy" alt="Improvise dans la tonalité"></a>
+            <a href="images/apps/impro-jam-capture-4.jpg" target="_blank" rel="noopener"><img src="images/apps/impro-jam-capture-4.jpg" loading="lazy" alt="Basse 4, 5 cordes ou guitare"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <ul class="news">
+            <li class="news-title">Quoi de neuf</li>
+            <li>Une vraie batterie vous accompagne : 7 styles (rock, pop, blues, funk, bossa, jazz, ballade), avec des breaks variés.</li>
+            <li>L’app fonctionne maintenant sur des téléphones plus anciens (testée sous Android 8).</li>
+            <li>Affichage revu pour les petits écrans.</li>
+            <li>Nouveau nom et nouveau titre lumineux.</li>
+            <li>Application traduite, la langue du téléphone est détectée&nbsp;automatiquement.</li>
+            <li>Les accords sont maintenant bien alignés dans les cartes de la grille.</li>
+          </ul>
+          <p class="notice"><strong>Vous aviez déjà installé une version précédente ?</strong> Si Android refuse la mise à jour (« Application non installée »), désinstallez l’ancienne version puis installez celle-ci. Vos grilles enregistrées dans l’ancienne version seront perdues : exportez‑les avant si vous y tenez.</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/latest/download/impro-basse-guitare.apk" aria-label="Télécharger pour Android : Impro Jam">Télécharger pour Android</a>
+            <a class="download download--web" href="./impro-basse-guitare/" target="_blank" rel="noopener">Ouvrir la version Web</a>
+          </div>
+          <p class="web-hint">Version web : pour iPhone, iPad ou pour essayer sans&nbsp;installer.</p>
+        </div>
+      </article>
+
+      <article id="app-carre" class="app-card app-card--carre app-card--visuel">
+        <img class="app-visuel" src="images/apps/ptit-carre-visuel.jpg" width="1024" height="500" alt="P’tit Carré : ferme le plus de carrés ! Jeu de stratégie contre l’IA ou à deux">
+        <div class="app-content">
+          <h2>P’tit Carré&nbsp;: le jeu des carrés, contre l’IA ou à deux</h2>
+          <p class="version">Version 1.0 · Android · test&nbsp;du&nbsp;21/12/2026</p>
+          <p class="short-description">Tracez des traits, fermez des carrés, marquez plus de points que votre adversaire.</p>
+          <p class="description">À tour de rôle, tracez un côté de case. Quand vous fermez un carré, vous marquez un point et vous rejouez. Jouez contre l’ordinateur avec trois niveaux d’IA (Débutant, Pro ou Expert) ou à deux sur le même téléphone, sur des grilles de 3 × 3 jusqu’à 20 × 20. L’aide et le départ prérempli permettent de varier les parties. Simple à comprendre… mais plus stratégique qu’il n’y paraît.</p>
+          <div class="shots shots--portrait" aria-label="Captures d’écran de P’tit Carré">
+            <a href="images/apps/ptit-carre-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/ptit-carre-capture-1.jpg" loading="lazy" alt="Trace un trait, ferme un carré"></a>
+            <a href="images/apps/ptit-carre-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/ptit-carre-capture-2.jpg" loading="lazy" alt="Joue contre l’IA ou à deux"></a>
+            <a href="images/apps/ptit-carre-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/ptit-carre-capture-3.jpg" loading="lazy" alt="Du 3×3 au 20×20"></a>
+            <a href="images/apps/ptit-carre-capture-4.jpg" target="_blank" rel="noopener"><img src="images/apps/ptit-carre-capture-4.jpg" loading="lazy" alt="Suis tes progrès"></a>
+            <a href="images/apps/ptit-carre-capture-5.jpg" target="_blank" rel="noopener"><img src="images/apps/ptit-carre-capture-5.jpg" loading="lazy" alt="Simple… mais stratégique"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <ul class="news">
+            <li class="news-title">Quoi de neuf</li>
+            <li>L’app ne se ferme plus au lancement sur les téléphones plus anciens (testée sous Android 8).</li>
+            <li>Menu plus compact : la grille tient à l’écran sur les petits&nbsp;téléphones.</li>
+            <li>Application traduite, la langue du téléphone est détectée&nbsp;automatiquement.</li>
+            <li>Trois niveaux d’IA et grilles jusqu’au 20 × 20.</li>
+          </ul>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/latest/download/ptit-carre.apk" aria-label="Télécharger pour Android : P’tit Carré">Télécharger pour Android</a>
+            <a class="download download--web" href="./ptit-carre/" target="_blank" rel="noopener">Ouvrir la version Web</a>
+          </div>
+          <p class="web-hint">Version web : pour iPhone, iPad ou pour essayer sans&nbsp;installer.</p>
+        </div>
+      </article>
+
+      <article id="app-body" class="app-card app-card--body">
+        <img class="app-image" src="images/body-hz-binaural.png" alt="Illustration de l’application Android Body Hz Binaural : silhouette, ondes sonores et cercles colorés">
+        <div class="app-content">
+          <h2>Body Hz Binaural&nbsp;: fréquences, battements binauraux et ambiances sonores</h2>
+          <p class="version">Version 1.0.0 · Android · test&nbsp;du&nbsp;22/12/2026</p>
+          <p class="short-description">Créez votre bulle sonore pour vous détendre ou vous&nbsp;concentrer.</p>
+          <p class="description">Générez des fréquences réglables, des battements binauraux et superposez des ambiances sonores (pluie, rivière, vent dans les arbres, feu de camp…). Des préréglages par thème permettent d’explorer différents sons. <br>
+            <b>L’écoute des battements binauraux nécessite un casque stéréo</b>.</p>
+          <div class="shots shots--portrait" aria-label="Captures d’écran de Body Hz Binaural">
+            <a href="images/apps/body-hz-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/body-hz-capture-1.jpg" loading="lazy" alt="Tes mélanges en un geste : enregistre-les et règle un minuteur"></a>
+            <a href="images/apps/body-hz-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/body-hz-capture-2.jpg" loading="lazy" alt="Battements binauraux : delta, thêta, alpha, au casque stéréo"></a>
+            <a href="images/apps/body-hz-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/body-hz-capture-3.jpg" loading="lazy" alt="De jour comme de nuit : un écran sombre pour le soir"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <ul class="news">
+            <li class="news-title">Quoi de neuf</li>
+            <li>Affichage revu pour les petits écrans.</li>
+            <li>Application traduite, la langue du téléphone est détectée&nbsp;automatiquement.</li>
+          </ul>
+          <p class="notice"><strong>Information importante :</strong> cette application est un outil d’exploration audio et de relaxation sonore, pas un dispositif médical. Elle ne permet pas de diagnostiquer ou de traiter un problème de santé et ne remplace pas l’avis d’un professionnel de santé. Évitez l’écoute à volume élevé, surtout au casque.</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/latest/download/body-hz-binaural.apk" aria-label="Télécharger pour Android : Body Hz Binaural">Télécharger pour Android</a>
+            <a class="download download--web" href="./body-hz-binaural/" target="_blank" rel="noopener">Ouvrir la version Web</a>
+          </div>
+          <p class="web-hint">Version web : pour iPhone, iPad ou pour essayer sans&nbsp;installer. Un casque stéréo est nécessaire pour les battements&nbsp;binauraux.</p>
+        </div>
+      </article>
+
+      <article id="app-learning" class="app-card app-card--learning app-card--visuel">
+        <img class="app-visuel" src="images/apps/coach-basse-visuel.jpg" width="1024" height="500" alt="Coach Manche : gammes, accords, exercices. Basse 4 ou 5 cordes et guitare, l’app écoute ce que tu joues">
+        <div class="app-content">
+          <h2>Coach Manche&nbsp;: Basse &amp; Guitare&nbsp;: apprendre le manche avec des exercices guidés</h2>
+          <p class="former-name">Anciennement « Learning-Bass-Guitare »</p>
+          <p class="version">Version 1.0.2 · Android · test&nbsp;du&nbsp;21/12/2026</p>
+          <p class="short-description">Visualisez les notes sur le manche, travaillez gammes, arpèges et accords, et laissez l’app vous écouter.</p>
+          <p class="description">L’app vous montre où jouer sur le manche, puis écoute ce que vous jouez grâce au micro du téléphone pour valider chaque note. Les exercices sont classés par niveau (harmonique, gamme, technique), avec une étape pratique sur une grille d’accords au tempo réglable, accompagnée par une batterie. Diapason (accordeur) intégré. Basse 4 ou 5 cordes ou guitare, droitier ou gaucher.</p>
+          <div class="shots" aria-label="Captures d’écran de Coach Manche">
+            <a href="images/apps/coach-basse-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-basse-capture-1.jpg" loading="lazy" alt="Visualise les notes sur le manche"></a>
+            <a href="images/apps/coach-basse-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-basse-capture-2.jpg" loading="lazy" alt="Travaille gammes et arpèges"></a>
+            <a href="images/apps/coach-basse-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-basse-capture-3.jpg" loading="lazy" alt="Entraîne-toi en musique"></a>
+            <a href="images/apps/coach-basse-capture-4.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-basse-capture-4.jpg" loading="lazy" alt="Diapason intégré"></a>
+            <a href="images/apps/coach-basse-capture-5.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-basse-capture-5.jpg" loading="lazy" alt="Basse 4, 5 cordes ou guitare"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <ul class="news">
+            <li class="news-title">Quoi de neuf</li>
+            <li>Une batterie accompagne l’étape pratique : 7 styles (rock, pop, blues, funk, bossa, jazz, ballade), avec des breaks variés.</li>
+            <li>Démarrage plus rapide : l’animation du bassiste s’affiche tout de suite.</li>
+            <li>Affichage revu pour les petits écrans.</li>
+            <li>Nouveau nom, nouveau titre lumineux.</li>
+            <li>Nouvelle animation d’ouverture (du bassiste au téléphone), qui se raccourcit à chaque lancement pour ne pas vous faire attendre.</li>
+            <li>Bandeau « Écoute et regarde » plus léger pendant les exercices.</li>
+            <li>Application traduite, la langue du téléphone est détectée&nbsp;automatiquement.</li>
+          </ul>
+          <p class="notice">L’app demande l’accès au <strong>micro</strong> pour reconnaître les notes que vous jouez pendant les exercices.</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/latest/download/learning-bass-guitare.apk" aria-label="Télécharger pour Android : Coach Manche">Télécharger pour Android</a>
+            <a class="download download--web" href="./learning-bass-guitare/" target="_blank" rel="noopener">Ouvrir la version Web</a>
+          </div>
+          <p class="web-hint">Version web : pour iPhone, iPad ou pour essayer sans&nbsp;installer.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Applications Android gratuites développées par Vivement la Nature. <br>Versions de test, à installer en dehors du Play Store :<br>autorisez « <b>installer des applications inconnues</b> » sur votre téléphone.<br>Si une mise à jour refuse de s’installer, désinstallez l’ancienne version puis réessayez.</p>
+      <p><a href="http://vivement.la.nature.free.fr/partage/retour.php" class="feedback-link" style="margin-top:0">Un bug, une remarque ? Dites‑le‑moi ici →</a></p>
+    </footer>
+
+  </main>
+</body>
+</html>

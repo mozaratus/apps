@@ -1,0 +1,377 @@
+/* ========================================
+   SYSTÈME DE THÈMES GRAPHIQUES
+   ======================================== */
+
+/* Variables CSS pour les thèmes */
+:root {
+    /* Variables globales (typographie, espacement, etc.) */
+    --font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-size-small: 0.875rem;
+    --font-size-normal: 1rem;
+    --font-size-large: 1.125rem;
+    --font-size-xlarge: 1.25rem;
+    
+    /* Espacement */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Bordures */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    
+    /* Variables de couleur par défaut */
+    --theme-success: #4CAF50;
+    --theme-warning: #ff9800;
+    --theme-error: #f44336;
+    --theme-info: #2196F3;
+}
+
+/* Thème par défaut (couleur) - explicitement défini */
+[data-theme="default"] {
+    --theme-primary: #1e3c72;
+    --theme-secondary: #2a5298;
+    --theme-accent: #ffe066;
+    --theme-accent-hover: #ff6f61;
+    --theme-background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    --theme-surface: rgba(255, 255, 255, 0.1);
+    --theme-surface-hover: rgba(255, 255, 255, 0.2);
+    --theme-text: #ffffff;
+    --theme-text-secondary: rgba(255, 255, 255, 0.8);
+    --theme-border: rgba(255, 255, 255, 0.2);
+    --theme-shadow: rgba(0, 0, 0, 0.3);
+    --theme-pastille-cadence: #00ff00; /* Vert flash pour les pastilles de cadence */
+    --theme-pastille-normal: #ffffff; /* Blanc pour les pastilles normales */
+    --theme-success: #4CAF50;
+    --theme-warning: #ff9800;
+    --theme-error: #f44336;
+    --theme-info: #2196F3;
+    
+    /* Typographie */
+    --font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-size-small: 0.875rem;
+    --font-size-normal: 1rem;
+    --font-size-large: 1.125rem;
+    --font-size-xlarge: 1.25rem;
+    
+    /* Espacement */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Bordures */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+}
+
+/* Thème Noir et Blanc */
+[data-theme="monochrome"] {
+    --theme-primary: #000000;
+    --theme-secondary: #333333;
+    --theme-accent: #ffffff;
+    --theme-accent-hover: #e0e0e0;
+    --theme-background: #000000;
+    --theme-surface: rgba(255, 255, 255, 0.05);
+    --theme-surface-hover: rgba(255, 255, 255, 0.1);
+    --theme-text: #ffffff;
+    --theme-text-secondary: rgba(255, 255, 255, 0.7);
+    --theme-border: rgba(255, 255, 255, 0.1);
+    --theme-shadow: rgba(0, 0, 0, 0.5);
+    --theme-pastille-cadence: #00ff00; /* Vert flash pour les pastilles de cadence */
+    --theme-pastille-normal: #ffffff; /* Blanc pour les pastilles normales */
+    --theme-success: #ffffff;
+    --theme-warning: #ffffff;
+    --theme-error: #ffffff;
+    --theme-info: #ffffff;
+}
+
+
+
+/* Thème Sombre */
+[data-theme="dark"] {
+    --theme-primary: #121212;
+    --theme-secondary: #1e1e1e;
+    --theme-accent: #fcec86;
+    --theme-accent-hover: #fcb16f;
+    --theme-background: #1a1a1a;
+    --theme-surface: rgba(255, 255, 255, 0.05);
+    --theme-surface-hover: rgba(255, 255, 255, 0.1);
+    --theme-text: #ffffff;
+    --theme-text-secondary: rgba(255, 255, 255, 0.7);
+    --theme-border: rgba(255, 255, 255, 0.1);
+    --theme-shadow: rgba(0, 0, 0, 0.5);
+    --theme-pastille-cadence: #00ff00; /* Vert flash pour les pastilles de cadence */
+    --theme-pastille-normal: #ffffff; /* Blanc pour les pastilles normales */
+    --theme-success: #03dac6;
+    --theme-warning: #ffb74d;
+    --theme-error: #cf6679;
+    --theme-info: #64b5f6;
+}
+
+/* ========================================
+   STYLES DE BASE AVEC NOUVELLES VARIABLES
+   ======================================== */
+
+body {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-light);
+    background: var(--theme-background);
+    color: var(--theme-text);
+    transition: all 0.3s ease;
+}
+
+/* Typographie fine et lisible */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-light);
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-normal);
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-normal);
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-normal);
+}
+
+/* Boutons avec style fin */
+button, input[type="button"] {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-light);
+    font-size: var(--font-size-normal);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover, input[type="button"]:hover {
+    background: var(--theme-surface-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--theme-shadow);
+}
+
+/* Boutons primaires */
+.primary-btn {
+    background: var(--theme-accent);
+    color: var(--theme-primary);
+    font-weight: var(--font-weight-medium);
+    border: none;
+    box-shadow: 0 2px 8px var(--theme-shadow);
+}
+
+.primary-btn:hover {
+    background: var(--theme-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--theme-shadow);
+}
+
+/* Boutons secondaires */
+.secondary-btn {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+}
+
+.secondary-btn:hover {
+    background: var(--theme-surface-hover);
+    border-color: var(--theme-accent);
+}
+
+/* Navigation */
+.top-nav {
+    background: var(--theme-surface);
+    border-bottom: 1px solid var(--theme-border);
+    backdrop-filter: blur(10px);
+    /* margin-top: 10px; */
+}
+
+.nav-tab {
+    font-weight: var(--font-weight-light);
+    color: var(--theme-text-secondary);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+    color: var(--theme-text);
+    background: var(--theme-surface-hover);
+}
+
+.nav-tab.active {
+    color: var(--theme-accent);
+    border-bottom-color: var(--theme-accent);
+    background: var(--theme-surface);
+}
+
+/* Conteneurs */
+.page, .modal-content, .settings-section {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 4px 16px var(--theme-shadow);
+}
+
+/* Inputs */
+input[type="text"], input[type="number"], input[type="range"] {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-light);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-sm);
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 0 2px rgba(255, 224, 102, 0.2);
+}
+
+/* Labels */
+label {
+    font-weight: var(--font-weight-light);
+    color: var(--theme-text-secondary);
+    font-size: var(--font-size-small);
+}
+
+/* Rythmes */
+.rythme-item {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-md);
+    transition: all 0.2s ease;
+}
+
+.rythme-item:hover {
+    background: var(--theme-surface-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--theme-shadow);
+}
+
+.rythme-item.active {
+    border-color: var(--theme-accent);
+    background: var(--theme-surface-hover);
+}
+
+.rythme-name {
+    font-weight: var(--font-weight-normal);
+    color: var(--theme-text);
+}
+
+/* Boutons d'action */
+.btn-edit, .btn-delete {
+    font-weight: var(--font-weight-light);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-sm);
+    transition: all 0.2s ease;
+}
+
+.btn-edit:hover {
+    background: var(--theme-info);
+    color: white;
+    border-color: var(--theme-info);
+}
+
+.btn-delete:hover {
+    background: var(--theme-error);
+    color: white;
+    border-color: var(--theme-error);
+}
+
+/* Canvas et horloge */
+canvas {
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--theme-surface);
+}
+
+/* Messages et feedback */
+.msg {
+    font-weight: var(--font-weight-light);
+    font-size: var(--font-size-small);
+}
+
+/* Historique */
+.scores-summary {
+    font-weight: var(--font-weight-light);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-md);
+}
+
+.score-item {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    :root {
+        --font-size-small: 0.8rem;
+        --font-size-normal: 0.9rem;
+        --font-size-large: 1rem;
+        --font-size-xlarge: 1.125rem;
+    }
+}
+
+/* ========================================
+   SWITCHER DE THÈMES
+   ======================================== */
+
+.theme-switcher {
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-sm);
+    box-shadow: 0 4px 16px var(--theme-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.theme-switcher select {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-light);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--border-radius-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    cursor: pointer;
+}
+
+.theme-switcher select:focus {
+    outline: none;
+    border-color: var(--theme-accent);
+} 

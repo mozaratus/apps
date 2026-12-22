@@ -1,0 +1,311 @@
+/* Optimisations spécifiques pour mobile */
+
+/* Gestion de la barre de statut Android */
+html, body {
+    /* S'assurer que l'app ne déborde pas de l'écran */
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Variables CSS pour la hauteur de la barre de statut */
+:root {
+    /* Valeurs par défaut si env() ne fonctionne pas */
+    --status-bar-height: 24px; /* Hauteur typique Android */
+    --safe-area-top: 24px;
+    --safe-area-bottom: 0px;
+    
+    /* Essayer d'utiliser env() si disponible */
+    --status-bar-height: env(safe-area-inset-top, 24px);
+    --safe-area-top: env(safe-area-inset-top, 24px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ajuster la hauteur pour tenir compte de la barre de statut */
+body {
+    /* padding-top: var(--safe-area-top); */
+    padding-bottom: var(--safe-area-bottom);
+}
+
+/* Container principal */
+#page-main {
+    height: 100vh;
+    width: 100vw;
+    overflow: auto;
+    position: relative;
+}
+
+/* Réduire les animations sur mobile */
+@media (max-width: 768px) {
+    * {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+    
+    /* Optimiser les canvas */
+    canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+    
+    /* Réduire les transitions */
+    * {
+        transition-duration: 0.2s !important;
+        transition-timing-function: ease-out !important;
+    }
+    
+    /* Optimiser les boutons tactiles */
+    button, input[type="button"], .nav-tab {
+        min-height: 44px;
+        min-width: 44px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Améliorer la lisibilité */
+    body {
+        font-size: 16px; /* Éviter le zoom automatique sur iOS */
+        line-height: 1.4;
+    }
+    
+    /* Optimiser les inputs */
+    input[type="number"], input[type="text"] {
+        font-size: 16px; /* Éviter le zoom sur iOS */
+        padding: 8px;
+        border-radius: 4px;
+    }
+    
+    /* Réduire les marges et paddings */
+    .page-content {
+        padding: 10px;
+    }
+    
+    .settings-content {
+        padding: 15px;
+    }
+    
+    /* Optimiser les listes */
+    .rythmes-list {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    
+    /* Améliorer le scroll */
+    .tab-content {
+        scroll-behavior: smooth;
+    }
+    
+    /* Optimiser les modales */
+    .modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+    }
+}
+
+/* Optimisations pour très petits écrans */
+@media (max-width: 480px) {
+    .nav-tabs {
+        gap: 5px;
+    }
+    
+    .nav-tab {
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+    }
+    
+    .input-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .input-group {
+        width: 100%;
+    }
+    
+    .range-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .range-container label {
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    
+    /* Réduire la taille des canvas */
+    #canvas {
+        width: 200px !important;
+        height: 200px !important;
+    }
+    
+    #canvas_camembert {
+        width: 150px !important;
+        height: 150px !important;
+    }
+    
+    /* Optimiser les résultats */
+    .result {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .results-chart-section,
+    .results-stats-section {
+        width: 100%;
+    }
+    
+    /* Améliorer la lisibilité des scores */
+    .score-item {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .score-details {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .score-details span {
+        font-size: 0.8rem;
+    }
+}
+
+/* Optimisations pour l'orientation paysage sur mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .nav-tabs {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    
+    .nav-tab {
+        width: auto;
+        flex: 1;
+        margin: 0 2px;
+    }
+    
+    .result {
+        flex-direction: row;
+        gap: 20px;
+    }
+    
+    .results-chart-section {
+        width: 40%;
+    }
+    
+    .results-stats-section {
+        width: 60%;
+    }
+}
+
+/* Optimisations pour les appareils à haute densité */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Optimisations pour économiser la batterie */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Optimisations pour les appareils bas de gamme */
+@media (max-width: 320px) {
+    /* Désactiver les effets visuels complexes */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+    }
+    
+    .leaderboard-item:hover {
+        transform: none !important;
+    }
+    
+    /* Réduire encore plus les animations */
+    .animated {
+        animation: none !important;
+    }
+    
+    /* Simplifier l'interface */
+    .global-leaderboard {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .leaderboard-item {
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+}
+
+/* Effet visuel pour le timing du jeu */
+.game-canvas-container {
+    transition: all 0.1s ease-out;
+    border: 2px solid transparent;
+}
+
+.game-canvas-container.timing-indicator {
+    border-color: var(--theme-pastille-cadence);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+    animation: timingPulse 0.2s ease-out;
+    border-width: 5px;
+}
+
+
+
+@keyframes timingPulse {
+    0% {
+        border-color: transparent;
+        box-shadow: 0 0 0 rgba(0, 255, 0, 0);
+    }
+    50% {
+        border-color: var(--theme-pastille-cadence);
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+    }
+    100% {
+        border-color: transparent;
+        box-shadow: 0 0 0 rgba(0, 255, 0, 0);
+    }
+}
+
+/* Mode clair pour l'indicateur de timing */
+body.light-mode .game-canvas-container.timing-indicator {
+    border-color: var(--theme-pastille-cadence);
+    box-shadow: 0 0 15px rgba(0, 170, 0, 0.6);
+}
+
+body.light-mode .game-canvas-container.timing-indicator {
+    animation: timingPulseLight 0.2s ease-out;
+}
+
+@keyframes timingPulseLight {
+    0% {
+        border-color: transparent;
+        box-shadow: 0 0 0 rgba(0, 170, 0, 0);
+    }
+    50% {
+        border-color: var(--theme-pastille-cadence);
+        box-shadow: 0 0 20px rgba(0, 170, 0, 0.8);
+    }
+    100% {
+        border-color: transparent;
+        box-shadow: 0 0 0 rgba(0, 170, 0, 0);
+    }
+} 
