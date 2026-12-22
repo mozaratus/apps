@@ -1,0 +1,18 @@
+name: Publier les applications Android
+on:
+  push:
+    branches: [apk]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(cat VERSION)"
+          gh release create "$V" ./*.apk --target main --latest \
+            --title "Applications Android, versions de $V" \
+            --notes "Versions de test, à installer hors du Play Store. Présentation : https://mozaratus.github.io/apps/"
