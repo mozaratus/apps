@@ -28,7 +28,6 @@ html, body {
 
 /* Ajuster la hauteur pour tenir compte de la barre de statut */
 body {
-    /* padding-top: var(--safe-area-top); */
     padding-bottom: var(--safe-area-bottom);
 }
 

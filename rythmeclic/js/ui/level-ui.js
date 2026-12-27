@@ -591,7 +591,7 @@ export const LevelUI = {
                             <span class="speed-badge">${info.displaySpeed}</span>
                         </div>
                         <div class="announcement-difficulty-badge" id="announcement-difficulty-badge">
-                            <img class="ui-icon ui-icon--sm" src="${preset.icon}" alt=""> ${badgeText(preset, maxError)}
+                            <img class="ui-icon ui-icon--sm" src="${preset.icon}" alt=""> <span class="badge-texte">${badgeText(preset, maxError).split(' • ').map(bout => `<span>${bout}</span>`).join(' • ')}</span>
                         </div>
                     </div>
                     <div class="window-body">
@@ -662,7 +662,7 @@ export const LevelUI = {
                         ${this.exerciceJoueHtml()}
                     </div>
                     <div class="window-body">
-                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo })}</p>
+                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo }).replace(/≤ (\d+) /, '≤\u00a0$1\u00a0')}</p>
                         <div class="stat-context">
                             <span class="stat-context-label">${tr('ui.level.tickInterval')}</span>
                             <span class="stat-context-value">${tickIntervalDisplay} ms</span>
@@ -772,7 +772,7 @@ export const LevelUI = {
                         ${this.exerciceJoueHtml()}
                     </div>
                     <div class="window-body">
-                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo })}</p>
+                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo }).replace(/≤ (\d+) /, '≤\u00a0$1\u00a0')}</p>
                         <div class="stat-context">
                             <span class="stat-context-label">${tr('ui.level.tickInterval')}</span>
                             <span class="stat-context-value">${tickIntervalDisplay} ms</span>

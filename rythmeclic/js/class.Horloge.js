@@ -35,7 +35,6 @@ class Horloge {
     rpastilleB = 0;   // mode « 2 voix » : taille des pastilles du petit cercle
     
     constructor(canv, props, sonExo, sonTic) {
-        // clog.horloge('⏰ ' + getText('logs.horloge.constructor') + ' ' + JSON.stringify({ canvas: canv, props, sonExo: !!sonExo, sonTic: !!sonTic }));
         
         this.sonTic = sonTic;
         this.sonExo = sonExo;
@@ -46,7 +45,6 @@ class Horloge {
             return;
         }
         
-        // clog.horloge('✅ ' + getText('logs.horloge.canvasFound') + ' ' + this.canvas.width + 'x' + this.canvas.height);
         
         this.ctx = this.canvas.getContext('2d');
         this.ctx.font = "10px Arial";
@@ -58,14 +56,12 @@ class Horloge {
         this.originalCadence = this.cadence.slice();
         this.nbPastille = props.nbPastille;
         
-        // clog.horloge('📊 ' + getText('logs.horloge.proprietesInitialisees') + ' ' + JSON.stringify({ cadence: this.cadence, nbPastille: this.nbPastille }));
         
         // Calculer les dimensions dynamiques
         this.calculeDimensions();
         
         this.genereInfos();
         
-        // clog.horloge('✅ ' + getText('logs.horloge.horlogeConstruite'));
     }
 
     /**
@@ -142,7 +138,6 @@ class Horloge {
      * pour mettre en évidence les pastilles indiquant le rythme.
      */
     genereInfos() {
-        // clog.horloge('📐 ' + getText('logs.horloge.genereInfos') + ' ' + this.nbPastille + ' pastilles');
         // Vider le tableau des positions avant de le remplir
         this.posPastille = [];
         
@@ -161,10 +156,8 @@ class Horloge {
 
             this.posPastille[i].color = "#07f"; 
             
-            // clog.horloge(`📍 Pastille ${i + 1}: angle=${angle.toFixed(2)}, x=${this.posPastille[i].x.toFixed(1)}, y=${this.posPastille[i].y.toFixed(1)}`);
         }
         
-        // clog.horloge('✅ ' + getText('logs.horloge.positionsGenerees') + ' ' + this.posPastille.length);
     }
 
     /**
@@ -491,7 +484,6 @@ class Horloge {
         // Régénérer les positions des pastilles
         this.genereInfos();
         
-        // clog.horloge(`Dimensions recalculées pour ${this.nbPastille} pastilles (canvas: ${this.canvas.width}x${this.canvas.height})`);
     }
 
     /**
@@ -500,7 +492,6 @@ class Horloge {
     updateNbPastilles(nb) {
         this.nbPastille = nb;
         this.recalculerDimensions();
-        // clog.horloge(`Nombre de pastilles mis à jour: ${nb}`);
     }
 
     /**

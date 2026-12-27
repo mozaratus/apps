@@ -19,9 +19,9 @@ import {
 import { scoreManager } from './data/score-manager.js';
 import { ProgressionManager } from './core/progression-manager.js';
 import { RythmesManager } from './core/rythmes-manager.js?v=20261217b';
-import { showTab, showPage, restartGame, startNewGame, changeTheme } from './ui/navigation.js?v=1.0.2-20261221f'; // même numéro que dans index.html : un seul exemplaire du module
+import { showTab, showPage, restartGame, startNewGame, changeTheme } from './ui/navigation.js?v=1.0.2-20261227a'; // même numéro que dans index.html : un seul exemplaire du module
 import { showZoneClic, hideZoneClic, initUI } from './ui/event-handlers.js?v=20261215e';
-import { LevelIntegration } from './ui/level-integration.js?v=20261221f';
+import { LevelIntegration } from './ui/level-integration.js?v=20261227a';
 import { levelProgression } from './core/level-progression.js?v=20261221c';
 import { getThemeClasses, applyThemeClasses, BPM_BADGE_CLASSES, TEMPO_TIER_CLASSES } from './ui/theme-utils.js?v=20261214r';
 

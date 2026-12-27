@@ -1,5 +1,5 @@
 // --- Gestionnaire de navigation ---
-import { LevelIntegration } from './level-integration.js?v=20261221f';
+import { LevelIntegration } from './level-integration.js?v=20261227a';
 
 export function showTab(tabName) {
     console.log('📑 Changement vers l\'onglet:', tabName);

@@ -207,7 +207,6 @@ button:hover, input[type="button"]:hover {
     background: var(--theme-surface);
     border-bottom: 1px solid var(--theme-border);
     backdrop-filter: blur(10px);
-    /* margin-top: 10px; */
 }
 
 .nav-tab {

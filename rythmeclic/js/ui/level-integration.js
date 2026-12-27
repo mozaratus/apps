@@ -1,6 +1,6 @@
 // --- Intégration de la progression des niveaux ---
 import { levelProgression } from '../core/level-progression.js?v=20261221c';
-import { LevelUI } from './level-ui.js?v=20261222a';
+import { LevelUI } from './level-ui.js?v=20261227a';
 import { getThemeClasses } from './theme-utils.js?v=20261214r';
 
 export const LevelIntegration = {

@@ -427,7 +427,6 @@ h1 {
 }
 
 main {
-    /* width: 400px; */
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -473,9 +472,6 @@ input[type='number'] {
 #canvas,
 #canvas_camembert {
     margin: 10px 0;
-    /* background-color: #fff;
-    border: 1px solid #000;
-    box-shadow: 4px 4px 4px 4px rgba(0,0,0,0.5); */
 }
 
 /* Suppression de cette règle car elle est gérée par la classe .canvas-camembert */
@@ -502,7 +498,6 @@ input[type='number'] {
     display: flex;
     flex-wrap: wrap;
     right: 0%;
-    /* display: none; */
 }
 
 .result.centered {
@@ -2823,7 +2818,6 @@ body.light-mode .top-nav {
     box-shadow: 0 0 10px rgba(255, 224, 102, 0.3);
 }
 #tab-settings {
-    /* overflow-y: auto;*/
     height: 500px;
 }
 .level-selector {
