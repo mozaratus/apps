@@ -316,21 +316,15 @@ Ihm_Manche.dessinCordes = function () {
   var cordeFretDiams = document.querySelector(Ihm_Manche.div_cordeFretDiams);
   var html = "";
 
-  // --- ESPACEMENT ADAPTATIF POUR PETITS TÉLÉPHONES ET NOMBRE DE CORDES ---
-  var resserrement = 4;
-  var decalageBas = 0;
+  // Position verticale : la corde 0 (Sol) en haut, la plus grave en bas, sur tous les écrans.
+  var premiere = 4;
+  var ecart = Manche.height / (Manche.nbCordes - 1) - 4;
   if (window.innerWidth <= 480) {
-    if (Manche.nbCordes === 4) {
-      resserrement = 45;
-      decalageBas = 17; // Décalage de toutes les cordes vers le bas pour 4 cordes
-    } else if (Manche.nbCordes === 5) {
-      resserrement = 35;
-      decalageBas = 30; 
-    } else if (Manche.nbCordes === 6) {
-      resserrement = 30;
-      decalageBas = 40; 
-    } else {
-      resserrement = 8;
+    // Petits téléphones : manche bas, cordes resserrées [première corde, écart]
+    var petit = { 4: [11, 18.33], 5: [8, 15], 6: [3, 14] }[Manche.nbCordes];
+    if (petit) {
+      premiere = petit[0];
+      ecart = petit[1];
     }
   }
 
@@ -346,8 +340,7 @@ Ihm_Manche.dessinCordes = function () {
       html += "style='height:" + (c + 1) + "px; ";
     }
 
-    // Calcul de l'espacement vertical selon le nombre de cordes
-    var posY = Math.ceil(c * (Manche.height / (Manche.nbCordes - 1) - resserrement) + resserrement + decalageBas);
+    var posY = Math.ceil(premiere + c * ecart);
     Manche.corde_arr[c].posY = posY;
     html += "top:" + posY + "px;'";
     html += ">";

@@ -738,6 +738,7 @@ body {
 .modalCadre3Btn_div .btnJoueExo.modal {
     position: relative;
     top: 0;
+    left: 0; /* sans lui, .btnJoueExo le décale de 10px à gauche */
     transform: none;
     flex: 0 0 48px;
     min-width: 48px;

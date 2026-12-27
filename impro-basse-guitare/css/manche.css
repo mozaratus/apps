@@ -345,8 +345,8 @@ div[id^='unDoigt_'] span {
     font-size: 0.78em !important;
   }
   /* Nom de la note (centré via flex sur .cercleNote) */
-  #manche_sec .cercleNote .nomNote,
-  #manche_sec .nomNote {
+  /* (pas les noms des cordes : placés en JS au bord du manche) */
+  #manche_sec .cercleNote .nomNote {
     width: 100% !important;
     height: auto !important;
     font-size: inherit !important;
