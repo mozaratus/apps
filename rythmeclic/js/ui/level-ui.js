@@ -467,6 +467,60 @@ export const LevelUI = {
         };
     },
 
+    /**
+     * Corps des fenêtres de résultat (réussite et échec) : l'objectif et les trois chiffres, puis les écarts
+     * de chaque coup, puis les messages, le record et le choix des voix. Le tableau est rangé en colonnes (voir « Résultats compacts »
+     * dans levels.css) pour que tous les coups se voient sans défiler.
+     */
+    corpsResultatHtml({ delays, tickIntervalMs, preset, maxError, errorInfo, reussi, voixChoix }) {
+        const { nbCoups, absoluteAverageDisplay, ecartTypeDisplay, tickIntervalDisplay } = this.computeDelayStats(delays, tickIntervalMs);
+        const duo = levelProgression.isDuo();
+        const chiffre = (cle, valeur, classe = '') => `
+                            <div class="stat-item ${classe}">
+                                <span class="stat-label">${tr(cle).replace('Standardabw', 'Standard\u00adabw')}</span>
+                                <span class="stat-value">${valeur}\u00a0ms</span>
+                            </div>`;
+        const titres = (attributs = '') => `<th role="columnheader"${attributs}>#</th><th role="columnheader"${attributs}>${tr('ui.level.offset')}</th><th role="columnheader"${attributs}>${tr('ui.level.position')}</th>`;
+        // Les rôles sont écrits : la mise en colonnes (display: grid) les ferait perdre aux lecteurs d'écran
+        const lignes = this.buildDelayRows(delays, maxError)
+            .replace(/<tr(?=[ >])/g, '<tr role="row"')
+            .replace(/<td(?=[ >])/g, '<td role="cell"');
+        return `
+                    <div class="window-body">
+                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo }).replace(/≤ (\d+) /, '≤\u00a0$1\u00a0')}</p>
+                        <div class="stats-row">${chiffre('ui.level.tickInterval', tickIntervalDisplay, 'stat-intervalle')}${chiffre('ui.level.absAverage', absoluteAverageDisplay, 'stat-absolute-average')}${chiffre('ui.level.stdDev', ecartTypeDisplay)}
+                        </div>
+                        <div class="stat-table">
+                            <div class="stat-table-tete">
+                                <span class="stat-label" id="titre-ecarts">${tr('ui.level.detail', { n: nbCoups })}</span>
+                                ${duo ? voixLegendeHtml(true, 'resultat') : ''}
+                            </div>
+                            <table class="offset-table${duo ? ' offset-table--duo' : ''}" role="table" aria-labelledby="titre-ecarts" style="--lignes:${Math.max(1, Math.ceil(nbCoups / 2))}">
+                                <thead role="rowgroup">
+                                    <tr role="row">${titres()}${titres(' class="colonne-2" aria-hidden="true"')}</tr>
+                                </thead>
+                                <tbody role="rowgroup">
+                                    ${lignes}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="resultat-messages">${this.tendencyHtml(delays, reussi)}</div>
+                        <div class="level-best-player" id="level-best-player" aria-live="polite"></div>
+                        ${voixChoix}
+                    </div>`;
+    },
+
+    /** Petit écran : une ombre au-dessus des boutons tant qu'il reste du contenu à faire défiler */
+    signalerSuite() {
+        const corps = document.querySelector('#level-ui-container .window-body');
+        if (!corps) return;
+        const maj = () => corps.parentElement.classList.toggle('a-suivre',
+            corps.scrollHeight - corps.clientHeight - corps.scrollTop > 8);
+        corps.addEventListener('scroll', maj, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(maj).observe(corps);
+        maj();
+    },
+
     buildDelayRows(delays, maxTolerance) {
         // Mode 2 voix : chaque ligne porte la couleur de sa voix, la deuxième voix est décalée vers la droite
         const voix = Array.isArray(this.voix) && this.voix.length === (delays || []).length ? this.voix : null;
@@ -494,7 +548,7 @@ export const LevelUI = {
                 <tr class="row-warmup">
                     <td>${index + 1}</td>
                     <td class="offset-neutral">${valText}</td>
-                    <td class="offset-direction"><span class="badge-neutral">${tr('ui.level.firstBeat')}</span> ${tr('ui.level.notCounted')}</td>
+                    <td class="offset-direction"><span class="badge-neutral">${tr('ui.level.firstBeat')}</span> <span class="non-compte">${tr('ui.level.notCounted')}</span></td>
                 </tr>
             `;
         }
@@ -510,10 +564,10 @@ export const LevelUI = {
             `;
             }
             return `
-                <tr>
+                <tr class="row-out">
                     <td>${index + 1}</td>
                     <td class="offset-invalid">${tr('ui.level.missed')}</td>
-                    <td class="offset-direction"><span class="badge-invalid">OUT</span> ${tr('ui.feedback.missedBeat')}</td>
+                    <td class="offset-direction"><span class="badge-invalid">OUT</span> <span class="non-compte">${tr('ui.feedback.missedBeat')}</span></td>
                 </tr>
             `;
         }
@@ -532,15 +586,15 @@ export const LevelUI = {
         `;
         }
         const directionText = isAdvance ? tr('ui.level.early') : (isRetard ? tr('ui.level.late') : tr('ui.level.onTime'));
-        const arrow = isAdvance ? '<img class="ui-icon ui-icon--sm" src="img/ui-icons/arrow-left.png" alt="">' : (isRetard ? '<img class="ui-icon ui-icon--sm" src="img/ui-icons/arrow-up.png" alt="">' : '<img class="ui-icon ui-icon--sm" src="img/ui-icons/circle.png" alt="">');
+        const arrow = isAdvance ? '<img class="ui-icon ui-icon--sm" src="img/ui-icons/arrow-left.png" alt="">' : (isRetard ? '<img class="ui-icon ui-icon--sm" src="img/ui-icons/arrow-next.png" alt="">' : '<img class="ui-icon ui-icon--sm" src="img/ui-icons/circle.png" alt="">');
         const valueClass = isValid ? 'offset-valid' : 'offset-invalid';
         const badgeClass = isValid ? 'badge-valid' : 'badge-invalid';
         const statusLabel = isValid ? tr('ui.results.valid') : (Math.abs(d) >= 500 ? tr('ui.level.wrongMissed') : tr('ui.results.invalid'));
         return `
-            <tr>
+            <tr${isValid ? '' : ' class="row-faux"'}>
                 <td>${index + 1}</td>
                 <td class="${valueClass}">${Number(d).toFixed(2)} ms</td>
-                <td class="offset-direction"><span class="${badgeClass}">${statusLabel}</span> ${arrow} ${directionText}</td>
+                <td class="offset-direction"><span class="${badgeClass}">${statusLabel}</span> <span class="sens-ecart">${arrow} ${directionText}</span></td>
             </tr>
         `;
     },
@@ -648,8 +702,6 @@ export const LevelUI = {
             ? tr('ui.level.errorsCount', { total: errorStats.totalErrors, max: errorStats.maxErrorsAllowed })
             : errorsMaxText(preset.maxErrorsAllowed);
 
-        const { nbCoups, absoluteAverageDisplay, ecartTypeDisplay, tickIntervalDisplay } = this.computeDelayStats(delays, tickIntervalMs);
-        const rows = this.buildDelayRows(delays, maxError);
         const voixChoix = this.voixChoixHtml(true);
 
         const html = `
@@ -661,42 +713,7 @@ export const LevelUI = {
                         <h2>${tr('ui.level.success')}</h2>
                         ${this.exerciceJoueHtml()}
                     </div>
-                    <div class="window-body">
-                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo }).replace(/≤ (\d+) /, '≤\u00a0$1\u00a0')}</p>
-                        <div class="stat-context">
-                            <span class="stat-context-label">${tr('ui.level.tickInterval')}</span>
-                            <span class="stat-context-value">${tickIntervalDisplay} ms</span>
-                        </div>
-                        <div class="stats-row">
-                            <div class="stat-item stat-absolute-average">
-                                <span class="stat-label">${tr('ui.level.absAverage')}</span>
-                                <span class="stat-value">${absoluteAverageDisplay} ms</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-label">${tr('ui.level.stdDev')}</span>
-                                <span class="stat-value">${ecartTypeDisplay} ms</span>
-                            </div>
-                        </div>
-                        ${this.tendencyHtml(delays, true)}
-                        <div class="stat-table">
-                            <span class="stat-label">${tr('ui.level.detail', { n: nbCoups })}</span>
-                            ${levelProgression.isDuo() ? voixLegendeHtml(true, 'resultat') : ''}
-                            <table class="offset-table${levelProgression.isDuo() ? ' offset-table--duo' : ''}">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>${tr('ui.level.offset')}</th>
-                                        <th>${tr('ui.level.position')}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${rows}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="level-best-player" id="level-best-player" aria-live="polite"></div>
-                    ${voixChoix}
+                    ${this.corpsResultatHtml({ delays, tickIntervalMs, preset, maxError, errorInfo, reussi: true, voixChoix })}
                     <div class="window-footer${onReplay ? ' footer-deux' : ''}">
                         ${onReplay ? `<button id="btn-replay-level" class="action-btn replay"><img class="ui-icon" src="img/ui-icons/retry.png" alt=""> <span class="libelle-rejouer">${this.libelleRejouer('ui.level.replay')}</span></button>` : ''}
                         <button id="btn-next-level" class="action-btn">${tr('ui.level.next')} <img class="ui-icon" src="img/ui-icons/arrow-next.png" alt=""></button>
@@ -707,6 +724,7 @@ export const LevelUI = {
 
         this.render(html);
         this.applyTheme(theme);
+        this.signalerSuite();
         this.loadBestPlayer();
 
         // Demande d'avis Google Play (module commun « Mes autres apps ») : compte une réussite
@@ -755,8 +773,6 @@ export const LevelUI = {
         const maxError = levelProgression.getDynamicMaxError();
         const preset = levelProgression.getDifficultyPreset();
 
-        const { nbCoups, absoluteAverageDisplay, ecartTypeDisplay, tickIntervalDisplay } = this.computeDelayStats(delays, tickIntervalMs);
-        const rows = this.buildDelayRows(delays, maxError);
         const voixChoix = this.voixChoixHtml(false);
         const errorInfo = errorStats
             ? tr('ui.level.errorsCount', { total: errorStats.totalErrors, max: errorStats.maxErrorsAllowed })
@@ -771,42 +787,7 @@ export const LevelUI = {
                         <h2>${tr('ui.level.failure')}</h2>
                         ${this.exerciceJoueHtml()}
                     </div>
-                    <div class="window-body">
-                        <p class="hint">${tr('ui.level.goal', { label: presetLabel(preset), ms: maxError.toFixed(0), errors: errorInfo }).replace(/≤ (\d+) /, '≤\u00a0$1\u00a0')}</p>
-                        <div class="stat-context">
-                            <span class="stat-context-label">${tr('ui.level.tickInterval')}</span>
-                            <span class="stat-context-value">${tickIntervalDisplay} ms</span>
-                        </div>
-                        <div class="stats-row">
-                            <div class="stat-item stat-absolute-average">
-                                <span class="stat-label">${tr('ui.level.absAverage')}</span>
-                                <span class="stat-value">${absoluteAverageDisplay} ms</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-label">${tr('ui.level.stdDev')}</span>
-                                <span class="stat-value">${ecartTypeDisplay} ms</span>
-                            </div>
-                        </div>
-                        ${this.tendencyHtml(delays, false)}
-                        <div class="stat-table">
-                            <span class="stat-label">${tr('ui.level.detail', { n: nbCoups })}</span>
-                            ${levelProgression.isDuo() ? voixLegendeHtml(true, 'resultat') : ''}
-                            <table class="offset-table${levelProgression.isDuo() ? ' offset-table--duo' : ''}">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>${tr('ui.level.offset')}</th>
-                                        <th>${tr('ui.level.position')}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${rows}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="level-best-player" id="level-best-player" aria-live="polite"></div>
-                    ${voixChoix}
+                    ${this.corpsResultatHtml({ delays, tickIntervalMs, preset, maxError, errorInfo, reussi: false, voixChoix })}
                     <div class="window-footer">
                         <button id="btn-retry-level" class="action-btn retry"><img class="ui-icon" src="img/ui-icons/retry.png" alt=""> <span class="libelle-rejouer">${this.libelleRejouer('ui.level.retry')}</span></button>
                     </div>
@@ -816,6 +797,7 @@ export const LevelUI = {
 
         this.render(html);
         this.applyTheme(theme);
+        this.signalerSuite();
         this.loadBestPlayer();
 
         const retryBtn = document.getElementById('btn-retry-level');

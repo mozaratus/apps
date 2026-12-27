@@ -3212,3 +3212,430 @@ body.en-partie #user-level-info { max-width: calc(100vw - 134px); }
 #level-ui-container .offset-table tbody tr.ligne-cachee {
     opacity: 0;
 }
+
+/* ------------------------------------------------------------------
+   Résultats compacts (27/12) : tous les coups visibles sans défiler, rien n'est retiré.
+   - icône et titre sur la même ligne, les trois chiffres côte à côte ;
+   - le tableau vient juste après, rangé en 2 colonnes (5 en paysage), chaque coup sur deux lignes ;
+   - messages, record et choix des voix ensuite, boutons côte à côte.
+   ------------------------------------------------------------------ */
+#level-ui-container .level-window:is(.success, .failure) {
+    height: auto;
+    max-height: 96vh;
+    max-height: 96dvh;
+    display: flex;
+    flex-direction: column;
+}
+#level-ui-container .level-window:is(.success, .failure) .window-content {
+    height: auto;
+    flex: 0 1 auto;
+    gap: 5px;
+    padding: 6px 10px 8px;
+}
+#level-ui-container :is(.success, .failure) .window-header {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 8px;
+    padding: 0 46px; /* place de la croix, des deux côtés pour rester centré */
+}
+#level-ui-container :is(.success, .failure) .icon-large {
+    display: block;
+    line-height: 0;
+}
+#level-ui-container :is(.success, .failure) .icon-large .ui-icon {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+}
+#level-ui-container :is(.success, .failure) .resultat-exercice {
+    flex: 1 0 100%;
+    margin: 0;
+    line-height: 1.2;
+}
+#level-ui-container :is(.success, .failure) .window-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+#level-ui-container :is(.success, .failure) .window-body > * { flex: 0 0 auto; }
+#level-ui-container :is(.success, .failure) .hint {
+    margin: 0 auto;
+    padding: 3px 10px;
+}
+#level-ui-container :is(.success, .failure) .stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+#level-ui-container :is(.success, .failure) .stat-item {
+    justify-content: space-between;
+    padding: 3px 2px;
+}
+#level-ui-container :is(.success, .failure) .stat-item .stat-label {
+    font-size: 0.69rem;
+    line-height: 1.15;
+    letter-spacing: 0;
+    margin: 0;
+    text-align: center;
+}
+#level-ui-container .stat-absolute-average .stat-label { white-space: normal; }
+
+/* Tableau : une case par coup */
+#level-ui-container .stat-table-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 10px;
+}
+#level-ui-container :is(.success, .failure) .stat-table-tete .stat-label {
+    margin: 0;
+    color: #172033 !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+#level-ui-container .stat-table-tete .voix-legende.resultat {
+    margin: 0;
+    font-size: 0.78rem;
+}
+#level-ui-container :is(.success, .failure) .offset-table { display: block; }
+#level-ui-container :is(.success, .failure) .offset-table thead { display: block; }
+#level-ui-container :is(.success, .failure) .offset-table thead tr {
+    display: grid;
+    grid-template-columns: 20px auto 1fr 20px auto 1fr;
+    column-gap: 4px;
+}
+#level-ui-container :is(.success, .failure) .offset-table th {
+    width: auto;
+    padding: 1px 2px;
+    text-align: start;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--lignes, 5), auto);
+    grid-auto-flow: column;
+    gap: 2px 6px;
+    margin-top: 2px;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody tr {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    column-gap: 4px;
+    min-height: 30px;
+    padding: 1px 4px 1px 0;
+    border-radius: 6px;
+    background: rgba(23, 32, 51, 0.05);
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody td {
+    width: auto;
+    padding: 0;
+    text-align: start;
+    line-height: 1.2;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody td:first-child {
+    grid-row: 1 / span 2;
+    text-align: center;
+    font-weight: 700;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody td:nth-child(2) {
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody td[colspan] {
+    grid-column: 1 / -1;
+    padding: 4px 8px;
+}
+/* Étoile et pouce : à droite de l'écart, sur la même hauteur que les autres cases */
+#level-ui-container :is(.success, .failure) .offset-table tbody tr:is(.row-parfait, .row-bien) {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody tr:is(.row-parfait, .row-bien) td { grid-row: 1; }
+#level-ui-container .offset-table .badge-valid,
+#level-ui-container .offset-table .badge-invalid,
+#level-ui-container .offset-table .badge-neutral { white-space: nowrap; }
+
+/* 2 voix : la couleur de la voix sur toute la case, son symbole au-dessus du numéro */
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr.voix-a { background: rgba(27, 110, 42, 0.12); }
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr.voix-b { background: rgba(173, 20, 87, 0.14); }
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr:is(.voix-a, .voix-b) td {
+    background: none;
+    border: 0;
+}
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr { grid-template-columns: 44px minmax(0, 1fr); }
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr:is(.row-parfait, .row-bien) { grid-template-columns: 44px minmax(0, 1fr) auto; }
+#level-ui-container :is(.success, .failure) .offset-table--duo thead tr { grid-template-columns: 44px auto 1fr 44px auto 1fr; }
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody td:first-child {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    justify-items: center;
+    padding-inline-start: 2px;
+}
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody .voix-icone {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border-width: 3px;
+}
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody .voix-b .voix-icone { width: 18px; height: 18px; }
+
+/* Messages, record, voix, boutons */
+#level-ui-container :is(.success, .failure) .level-bravo {
+    margin: 2px auto 5px;
+    font-size: 0.92rem;
+    line-height: 1.25;
+}
+#level-ui-container :is(.success, .failure) .level-astuce {
+    margin: 0;
+    padding: 4px 8px;
+}
+#level-ui-container :is(.success, .failure) .level-astuce-icone { width: 22px; height: 22px; }
+#level-ui-container :is(.success, .failure) .level-astuce-texte {
+    font-size: 1.05rem;
+    line-height: 1.1;
+}
+#level-ui-container :is(.success, .failure) .level-astuce-phrase + .level-astuce-phrase { margin-top: 1px; }
+#level-ui-container :is(.success, .failure) .level-best-player {
+    margin: 0;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+}
+#level-ui-container :is(.success, .failure) .voix-choix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 4px 8px;
+}
+#level-ui-container :is(.success, .failure) .voix-choix-texte {
+    flex: 1 1 86px;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+#level-ui-container :is(.success, .failure) .voix-choix .ex-modes {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+#level-ui-container :is(.success, .failure) .voix-choix .ex-mode {
+    padding: 4px 9px;
+    gap: 5px;
+    font-size: 0.82rem;
+}
+#level-ui-container :is(.success, .failure) .window-footer {
+    padding: 0 0 5px; /* place du relief sous les boutons */
+    gap: 8px;
+}
+#level-ui-container :is(.success, .failure) .window-footer .action-btn {
+    min-height: 44px;
+    padding: 2px 8px;
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+}
+
+/* Téléphone couché : fenêtre plus large, 5 coups par ligne, le bas sur une seule rangée */
+@media (orientation: landscape) and (max-height: 560px) {
+    #level-ui-container .level-window:is(.success, .failure) { width: min(97vw, 780px); }
+    #level-ui-container :is(.success, .failure) .resultat-exercice { flex: 0 1 auto; }
+    #level-ui-container :is(.success, .failure) .window-header h2 { font-size: 1.45rem; }
+    #level-ui-container :is(.success, .failure) .offset-table .colonne-2 { display: none; }
+    #level-ui-container :is(.success, .failure) .offset-table thead tr { grid-template-columns: 20px auto 1fr; }
+    #level-ui-container :is(.success, .failure) .offset-table tbody {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-flow: row;
+        gap: 2px 4px;
+    }
+    /* Objectif et chiffres sur une rangée ; titres des colonnes à côté du titre du tableau */
+    #level-ui-container :is(.success, .failure) .window-body { flex-flow: row wrap; align-items: stretch; }
+    #level-ui-container :is(.success, .failure) .window-body > * { flex: 1 0 100%; box-sizing: border-box; }
+    #level-ui-container :is(.success, .failure) .window-body > .hint {
+        display: grid;
+        place-items: center;
+        flex: 1 1 30%;
+    }
+    #level-ui-container :is(.success, .failure) .window-body > .stats-row { flex: 1 1 52%; }
+    #level-ui-container :is(.success, .failure) .stat-table { position: relative; }
+    #level-ui-container :is(.success, .failure) .offset-table { position: static !important; transform: none !important; }
+    #level-ui-container .stat-table-tete { justify-content: flex-start; min-height: 16px; }
+    #level-ui-container :is(.success, .failure) .offset-table thead {
+        position: absolute;
+        top: 0;
+        inset-inline-end: 0;
+        border-radius: 4px;
+    }
+    #level-ui-container :is(.success, .failure) .offset-table.offset-table--duo tbody { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 1er coup non compté : « Manqué » et « 1er temps » sur la même ligne */
+#level-ui-container :is(.success, .failure) .offset-table tbody tr:is(.row-warmup, .row-out, .row-faux) { grid-template-columns: 20px auto minmax(0, 1fr); }
+#level-ui-container :is(.success, .failure) .offset-table--duo tbody tr:is(.row-warmup, .row-out, .row-faux) { grid-template-columns: 44px auto minmax(0, 1fr); }
+#level-ui-container .offset-table :is(.row-warmup, .row-out, .row-faux) .offset-direction { display: contents; }
+#level-ui-container .offset-table :is(.row-warmup, .row-out, .row-faux) :is(.badge-neutral, .badge-invalid) { justify-self: start; }
+#level-ui-container .offset-table :is(.row-warmup, .row-out, .row-faux) .non-compte {
+    grid-column: 2 / -1;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+#level-ui-container :is(.success, .failure) .offset-table tbody .badge-neutral {
+    padding: 1px 4px;
+    font-size: 0.64rem;
+}
+/* Flèches avance / retard : blanches à l'origine, invisibles sur ce fond clair */
+#level-ui-container .offset-table .offset-direction .ui-icon {
+    width: 10px;
+    height: 10px;
+    margin: 0;
+    filter: brightness(0) opacity(0.75) !important;
+}
+#level-ui-container .stat-table-tete .voix-legende .voix-icone { width: 20px; height: 20px; border-width: 3px; }
+#level-ui-container .stat-table-tete .voix-legende .voix-b .voix-icone { width: 16px; height: 16px; }
+#level-ui-container .stat-table-tete .voix-legende { gap: 2px 10px; }
+#level-ui-container .stat-table-tete .voix-legende-item { gap: 4px; }
+#level-ui-container .stat-table-tete .voix-legende .voix-cercle { margin-inline-start: 0; }
+
+/* Petits téléphones en portrait */
+@media (max-width: 380px) {
+    #level-ui-container :is(.success, .failure) .window-header { padding: 0 40px; column-gap: 5px; }
+    #level-ui-container :is(.success, .failure) .window-header h2 { font-size: 1.45rem; }
+    #level-ui-container :is(.success, .failure) .icon-large .ui-icon { width: 22px; height: 22px; }
+    #level-ui-container :is(.success, .failure) .resultat-exercice { font-size: 0.76rem; }
+    #level-ui-container :is(.success, .failure) .hint { padding: 3px 6px; font-size: 0.68rem; }
+    #level-ui-container :is(.success, .failure) .stat-item .stat-label { font-size: 0.62rem; letter-spacing: -0.01em; }
+    #level-ui-container :is(.success, .failure) .stat-value { font-size: 0.86rem; }
+    #level-ui-container .stat-table-tete .voix-legende.resultat { font-size: 0.66rem; gap: 2px 8px; }
+    #level-ui-container :is(.success, .failure) .offset-table tbody { gap: 2px 4px; }
+    #level-ui-container :is(.success, .failure) .offset-table tbody td { font-size: 0.66rem; }
+    #level-ui-container :is(.success, .failure) .window-footer .action-btn { font-size: 1.12rem; padding: 2px 5px; gap: 4px; }
+    #level-ui-container :is(.success, .failure) .window-footer.footer-deux { flex-wrap: nowrap; }
+    #level-ui-container :is(.success, .failure) .window-footer.footer-deux .action-btn { flex: 1 1 auto; }
+}
+
+/* 2 voix sur petit écran : 16 coups, cases un peu plus basses */
+@media (max-width: 380px), (max-height: 420px) {
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr { min-height: 27px; padding-block: 0; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody td { line-height: 1.1; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody td:nth-child(2) { font-size: 0.74rem; }
+    #level-ui-container :is(.success, .failure) .ecart-symbole svg { width: 20px; height: 20px; }
+}
+/* Petit téléphone couché : 4 coups par ligne, chaque case garde ses deux lignes */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+    #level-ui-container :is(.success, .failure) .offset-table tbody { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #level-ui-container :is(.success, .failure) .offset-table tbody tr { min-height: 27px; padding-block: 0; }
+    #level-ui-container :is(.success, .failure) .offset-table tbody td { font-size: 0.66rem; line-height: 1.1; }
+    #level-ui-container :is(.success, .failure) .stat-item .stat-label { font-size: 0.64rem; }
+    #level-ui-container :is(.success, .failure) .stat-table-tete .voix-legende.resultat { font-size: 0.68rem; }
+}
+
+/* 2 voix, petits téléphones : le symbole de la voix au-dessus du numéro, pour laisser la place à « En avance » */
+@media (max-width: 340px), (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr,
+    #level-ui-container :is(.success, .failure) .offset-table--duo thead tr { column-gap: 3px; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr { grid-template-columns: 20px minmax(0, 1fr); }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr:is(.row-parfait, .row-bien) { grid-template-columns: 20px minmax(0, 1fr) auto; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr:is(.row-warmup, .row-out, .row-faux) { grid-template-columns: 20px auto minmax(0, 1fr); }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody td:first-child {
+        grid-template-columns: 1fr;
+        padding: 0;
+        line-height: 1;
+    }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody .voix-icone { width: 15px; height: 15px; border-width: 2px; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody .voix-b .voix-icone { width: 13px; height: 13px; }
+}
+@media (max-width: 340px) {
+    #level-ui-container :is(.success, .failure) .offset-table--duo thead tr { grid-template-columns: 20px auto 1fr 20px auto 1fr; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+    #level-ui-container .level-window:is(.success, .failure) { padding: 4px; }
+    #level-ui-container .level-window:is(.success, .failure) .window-content { gap: 3px; padding: 3px 8px 4px; }
+    #level-ui-container :is(.success, .failure) .window-body { gap: 3px 5px; }
+    #level-ui-container :is(.success, .failure) .stat-item { padding: 2px; }
+    #level-ui-container :is(.success, .failure) .stat-table-tete .stat-label { font-size: 0.64rem; }
+    #level-ui-container :is(.success, .failure) .stat-table-tete .voix-legende.resultat { font-size: 0.61rem; gap: 0 6px; }
+    #level-ui-container .stat-table-tete { gap: 0 6px; }
+    #level-ui-container .stat-table-tete .voix-legende .voix-icone { width: 15px; height: 15px; border-width: 2px; }
+    #level-ui-container .stat-table-tete .voix-legende .voix-b .voix-icone { width: 13px; height: 13px; }
+    #level-ui-container :is(.success, .failure) .offset-table.offset-table thead tr { grid-template-columns: auto auto auto; }
+    #level-ui-container :is(.success, .failure) .offset-table th { font-size: 0.6rem; }
+}
+
+/* Téléphone couché : la rangée des chiffres s'arrête avant la croix */
+@media (orientation: landscape) and (max-height: 560px) {
+    #level-ui-container :is(.success, .failure) .window-body > .stats-row { margin-inline-end: 44px; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+    #level-ui-container :is(.success, .failure) .stat-item .stat-label { font-size: 0.62rem; letter-spacing: -0.01em; }
+}
+@media (max-width: 340px) {
+    #level-ui-container .stat-table-tete,
+    #level-ui-container .stat-table-tete .voix-legende.resultat { row-gap: 0; }
+    #level-ui-container .stat-table-tete .voix-legende .voix-icone { width: 17px; height: 17px; }
+}
+
+/* La flèche reste avec son texte ; titres et boutons trop longs (allemand, russe) : sur deux lignes ou en plus petit */
+#level-ui-container .offset-table .sens-ecart { white-space: nowrap; }
+#level-ui-container :is(.success, .failure) .offset-table th { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+    #level-ui-container :is(.success, .failure) .offset-table thead tr { grid-template-columns: 20px auto minmax(0, 1fr) 20px auto minmax(0, 1fr); column-gap: 3px; }
+    #level-ui-container :is(.success, .failure) .offset-table--duo thead tr { grid-template-columns: 44px auto minmax(0, 1fr) 44px auto minmax(0, 1fr); }
+    #level-ui-container :is(.success, .failure) .offset-table:lang(de) th,
+    #level-ui-container :is(.success, .failure) .offset-table:lang(ru) th { font-size: 0.55rem; letter-spacing: -0.02em; }
+    #level-ui-container :is(.success, .failure) .window-footer.footer-deux .action-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.05;
+    }
+}
+@media (max-width: 340px) {
+    #level-ui-container :is(.success, .failure) .offset-table--duo thead tr { grid-template-columns: 20px auto minmax(0, 1fr) 20px auto minmax(0, 1fr); }
+    #level-ui-container :is(.success, .failure) .window-footer.footer-deux:is(:lang(de), :lang(ru), :lang(ar)) .action-btn { font-size: 1rem; }
+}
+/* Téléphone couché : la légende des voix passe à la ligne avant les titres de colonnes */
+@media (orientation: landscape) and (max-height: 560px) {
+    #level-ui-container :is(.success, .failure) .stat-table-tete:not(:lang(fr)) { padding-inline-end: 120px; }
+}
+
+/* Coup non valide : l'étiquette à droite, sur la hauteur des deux lignes ; sur deux lignes si la case est étroite */
+#level-ui-container .offset-table .row-faux .sens-ecart { grid-column: 2; grid-row: 2; line-height: 1.15; }
+#level-ui-container :is(.success, .failure) .offset-table .row-faux .badge-invalid {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    padding: 1px 4px;
+    font-size: 0.6rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Il reste du contenu plus bas : ombre au-dessus des boutons */
+#level-ui-container :is(.success, .failure) .window-footer { position: relative; }
+#level-ui-container :is(.success, .failure) .a-suivre .window-footer::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 12px;
+    background: linear-gradient(to top, rgba(26, 32, 44, 0.32), rgba(26, 32, 44, 0));
+    pointer-events: none;
+}
+/* Rouge des étiquettes assez foncé pour se lire en petit */
+#level-ui-container :is(.success, .failure) .offset-table .badge-invalid { color: #9b1c1c; }
+@media (max-width: 380px) {
+    #level-ui-container :is(.success, .failure) .offset-table--duo tbody tr { column-gap: 3px; }
+}
+@media (max-width: 340px) {
+    #level-ui-container :is(.success, .failure) .window-footer.footer-deux:is(:lang(de), :lang(ar)) .action-btn { font-size: 0.9rem; }
+}
+@media (max-width: 340px), (orientation: landscape) and (max-height: 560px) and (max-width: 700px) {
+    #level-ui-container :is(.success, .failure) .offset-table .row-warmup.row-warmup .badge-neutral { padding-inline: 2px; font-size: 0.6rem; letter-spacing: -0.01em; }
+}
