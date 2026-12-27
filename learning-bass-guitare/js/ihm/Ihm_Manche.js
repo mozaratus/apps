@@ -308,6 +308,8 @@ Ihm_Manche.cerclesPos_arrow = function (noteIndex) {
         
         // 🎯 Positionner le cercle (logique mutualisée avec le mode pratique)
         Ihm_Manche.positionneCercleFleches(f, c);
+        // Retenu pour reposer le cercle sur la même note après une rotation de l'écran
+        Ihm_Manche.idxFleche = noteIndex;
         
         // CORRECTION : Maintenir l'animation pendant l'exercice
         if (JoueExo.play_b && !Ihm_Manche.animationTimer) {

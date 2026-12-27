@@ -280,8 +280,9 @@ function reDessineManche() { //cas) {
                 JoueExo.majCerclesManche();
                 
                 // Repositionner le cercle flecheCercleCan sur la note courante
+                // (avant le Play, bassPartoche_idx n'existe pas : on reprend la dernière note pointée)
                 if (typeof Ihm_Manche.cerclesPos_arrow === 'function') {
-                    Ihm_Manche.cerclesPos_arrow();
+                    Ihm_Manche.cerclesPos_arrow(Ihm_Manche.idxFleche);
                 }
             } catch (error) {
                 console.warn('⚠️ Erreur lors de la réaffichage des notes:', error);

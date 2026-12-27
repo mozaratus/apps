@@ -478,6 +478,8 @@
 
     // ---------------------------------------------------------------
     // Rubrique dans la liste
+    /** Garde les trois derniers mots ensemble : jamais de mot seul en fin de message. */
+    function finLiee(txt) { return String(txt).replace(/ (\S+) (\S+)$/, '\u00a0$1\u00a0$2'); }
     function nomExo(exo) { return exo.suite.length === 2 ? exo.suite.join(' ↔ ') : exo.suite.filter(function (n, i, a) { return i < a.length - 1 || n !== a[0] || a.length === 1; }).join(' – '); }
 
     function htmlRubrique() {
@@ -722,7 +724,7 @@
 
             // Bandeau de statut sous la barre (façon #exercisePhaseLabel + #activeExerciseTitle)
             h += '<div class="acc-status-bar">';
-            h += '<p class="acc-msg" id="acc-msg" aria-live="polite">' + esc(micOk ? t('prepare') : t('micro')) + '</p>';
+            h += '<p class="acc-msg" id="acc-msg" aria-live="polite">' + esc(finLiee(micOk ? t('prepare') : t('micro'))) + '</p>';
             h += '<div class="acc-exo-badge">' + esc(nomExo(exo)) + '</div>';
             h += '</div>';
 
@@ -772,7 +774,7 @@
         msg: function (txt, cls) {
             var m = Atelier.el && Atelier.el.querySelector('#acc-msg');
             if (!m) return;
-            m.textContent = txt;
+            m.textContent = finLiee(txt);
             m.className = 'acc-msg' + (cls ? ' ' + cls : '');
         },
 
