@@ -29,6 +29,32 @@ RythmSolf.rythmeBass_arr = [
 RythmSolf.nbNote = 0;
 
 /**
+ * Figures de rythme, communes aux exercices de basse et de guitare
+ * (dessins de img/icone/_noire.svg et _croche.svg, colorés par rythmSolf.css).
+ * Clé = durée : 60 = noire, 30 = croche.
+ */
+RythmSolf.FIGURES = {
+  30: { nom: 'croche', svg: '<svg viewBox="0 0 10.7 20.2" aria-hidden="true"><path fill="currentColor" d="M6.6,0.2c0,3.9,4.2,6.7,4.2,10.6c0,1.4-0.3,2.8-0.8,4.1c-0.1,0.2-0.2,0.2-0.4,0.2C9.2,15.2,9,15,9,14.6c0.5-1.2,0.8-2.5,0.8-3.8c0-2.1-1.9-4.1-3.3-5.6H6.2v-5H6.6z"/><path fill="currentColor" d="M6.1,0h0.2c0.1,0,0.2,0.1,0.2,0.2v16.1c0,0.1-0.1,0.2-0.2,0.2H6.1c-0.1,0-0.2-0.1-0.2-0.2V0.2C5.9,0.1,6,0,6.1,0z"/><path fill="currentColor" d="M4.4,14.7c1.1,0,2.2,0.6,2.2,1.8c0,1.4-1.1,2.4-2.1,3c-0.7,0.4-1.5,0.7-2.3,0.7c-1.1,0-2.2-0.6-2.2-1.8c0-1.4,1.1-2.4,2.1-3C2.8,15,3.6,14.7,4.4,14.7z"/></svg>' },
+  60: { nom: 'noire', svg: '<svg viewBox="0 0 14.6 41.9" aria-hidden="true"><path fill="currentColor" d="M10.1,40.7c3.4-1.8,5.2-5.1,4.1-7.6c-1.2-2.6-5.3-3.4-9.1-1.7c-3.8,1.7-6,5.3-4.8,7.9C1.5,42,5.6,42.7,9.4,41C9.7,40.9,9.9,40.8,10.1,40.7z"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M13.2,34.3V0.8"/></svg>' },
+  90: { nom: 'pointee', svg: '<svg viewBox="0 0 21 41.9" aria-hidden="true"><path fill="currentColor" d="M10.1,40.7c3.4-1.8,5.2-5.1,4.1-7.6c-1.2-2.6-5.3-3.4-9.1-1.7c-3.8,1.7-6,5.3-4.8,7.9C1.5,42,5.6,42.7,9.4,41C9.7,40.9,9.9,40.8,10.1,40.7z"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M13.2,34.3V0.8"/><circle fill="currentColor" cx="18.6" cy="36" r="2.2"/></svg>' }
+};
+
+/** HTML d'une note : le dessin et, dessous, son trait de durée */
+RythmSolf.noteHtml = function (duree, balise, classe) {
+  var f = RythmSolf.FIGURES[duree];
+  if (!f) return '';
+  return '<' + balise + ' class="' + (classe ? classe + ' ' : '') + 'rythme-note rythme-note--' + f.nom + '">' +
+    f.svg + '<span class="duree"></span></' + balise + '>';
+}
+
+/** Allume la note k parmi celles du conteneur (-1 : aucune) */
+RythmSolf.allumeNote = function (conteneur, k) {
+  if (!conteneur || !conteneur.querySelectorAll) return;
+  var notes = conteneur.querySelectorAll('.rythme-note');
+  for (var i = 0; i < notes.length; i++) notes[i].classList.toggle('is-on', i === k);
+}
+
+/**
  * Créé une mini partoche pour indiquer le rythme à suivre pour l'exo
  */
 RythmSolf.creeHtml = function () {
@@ -47,7 +73,6 @@ RythmSolf.creeHtml = function () {
   console.log("🎯 [SOLFEGE] Menu.pageCourante:", Menu.pageCourante);
   console.log("🎯 [SOLFEGE] rythmeBass_arr:", RythmSolf.rythmeBass_arr);
   console.log("🎯 [SOLFEGE] arrr récupéré:", arrr);
-  console.log("🎯 [SOLFEGE] Imgs.noire:", Imgs.noire);
 
   // LogManager.debug("Num Exo : " + (JoueExo.numExo));
 
@@ -59,35 +84,7 @@ RythmSolf.creeHtml = function () {
   // html_solf += "<span class='solfPointeur'>&#9650;</span>";
 
   for (let index = 0; index < arrr.length; index++) {
-    switch (arrr[index]) {
-      case 30:
-        html_solf += "<div class='solf_" + index + " croche'>";
-        html_solf += "<span>" + Imgs.croche + "</span>";
-        html_solf += "<span class='duree'></span>";
-        html_solf += "</div>";
-        break;
-      case 60:
-        html_solf += "<div class='solf_" + index + " noire'>";;
-        html_solf += "<span>" + Imgs.noire + "</span>";
-        html_solf += "<span class='duree'></span>";
-        html_solf += "</div>";
-        break;
-      case 90:
-        html_solf += "<div class='solf_" + index + " noire point'>";;
-        html_solf += "<span>" + Imgs.noirePoint + "</span>";
-        html_solf += "<span class='duree'></span>";
-        html_solf += "</div>";
-        break;
-      case 120:
-        html_solf += "<div class='solf_" + index + " blanche point'>";;
-        html_solf += "<span>" + Imgs.blanche + "</span>";
-        html_solf += "<span class='duree'></span>";
-        html_solf += "</div>";
-        break;
-      default:
-        html_solf += "Pbm";
-        break;
-    }
+    html_solf += RythmSolf.noteHtml(arrr[index], 'div', 'solf_' + index);
   }
 
   html_solf += '<section id="bpm_sec" >' + // class="pour_exoArpege_sec">' +
@@ -143,7 +140,8 @@ RythmSolf.hide = function () {
 RythmSolf.show = function () {
   RythmSolf.solfDiv.style.display = "block";
   RythmSolf.numNoteRythme = 0;
-  RythmSolf.positionnePointeur(0);
+  // aucune note allumée tant que l'exercice n'a pas commencé
+  RythmSolf.allumeNote(RythmSolf.solfDiv, -1);
 }
 
 RythmSolf.allume = function () {
@@ -162,22 +160,7 @@ RythmSolf.positionnePointeur = function (n) {
 
   console.log(`🎵 RythmSolf.positionnePointeur(${n}) - k=${k}, nbNote=${RythmSolf.nbNote}`);
 
-  // RAZ de toutes les durées
-  document.querySelectorAll("div[class^='solf_']").forEach(element => {
-    const duree = element.querySelector(".duree");
-    if (duree) {
-      duree.style.backgroundColor = "#FFF";
-    }
-  });
-  
-  // Allumer la durée correspondante
-  var posAllume = document.querySelector(".solf_" + k + " .duree");
-  if (posAllume) {
-    posAllume.style.backgroundColor = "#F00";
-    console.log(`✅ Animation solfège: note ${k} allumée`);
-  } else {
-    console.warn('⚠️ Élément .solf_' + k + ' .duree non trouvé');
-  }
+  RythmSolf.allumeNote(RythmSolf.solfDiv, k);
 
   // CORRECTION : Mettre à jour numNoteRythme avec la valeur passée
   RythmSolf.numNoteRythme = n;

@@ -79,23 +79,39 @@
 }
 
 /* ---- Manche d'accord (même style que le manche de l'app) ---- */
-.acc-manche { display: block; width: 100%; height: auto; overflow: visible; }
+.acc-manche { display: block; max-width: 100%; overflow: visible; }
+.acc-manche text { font-family: system-ui, sans-serif; text-anchor: middle; }
 .acc-manche .acc-m-sillet { fill: hsl(50, 30%, 78%); }
 .acc-manche .acc-m-frette { fill: hsl(50, 30%, 60%); stroke: rgba(0, 0, 0, .7); stroke-width: .6; }
 .acc-manche .acc-m-diams { fill: rgba(10, 10, 10, .5); stroke: hsla(50, 30%, 70%, .5); stroke-width: 1; }
-.acc-manche .acc-m-note { stroke: #000; stroke-width: 1; filter: drop-shadow(2px 2px 1.5px rgba(0, 0, 0, .9)); }
-.acc-manche .acc-m-doigt { fill: #000; font: 800 16px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 .acc-manche .acc-m-vide { fill: rgba(20, 22, 28, .85); stroke-width: 3; }
-.acc-manche .acc-m-nomvide { fill: #f2f2f4; font: 700 12px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
-.acc-manche .acc-m-x { fill: #ff8a80; font: 700 20px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
-.acc-manche .acc-m-lbl { fill: #b9bcc6; font: 600 15px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-manche .acc-m-nomvide { fill: #f2f2f4; font-size: 12px; font-weight: 700; dominant-baseline: central; }
+.acc-manche .acc-m-x { fill: #ff8a80; font-size: 20px; font-weight: 700; dominant-baseline: central; }
+.acc-manche .acc-m-lbl { fill: #b9bcc6; font-size: 15px; font-weight: 600; dominant-baseline: central; }
 .acc-manche .acc-m-x--mini { font-size: 13px; }
-.acc-manche .acc-m-num { fill: #9aa0ad; font: 600 14px/1 system-ui, sans-serif; text-anchor: middle; }
+.acc-manche .acc-m-num { fill: #9aa0ad; font-weight: 600; }
 .acc-manche .acc-m-num--fort { fill: #e2e4ea; font-weight: 800; }
+/* disque d'un doigt : même dessin partout, plus transparent pour les autres positions */
+.acc-manche .acc-m-fond { fill: #14161c; stroke: #000; stroke-width: 4; }
+.acc-manche .acc-m-disque { fill-opacity: .44; stroke-width: 2; }
+.acc-manche .acc-m-doigt { fill: #fff; font-weight: 800; dominant-baseline: central; }
+.acc-manche .acc-m-autre .acc-m-rond { opacity: .74; }
+.acc-manche .acc-m-groupe { fill: rgba(226, 232, 255, .2); stroke: rgba(226, 232, 255, .75); stroke-width: 1.5; }
+.acc-manche .acc-m-groupe--joue { fill: rgba(255, 212, 121, .2); stroke: #ffd479; stroke-width: 2.5; }
+.acc-manche .acc-m-lien { fill: none; stroke: #ffd479; stroke-width: 2.5; }
+.acc-manche .acc-m-barre { fill-opacity: .6; }
+.acc-manche .acc-m-position { fill: #c9cbd3; font-weight: 600; }
 .acc-mini .acc-manche--mini { width: auto; height: 50px; flex: 0 1 auto; min-width: 0; }
-.acc-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 6px; font-size: .9em; }
+/* cadre des notes de l'accord attendu : prolonge son contour doré, sous le manche */
+.acc-notes {
+    display: flex; align-items: center; justify-content: space-evenly; gap: 4px 16px; box-sizing: border-box;
+    width: fit-content; margin-left: var(--retrait, 0); padding: 5px 12px; font-size: .9em;
+    background: rgba(255, 212, 121, .12); border: 2.5px solid #ffd479; border-radius: 0 12px 12px 12px;
+}
+.is-gaucher .acc-notes { margin: 0 var(--retrait, 0) 0 auto; border-radius: 12px 0 12px 12px; }
+.acc-notes__nom { color: #ffd34d; font-size: 1.35em; }
 .acc-note { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.acc-note__pt { width: .9em; height: .9em; border-radius: 50%; border: 1px solid #000; box-shadow: 1px 1px 1px #000; }
+.acc-note__jeu { min-height: 22px; display: inline-flex; align-items: center; gap: 5px; }
 .acc-note__role { color: #c9cbd3; }
 .acc-legende > span { white-space: nowrap; }
 
@@ -115,14 +131,16 @@ body.acc-ouvert { overflow: hidden; }
 }
 .acc-atelier[hidden] { display: none; }
 
-/* Barre supérieure : calquée sur #topExo */
+/* Barre supérieure : calquée sur #topExo.
+   Un seul espacement (--esp) pour les marges et les écarts ; les blocs remplissent
+   la rangée, et aucun contour ni halo ne dépasse dans cet espace. */
+.acc-atelier { --esp: 8px; }
 .acc-haut.acc-top-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 10px;
-    padding: 8px 12px;
+    gap: var(--esp);
+    padding: var(--esp);
     background: rgba(15, 18, 26, 0.88);
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
@@ -139,7 +157,7 @@ body.acc-ouvert { overflow: hidden; }
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 6px;
 }
-.acc-nav-accord { gap: 10px; }
+.acc-nav-accord { flex: 1 1 auto; justify-content: center; gap: 10px; }
 .acc-nom-grand {
     font-size: 1.55em;
     font-weight: 800;
@@ -151,6 +169,8 @@ body.acc-ouvert { overflow: hidden; }
 .acc-sous-titre > span { white-space: nowrap; }
 
 .acc-carte--suivant {
+    flex: 1 1 auto;
+    justify-content: center;
     gap: 6px;
     padding: 2px 8px;
     opacity: .9;
@@ -160,12 +180,13 @@ body.acc-ouvert { overflow: hidden; }
 .acc-nom-moyen { font-size: 1.05em; font-weight: 700; line-height: 1; color: #fff; }
 
 .acc-nav-prog {
-    flex: 1 1 auto;
+    flex: 1 1 320px;
     justify-content: center;
     flex-wrap: wrap;
     gap: 6px 12px;
 }
 .acc-score {
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -200,13 +221,16 @@ body.acc-ouvert { overflow: hidden; }
     white-space: nowrap;
     transition: filter 0.2s ease, box-shadow 0.2s ease;
 }
+.acc-btn__note { font-size: 1.5em; line-height: 1; }
 .acc-btn:hover { filter: brightness(1.1); }
-.acc-btn:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+/* contour de focus à l'intérieur du bouton : il ne mange pas l'espace autour */
+.acc-btn:focus-visible { outline: 3px solid #ffd479; outline-offset: -3px; }
 .acc-btn--principal {
     background: linear-gradient(135deg, #2780e3, #1a5fb4);
     border-color: rgba(120, 190, 255, 0.55);
     color: #fff;
-    box-shadow: 0 0 12px rgba(39, 128, 227, 0.4);
+    flex: 1 1 auto;
+    box-shadow: 0 0 5px rgba(39, 128, 227, 0.6);
 }
 /* Bouton retour identique à #topExo .nav-close-btn */
 .acc-retour {
@@ -215,10 +239,22 @@ body.acc-ouvert { overflow: hidden; }
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.55);
     background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
-    box-shadow: 0 0 12px rgba(0, 188, 212, 0.42);
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.6);
 }
-.acc-retour img { display: block; width: 22px; height: auto; }
-.acc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acc-retour img { display: block; width: 30px; height: auto; }
+/* Play / Stop identique à #topExo .nav-play-control */
+.acc-jouer {
+    width: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.6);
+}
+/* pendant l'exercice : contour lumineux, dans les 44 px du bouton */
+.acc-jouer.is-lecture { border: 3px solid #ffd479; box-shadow: 0 0 5px rgba(255, 212, 121, 0.75); }
+.acc-jouer img { display: block; width: 30px; height: auto; }
+/* les boutons se rangent avec les autres blocs : mêmes écarts partout */
+.acc-actions { display: contents; }
 
 /* Bandeau de statut sous le menu (façon #exercisePhaseLabel + #activeExerciseTitle) */
 .acc-status-bar {
@@ -242,6 +278,7 @@ body.acc-ouvert { overflow: hidden; }
     font-weight: 600;
     line-height: 1.45;
     text-align: center;
+    text-wrap: balance;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 .acc-msg.is-ok { border-color: #3ec877; color: #7ee2a8; }
@@ -265,8 +302,30 @@ body.acc-ouvert { overflow: hidden; }
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 16px;
+    padding: var(--esp);
     overflow: hidden;
+    flex-direction: column;
+    gap: var(--esp);
+}
+/* Main numérotée : une couleur par doigt, la même que sur le manche */
+.acc-main { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px 18px; }
+.acc-main__dessin { display: block; width: 104px; height: auto; flex: 0 0 auto; }
+.acc-main__paume { fill: #56659a; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.acc-main__doigt { stroke: #fff; stroke-width: 1.8; }
+.acc-main__num { fill: #000; font: 800 13px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.acc-main__noms { display: grid; grid-template-columns: auto auto; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: .88em; color: #b9bcc6; }
+.acc-main__noms li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.acc-main__noms li.is-on { color: #fff; font-weight: 700; }
+/* même disque que sur le manche */
+.acc-pt {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box;
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--doigt); box-shadow: 0 0 0 1px #000;
+    background: linear-gradient(rgba(20, 22, 28, .56), rgba(20, 22, 28, .56)) var(--doigt); color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+}
+/* note jouée par une corde à vide : même cercle blanc que devant le manche */
+.acc-note__vide {
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid #f2f2f4; font-size: 12px; line-height: 1;
 }
 .acc-carte {
     display: flex;
@@ -274,24 +333,20 @@ body.acc-ouvert { overflow: hidden; }
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: 960px;
+    max-width: 1120px;
     border-radius: 12px;
+    box-sizing: border-box;
     padding: 10px 14px;
     background: rgba(0, 0, 0, 0.28);
     border: 2px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
     transition: border-color .2s, background-color .2s;
 }
-.acc-carte--courant .acc-manche {
-    width: min(92vw, calc((100vh - 210px) * 2.35), 900px);
-    min-width: 240px;
-}
 .acc-carte--courant.is-ok { border-color: #3ec877; background: rgba(62, 200, 119, 0.1); }
 .acc-carte--courant.is-ko { border-color: #ff8a80; background: rgba(255, 138, 128, 0.1); }
 
-.acc-temps { display: flex; gap: 6px; }
-.acc-temps__pt { width: .75em; height: .75em; border-radius: 50%; background: #444a5a; border: 1px solid #8a8d97; }
-.acc-temps__pt.is-on { background: #ffd479; border-color: #ffd479; box-shadow: 0 0 6px rgba(255, 212, 121, 0.7); }
+/* Rythme à gratter : les notes viennent de rythmSolf.css, comme pour la basse */
+.acc-rythme { display: flex; align-items: flex-end; gap: 4px; direction: ltr; }
 .acc-pastilles { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
 .acc-pastille {
     min-width: 1.9em; padding: 2px 5px; border-radius: 6px; text-align: center;
@@ -301,7 +356,7 @@ body.acc-ouvert { overflow: hidden; }
 .acc-pastille.is-ok { background: #1f6f47; border-color: #3ec877; color: #fff; }
 .acc-pastille.is-ko { background: #6d2b2b; border-color: #ff8a80; border-style: dashed; color: #fff; text-decoration: line-through; }
 
-/* Pied de page compact : notes de l'accord + légende */
+/* Pied de page compact : légende */
 .acc-bas {
     padding: 4px 12px 8px;
     text-align: center;
@@ -309,19 +364,41 @@ body.acc-ouvert { overflow: hidden; }
     background: rgba(10, 12, 18, 0.6);
     flex-shrink: 0;
 }
-.acc-legende { margin: 4px 0 0; font-size: .82em; color: #b9bcc6; }
+.acc-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 4px 0 0; font-size: .82em; color: #b9bcc6; }
 
 @media (max-width: 820px) {
     .acc-exo-badge { display: none; }
     .acc-btn-lbl { display: none; }
+}
+@media (orientation: landscape) {
+    .acc-centre.acc-manche-zone { flex-direction: row; }
+    .acc-main { flex-direction: column; }
+    .acc-main__noms { grid-template-columns: auto; }
+    .acc-carte { flex: 0 1 auto; width: auto; }
+}
+@media (max-width: 1180px) {
     .acc-nav-prog { order: 10; flex-basis: 100%; }
 }
+@media (min-width: 1181px) {
+    .acc-nav-accord, .acc-carte--suivant, .acc-score, .acc-btn--principal { flex-grow: 0; }
+}
+@media (max-width: 530px) {
+    .acc-note { flex-direction: column; gap: 3px; }
+    .acc-notes { width: calc(100% - 2 * var(--retrait, 0)); padding: 4px 6px; gap: 4px; }
+    .acc-carte { padding: 8px 4px; }
+    .acc-micro, .acc-niveau-suivant { padding: 0 9px; }
+    .acc-carte--suivant .acc-manche--mini { width: 50px; }
+}
 @media (orientation: landscape) and (max-height: 430px) {
-    .acc-haut.acc-top-nav { padding: 4px 8px; gap: 6px; }
+    .acc-atelier { --esp: 6px; }
+    .acc-nav-bloc { padding: 2px 8px; }
+    .acc-carte--suivant .acc-manche--mini { display: none; }
     .acc-status-bar { padding: 4px 8px 0; }
-    .acc-bas { padding: 2px 8px 4px; }
-    .acc-legende { display: none; }
-    .acc-carte { padding: 6px 10px; }
+    .acc-bas { display: none; }
+    .acc-notes { padding: 1px 12px; }
+    .acc-carte { padding: 4px 8px; }
+    .acc-main__noms { display: none; }
+    .acc-main__dessin { width: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .acc-carte, .acc-btn { transition: none; }

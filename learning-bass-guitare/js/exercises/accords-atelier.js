@@ -6,6 +6,10 @@
  *   A – D – E, Em – C – G – D.
  * - 4 niveaux par exercice, comme le reste de l'app : le temps laissé pour
  *   chaque accord diminue (8, 4, 4 plus vite, puis 2 temps).
+ * - Le rythme à gratter est écrit avec les noires et les croches des exercices
+ *   de basse ; la note en cours s'allume.
+ * - Le grand manche montre 12 cases : l'accord attendu bien allumé, et deux
+ *   autres façons de le jouer (barré ou non) plus pâles.
  * - On gratte l'accord, le micro l'écoute et le reconnaît (chord-detection.js).
  *   L'accord est validé s'il est reconnu pendant au moins 30 % du temps où
  *   l'on joue, et au moins 0,25 s d'affilée. Le premier quart de chaque
@@ -17,11 +21,13 @@
     'use strict';
 
     var CLE = 'coach_accords_progress';
+    // rythme : mêmes unités que RythmSolf (60 = noire, 30 = croche) ; la somme
+    // vaut toujours temps × 60.
     var NIVEAUX = [
-        { temps: 8, bpm: 60, icone: 'landeau.svg' },
-        { temps: 4, bpm: 60, icone: 'enfants.svg' },
-        { temps: 4, bpm: 80, icone: 'ados.svg' },
-        { temps: 2, bpm: 80, icone: 'adulte.svg' }
+        { temps: 8, bpm: 60, icone: 'landeau.svg', rythme: [60, 60, 60, 60, 60, 60, 60, 60] },
+        { temps: 4, bpm: 60, icone: 'enfants.svg', rythme: [60, 60, 30, 30, 60] },
+        { temps: 4, bpm: 80, icone: 'ados.svg', rythme: [60, 30, 30, 60, 30, 30] },
+        { temps: 2, bpm: 80, icone: 'adulte.svg', rythme: [60, 30, 30] }
     ];
     var SEUIL_REUSSITE = 0.75;
 
@@ -38,7 +44,9 @@
 
     var TEXTS = {
         fr: {
-            aideD: '1,\u00a02,\u00a03\u00a0: doigts', fond: 'fondamentale', tierce: 'tierce', quinte: 'quinte', corde: 'corde', muette: 'ne pas jouer', vide: 'à vide', case: 'case', doigt: 'doigt',
+            doigts: ['index', 'majeur', 'annulaire', 'auriculaire'], arreter: 'Arrêter',
+            aideP: 'points pâles\u00a0: autres positions', barre: 'barré', sansBarre: 'sans barré', autres: 'autres positions', rythme: 'Rythme', noire: 'noire', croche: 'croche',
+            fond: 'fondamentale', tierce: 'tierce', quinte: 'quinte', corde: 'corde', muette: 'ne pas jouer', vide: 'à vide', case: 'case', doigt: 'doigt',
             rubrique: 'Accords', lancer: 'Lancer l’exercice d’accords', niveau: 'Niveau',
             retour: 'Retour', ecouter: 'Écouter l’accord', commencer: 'Commencer', recommencer: 'Recommencer',
             prepare: 'Place tes doigts, puis gratte toutes les cordes jouées.', compte: 'Prêt…',
@@ -49,7 +57,9 @@
             entendu: 'Entendu', nivSuivant: 'Niveau suivant'
         },
         en: {
-            aideD: '1, 2, 3: fingers', fond: 'root', tierce: 'third', quinte: 'fifth', corde: 'string', muette: 'don’t play', vide: 'open', case: 'fret', doigt: 'finger',
+            doigts: ['index', 'middle', 'ring', 'little'], arreter: 'Stop',
+            aideP: 'faded dots: other positions', barre: 'barre', sansBarre: 'no barre', autres: 'other positions', rythme: 'Rhythm', noire: 'quarter note', croche: 'eighth note',
+            fond: 'root', tierce: 'third', quinte: 'fifth', corde: 'string', muette: 'don’t play', vide: 'open', case: 'fret', doigt: 'finger',
             rubrique: 'Chords', lancer: 'Start the chord exercise', niveau: 'Level',
             retour: 'Back', ecouter: 'Hear the chord', commencer: 'Start', recommencer: 'Try again',
             prepare: 'Place your fingers, then strum all the played strings.', compte: 'Ready…',
@@ -60,7 +70,9 @@
             entendu: 'Heard', nivSuivant: 'Next level'
         },
         es: {
-            aideD: '1, 2, 3: dedos', fond: 'fundamental', tierce: 'tercera', quinte: 'quinta', corde: 'cuerda', muette: 'no tocar', vide: 'al aire', case: 'traste', doigt: 'dedo',
+            doigts: ['índice', 'medio', 'anular', 'meñique'], arreter: 'Parar',
+            aideP: 'puntos tenues: otras posiciones', barre: 'cejilla', sansBarre: 'sin cejilla', autres: 'otras posiciones', rythme: 'Ritmo', noire: 'negra', croche: 'corchea',
+            fond: 'fundamental', tierce: 'tercera', quinte: 'quinta', corde: 'cuerda', muette: 'no tocar', vide: 'al aire', case: 'traste', doigt: 'dedo',
             rubrique: 'Acordes', lancer: 'Empezar el ejercicio de acordes', niveau: 'Nivel',
             retour: 'Volver', ecouter: 'Escuchar el acorde', commencer: 'Empezar', recommencer: 'Repetir',
             prepare: 'Coloca los dedos y rasguea todas las cuerdas que suenan.', compte: 'Listo…',
@@ -71,7 +83,9 @@
             entendu: 'Oído', nivSuivant: 'Nivel siguiente'
         },
         de: {
-            aideD: '1, 2, 3: Finger', fond: 'Grundton', tierce: 'Terz', quinte: 'Quinte', corde: 'Saite', muette: 'nicht spielen', vide: 'leer', case: 'Bund', doigt: 'Finger',
+            doigts: ['Zeigefinger', 'Mittelfinger', 'Ringfinger', 'kleiner Finger'], arreter: 'Stoppen',
+            aideP: 'blasse Punkte: andere Lagen', barre: 'Barré', sansBarre: 'ohne Barré', autres: 'andere Lagen', rythme: 'Rhythmus', noire: 'Viertelnote', croche: 'Achtelnote',
+            fond: 'Grundton', tierce: 'Terz', quinte: 'Quinte', corde: 'Saite', muette: 'nicht spielen', vide: 'leer', case: 'Bund', doigt: 'Finger',
             rubrique: 'Akkorde', lancer: 'Akkordübung starten', niveau: 'Stufe',
             retour: 'Zurück', ecouter: 'Akkord anhören', commencer: 'Starten', recommencer: 'Nochmal',
             prepare: 'Setze die Finger und schlage alle gespielten Saiten an.', compte: 'Bereit…',
@@ -82,7 +96,9 @@
             entendu: 'Gehört', nivSuivant: 'Nächste Stufe'
         },
         it: {
-            aideD: '1, 2, 3: dita', fond: 'fondamentale', tierce: 'terza', quinte: 'quinta', corde: 'corda', muette: 'non suonare', vide: 'a vuoto', case: 'tasto', doigt: 'dito',
+            doigts: ['indice', 'medio', 'anulare', 'mignolo'], arreter: 'Ferma',
+            aideP: 'punti tenui: altre posizioni', barre: 'barré', sansBarre: 'senza barré', autres: 'altre posizioni', rythme: 'Ritmo', noire: 'semiminima', croche: 'croma',
+            fond: 'fondamentale', tierce: 'terza', quinte: 'quinta', corde: 'corda', muette: 'non suonare', vide: 'a vuoto', case: 'tasto', doigt: 'dito',
             rubrique: 'Accordi', lancer: 'Avvia l’esercizio sugli accordi', niveau: 'Livello',
             retour: 'Indietro', ecouter: 'Ascolta l’accordo', commencer: 'Inizia', recommencer: 'Riprova',
             prepare: 'Posiziona le dita, poi suona tutte le corde previste.', compte: 'Pronti…',
@@ -93,7 +109,9 @@
             entendu: 'Sentito', nivSuivant: 'Livello successivo'
         },
         ar: {
-            aideD: '1، 2، 3: الأصابع', fond: 'الأساسية', tierce: 'الثالثة', quinte: 'الخامسة', corde: 'وتر', muette: 'لا تعزف', vide: 'مفتوح', case: 'فريت', doigt: 'إصبع',
+            doigts: ['السبابة', 'الوسطى', 'البنصر', 'الخنصر'], arreter: 'إيقاف',
+            aideP: 'النقاط الباهتة: مواضع أخرى', barre: 'باريه', sansBarre: 'بدون باريه', autres: 'مواضع أخرى', rythme: 'الإيقاع', noire: 'نوار', croche: 'كروش',
+            fond: 'الأساسية', tierce: 'الثالثة', quinte: 'الخامسة', corde: 'وتر', muette: 'لا تعزف', vide: 'مفتوح', case: 'فريت', doigt: 'إصبع',
             rubrique: 'الكوردات', lancer: 'بدء تمرين الكوردات', niveau: 'المستوى',
             retour: 'رجوع', ecouter: 'استمع للكورد', commencer: 'ابدأ', recommencer: 'أعد المحاولة',
             prepare: 'ضع أصابعك ثم اعزف جميع الأوتار المطلوبة.', compte: 'استعد…',
@@ -104,7 +122,9 @@
             entendu: 'المسموع', nivSuivant: 'المستوى التالي'
         },
         hi: {
-            aideD: '1, 2, 3: उंगलियाँ', fond: 'मूल स्वर', tierce: 'तृतीया', quinte: 'पंचम', corde: 'तार', muette: 'न बजाएँ', vide: 'खुला', case: 'फ्रेट', doigt: 'उंगली',
+            doigts: ['तर्जनी', 'मध्यमा', 'अनामिका', 'कनिष्ठा'], arreter: 'रोकें',
+            aideP: 'हल्के बिंदु: अन्य स्थितियाँ', barre: 'बैरे', sansBarre: 'बिना बैरे', autres: 'अन्य स्थितियाँ', rythme: 'लय', noire: 'चौथाई नोट', croche: 'आठवाँ नोट',
+            fond: 'मूल स्वर', tierce: 'तृतीया', quinte: 'पंचम', corde: 'तार', muette: 'न बजाएँ', vide: 'खुला', case: 'फ्रेट', doigt: 'उंगली',
             rubrique: 'कॉर्ड्स', lancer: 'कॉर्ड अभ्यास शुरू करें', niveau: 'स्तर',
             retour: 'वापस', ecouter: 'कॉर्ड सुनें', commencer: 'शुरू करें', recommencer: 'फिर प्रयास करें',
             prepare: 'अपनी उंगलियाँ रखें, फिर सभी बजाए जाने वाले तार झनकारें।', compte: 'तैयार…',
@@ -115,7 +135,9 @@
             entendu: 'सुना गया', nivSuivant: 'अगला स्तर'
         },
         ja: {
-            aideD: '1, 2, 3: 指', fond: 'ルート', tierce: '3度', quinte: '5度', corde: '弦', muette: '弾かない', vide: '開放', case: 'フレット', doigt: '指',
+            doigts: ['人差し指', '中指', '薬指', '小指'], arreter: '停止',
+            aideP: '薄い点: 他のポジション', barre: 'バレー', sansBarre: 'バレーなし', autres: '他のポジション', rythme: 'リズム', noire: '4分音符', croche: '8分音符',
+            fond: 'ルート', tierce: '3度', quinte: '5度', corde: '弦', muette: '弾かない', vide: '開放', case: 'フレット', doigt: '指',
             rubrique: 'コード', lancer: 'コード練習を開始', niveau: 'レベル',
             retour: '戻る', ecouter: 'コードを聴く', commencer: '開始', recommencer: 'もう一度',
             prepare: '指を置いて、弾く弦をすべて鳴らしてください。', compte: '準備…',
@@ -126,7 +148,9 @@
             entendu: '検出', nivSuivant: '次のレベル'
         },
         ru: {
-            aideD: '1, 2, 3: пальцы', fond: 'тоника', tierce: 'терция', quinte: 'квинта', corde: 'струна', muette: 'не играть', vide: 'открытая', case: 'лад', doigt: 'палец',
+            doigts: ['указательный', 'средний', 'безымянный', 'мизинец'], arreter: 'Стоп',
+            aideP: 'бледные точки: другие позиции', barre: 'баррэ', sansBarre: 'без баррэ', autres: 'другие позиции', rythme: 'Ритм', noire: 'четверть', croche: 'восьмая',
+            fond: 'тоника', tierce: 'терция', quinte: 'квинта', corde: 'струна', muette: 'не играть', vide: 'открытая', case: 'лад', doigt: 'палец',
             rubrique: 'Аккорды', lancer: 'Начать упражнение с аккордами', niveau: 'Уровень',
             retour: 'Назад', ecouter: 'Прослушать аккорд', commencer: 'Начать', recommencer: 'Ещё раз',
             prepare: 'Поставьте пальцы и проведите по всем нужным струнам.', compte: 'Приготовьтесь…',
@@ -164,114 +188,277 @@
 
     // ---------------------------------------------------------------
     // Manche d'accord (SVG), dans le style du manche de l'app : bois, cordes
-    // torsadées, frettes, repères, cercles colorés (fondamentale rouge,
-    // tierce bleue, quinte verte) avec le numéro du doigt.
+    // torsadées, frettes, repères, et un cercle par note avec le numéro et la
+    // couleur du doigt.
     var NOMS_CORDES = ['E', 'A', 'D', 'G', 'B', 'E'];   // 6e corde (grave) -> 1re
     var MIDI_CORDES = [40, 45, 50, 55, 59, 64];
     var NOTES12 = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    var COUL = { f: 'hsl(0, 100%, 54%)', t: 'hsl(210, 100%, 77%)', tm: 'hsl(228, 90%, 64%)', q: 'hsl(170, 95%, 57%)', a: 'hsl(50, 100%, 67%)' };
-    function couleurs() {
-        var im = window.Ihm_Manche;
-        if (im && im.couleurDflt_arr) { COUL.f = im.couleurDflt_arr[0]; COUL.t = im.couleurDflt_arr[1]; COUL.q = im.couleurDflt_arr[2]; }
-        if (im && im.couleurTierceMin) COUL.tm = im.couleurTierceMin;
-        return COUL;
-    }
-    /** rôle d'une note dans l'accord : f(ondamentale), t(ierce), tm (tierce mineure), q(uinte) */
-    function role(nom, midi) {
-        var p = window.ChordDetection && ChordDetection.parseName(nom);
-        if (!p) return 'a';
-        var iv = ((midi - p.root) % 12 + 12) % 12;
-        return iv === 0 ? 'f' : iv === 3 ? 'tm' : iv === 4 ? 't' : iv === 7 ? 'q' : 'a';
-    }
+    // Une couleur par doigt, la même sur la main dessinée et sur le manche.
+    // 0 = corde à vide (aucun doigt), 1 index, 2 majeur, 3 annulaire, 4 auriculaire.
+    var COUL_DOIGT = ['#f2f2f4', '#2f8fff', '#ffdc2e', '#f0409a', '#2fd98a'];
     function grosseEnHaut() { return !!(window.Manche && Manche.grosseCordeEnHaut_b); }
     var idSvg = 0;
+    /** cordes torsadées : motif commun aux deux manches */
+    function motifCorde(id) {
+        return '<defs><pattern id="' + id + '" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+            '<rect width="4" height="4" fill="#998"/><rect width="2" height="4" fill="#775"/></pattern></defs>';
+    }
+    /** bois (même image que le manche de l'app), assombri comme lui */
+    function bois(x, w, h) {
+        return '<image href="img/fd_bois.jpg" x="' + x + '" y="2" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice"/>' +
+            '<rect x="' + x + '" y="2" width="' + w + '" height="' + h + '" fill="rgba(0,0,0,.2)"/>';
+    }
+    function corde(x, w, y, ep, id) {
+        return '<rect x="' + x + '" y="' + (y - ep / 2 + 1.5) + '" width="' + w + '" height="' + ep + '" fill="rgba(0,0,0,.55)"/>' +
+            '<rect x="' + x + '" y="' + (y - ep / 2) + '" width="' + w + '" height="' + ep + '" fill="url(#' + id + ')"/>';
+    }
+    function losange(cx, cy, r) {
+        return '<rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" transform="rotate(45 ' + cx + ' ' + cy + ')" class="acc-m-diams"/>';
+    }
+    /** position des frettes à partir du sillet */
+    function frettes(debut, largeurs) {
+        var xs = [debut];
+        largeurs.forEach(function (w, i) { xs.push(xs[i] + w); });
+        return xs;
+    }
+
+    /** Disque d'un doigt : le même dessin partout (accord attendu, autres positions) */
+    function disque(cx, cy, r, doigt, taille) {
+        var coul = COUL_DOIGT[doigt];
+        return '<g class="acc-m-rond"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="acc-m-fond"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="acc-m-disque" fill="' + coul + '" stroke="' + coul + '"/></g>' +
+            (taille && doigt ? '<text x="' + cx + '" y="' + (cy + 0.5) + '" class="acc-m-doigt" font-size="' + taille + '">' + doigt + '</text>' : '');
+    }
     /**
-     * opts.mini : petit manche sans texte (liste des exercices)
+     * Contour arrondi qui fait le tour d'un groupe de points, à la distance m :
+     * enveloppe convexe des points, puis un arc à chaque sommet.
      */
-    function manche(nom, opts) {
-        opts = opts || {};
+    function contourGroupe(pts, m) {
+        pts = pts.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+        var demi = function (l) {
+            var h = [];
+            l.forEach(function (p) {
+                for (var n = h.length; n > 1 && (h[n - 1][0] - h[n - 2][0]) * (p[1] - h[n - 2][1]) - (h[n - 1][1] - h[n - 2][1]) * (p[0] - h[n - 2][0]) <= 0; n--) h.pop();
+                h.push(p);
+            });
+            h.pop();
+            return h;
+        };
+        var env = demi(pts).concat(demi(pts.slice().reverse())), d = '';
+        env.forEach(function (p, i) {
+            var q = env[(i + 1) % env.length], dx = q[0] - p[0], dy = q[1] - p[1], n = Math.sqrt(dx * dx + dy * dy);
+            var ox = dy / n * m, oy = -dx / n * m;
+            d += (i ? 'A' + m + ' ' + m + ' 0 0 1 ' : 'M') + (p[0] + ox).toFixed(1) + ' ' + (p[1] + oy).toFixed(1) + 'L' + (q[0] + ox).toFixed(1) + ' ' + (q[1] + oy).toFixed(1);
+            if (i === env.length - 1) d += 'A' + m + ' ' + m + ' 0 0 1 ' + d.slice(1, d.indexOf('L')) + 'Z';
+        });
+        return d;
+    }
+
+    /** Petit manche sans texte, 3 cases (liste des exercices, accord suivant) */
+    function mancheMini(nom) {
         var ch = window.ChordDetection && ChordDetection.CHORDS[nom];
         if (!ch) return '';
-        var mini = !!opts.mini, c = couleurs();
-        var LBL = mini ? 14 : 40, SIL = 6, FW = mini ? [62, 58, 55] : [72, 68, 64, 60, 57], FIN = mini ? 6 : 10;
-        var Y0 = 16, DY = mini ? 20 : 24, BOIS_H = Y0 * 2 + DY * 5 - 4;
-        var W = LBL + SIL + FW.reduce(function (a, b) { return a + b; }, 0) + FIN;
-        var H = BOIS_H + (mini ? 4 : 26);
-        var inv = gaucher();
+        var LBL = 14, SIL = 6, FIN = 6, Y0 = 16, DY = 20, BOIS_H = Y0 * 2 + DY * 5 - 4;
+        var xs = frettes(LBL + SIL, [62, 58, 55]);
+        var W = xs[3] + FIN, H = BOIS_H + 4, inv = gaucher(), id = 'accm' + (++idSvg);
         var X = function (x) { return inv ? W - x : x; };
-        var xs = [LBL + SIL];                          // position de chaque frette (0 = sillet)
-        FW.forEach(function (w, i) { xs.push(xs[i] + w); });
         var yCorde = function (i) { return Y0 + 2 + DY * (grosseEnHaut() ? i : 5 - i); };
-        var id = 'accm' + (++idSvg);
-        var s = '<svg class="acc-manche' + (mini ? ' acc-manche--mini' : '') + '" viewBox="0 0 ' + W + ' ' + H + '"' +
-            (mini ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(descriptionAccord(nom)) + '"') + '>';
-        s += '<defs><pattern id="' + id + 'c" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-            '<rect width="4" height="4" fill="#998"/><rect width="2" height="4" fill="#775"/></pattern></defs>';
-        // bois (même image que le manche de l'app), assombri comme lui
-        var bw = W - LBL;
-        s += '<image href="img/fd_bois.jpg" x="' + (inv ? 0 : LBL) + '" y="2" width="' + bw + '" height="' + BOIS_H + '" preserveAspectRatio="xMidYMid slice"/>';
-        s += '<rect x="' + (inv ? 0 : LBL) + '" y="2" width="' + bw + '" height="' + BOIS_H + '" fill="rgba(0,0,0,.2)"/>';
-        // repères (cases 3 et 5) entre les cordes du milieu
-        [3, 5].forEach(function (f) {
-            if (f >= xs.length) return;
-            var cx = X((xs[f - 1] + xs[f]) / 2), cy = Y0 + 2 + DY * 2.5, r = mini ? 5 : 7;
-            s += '<rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" transform="rotate(45 ' + cx + ' ' + cy + ')" class="acc-m-diams"/>';
-        });
-        // sillet et frettes
+        var bx = inv ? 0 : LBL, bw = W - LBL;
+        var s = '<svg class="acc-manche acc-manche--mini" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + motifCorde(id) + bois(bx, bw, BOIS_H);
+        s += losange(X((xs[2] + xs[3]) / 2), Y0 + 2 + DY * 2.5, 5);
         s += '<rect x="' + (inv ? W - LBL - SIL : LBL) + '" y="2" width="' + SIL + '" height="' + BOIS_H + '" class="acc-m-sillet"/>';
-        for (var f = 1; f < xs.length; f++) {
-            s += '<rect x="' + (X(xs[f]) - 1.5) + '" y="2" width="3" height="' + BOIS_H + '" class="acc-m-frette"/>';
-        }
-        // cordes : torsadées, plus épaisses dans les graves
-        for (var i = 0; i < 6; i++) {
-            var ep = mini ? 2.6 - i * 0.25 : 3.6 - i * 0.4, y = yCorde(i);
-            var x1 = inv ? 0 : LBL, x2 = inv ? W - LBL : W;
-            s += '<rect x="' + x1 + '" y="' + (y - ep / 2 + 1.5) + '" width="' + (x2 - x1) + '" height="' + ep + '" fill="rgba(0,0,0,.55)"/>';
-            s += '<rect x="' + x1 + '" y="' + (y - ep / 2) + '" width="' + (x2 - x1) + '" height="' + ep + '" fill="url(#' + id + 'c)"/>';
-        }
-        // notes de l'accord
-        var R = mini ? 7.5 : 12.5;
-        ch.frets.forEach(function (fr, i) {
-            var y = yCorde(i);
-            var xl = X(LBL / 2 - (mini ? 0 : 2));
-            if (fr < 0) {
-                s += mini ? '<text x="' + X(LBL / 2) + '" y="' + y + '" class="acc-m-x acc-m-x--mini">×</text>'
-                    : '<text x="' + xl + '" y="' + y + '" class="acc-m-x">×</text>';
-                return;
+        for (var f = 1; f < xs.length; f++) s += '<rect x="' + (X(xs[f]) - 1.5) + '" y="2" width="3" height="' + BOIS_H + '" class="acc-m-frette"/>';
+        for (var i = 0; i < 6; i++) s += corde(bx, bw, yCorde(i), 2.6 - i * 0.25, id);
+        ch.frets.forEach(function (fr, k) {
+            var y = yCorde(k), coul = COUL_DOIGT[ch.doigts[k]];
+            if (fr < 0) s += '<text x="' + X(LBL / 2) + '" y="' + y + '" class="acc-m-x acc-m-x--mini">×</text>';
+            else if (fr === 0) s += '<circle cx="' + X(LBL / 2) + '" cy="' + y + '" r="4.5" fill="none" stroke="' + coul + '" stroke-width="2.4"/>';
+            else s += disque(X(xs[fr] - 12), y, 8, ch.doigts[k]);
+        });
+        return s + '</svg>';
+    }
+
+    // Formes déplaçables, de la 6e corde à la 1re (null = corde non jouée).
+    // Les écarts partent de la case de la fondamentale, sur la corde indiquée.
+    var NB_CASES = 12;
+    var FORMES = [
+        // forme de E, barré sur 6 cordes (fondamentale sur la 6e corde)
+        { corde: 0, barre: true, maj: [0, 2, 2, 1, 0, 0], dMaj: [1, 3, 4, 2, 1, 1], min: [0, 2, 2, 0, 0, 0], dMin: [1, 3, 4, 1, 1, 1] },
+        // forme de A, barré sur 5 cordes (fondamentale sur la 5e corde)
+        { corde: 1, barre: true, maj: [null, 0, 2, 2, 2, 0], dMaj: [0, 1, 2, 3, 4, 1], min: [null, 0, 2, 2, 1, 0], dMin: [0, 1, 3, 4, 2, 1] },
+        // forme de D sur 4 cordes, sans barré (fondamentale sur la 4e corde)
+        { corde: 2, barre: false, maj: [null, null, 0, 2, 3, 2], dMaj: [0, 0, 1, 2, 4, 3], min: [null, null, 0, 2, 3, 1], dMin: [0, 0, 1, 3, 4, 2] },
+        // forme de C sur 4 cordes, sans barré (fondamentale sur la 5e corde, petit doigt)
+        { corde: 1, barre: false, octave: true, maj: [null, 0, -1, -3, -2, null], dMaj: [0, 4, 3, 1, 2, 0], min: [null, 0, -2, -3, -2, null], dMin: [0, 4, 2, 1, 3, 0] }
+    ];
+    /**
+     * Une ou deux autres façons de jouer l'accord dans les 12 premières cases. Elles
+     * n'ont aucune note en commun, ni avec l'accord attendu : un point = un seul doigt.
+     */
+    function autresFormes(nom) {
+        var p = window.ChordDetection && ChordDetection.parseName(nom);
+        if (!p) return [];
+        var m = p.type === 'm', out = [], ouvert = [ChordDetection.CHORDS[nom]].filter(Boolean);
+        FORMES.forEach(function (f) {
+            var base = ((p.root - MIDI_CORDES[f.corde]) % 12 + 12) % 12;
+            if (base === 0) {
+                if (!f.octave) return;                 // c'est la forme ouverte elle-même
+                base = 12;
             }
-            var midi = MIDI_CORDES[i] + fr, rl = role(nom, midi), coul = c[rl] || c.a;
+            var frets = (m ? f.min : f.maj).map(function (d) { return d === null ? -1 : base + d; });
+            var jouees = frets.filter(function (fr) { return fr >= 0; });
+            var min = Math.min.apply(null, jouees), max = Math.max.apply(null, jouees);
+            if (min < 1 || max > NB_CASES) return;
+            var commune = out.concat(ouvert).some(function (a) { return a.frets.some(function (fr, i) { return fr > 0 && fr === frets[i]; }); });
+            if (commune) return;
+            out.push({ frets: frets, doigts: m ? f.dMin : f.dMaj, barre: f.barre, corde: f.corde, min: min, max: max });
+        });
+        return out.slice(0, 2);
+    }
+
+    /**
+     * Grand manche : 12 cases, tracé en pixels réels (largeur × hauteur disponibles).
+     * L'accord attendu est bien allumé ; les autres positions sont plus pâles.
+     */
+    function grandManche(nom, largeur, hauteur) {
+        var ch = window.ChordDetection && ChordDetection.CHORDS[nom];
+        if (!ch) return '';
+        var autres = autresFormes(nom), inv = gaucher();
+        var W = Math.floor(largeur), LBL = W < 500 ? 32 : 44, SIL = W < 500 ? 4 : 6, FIN = 4;
+        var txt = W < 700 ? 12 : 14, BAS = 13 + txt * 2;                                 // numéros de case + noms des positions
+        var DY = Math.max(16, Math.min(46, W / (W < 500 ? 9.5 : 12), (hauteur - BAS - 6) / 6.1));
+        var Y0 = DY * 0.55, BOIS_H = Y0 * 2 + DY * 5, H = Math.ceil(BOIS_H + 2 + BAS);
+        // cases de plus en plus étroites, comme sur un vrai manche (un peu moins marqué)
+        var parts = [], total = 0;
+        for (var k = 0; k < NB_CASES; k++) { parts.push(Math.pow(2, -k / 18)); total += parts[k]; }
+        var xs = frettes(LBL + SIL, parts.map(function (p) { return p / total * (W - LBL - SIL - FIN); }));
+        var X = function (x) { return inv ? W - x : x; };
+        var yCorde = function (i) { return 2 + Y0 + DY * (grosseEnHaut() ? i : 5 - i); };
+        var larg = function (f) { return xs[f] - xs[f - 1]; };
+        var xNote = function (f) { return X(xs[f] - Math.min(larg(f) / 2, 24)); };
+        var r = Math.min(17, DY * 0.44, larg(NB_CASES) / 2 - 0.5), taille = Math.max(11, r * 1.1).toFixed(1);
+        var marge = r + Math.min(4, DY * 0.55 - r + 1);                                  // du centre d'une note au contour de l'accord
+        var id = 'accm' + (++idSvg), bx = inv ? 0 : LBL, bw = W - LBL;
+
+        var s = '<svg class="acc-manche" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(descriptionAccord(nom)) + '">';
+        s += motifCorde(id) + bois(bx, bw, BOIS_H);
+        [3, 5, 7, 9].forEach(function (f) { s += losange(X((xs[f - 1] + xs[f]) / 2), 2 + Y0 + DY * 2.5, Math.min(7, DY * 0.22)); });
+        [1.5, 3.5].forEach(function (v) { s += losange(X((xs[11] + xs[12]) / 2), 2 + Y0 + DY * v, Math.min(7, DY * 0.22)); });
+        s += '<rect x="' + (inv ? W - LBL - SIL : LBL) + '" y="2" width="' + SIL + '" height="' + BOIS_H + '" class="acc-m-sillet"/>';
+        for (var f = 1; f < xs.length; f++) s += '<rect x="' + (X(xs[f]) - 1.25) + '" y="2" width="2.5" height="' + BOIS_H + '" class="acc-m-frette"/>';
+        for (var i = 0; i < 6; i++) s += corde(bx, bw, yCorde(i), 3.6 - i * 0.4, id);
+
+        // --- autres positions : un contour discret regroupe les notes de chaque accord,
+        // une barre montre l'index à plat (barré), les disques sont plus transparents
+        autres.forEach(function (a) {
+            var pts = [], notes = '';
+            a.frets.forEach(function (fr, i3) {
+                if (fr < 1) return;
+                pts.push([xNote(fr), yCorde(i3)]);
+                notes += disque(xNote(fr), yCorde(i3), r, a.doigts[i3], taille);
+            });
+            s += '<path d="' + contourGroupe(pts, marge) + '" class="acc-m-groupe"/>';
+            if (a.barre) {
+                var ya = yCorde(a.corde), yb = yCorde(5), rb = r * 0.6;
+                s += '<rect x="' + (xNote(a.min) - rb) + '" y="' + (Math.min(ya, yb) - rb) + '" width="' + (2 * rb) + '" height="' + (Math.abs(ya - yb) + 2 * rb) + '" rx="' + rb + '" class="acc-m-barre" fill="' + COUL_DOIGT[1] + '"/>';
+            }
+            s += '<g class="acc-m-autre">' + notes + '</g>';
+        });
+
+        // --- accord attendu, bien allumé
+        // entouré avec le nom des cordes jouées, en doré comme le nom de l'accord
+        var xl = X(LBL / 2), tenues = [];
+        ch.frets.forEach(function (fr, i2) { 
+            if (fr >= 0) tenues.push([xl, yCorde(i2)]);          // nom de chaque corde jouée
+            if (fr > 0) tenues.push([xNote(fr), yCorde(i2)]);
+        });
+        s += '<path d="' + contourGroupe(tenues, marge) + '" class="acc-m-groupe acc-m-groupe--joue"/>';
+        // le contour descend jusqu'au cadre des notes, posé juste sous le manche (notesAccord)
+        var xLien = xl + (inv ? marge : -marge), yLien = Math.max.apply(null, tenues.map(function (p) { return p[1]; }));
+        s += '<path d="M' + xLien + ' ' + yLien + 'V' + H + '" class="acc-m-lien"/>';
+        ch.frets.forEach(function (fr, i5) {
+            var y = yCorde(i5);
+            if (fr < 0) { s += '<text x="' + xl + '" y="' + y + '" class="acc-m-x">×</text>'; return; }
+            var midi = MIDI_CORDES[i5] + fr, coul = COUL_DOIGT[ch.doigts[i5]];
             if (fr === 0) {
-                // corde à vide : anneau de couleur devant le sillet
-                if (mini) s += '<circle cx="' + X(LBL / 2) + '" cy="' + y + '" r="4.5" fill="none" stroke="' + coul + '" stroke-width="2.4"/>';
-                else s += '<circle cx="' + xl + '" cy="' + y + '" r="' + (R - 2) + '" class="acc-m-vide" stroke="' + coul + '"/>' +
+                s += '<circle cx="' + xl + '" cy="' + y + '" r="' + Math.min(10.5, DY / 2 - 1.5) + '" class="acc-m-vide" stroke="' + coul + '"/>' +
                     '<text x="' + xl + '" y="' + (y + 0.5) + '" class="acc-m-nomvide">' + NOTES12[midi % 12] + '</text>';
                 return;
             }
-            if (!mini) s += '<text x="' + xl + '" y="' + (y + 0.5) + '" class="acc-m-lbl">' + NOMS_CORDES[i] + '</text>';
-            var cx = X(xs[fr] - (mini ? 12 : 19));
-            s += '<circle cx="' + cx + '" cy="' + y + '" r="' + R + '" fill="' + coul + '" class="acc-m-note"/>';
-            if (!mini && ch.doigts[i]) s += '<text x="' + cx + '" y="' + (y + 0.5) + '" class="acc-m-doigt">' + ch.doigts[i] + '</text>';
+            s += '<text x="' + xl + '" y="' + (y + 0.5) + '" class="acc-m-lbl">' + NOMS_CORDES[i5] + '</text>';
+            s += disque(xNote(fr), y, r, ch.doigts[i5], taille);
         });
-        // noms des cordes jouées... et numéros de case
-        if (!mini) {
-            for (var k = 1; k < xs.length; k++) {
-                var nx = X((xs[k - 1] + xs[k]) / 2);
-                s += '<text x="' + nx + '" y="' + (BOIS_H + 18) + '" class="acc-m-num' + (k === 3 || k === 5 ? ' acc-m-num--fort' : '') + '">' + k + '</text>';
-            }
+
+        // --- numéros de case, puis nom des autres positions
+        for (var q = 1; q <= NB_CASES; q++) {
+            s += '<text x="' + X((xs[q - 1] + xs[q]) / 2) + '" y="' + (BOIS_H + 4 + txt) + '" font-size="' + (txt + 1) + '" class="acc-m-num' + ([3, 5, 7, 9, 12].indexOf(q) >= 0 ? ' acc-m-num--fort' : '') + '">' + q + '</text>';
         }
-        s += '</svg>';
-        return s;
+        autres.forEach(function (a) {
+            s += '<text x="' + (xNote(a.min) + xNote(a.max)) / 2 + '" y="' + (BOIS_H + 9 + txt * 2) + '" font-size="' + txt + '" class="acc-m-position">' + esc(a.barre ? t('barre') : t('sansBarre')) + '</text>';
+        });
+        return s + '</svg>';
     }
-    /** les notes de l'accord, colorées comme sur le manche */
+
+    // ---------------------------------------------------------------
+    // Rythme à gratter : mêmes notes que les exercices de basse (RythmSolf.js)
+    function htmlRythme(rythme) {
+        var noms = rythme.map(function (d) { return t(d === 30 ? 'croche' : 'noire'); });
+        return '<div class="acc-rythme" role="img" aria-label="' + esc(t('rythme') + ' : ' + noms.join(', ')) + '">' +
+            rythme.map(function (d) { return RythmSolf.noteHtml(d, 'span'); }).join('') + '</div>';
+    }
+    /** départ de chaque note, en temps depuis le début de l'accord */
+    function departsNotes(rythme) {
+        var somme = 0;
+        return rythme.map(function (d) { var x = somme / 60; somme += d; return x; });
+    }
+
+    /** pastille d'un doigt, dessinée comme sur le manche */
+    function pastilleDoigt(d) {
+        return '<span class="acc-pt" style="--doigt:' + COUL_DOIGT[d] + '" role="img" aria-label="' + esc(t('doigt') + ' ' + d) + '">' + d + '</span>';
+    }
+    /**
+     * Cadre des notes de l'accord attendu : son nom, puis chaque note, les doigts qui
+     * la jouent et son rôle. Même doré que le contour de l'accord, qui y est relié.
+     */
     function notesAccord(nom) {
         var p = window.ChordDetection && ChordDetection.parseName(nom);
         if (!p) return '';
-        var c = couleurs(), tierce = p.type === 'm' ? 3 : 4;
-        var l = [[0, 'f', t('fond')], [tierce, tierce === 3 ? 'tm' : 't', t('tierce')], [7, 'q', t('quinte')]];
-        return '<div class="acc-notes">' + l.map(function (e) {
-            return '<span class="acc-note"><span class="acc-note__pt" style="background:' + c[e[1]] + '"></span>' +
-                '<strong>' + NOTES12[(p.root + e[0]) % 12] + '</strong><span class="acc-note__role">' + esc(e[2]) + '</span></span>';
+        var tierce = p.type === 'm' ? 3 : 4;
+        var l = [[0, t('fond')], [tierce, t('tierce')], [7, t('quinte')]];
+        var ch = ChordDetection.CHORDS[nom];
+        return '<div class="acc-notes" role="group" aria-label="' + esc(nom) + '"><strong class="acc-notes__nom">' + esc(nom) + '</strong>' + l.map(function (e) {
+            var note = (p.root + e[0]) % 12, doigts = [], vide = false;
+            if (ch) ch.frets.forEach(function (fr, i) {
+                if (fr < 0 || (MIDI_CORDES[i] + fr) % 12 !== note) return;
+                if (fr === 0) vide = true;                      // nom cerclé, comme la corde à vide sur le manche
+                else if (doigts.indexOf(ch.doigts[i]) < 0) doigts.push(ch.doigts[i]);
+            });
+            return '<span class="acc-note"><span class="acc-note__jeu"><strong' + (vide ? ' class="acc-note__vide" role="img" aria-label="' + NOTES12[note] + ', ' + esc(t('corde') + ' ' + t('vide')) + '"' : '') + '>' + NOTES12[note] + '</strong>' + doigts.sort().map(pastilleDoigt).join('') + '</span><span class="acc-note__role">' + esc(e[1]) + '</span></span>';
         }).join('') + '</div>';
+    }
+    /**
+     * Main qui tient le manche, doigts numérotés et colorés. Les doigts utiles
+     * à l'accord ont leur nom en gras. Inversée pour les gauchers.
+     */
+    function mainDoigts(nom) {
+        var ch = window.ChordDetection && ChordDetection.CHORDS[nom];
+        if (!ch) return '';
+        var inv = gaucher(), noms = t('doigts');
+        var xs = [23, 41, 59, 77], hauts = [13, 5, 11, 22];
+        var X = function (x) { return inv ? 100 - x : x; };
+        var utile = function (d) { return ch.doigts.indexOf(d) >= 0; };
+        var h = '<div class="acc-main" role="img" aria-label="' + esc(noms.map(function (n, i) { return (i + 1) + ' : ' + n; }).join(', ')) + '">';
+        h += '<svg class="acc-main__dessin" viewBox="0 0 100 86" aria-hidden="true">';
+        h += '<g' + (inv ? ' transform="translate(100 0) scale(-1 1)"' : '') + '><path class="acc-main__paume" d="M15 63 2.5 43a5 5 0 0 1 8.4-5.4L15 43.5V50h70v14c0 12-9 20-20 20H35c-11 0-20-8-20-21z"/></g>';
+        xs.forEach(function (x, i) {
+            h += '<path class="acc-main__doigt" d="M' + (X(x) - 8.1) + ' 52V' + (hauts[i] + 8) + 'a8.1 8.1 0 0 1 16.2 0V52z"' + ' style="fill:' + COUL_DOIGT[i + 1] + '"/>';
+            h += '<text class="acc-main__num" x="' + X(x) + '" y="' + (hauts[i] + 11) + '">' + (i + 1) + '</text>';
+        });
+        h += '</svg><ul class="acc-main__noms" aria-hidden="true">';
+        noms.forEach(function (n, i) {
+            h += '<li class="' + (utile(i + 1) ? 'is-on' : '') + '">' + pastilleDoigt(i + 1) + esc(n) + '</li>';
+        });
+        return h + '</ul></div>';
     }
     function descriptionAccord(nom) {
         var ch = window.ChordDetection && ChordDetection.CHORDS[nom];
@@ -283,7 +470,10 @@
             else if (fr === 0) parts.push(t('corde') + ' ' + corde + ' : ' + t('vide'));
             else parts.push(t('corde') + ' ' + corde + ' : ' + t('case') + ' ' + fr + ', ' + t('doigt') + ' ' + ch.doigts[i]);
         });
-        return nom + '. ' + parts.join(' ; ');
+        var autres = autresFormes(nom).map(function (f) {
+            return (f.barre ? t('barre') : t('sansBarre')) + ', ' + t('case') + ' ' + f.min;
+        });
+        return nom + '. ' + parts.join(' ; ') + (autres.length ? '. ' + t('autres') + ' : ' + autres.join(' ; ') : '');
     }
 
     // ---------------------------------------------------------------
@@ -301,7 +491,7 @@
                 '" role="button" tabindex="0" data-acc="' + ie + '" aria-label="' + esc(t('lancer') + ' : ' + nomExo(exo)) + '">' + esc(nomExo(exo)) + '</label>';
             html += '<div class="miniCadre acc-mini" aria-hidden="true">';
             var vus = {};
-            exo.suite.forEach(function (n) { if (!vus[n]) { vus[n] = 1; html += manche(n, { mini: true }); } });
+            exo.suite.forEach(function (n) { if (!vus[n]) { vus[n] = 1; html += mancheMini(n); } });
             html += '</div></div>';
             html += '<div class="SScadreExo">';
             NIVEAUX.forEach(function (nv, n) {
@@ -374,12 +564,12 @@
             if (!Son._ctx) Son._ctx = new (window.AudioContext || window.webkitAudioContext)();
             return Son._ctx;
         },
-        clic: function (fort) {
+        clic: function (fort, doux) {
             try {
                 var c = Son.ctx(), o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime;
                 o.frequency.value = fort ? 1500 : 1000;
                 g.gain.setValueAtTime(0.0001, t0);
-                g.gain.exponentialRampToValueAtTime(fort ? 0.35 : 0.2, t0 + 0.002);
+                g.gain.exponentialRampToValueAtTime(fort ? 0.35 : (doux ? 0.09 : 0.2), t0 + 0.002);
                 g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
                 o.connect(g); g.connect(c.destination);
                 o.start(t0); o.stop(t0 + 0.08);
@@ -457,7 +647,7 @@
             Atelier.resultats = [];
             Atelier.index = 0;
             Atelier.rendre();
-            var b = Atelier.el.querySelector('.acc-commencer');
+            var b = Atelier.el.querySelector('.acc-jouer');
             if (b) b.focus();
         },
 
@@ -500,15 +690,13 @@
                 h += '<div class="acc-nav-bloc acc-carte--suivant" title="' + esc(t('suivant')) + ': ' + esc(suiv) + '">';
                 h += '<span class="acc-petit-titre">' + esc(t('suivant')) + '</span>';
                 h += '<span class="acc-nom-moyen">' + esc(suiv) + '</span>';
-                h += manche(suiv, { mini: true });
+                h += mancheMini(suiv);
                 h += '</div>';
             }
 
-            // Temps + suite d'accords
+            // Rythme à gratter + suite d'accords
             h += '<div class="acc-nav-bloc acc-nav-prog">';
-            h += '<div class="acc-temps" aria-hidden="true">';
-            for (var b = 0; b < nv.temps; b++) h += '<span class="acc-temps__pt"></span>';
-            h += '</div>';
+            h += htmlRythme(nv.rythme);
             h += '<div class="acc-pastilles">';
             Atelier.suite.forEach(function (n, i) {
                 var cls = i < Atelier.resultats.length ? (Atelier.resultats[i] ? ' is-ok' : ' is-ko') : (i === Atelier.index && Atelier.etat === 'jeu' ? ' is-cour' : '');
@@ -517,18 +705,18 @@
             });
             h += '</div></div>';
 
-            // Score
-            h += '<div class="acc-score" aria-live="polite">&#10003;&nbsp;' + nbOk + '&nbsp;/&nbsp;' + Atelier.suite.length + '</div>';
+            // Score (inutile tant que le micro n'est pas connecté)
+            if (micOk) h += '<div class="acc-score" aria-live="polite">&#10003;&nbsp;' + nbOk + '&nbsp;/&nbsp;' + Atelier.suite.length + '</div>';
 
-            // Contrôles à droite (Écouter, Micro, Play/Recommencer, Niveau suivant)
+            // Contrôles à droite (Écouter, Micro ou Niveau suivant, Play/Stop)
             h += '<div class="acc-actions">';
-            h += '<button type="button" class="acc-btn acc-ecouter" title="' + esc(t('ecouter')) + '">&#9835;&nbsp;<span class="acc-btn-lbl">' + esc(t('ecouter')) + '</span></button>';
-            if (!micOk) {
-                h += '<button type="button" class="acc-btn acc-btn--principal acc-micro">' + esc(t('microBtn')) + '</button>';
-            } else if (Atelier.etat !== 'jeu' && Atelier.etat !== 'compte') {
-                h += '<button type="button" class="acc-btn' + (suivantOk ? '' : ' acc-btn--principal') + ' acc-commencer"><img src="img/icone/play.svg" width="18" alt="" aria-hidden="true" /> <span>' + esc(Atelier.etat === 'fin' ? t('recommencer') : t('commencer')) + '</span></button>';
-                if (suivantOk) h += '<button type="button" class="acc-btn acc-btn--principal acc-niveau-suivant">' + esc(t('nivSuivant')) + '</button>';
-            }
+            h += '<button type="button" class="acc-btn acc-ecouter" title="' + esc(t('ecouter')) + '"><span class="acc-btn__note" aria-hidden="true">&#9835;</span><span class="acc-btn-lbl">' + esc(t('ecouter')) + '</span></button>';
+            var enCours = Atelier.etat === 'jeu' || Atelier.etat === 'compte';
+            if (!micOk) h += '<button type="button" class="acc-btn acc-btn--principal acc-micro">' + esc(t('microBtn')) + '</button>';
+            else if (suivantOk) h += '<button type="button" class="acc-btn acc-btn--principal acc-niveau-suivant">' + esc(t('nivSuivant')) + '</button>';
+            // Play / Stop, toujours à droite comme dans les exercices de basse
+            var libelle = enCours ? t('arreter') : (Atelier.etat === 'fin' ? t('recommencer') : t('commencer'));
+            h += '<button type="button" class="acc-btn acc-jouer' + (enCours ? ' is-lecture' : '') + '" title="' + esc(libelle) + '" aria-label="' + esc(libelle) + '"><img src="img/icone/' + (enCours ? 'stop' : 'play') + '.svg" width="30" alt="" aria-hidden="true" /></button>';
             h += '</div>';
             h += '</nav>';
 
@@ -541,16 +729,44 @@
             // Manche guitare en dessous (zone principale)
             h += '<section class="acc-centre acc-manche-zone">';
             h += '<div class="acc-carte acc-carte--courant" id="acc-courant">';
-            h += manche(cour);
             h += '</div>';
+            h += mainDoigts(cour);
             h += '</section>';
 
-            // Pied discret : notes de l'accord + légende doigts/cordes
+            // Pied discret : légende des cordes
             h += '<footer class="acc-bas">';
-            h += notesAccord(cour);
-            h += '<p class="acc-legende"><span>' + esc(t('aideD')) + '</span> · <span>' + esc(t('aideO')) + '</span> · <span>' + esc(t('aideX')) + '</span></p>';
+            h += '<p class="acc-legende">' + ['aideO', 'aideX', 'aideP'].map(function (k) { return '<span>' + esc(t(k)) + '</span>'; }).join('') + '</p>';
             h += '</footer>';
             Atelier.el.innerHTML = h;
+            Atelier.dessinerManche();
+        },
+
+        /** Le grand manche est tracé à la taille exacte de la place disponible. */
+        dessinerManche: function () {
+            var zone = Atelier.el && Atelier.el.querySelector('.acc-manche-zone');
+            var carte = zone && zone.querySelector('.acc-carte--courant');
+            if (!carte) return;
+            carte.innerHTML = '';
+            var sz = getComputedStyle(zone), sc = getComputedStyle(carte);
+            var marge = function (st, a, b) { return parseFloat(st['padding' + a]) + parseFloat(st['padding' + b]); };
+            var l = zone.clientWidth - marge(sz, 'Left', 'Right') - marge(sc, 'Left', 'Right') - 4;
+            var ht = zone.clientHeight - marge(sz, 'Top', 'Bottom') - marge(sc, 'Top', 'Bottom') - 4;
+            var main = zone.querySelector('.acc-main');
+            if (main) {
+                if (sz.flexDirection === 'row') l -= main.offsetWidth + parseFloat(sz.columnGap || 0);
+                else ht -= main.offsetHeight + parseFloat(sz.rowGap || 0);
+            }
+            var maxi = parseFloat(sc.maxWidth);            // la carte est plafonnée sur grand écran
+            if (maxi && sc.maxWidth.indexOf('px') > 0) l = Math.min(l, maxi - marge(sc, 'Left', 'Right') - 4);
+            if (l <= 0) return;
+            var nom = Atelier.suite[Math.min(Atelier.index, Atelier.suite.length - 1)], notes = notesAccord(nom);
+            carte.innerHTML = '<div class="acc-manche-bloc' + (gaucher() ? ' is-gaucher' : '') + '" style="width:' + Math.floor(l) + 'px">' + notes + '</div>';
+            var bloc = carte.firstChild;
+            bloc.innerHTML = grandManche(nom, l, ht - bloc.offsetHeight) + notes;
+            // le bord du cadre prolonge exactement le trait venu du manche
+            var lien = bloc.querySelector('.acc-m-lien'), cadre = bloc.querySelector('.acc-notes');
+            if (lien && cadre) cadre.style.setProperty('--retrait', (lien.getBBox().x - 1.25) + 'px');
+            if (lien && cadre && gaucher()) cadre.style.setProperty('--retrait', (l - lien.getBBox().x - 1.25) + 'px');
         },
 
         msg: function (txt, cls) {
@@ -567,10 +783,29 @@
             else if (b.classList.contains('acc-ecouter')) Son.accord(Atelier.suite[Math.min(Atelier.index, Atelier.suite.length - 1)]);
             else if (b.classList.contains('acc-micro')) {
                 Promise.resolve(window.AudioIN && AudioIN.on && AudioIN.on()).then(function () { Atelier.rendre(); });
-            } else if (b.classList.contains('acc-commencer')) Atelier.demarrer();
+            } else if (b.classList.contains('acc-jouer')) {
+                if (Atelier.etat === 'jeu' || Atelier.etat === 'compte') Atelier.arreter();
+                else if (window.AudioIN && AudioIN.audioActif_b) Atelier.demarrer();
+                else Promise.resolve(window.AudioIN && AudioIN.on && AudioIN.on()).then(function () {
+                    // micro refusé ou atelier refermé entre-temps : on ne lance rien
+                    if (Atelier.el.hidden) return;
+                    if (window.AudioIN && AudioIN.audioActif_b) Atelier.demarrer(); else Atelier.rendre();
+                });
+                var bj = Atelier.el.querySelector('.acc-jouer');
+                if (bj) bj.focus();
+            }
             else if (b.classList.contains('acc-niveau-suivant')) {
                 Atelier.ouvrir(EXOS.indexOf(Atelier.exo), Atelier.niv + 1);
             }
+        },
+
+        /** Stop : retour au début de l'exercice, sans rien enregistrer */
+        arreter: function () {
+            Atelier.stop();
+            Atelier.etat = 'attente';
+            Atelier.resultats = [];
+            Atelier.index = 0;
+            Atelier.rendre();
         },
 
         demarrer: function () {
@@ -581,26 +816,28 @@
             Atelier.etat = 'compte';
             Atelier.rendre();
             var nv = NIVEAUX[Atelier.niv], beat = 60000 / nv.bpm, k = 0;
-            Atelier.msg(t('compte'));
             var compte = function () {
                 Son.clic(k === 0);
-                Atelier.allumerTemps(k % 4);
                 k++;
+                Atelier.msg(t('compte') + '\u00a0' + k);
                 if (k < 4) Atelier.minuteur = setTimeout(compte, beat);
                 else Atelier.minuteur = setTimeout(Atelier.accordSuivant, beat);
             };
             compte();
         },
 
-        allumerTemps: function (i) {
-            var pts = Atelier.el.querySelectorAll('.acc-temps__pt');
-            for (var j = 0; j < pts.length; j++) pts[j].classList.toggle('is-on', j === i);
+        /** allume la i-ème note du rythme (-1 : aucune) */
+        allumerNote: function (i) {
+            RythmSolf.allumeNote(Atelier.el.querySelector('.acc-rythme'), i);
         },
 
         accordSuivant: function () {
             if (Atelier.index >= Atelier.suite.length) { Atelier.terminer(); return; }
             Atelier.etat = 'jeu';
+            // l'écran est reconstruit à chaque accord : garder le focus clavier sur Stop
+            var surStop = document.activeElement && document.activeElement.classList.contains('acc-jouer');
             Atelier.rendre();
+            if (surStop) Atelier.el.querySelector('.acc-jouer').focus();
             var nom = Atelier.suite[Atelier.index];
             var nv = NIVEAUX[Atelier.niv], beat = 60000 / nv.bpm, duree = beat * nv.temps;
             var debut = performance.now(), debutJuge = debut + duree * 0.25;
@@ -608,11 +845,18 @@
             var prec = Atelier.resultats.length ? Atelier.resultats[Atelier.resultats.length - 1] : null;
             if (prec === null) Atelier.msg(t('joue') + '\u00a0' + nom);
             else Atelier.msg((prec ? '✓ ' + t('ok') : '✗ ' + t('raté')) + ' · ' + t('joue') + '\u00a0' + nom, prec ? 'is-ok' : 'is-ko');
-            var joue = 0, bons = 0, serie = 0, serieMax = 0, dernier = 0, temps = -1;
+            var joue = 0, bons = 0, serie = 0, serieMax = 0, dernier = 0, note = -1;
+            var departs = departsNotes(nv.rythme);   // en temps
             var boucle = function () {
                 var now = performance.now();
-                var b = Math.floor((now - debut) / beat);
-                if (b !== temps && b < nv.temps) { temps = b; Son.clic(b === 0); Atelier.allumerTemps(b); }
+                var pos = (now - debut) / beat, n = note;
+                while (n + 1 < departs.length && pos >= departs[n + 1]) n++;
+                if (n !== note) {
+                    note = n;
+                    // clic normal sur les temps, plus doux sur les croches entre deux temps
+                    Son.clic(n === 0, departs[n] % 1 !== 0);
+                    Atelier.allumerNote(n);
+                }
                 if (now >= debutJuge) {
                     var r = Ecoute.lire(nom);
                     var dt = dernier ? now - dernier : 0;
@@ -649,6 +893,10 @@
 
     document.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape' && Atelier.el && !Atelier.el.hidden) Atelier.fermer();
+    });
+
+    window.addEventListener('resize', function () {
+        if (Atelier.el && !Atelier.el.hidden) Atelier.dessinerManche();
     });
 
     window.AccordsAtelier = { ouvrir: Atelier.ouvrir, fermer: Atelier.fermer, rafraichir: majRubrique, EXOS: EXOS, _ecoute: Ecoute };

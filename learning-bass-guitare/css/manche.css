@@ -3,6 +3,7 @@
 
 #manche_sec {
     width: 95%;
+    max-width: calc(100% - 40px); /* 30px de marge à gauche, 10px à droite : le bout du manche reste visible */
     height:130px;
     background-image:url("../img/fd_bois.jpg");
     background-size: cover;
@@ -13,6 +14,11 @@
     margin: 0 30px;
     box-shadow: 2px 2px 5px #000;
     /* overflow: scroll; */
+}
+
+/* gaucher : les cordes à vide sont à droite, il leur faut la même marge qu'à gauche */
+html[data-handedness="Gauche"] #manche_sec {
+    max-width: calc(100% - 60px);
 }
 
 /* Ajustement pour le manche centré - les positions sont calculées par rapport au centre */

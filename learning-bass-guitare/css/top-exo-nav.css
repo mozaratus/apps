@@ -98,7 +98,7 @@
 
 #topExo .nav-close-btn img {
     display: block;
-    width: 24px;
+    width: 30px;   /* même cercle que play/stop */
     height: auto;
     transform: none;
 }
@@ -215,6 +215,14 @@
 
 #topExo .active-exercise-title.is-visible {
     display: block;
+}
+
+/* Écran étroit : pendant « Écoute et regarde / À toi de jouer », le nom de
+   l'exercice passe sous le bandeau au lieu de se retrouver dessous */
+@media (max-width: 530px) {
+    #topExo #exercisePhaseLabel:not(:empty) + .active-exercise-title {
+        bottom: -60px;
+    }
 }
 
 #exercisePhaseLabel.phase-label-enter {
@@ -618,7 +626,7 @@
     }
 
     #topExo .nav-close-btn img {
-        width: 22px;
+        width: 28px;
     }
 
     #topExo .nav-play-control img {

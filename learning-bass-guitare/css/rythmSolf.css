@@ -87,71 +87,48 @@
   cursor: default;
 }
 
-#cadreSolfege_div div[class^='solf_']{
-  margin-right: 2px;
-  position: relative;
-  display: inline-block;
-  text-align: center;
-  padding-top: 4px;
+/* Notes de rythme, communes aux exercices de basse et de guitare
+   (RythmSolf.noteHtml) : dessin, trait de durée, et lumière sur la note en cours */
+.rythme-note {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 22px;
+  color: #f2f2f4;
 }
-
-/* Responsive pour petits écrans */
-@media screen and (max-width: 768px) {
-  #cadreSolfege_div div[class^='solf_']{
-    margin-right: 1px;
-    padding-top: 2px;
-  }
+.rythme-note svg {
+  display: block;
+  height: 25px;
+  overflow: visible;
+  width: auto;
 }
-#cadreSolfege_div div.croche {
-  display: inline-block;
-  width:20px;
-}
-#cadreSolfege_div span{
-    position: relative;
-}
-#cadreSolfege_div div.noire {
-  display: inline-block;
-  width:20px;
-}
-
-/* Responsive pour petits écrans */
-@media screen and (max-width: 768px) {
-  #cadreSolfege_div div.noire {
-    width: 16px; /* Réduit de 20px à 16px */
-  }
-}
-
-#cadreSolfege_div div.blanche {
-  display: inline-block;
-  width:80px;
-}
-
-#cadreSolfege_div .duree {
-  background-color: #fff;
-  height: 5px;
-  display: inline-block;
-  bottom: 3px;
-}
-
-/* Responsive pour petits écrans */
-@media screen and (max-width: 768px) {
-  #cadreSolfege_div .duree {
-    height: 3px; /* Réduit de 5px à 3px */
-    bottom: 2px;
-  }
-}
-
-/* Durée pour les croches - moitié de la largeur */
-#cadreSolfege_div div.croche .duree {
-  width: 50%;
-}
-
-/* Durée pour les noires - pleine largeur */
-#cadreSolfege_div div.noire .duree {
+.rythme-note .duree {
   width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #8a8d97;
 }
+.rythme-note--croche .duree { width: 50%; }
+.rythme-note--pointee { width: 28px; }
+.rythme-note.is-on {
+  color: #ffd479;
+  filter: drop-shadow(0 0 5px rgba(255, 212, 121, .75));
+  transform: scale(1.08);
+  transform-origin: 50% 100%;
+}
+.rythme-note.is-on .duree { background-color: #ffd479; }
 
-/* Durée pour les blanches - double largeur */
-#cadreSolfege_div div.blanche .duree {
-  width: 200%;
+/* Cadre du haut (basse) : un peu plus petit pour tenir dans la barre */
+#cadreSolfege_div .rythme-note {
+  position: relative;
+  margin-right: 3px;
+  gap: 2px;
+  vertical-align: middle;
+}
+#cadreSolfege_div .rythme-note svg { height: 21px; }
+@media screen and (max-width: 768px) {
+  #cadreSolfege_div .rythme-note { margin-right: 2px; width: 20px; }
+  #cadreSolfege_div .rythme-note--pointee { width: 25px; }
+  #cadreSolfege_div .rythme-note svg { height: 20px; }
 }
