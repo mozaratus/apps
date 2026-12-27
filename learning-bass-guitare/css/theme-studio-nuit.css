@@ -54,12 +54,8 @@ body {
   color: #eef1f7;
 }
 
-.modalCadre3Btn_div .btn_fermeSeq.modal {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #eef1f7;
-}
-
+/* Les 3 boutons (retour, rejouer, stop) partagent l'apparence des boutons de #topExo */
+.modalCadre3Btn_div .btn_fermeSeq.modal,
 .modalCadre3Btn_div .btnJoueExo.modal,
 .modalCadre3Btn_div .btnJoueExo.modal1 {
   background: linear-gradient(110deg, #5edbe5, #b297ff, #ffab8c);
@@ -105,31 +101,7 @@ html[data-handedness="Gauche"] #topExo .nav-hand-indicator svg {
   }
 }
 
-@media (max-width: 768px) {
-  .modalCadre3Btn_div .btn_fermeSeq.modal,
-  .modalCadre3Btn_div .btnJoueExo.modal,
-  .modalCadre3Btn_div .btnJoueExo.modal1 {
-    flex-basis: 40px;
-    min-width: 40px;
-    max-width: 40px;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-  }
-}
-
 @media (max-width: 480px) {
-  .modalCadre3Btn_div .btn_fermeSeq.modal,
-  .modalCadre3Btn_div .btnJoueExo.modal,
-  .modalCadre3Btn_div .btnJoueExo.modal1 {
-    flex-basis: 36px;
-    min-width: 36px;
-    max-width: 36px;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-  }
-
   .modalCadre3Btn_div .modalWin_div .result {
     font-size: clamp(22px, 8vw, 32px);
     grid-template-columns: 1fr;

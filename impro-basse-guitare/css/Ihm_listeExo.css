@@ -25,7 +25,6 @@
 }
 
 .exo_cadre {
-    /* background-color: rgba(255, 255, 255, 0.62); */
     background-image: url(../img/exercicesLigneTrsp.png);
     background-position: 70px 38px;
     margin: 5px;
@@ -39,7 +38,6 @@
     overflow-y: auto;
     text-align: right;
     width: 610px;
-    /* min-width: 510px; */
     border-top-left-radius: 15px;
 }
 
@@ -62,7 +60,6 @@
 
 .bossMiniCadre {
     position: relative;
-    /* border-bottom: 1px #FFF solid; */
 }
 
 .bossMiniCadre label {
@@ -73,24 +70,20 @@
 .SScadreExo {
     display: inline-block;
     position: relative;
-    /* top:-39px; */
     margin-left: 15px;
     width: 280px;
     text-align: left;
 }
 
 #listeExos_div .exo_todo {
-    /* padding: 15px 10px 5px 10px; */
     margin: 0 5px;
     display: inline-block;
-    /* background-color:rgba(0,0,0,.4) !important; */
     border: 1px #000 solid;
     width: 57px;
     height: 58px;
     position: relative;
     text-align: center;
     border-top-left-radius: 3px;
-    /* border-bottom-left-radius: 3px; */
     transition: all 550ms ease-out;
 }
 
@@ -103,31 +96,15 @@
     width: 4px;
     background-color: rgba(255, 255, 255, 0.5);
     border-left: 1px #FFF dotted;
-    /* border-top:1px #FFF dotted; */
 }
 
 
-/* #listeExos_div .exo_todo .exo_progressCenter {
-  position: absolute;
-  right: 0px;
-  bottom: 0%;
-  height: 2px;
-  width: 4px;
-  background-color: #FFF;
-  border-bottom:1px #000 solid;
-  transition: all 250ms ease-in-out;
-} */
 
 #listeExos_div .exo_todo .exo_progressNiveau {
     position: absolute;
     left: 5px;
     bottom: 0px;
     z-index: 50;
-    /* padding: 2px; */
-    /* height: 2px;
-  width: 4px; */
-    /* background-color: #FFF;
-  color:#000; */
 }
 
 #listeExos_div .exo_todo .numTxt {
@@ -163,7 +140,6 @@
     box-shadow: inset 0px 0px 25px rgba(0, 0, 0, 0.5);
     padding: 4px;
     filter: blur(3px);
-    /* top:1px; */
 }
 
 #listeExos_div .exo_todo.inActifBtn.redim {
@@ -173,10 +149,6 @@
 
 .borderOn {
     border: 3px #F00 solid !important;
-    /* border-image-source: linear-gradient(45deg, rgb(0,143,104), rgb(250,224,66)) !important; */
-    /* border-image-slice: 1 !important;
-  animation: bordClignotte 1s infinite linear;
-  transition: all .1s linear; */
 }
 
 @keyframes bordClignotte {

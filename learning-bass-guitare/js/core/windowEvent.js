@@ -1,4 +1,3 @@
-//var ihm_audioIn_o = null;
 window.onTest_b = false;
 
 window.onload = init_IHM;
@@ -12,28 +11,11 @@ function planifieRedessinerManche() {
 window.addEventListener('resize', planifieRedessinerManche);
 window.addEventListener('orientationchange', planifieRedessinerManche);
 
-// function supportsAudioType(type) {
-//     let audio;
 
 //     // Allow user to create shortcuts, i.e. just "mp3"
-//     let formats = {
-//         mp3: 'audio/mpeg',
-//         mp4: 'audio/mp4',
-//         ogg: 'audio/ogg',
-//     };
 
-//     if (!audio) {
-//         audio = document.createElement('audio')
-//     }
 
-//     return audio.canPlayType(formats[type] || type);
-// }
-// LogManager.debug("MP4 " + supportsAudioType('mp4'));
-// LogManager.debug("MP3 " + supportsAudioType('mp3'));
-// LogManager.debug("OGG " + supportsAudioType('ogg'));
 
-// var aAa = document.createElement('audio');
-// return !!(aAa.canPlayType && aAa.canPlayType('audio/mpeg;').replace(/no/, ''));
 
 window.addEventListener('keydown', (event) => {
     const nomTouche = event.key;
@@ -55,43 +37,12 @@ window.addEventListener('keydown', (event) => {
             break;
     }
 
-    // if (nomTouche === 'p' || nomTouche === 'P') {
-    //     document.querySelector('#piano_img').click();
-    // }
 
 
-    // if (event.ctrlKey) {
-    //     // Même si event.key n'est pas 'Control' (par ex., 'a' is pressed),
-    //     // event.ctrlKey peut être true si la touche Ctrl est pressée dans le même temps.
-    //     //alert(`Combinaison de ctrlKey + ${nomTouche}`);
-    // } else {
-    //     //alert(`Touche pressée ${nomTouche}`);
-    // }
 }, false);
 
 
 
-/* window.onwheel 
-var scale = 0, posX = 0, posY = 0;
-
-window.onwheel = function (e) {
-    // e.preventDefault();
-    if (e.deltaY % 1 !== 0) {
-        //  e.preventDefault();
-
-    }
-
-    if (e.ctrlKey) {
-        //        e.preventDefault();
-        // scale augmente si on rapproche les doigts
-        scale = (e.deltaY).toFixed(2);
-        posX = e.deltaX * 2;
-        posY = e.deltaY * 2;
-    }
-
-    LogManager.debug("scale : " + scale + " PosX : " + posX);
-};
-*/
 
 //-----------------------------------------------------
 // INIT de l'appli
@@ -112,7 +63,6 @@ async function waitUneSecondePlayStop() {
     waitDeja_b = true;
     await onPatiente1s();
 
-    //if (Partoche.msDownRangeSpeed_b) {
     AMP.stopPartoche();
     AMP.playPartoche();
     //}
@@ -126,24 +76,6 @@ function onPatiente1s() {
     });
 }
 
-/*
-// fonction qui retourne une Promise, après l'éxécution d'une tempos de 2s.
-function resolveAfter2Seconds(x) {
-    document.querySelector('#yop').innerHTML = "X = ";
-    return new Promise(resolve => {
-        setTimeout(() => {
-            resolve(x);
-        }, 2000);
-    });
-}
-
-// la fonction f1 est Asynchrone, et contient await, qui va permettre
-// d'attendre que la fonction resolveAfter2Seconds aie fait son boulot.
-async function f1() {
-    var x = await resolveAfter2Seconds(10);
-    document.querySelector('#yop').innerHTML = "X = " + x; // 10
-}
-*/
 
 function reDessineMancheResize() {
     // Utiliser la nouvelle fonction de gestion du redimensionnement
@@ -242,15 +174,9 @@ function reDessineManche() { //cas) {
             }
         }
         console.log('✅ Affichage accord terminé');
-        // if (cas) {
-        //     Ihm_Manche.cerclesPos_arrow();
-        // }
-        //--------------------
         switch (Menu.pageCourante) {
             case 'exoArpege_sec':
-                // Ihm_Manche.affDetailAccExo();
                 // SUPPRIMÉ: Code de lancement automatique qui causait des problèmes
-                //document.querySelector("#exoArpege_div div.actif").click();
                 break;
         }
         try {
@@ -307,7 +233,6 @@ function dessineManche() {
             return;
         }
         
-        // Ihm_Manche.initWidth();
         Ihm_Manche.init();
         console.log('✅ Ihm_Manche.init() terminé');
         
@@ -341,9 +266,7 @@ function dessineManche() {
 
         switch (Menu.pageCourante) {
             case 'exoArpege_sec':
-                // Ihm_Manche.affDetailAccExo();
                 // SUPPRIMÉ: Code de lancement automatique qui causait des problèmes
-                //document.querySelector("#exoArpege_div div.actif").click();
                 break;
             case 'seq_sec':
                 Ihm_Manche.affDetailAcc();
@@ -367,8 +290,6 @@ function cookiesFx() {
     var dateNum = new Date();
     dateNum.setFullYear(dateNum.getFullYear() + 1);
     var expires = "expires=" + dateNum.toGMTString();
-    //
-    // LogManager.debug("SET AMP.volumeMidi : " + AMP.volumeMidi);
 
     document.cookie = "version=" + version + "; " + expires;
     document.cookie = "opacity_sty=" + escape(Manche.opacity_sty) + "; " + expires;
@@ -394,7 +315,6 @@ function cookiesFx() {
 function getLesCookies() {
     //lecture des cookies
     var cookies = document.cookie.split(/; /);
-    //LogManager.debug("cookies : " + cookies);
     var hb = null;
     //
     for (var i = 0; i < cookies.length; i++) {
@@ -426,16 +346,11 @@ function getLesCookies() {
                 break;
             case 'trsp_val':
                 AMP.trsp_val = 1 * cookies[i][1];;
-                //upDwn_span.innerHTML = AMP.trsp_val;
                 break;
             case 'leftBoxSM':
-                // Ihm_PianoAcc_Bouton.leftBoxSousManche_b = cookies[i][1];
-                // document.querySelector("#sousLeManche_cb").checked = Ihm_PianoAcc_Bouton.leftBoxSousManche_b;
-                // Ihm_PianoAcc_Bouton.initLB_SousMouPas();
                 break;
             case 'range_BassVol':
                 var v = cookies[i][1] * 1.0;
-                //v = Math.round(v * 10);
                 AudioIN.volumeOut = v;
                 var v1 = Math.round(v * 10);
 
@@ -488,17 +403,10 @@ function getLesCookies() {
                 break;
         }
     }
-    //
-    //    Ihm_ChIC.swap4_5C(Manche.nomInstrument);
-    //dessineManche();
     Ihm_ChIC.permuteHautBas(hb);
     //
     read_file_fx("partoche/partoche_2516.txt");
-    //
     // affiche le premier exo
-    // window.setTimeout(function () {
-    //     //    document.querySelector("#exoArpege_div div.actif").click();
-    // }, 500);
 }
 
 //-------------------------------------
@@ -508,20 +416,15 @@ function Tablette() { };
  * Tablette ou pas tablette ?
  */
 Tablette.init = function () {
-    // LogManager.debug("navigator : %o", navigator);
     if (navigator.userAgent.match(/Android/i) ||
         navigator.userAgent.match(/webOS/i) ||
         navigator.userAgent.match(/iPhone/i) ||
         navigator.userAgent.match(/iPod/i)
     ) {
-        // txt = " appareil mobile \n";
         Tablette.mobile_b = true;
     } else {
-        // txt = " PAS mobile \n";
         Tablette.mobile_b = false;
     }
-    //    Manche.delaiPreloadAudio = Tablette.mobile_b ? 1000 : 5;
-    //    alert(txt);
 }
 
 
@@ -533,7 +436,6 @@ function loadJs(url) {
     document.querySelector("#theHead").appendChild(script);
 }
 function afficheArrARRConsole(arr) {
-    //return "";
     var txt = "";
     for (let i = 0; i < arr.length; i++) {
         var a = arr[i];
@@ -544,7 +446,6 @@ function afficheArrARRConsole(arr) {
 
 function visuArr(arr) {
 
-    // return "";
     var dateNum = new Date();
     var ms = dateNum.getMinutes() + " " + dateNum.getSeconds() + " " + dateNum.getMilliseconds();
 
@@ -569,7 +470,6 @@ function visuArr(arr) {
                                     var qq = a[key][k];
 
                                     if (typeof (qq) === "object") {
-                                        //                                    txt += "\n";
 
                                         for (var kk in qq) {
                                             if (qq.hasOwnProperty(kk)) {

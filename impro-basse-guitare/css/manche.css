@@ -67,23 +67,18 @@
     position: absolute;
     display: inline-block;
     width: 50px;
-    /* margin: 0 2.5%; */
     border: 1px solid #fff;
 }
 #manche_sec div.detailAccord {
 
     border-radius: 5px;
     background-color: #333;
-    /* border: #fff dotted 1px; */
-    /* width:280px; */
     padding: 4px;
-    /* margin: 10px auto; */
     letter-spacing: 4px;
 }
 
 div[id^='corde_'] {
     width:100%;
-    /* background-color: #ccc; */
     background: repeating-linear-gradient(
     45deg,
     #998,
@@ -104,9 +99,9 @@ div[id^='frette_'] {
     height:90px;
     position :absolute;
 }
+/* largeur et hauteur : calculées selon la case (Ihm_Manche.dessinFrettes) */
 div[id^='diams_'] {
-    width:20px;
-    height:20px;
+    box-sizing: border-box;
     background-color: rgba(255,255,255,0.7);
     border:1px solid hsla(50, 30%, 60%,0.5);
     border-top-color: hsla(50, 30%, 80%,0.5);
@@ -158,13 +153,10 @@ div[id^='noteAcc_'] {
     border-radius: 50%;
     opacity: 0;
     z-index: 5000;
-    /* transition-duration: 300ms; */
 }
 div[id^='noteAcc_'] .cercleNote {
-    /* background-color: rgba(0,0,0,0); */
     box-shadow: 2px 2px 2px #000;
     border:1px solid #000;
-    /* background-image: url(img/noteGeom/tierce.png); */
     background-size: 100% 100%;
 }
 
@@ -224,20 +216,6 @@ div[id^='unDoigt_'] span {
 #manche_sec .cercleNote.invalide{
     border-color: #F00 !important;
 }
-/* #manche_sec .cercleNote.valide .nomNote::after {
-    color: #0F0;
-    content: "✔";
-    opacity: 0.8;
-    position: absolute;
-    left:7px;
-}
-#manche_sec .cercleNote.invalide .nomNote::after {
-    color: #F00;
-    content: "✔";
-    opacity: 0.8;
-    position: absolute;
-    left:7px;
-} */
 
 /* Nom des cordes à vide (aligné sur la 1ère case / premier cercleNote, positionné en JS) */
 #corde_0 .nomNote, #corde_1 .nomNote, #corde_2 .nomNote, #corde_3 .nomNote, #corde_4 .nomNote, #corde_5 .nomNote, #corde_6 .nomNote  {
@@ -253,15 +231,6 @@ div[id^='unDoigt_'] span {
     z-index: 2;
 }
 
-/* #corde_3 , #corde_4 {
-background: repeating-linear-gradient(
-    45deg,
-    rgb(204, 204, 182),
-    rgb(204, 204, 182) 2px,
-    rgb(172, 172, 123) 2px,
-    rgb(172, 172, 123) 4px
-    );
-} */
 
     
 
@@ -323,9 +292,6 @@ background: repeating-linear-gradient(
 #affModeDetail .joueAccord{
     right:3px;
 }
-/* #affModeDetail .joueAccord.arpege{
-    background-color: #6F6;
-} */
 #affModeDetail .joueAccord:hover {
     background-color: #000;
 }
@@ -387,11 +353,6 @@ background: repeating-linear-gradient(
     line-height: 1 !important;
     left: auto !important;
     top: auto !important;
-  }
-  /* Diams */
-  div[id^='diams_'] {
-    width: 16px !important;
-    height: 16px !important;
   }
   /* Doigts */
   div[id^='unDoigt_'] {

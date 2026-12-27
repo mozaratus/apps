@@ -103,7 +103,6 @@ Manche.uneNoteCliquee_b = false;
 
 Manche.freq_jouee = 0;
 Manche.freq_amplitude = 0;
-//Manche.choixVisuFreqNote = "note"; // freq
 
 Manche.nomCordes_arr = ["G", "D", "A", "E"]; //, "B"];
 Manche.nomCordesVal_arr = [7, 2, 9, 4]; //, 11];
@@ -235,7 +234,6 @@ Manche.freq_all_arr = Manche.freq_all_arr000.map(freq => Math.floor(freq));
 //
 Manche.cercleNoteStyleDefaut = function(f, c) {
   var cercleStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote").style;
-  // cercleStyle.transform = "scale(1, 1)";
   cercleStyle.border = "1px solid #000";
 }
 Manche.cercleAccStyleDefaut = function(f, c) {
@@ -246,10 +244,7 @@ Manche.cercleAccStyleDefaut = function(f, c) {
 
   cercleStyle.backgroundImage = "none";
   cercleStyle.borderColor = Ihm_Manche.borderForDegradeFdtal_arr[localise];
-  cercleStyle.backgroundColor = Ihm_Manche.couleurDflt_arr[localise]; //"#888";
-  // cercleStyle.color = Ihm_Manche.couleurDfltCOMP_arr[localise];
-  // cercleStyle.transform = "scale(1, 1)";
-  // cercleStyle.border = "0px solid #888";
+  cercleStyle.backgroundColor = Ihm_Manche.couleurDflt_arr[localise];
   nomStyle.color = '#000';
   // Centrage géré par flexbox CSS sur .cercleNote
   nomStyle.left = "";
@@ -259,7 +254,6 @@ Manche.cercleAccStyleDefaut = function(f, c) {
 Manche.cercleAccStyleAllume = function(f, c) {
   document.querySelector("#noteAcc_" + f + "_" + c).style.opacity = 1;
   var cercleStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote").style;
-  // cercleStyle.transform = "scale(1.1, 1.1)";
   cercleStyle.border = "1px solid #fff";
   var nomStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote .nomNote").style;
   // Centrage géré par flexbox CSS sur .cercleNote
@@ -303,9 +297,7 @@ Manche.afficheAccord = function(acc_arr) {
   // trop appelé !!
   //    // // console.log("Manche.afficheAccord ");
 
-  // Ihm_Manche.flc_ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
 
-  //   Ihm_Manche.flcc_ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
 
   //
   //  // // console.log("===  Manche.afficheAccord");
@@ -339,7 +331,6 @@ Manche.afficheAccord = function(acc_arr) {
 
 
   // Génération de l'affichage HTML des notes sur le manche
-  //var html = "";
   for (var f = 0; f < Manche.nbFrettes; f++) {
     for (var c = 0; c < Manche.nbCordes; c++) {
       // on réinit la nom qui à pu être remplacé par l'interval
@@ -350,7 +341,7 @@ Manche.afficheAccord = function(acc_arr) {
       var localise = Manche.accTrsp.indexOf(Manche.frette_corde_notes_arr[f][c].note);
 
       // Les notes (HTML) sont déjà crées.
-      var noteEvent = eval("noteAcc_" + f + "_" + c); // document.querySelector("#note_" + f + "_" + c);
+      var noteEvent = eval("noteAcc_" + f + "_" + c);
 
       // on a trouvé une note qui fait partie de l'accord
       if (localise !== -1) {
@@ -362,9 +353,6 @@ Manche.afficheAccord = function(acc_arr) {
         // Mode couleurs/aspect notes sur manche
         switch (Ihm_Manche.modeNoteCouleur) {
           case 0:
-            // // console.log("Ihm_Manche.modeNoteCouleur " + Ihm_Manche.modeNoteCouleur + " hachure");
-            // Hachures
-            // // console.log("degradeFdtal_arr[intervCol] : " + Ihm_Manche.imgAcc_arr[intervCol]);
 
             var intervCol = Partoche.typeAcc_arr[Partoche.numModeSelect].interv_arr[localise];
 
@@ -383,7 +371,7 @@ Manche.afficheAccord = function(acc_arr) {
             // n'est plus utilisé.
             // // console.log("? Ihm_Manche.modeNoteCouleur " + Ihm_Manche.modeNoteCouleur + " Gris");
             noteStyle.style.backgroundImage = "none";
-            noteStyle.style.backgroundColor = Ihm_Manche.colorRessortFdtal_arr[localise]; //"#fff";
+            noteStyle.style.backgroundColor = Ihm_Manche.colorRessortFdtal_arr[localise];
             noteStyle.style.borderColor = Ihm_Manche.borderForDegradeFdtal_arr[localise];
             nomNote.style.color = Ihm_Manche.borderForDegradeFdtal_arr[localise];
             if (Manche.afficheNomNote_b) {
@@ -399,18 +387,6 @@ Manche.afficheAccord = function(acc_arr) {
   }
 
   // mise à jour affDetail.
-  // // console.log("Menu.pageCourante : " + Menu.pageCourante);
-  //   switch (Menu.pageCourante) {
-  //     case 'exoArpege_sec':
-  //       Ihm_Manche.affDetailAccExo();
-  //       JoueExo.recupBaseExoSmart(JoueExo.numExo);
-  //       Ihm_Manche.modeDetailAccHide();
-  //       //            document.querySelector("#exoArpege_div div.actif").click();
-  //       break;
-  //     case 'seq_sec':
-  //Ihm_Manche.affDetailAcc();
-  //       break;
-  //   }
 };
 
 //--------------------------------------------------------------------------------------------
@@ -442,7 +418,6 @@ Manche.preloadAudio = function() {
       "&nbsp;&nbsp;<span id='prgLoadRpt'></span>"
 
     function charge() {
-      //        DebugBox.addHtml("Charge MP3 : " + i);
       recupMP3.innerHTML += "<audio preload='metadata' id='" + Manche.ddd[i] + "_mp3'>" +
         "<source src='soundfont/" + chemin + Manche.ddd[i] + ".mp3' type='audio/mpeg' />" +
         // "<source src='soundfont/" + chemin + Manche.ddd[i] + ".wav' type='audio/wav' />" +
@@ -498,7 +473,6 @@ Manche.preloadAudio = function() {
 }
 
 Manche.preloadAudio000 = function() {
-  //    var i = 0;
   var chemin = "electric_bass_finger-mp3/"; // "electric_bass_pick-mp3/"; // "razzo/bassMp3/"
 
   if (!Manche.nbSonCharge) {
@@ -510,24 +484,12 @@ Manche.preloadAudio000 = function() {
     Manche.creeHtmlChargeMp3(chemin);
 
     // on charge un à un, temporisé.
-    // var indexInter = window.setInterval(function () {
-    //     if (i < Manche.ddd.length) {
-    //         charge(i);
-    //         i++;
-    //     } else {
-    //         window.clearInterval(indexInter);
-    //     }
-    //     // !!! 1000... 5 
-    //     // }, Tablette.mobile_b ? 1000 : 5);
-    //     //}, Tablette.mobile_b ? 10 : 5);
-    // }, Tablette.mobile_b ? 5 : 1);
 
   }
 }
 
 Manche.creeHtmlChargeMp3 = function(chemin) {
 
-  //        DebugBox.addHtml("Charge MP3 : " + i);
   for (var i = 0; i < Manche.ddd.length; i++) {
     recupMP3.innerHTML += "<audio preload='metadata' id='" + Manche.ddd[i] + "_mp3'>" +
       "<source src='soundfont/" + chemin + Manche.ddd[i] + ".mp3' type='audio/mpeg' />" +
@@ -536,23 +498,17 @@ Manche.creeHtmlChargeMp3 = function(chemin) {
     // }
     //// // console.log("Charge son : " + Manche.ddd[i]);
 
-    // for (var i = 0; i < Manche.ddd.length; i++) {
     eval(Manche.ddd[i] + "_mp3").addEventListener("loadeddata", function() {
       Manche.nbSonCharge++;
       var barChargementMp3 = document.querySelector("#barChargementMp3");
       //// // console.log("Chargés " + Manche.nbSonCharge + " / " + Manche.ddd.length);
       try {
-        // var prgLoadRpt = document.querySelector("#prgLoadRpt");
-        // prgLoadRpt.innerHTML = Manche.nbSonCharge + " / " + Manche.ddd.length;
-        //
 
         if (Manche.nbSonCharge === 45) {
-          // barChargementMp3.style.opacity = 0.4;
         }
 
         barChargementMp3.style.width = 100 * Manche.nbSonCharge / (Manche.ddd.length - 1) + "%";
         if (Manche.nbSonCharge >= Manche.ddd.length - 3) {
-          //barChargementMp3.style.opacity = 0;
           prgLoadRpt.innerHTML = "";
           // // console.log("Sons Chargés");
           //
@@ -587,11 +543,6 @@ Manche.clickUneNote = function(note, fret, corde) {
   Manche.uneNoteCliquee_b = true;
   Ihm_Manche.afficheNoteTempo(note);
 
-  // try {
-  //     if (Manche.nbSonCharge) {
-  //         // joue son bass MP3
-  //         AMP.joueUneNoteMp3(Manche.frette_corde_notes_arr[fret][corde].noteMidi);
-  //     } else {
   // joue Piano MIDI
   AMP.joueUneNote(Manche.frette_corde_notes_arr[fret][corde].noteMidi);
   // }
@@ -604,9 +555,6 @@ Manche.clickUneNote = function(note, fret, corde) {
 
 Manche.clickBougeNote = function(note, fret, corde) {
   if (Manche.uneNoteCliquee_b) {
-    //     if (Manche.nbSonCharge) {
-    //         AMP.joueUneNoteMp3(Manche.frette_corde_notes_arr[fret][corde].noteVal);
-    //     } else {
     // joue Piano MIDI
     AMP.joueUneNoteNote(note);
     //     }
@@ -617,7 +565,6 @@ Manche.clickBougeNote = function(note, fret, corde) {
 
 Manche.mouseDwnUneNote = function(note, fret, corde) {
   AMP.joueUneNoteNote(note);
-  // AMP.joueUneNoteMp3(Manche.frette_corde_notes_arr[fret][corde].noteVal);
 
   Ihm_Manche.afficheNoteTempo(note);
   //    " + Manche.frette_corde_notes_arr[f][c].note + "
@@ -632,7 +579,6 @@ Manche.setOpacity = function(v) {
     elem.style.opacity = (1 - v / 100) * 2 / 3 + 0.333;
 
     // 0.5 -> 1
-    // elem.style.opacity = (v / 100) / 2 + 0.5;
   });
 
 }

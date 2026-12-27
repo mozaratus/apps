@@ -68,15 +68,7 @@ var fileStorage = {
     if (this.passage >= path_arr.length) {
       this.passage = 0;
     }
-    // if (path) {
 
-    //   // dir = ;
-    //   dir = "";
-    //   //cordova.file.externalRootDirectory + 'download/';
-    // } else {
-    //   dir = (useSandbox) ? cordova.file.dataDirectory : cordova.file.externalDataDirectory;
-    // }
-    // // console.log("dir : " + dir);
 
     return new Promise(function(resolve, reject) {
 
@@ -89,7 +81,6 @@ var fileStorage = {
       var gotFileWriter = function(writer) {
         writer.onwrite = function() {
           resolve(fileUrl);
-          //resolve(writer.localURL);
         };
         writer.onerror = fail.bind(null, 'gotFileWriter');
         writer.write(data);

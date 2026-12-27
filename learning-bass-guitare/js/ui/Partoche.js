@@ -87,9 +87,7 @@ Partoche.before_memorise = function (fdtal, num) {
 Partoche.memoriseUnSeul = function (fdtal, num) {
     Partoche.partocheArpeche_arr = [];
     Partoche.partocheArpeche_arr.length = 0
-    // LogManager.debug("fdtal : " + fdtal + " num : " + num);
     Partoche.partocheArpeche_arr.push({ "fdtal": fdtal, "numMode": num });
-    //Partoche.affUnSeulAcc();
 }
 
 /**
@@ -102,13 +100,9 @@ Partoche.affUnSeulAcc = function () {
 
     for (var p = 0; p < Partoche.partocheArpeche_arr.length; p++) {
         var notesHtml = "";
-        // Partoche.partoche_arr.push({ "fdtal": fdtal, "numMode": num });
 
-        // LogManager.debug("Partoche.partoche_arr[0].fdtal : " + Partoche.partoche_arr[p].fdtal);
-        // LogManager.debug("accTrsp : %o", typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
 
         html += "<div class='accMemo partoche_" + p + "' data-p='" + p + "' ";
-        // html += " onclick='Ihm_Manche.majManche(\"" + Partoche.partocheArpeche_arr[p].fdtal + "\", " + Partoche.partocheArpeche_arr[p].numMode + ")' ";
         html += ">";
         html += "<div class='progress'></div>";
 
@@ -123,11 +117,9 @@ Partoche.affUnSeulAcc = function () {
         html += "<div class='contain'>";
         var accTrsp = AMP.transposage(Partoche.partocheArpeche_arr[p].fdtal, m.notes_arr);
 
-        // LogManager.debug("APTRES accTrsp : %o", accTrsp);
 
         for (var i = 0; i < accTrsp.length; i++) {
             notesHtml += "<span class='uneNote' "; // cliclic
-            //      notesHtml += " onclick='AMP.joueUneNoteNote(\"" + accTrsp[i] + "\")'";
             notesHtml += "style='color:" + Ihm_Manche.couleurDflt_arr[i] + ";'";
             notesHtml += ">" + accTrsp[i] + "</span>";
         }
@@ -135,15 +127,7 @@ Partoche.affUnSeulAcc = function () {
         html += notesHtml;
         html += "</span>";
 
-        // html += "<span class='col2'>";
-        // html += "<span class='joueAccord cliclic' ";
-        // html += " onclick='AMP.joueAccord_P(" + p + ")'";
-        // html += ">Chord<br></span>";
 
-        // html += "<span class='joueAccord arpege cliclic' ";
-        // html += " onclick='AMP.joueArPege_P(" + p + ",500)'";
-        // html += ">Arpèg<br></span>";
-        // html += "</span>";
 
         html += "<span class='col3'>";
         html += notesHtml;
@@ -152,7 +136,6 @@ Partoche.affUnSeulAcc = function () {
         html += "</div>";
 
         // bouton supprimer
-        //        html += "<div class='btnDel cliclic' onclick='Partoche.delAccPartoche(" + p + ")'>X</div>";
 
         html += "</div>";
 
@@ -172,13 +155,11 @@ Partoche.affUnSeulAcc = function () {
 
 
 Partoche.memorise = function (fdtal, num) {
-    // LogManager.debug("fdtal : " + fdtal + " num : " + num);
     Partoche.partoche_arr.push({ "fdtal": fdtal, "numMode": num });
     Partoche.affPartoche();
 }
 
 Partoche.cachePartoche = function () {
-    // partoche_div.innerHTML = "";
     seq_sec.style.display = "none";
 }
 
@@ -199,10 +180,7 @@ Partoche.affPartoche = function () {
     if (Partoche.partoche_arr.length) {
         for (var p = 0; p < Partoche.partoche_arr.length; p++) {
             var notesHtml = "";
-            // Partoche.partoche_arr.push({ "fdtal": fdtal, "numMode": num });
 
-            // LogManager.debug("Partoche.partoche_arr[0].fdtal : " + Partoche.partoche_arr[p].fdtal);
-            // LogManager.debug("accTrsp : %o", typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
 
             html += "<td class='accMemo' id='partoche_" + p + "' ";
             html += ">";
@@ -210,7 +188,6 @@ Partoche.affPartoche = function () {
 
             html += "<h4 style='background-color:" + Ihm_Manche.couleurFdtalH4_arr[Partoche.partoche_arr[p].numMode] + "; color:" +
                 Ihm_Manche.borderForDegradeFdtal_arr[Partoche.partoche_arr[p].numMode] + ";'";
-            // html += " onclick='Ihm_Manche.majManche(\"" + Partoche.partoche_arr[p].fdtal + "\", " + Partoche.partoche_arr[p].numMode + ", " + p + ")' ";
             html += " class='cliclic' data-p='" + p + "'>";
             html += Partoche.partoche_arr[p].fdtal + " " + Partoche.typeAcc_arr[Partoche.partoche_arr[p].numMode].mode;
             html += "</h4>";
@@ -220,11 +197,9 @@ Partoche.affPartoche = function () {
             html += "<div class='contain'>";
             var accTrsp = AMP.transposage(Partoche.partoche_arr[p].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
 
-            // LogManager.debug("APRES accTrsp : %o", accTrsp);
 
             for (var i = 0; i < accTrsp.length; i++) {
                 notesHtml += "<span class='uneNote' ";
-                //           notesHtml += " onclick='AMP.joueUneNoteNote(\"" + accTrsp[i] + "\")'";
                 notesHtml += "style='color:" + Ihm_Manche.couleurDflt_arr[i] + ";'";
                 notesHtml += ">" + accTrsp[i] + "</span>";
             }
@@ -234,7 +209,6 @@ Partoche.affPartoche = function () {
 
             html += "<span class='col2'>";
             html += "<span class='joueAccord cliclic' data-p='" + p + "'";
-            // html += " onclick='AMP.joueAccord_P(" + p + ")'";
             html += " ><img src='img/icone/joueAccord.svg' class='cliclic' width='20' height='32'/></span>";
             html += "</span>";
 
@@ -246,10 +220,8 @@ Partoche.affPartoche = function () {
             html += "</div>";
 
             // bouton supprimer
-            // html += "<div class='btnDel cliclic' onclick='Partoche.delAccPartoche(" + p + ")'>X</div>";
 
             // bouton exo
-            // html += "<div class='btnAcc2Exo cliclic' onclick='Ihm_exo.Acc2Exo(" + p + ")'>exo</div>";
 
             html += "</td>";
 
@@ -287,7 +259,6 @@ Partoche.affPartoche = function () {
     }
 
 
-    //    Ihm_Manche.majManche("C", 0)
     document.querySelector("#partoche_div h4").click();
 }
 

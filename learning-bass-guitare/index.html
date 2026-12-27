@@ -19,7 +19,7 @@
     <link rel="shortcut icon" type="image/png" href="img/icon.png?v=4">
     <link rel="apple-touch-icon" href="img/icon.png?v=4">
 
-    <link href="css/css.css" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/css.css?v=20261227" rel="stylesheet" type="text/css" media="screen">
     <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
     <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
     <link href="css/partoche.css?v=5" rel="stylesheet" type="text/css" media="screen">
@@ -29,7 +29,7 @@
     <link href="css/rythmSolf.css?v=2" rel="stylesheet" type="text/css" media="screen">
     <link href="css/Ihm_ChoixInstruCordes.css" rel="stylesheet" type="text/css" media="screen">
     <link href="css/ihm_menuBtn.css" rel="stylesheet" type="text/css" media="screen">
-    <link href="css/manche.css?v=2" rel="stylesheet" type="text/css" media="screen">
+    <link href="css/manche.css?v=3" rel="stylesheet" type="text/css" media="screen">
     <link href="css/jouePratique.css" rel="stylesheet" type="text/css" media="screen">
 
     <link href="css/mediaQ.css" rel="stylesheet" type="text/css" media="screen">
@@ -37,7 +37,7 @@
 
     <!-- CSS pour les modales des paramètres -->
     <link rel="stylesheet" href="css/modal-settings.css?v=20261215c">
-    <link rel="stylesheet" href="css/batterie.css?v=20261215c">
+    <link rel="stylesheet" href="css/batterie.css?v=20261227">
     <link rel="stylesheet" href="autres-apps/autres-apps.css?v=20261221b">
     <link rel="stylesheet" href="css/modal-instruments.css">
     <link rel="stylesheet" href="css/modal-audio.css?v=3">
@@ -57,17 +57,11 @@
     <!-- Script pour forcer le rechargement et vérifier les corrections -->
     <script src="js/navigation/force-reload.js"></script>
 
-    <!-- Script de diagnostic des erreurs de syntaxe -->
-    <script src="js/debug/syntax-checker.js"></script>
-
     <!-- Script pour forcer l'affichage de la page d'accueil -->
     <script src="js/debug/force-home-display.js"></script>
 
     <!-- Script pour corriger la mise en page des exercices -->
     <script src="js/debug/fix-exercise-layout.js"></script>
-
-    <!-- Script pour vérifier la structure HTML -->
-    <script src="js/debug/verify-html-structure.js"></script>
 
     <!-- Gestionnaire de splashscreen Cordova -->
     <script src="js/managers/splashscreen-manager.js"></script>
@@ -79,7 +73,6 @@
     <!-- Script de correction des états des boutons intégré dans ihm_listeExo.js -->
 
     <!-- Script pour restaurer les valeurs normales de validation - SUPPRIMÉ -->
-    <!-- <script src="js/debug/restore-normal-validation.js"></script> -->
 
     <!-- Initialisation de la modale des paramètres -->
     <script>
@@ -219,12 +212,12 @@
     <script src="js/audio/pitch-detect.js?v=1"></script>
     <script src="js/audio/AudioIN_Adapter.js?v=2"></script>
     <script src="js/ihm/Ihm_AudioIN.js"></script>
-    <script src="js/ihm/Ihm_Manche.js?v=2"></script>
+    <script src="js/ihm/Ihm_Manche.js?v=3"></script>
     <script src="js/ihm/Ihm_exos.js?v=2"></script>
     <script src="js/ihm/Ihm_globale.js"></script>
-    <script src="js/ihm/Ihm_score.js"></script>
+    <script src="js/ihm/Ihm_score.js?v=20261227"></script>
 
-    <script src="js/exercises/joueExo.js"></script>
+    <script src="js/exercises/joueExo.js?v=20261227"></script>
     <script src="js/exercises/exos-guitare.js?v=1"></script>
     <script src="js/audio/chord-detection.js?v=1"></script>
     <script src="js/exercises/accords-atelier.js?v=10"></script>
@@ -235,14 +228,14 @@
     <script src="js/audio/audioMidiPlay.js?v=3"></script>
 
     <script src="js/navigation/gestionMenu.js"></script>
-    <script src="js/ihm/ihm_listeExo.js?v=2"></script>
+    <script src="js/ihm/ihm_listeExo.js?v=3"></script>
 
     <!-- Icônes et CSS supplémentaires -->
     <link rel="stylesheet" href="css/mediaQ.css">
     <!-- Styles de correction des boutons intégrés dans Ihm_listeExo.css -->
     <link rel="stylesheet" href="css/top-exo-nav.css?v=3">
     <link rel="stylesheet" href="css/pratique-extras.css">
-    <link rel="stylesheet" href="css/theme-studio-nuit.css?v=5">
+    <link rel="stylesheet" href="css/theme-studio-nuit.css?v=6">
     <!-- Audit design du 16/12/2026 -->
     <link rel="stylesheet" href="css/audit-2026-12-16.css?v=1">
 
@@ -252,10 +245,8 @@
     <script src="js/utils/translation-applier.js?v=20261221"></script>
 
     <!-- Debug des traductions (développement uniquement) - SUPPRIMÉ -->
-    <!-- <script src="js/tests/test-translation-debug.js"></script> -->
 
     <!-- Debug des boutons de la modal (développement uniquement) - SUPPRIMÉ -->
-    <!-- <script src="js/tests/test-modal-buttons.js"></script> -->
 </head>
 
 <body>
@@ -530,15 +521,15 @@
             <div class="result"></div>
 
             <div class="les3btn">
-                <div id='btn_fermeSeq0' class='btn_fermeSeq modal btnDel cliclic'>
-                    <img src="img/icone/backArrow.svg" width='15' alt='84553' />
+                <div id='btn_fermeSeq0' class='btn_fermeSeq modal btnDel cliclic' role="button" aria-label="Retour" data-translate-aria="common.back">
+                    <img src="img/icone/backArrow.svg" width="30" alt="" />
                 </div>
-                <div class='btnJoueExo modal'>
+                <div class='btnJoueExo modal' role="button" aria-label="Jouer" data-translate-aria="common.play">
                     <div class='decompte'>4</div>
-                    <a href='#'><img src="img/icone/play.svg" alt="84553" width="25" /></a>
+                    <a href='#' tabindex="-1"><img src="img/icone/play.svg" alt="" width="30" /></a>
                 </div>
-                <div class='btnJoueExo modal1'>
-                    <a href='#'><img src="img/icone/stop.svg" alt="84553" width="25" /></a>
+                <div class='btnJoueExo modal1' role="button" aria-label="Arrêter" data-translate-aria="common.stop">
+                    <a href='#' tabindex="-1"><img src="img/icone/stop.svg" alt="" width="30" /></a>
                 </div>
             </div>
         </div>
@@ -698,15 +689,8 @@
     <!-- Script de correction des états des boutons intégré dans ihm_listeExo.js -->
     <script src="js/utils/internationalization-migration.js"></script>
     <!-- Scripts de debug et nettoyage supprimés pour éviter la pollution de la console -->
-    <!-- <script src="js/utils/cleanup-inline-styles.js"></script> -->
-    <!-- <script src="js/debug/exercise-sync-debug.js"></script> -->
-    <!-- <script src="js/debug/score-display-debug.js"></script> -->
-    <!-- <script src="js/debug/auto-score-debug.js"></script> -->
-    <!-- <script src="js/debug/modal-timing-debug.js"></script> -->
-    <!-- <script src="js/debug/auto-modal-timing-debug.js"></script> -->
 
     <!-- Script de test pour les corrections finales -->
-    <!-- <script src="js/tests/test-final-fixes.js"></script> -->
 
     <!-- Modal Settings (chargé avant AppInitializer) -->
     <script src="js/ui/modal-settings.js"></script>

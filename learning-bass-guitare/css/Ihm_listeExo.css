@@ -35,38 +35,22 @@
 }
 
 .exo_cadre {
-  /* background-color: rgba(255, 255, 255, 0.62); */
-  /* background-image: url(../img/exercicesLigneTrsp.png);
-  background-position: 70px 38px; */
 
-  /* background-image: url(../img/fd_bois.jpg); */
-  /* background-size: 100% 100%; */
 
   margin: 10px;
   color: #FFF;
-  /* padding-right: 38px; */
   padding-top: 20px;
   position: relative;
 
-  /* transform: translateX(55%); */
   height: auto;
   min-height: 97%;
   overflow-y: auto;
   text-align: left;
   width: auto;
   max-width: 100%;
-  /* min-width: 660px; */
   border-top-left-radius: 15px;
 }
 
-/* .exo_cadre:before {
-  content:url(../img/fd_bois.jpg);
-  position:absolute;
-  top:0;
-  left:0;
-  opacity:.5;
-  z-index:-1;
-} */
 
 .exo_cadre h3 {
   position: relative;
@@ -118,8 +102,6 @@
   /* Empêche le défilement vertical */
   white-space: nowrap;
   /* Force tout le contenu sur une ligne */
-  /* border-top-color: rgb(180, 120, 7);
-  border-left-color: rgb(180, 120, 7); */
 }
 
 .bossMiniCadre label {
@@ -272,7 +254,6 @@
   width: 4px;
   background-color: rgba(255, 255, 255, 0.5);
   border-left: 1px #FFF dotted;
-  /* border-top:1px #FFF dotted; */
 }
 
 
@@ -280,11 +261,6 @@
 #listeExos_div .exo_todo .exo_progressNiveau {
   position: absolute;
   z-index: 50;
-  /* padding: 2px; */
-  /* height: 2px;
-  width: 4px; */
-  /* background-color: #FFF;
-  color:#000; */
 }
 
 #listeExos_div .exo_todo .numTxt {
@@ -329,10 +305,6 @@
 
 .borderOn {
   border: 3px #F00 solid !important;
-  /* border-image-source: linear-gradient(45deg, rgb(0,143,104), rgb(250,224,66)) !important; */
-  /* border-image-slice: 1 !important;
-  animation: bordClignotte 1s infinite linear;
-  transition: all .1s linear; */
 }
 
 @keyframes bordClignotte {

@@ -22,10 +22,6 @@ Ihm_AudioIN.clignoteTimerId = null;
  * @param {baliseHTML} _dad : le parent de l'IHM Audio.
  */
 Ihm_AudioIN.init = function (_dad) {
-    // Ihm_AudioIN.dad = document.querySelector(_dad);
-    // Ihm_AudioIN.openCanvas_b = true;
-    // Ihm_AudioIN.numClignote = 0;
-    // Ihm_AudioIN.clignoteTimerId = null;
 
 }
 
@@ -40,18 +36,7 @@ Ihm_AudioIN.init = function (_dad) {
  */
 Ihm_AudioIN.creeHtml = function () {
 
-    // var html = "";
-    // html += "<form>" +
-    //     "<div class='infoNoteFreq_span'>" +
-    //     "   <span id='audioInNote_span'>?</span>" +
-    //     "   <span id='audioInFreq_span'>? Hz</span>" +
-    //     "</div>" +
-    //     "</form>";
 
-    // Ihm_AudioIN.dad.innerHTML = html;
-    // //
-    // Ihm_AudioIN.onOff_btn = document.querySelector("#activMicro_btn");
-    // Ihm_AudioIN.infoNoteFreq_span = document.querySelector("#infoNoteFreq_span");
 }
 
 

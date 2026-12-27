@@ -95,12 +95,8 @@ Ihm_PianoAcc_Bouton.creationBoutonsChoixNotes = function () {
   html = "";
   for (var i = 0, max = Partoche.typeAcc_arr.length; i < max; i++) {
     html += "<input type='button' class='choixMode_" + i + " cliclic' data-num='" + i + "' ";
-    // html += " onclick = 'Ihm_PianoAcc_Bouton.before_afficheChoixAcc(this, " + Partoche.typeAcc_arr[i].num + ");' ";            
-    // if (i === 5) {
-    //     // // console.log(colorHSL(i, max, 70, 50));
-    // }
 
-    html += " style='background-color:" + Partoche.typeAcc_arr[i].c + "'"; //colorHSL(i, max, 70, 50)
+    html += " style='background-color:" + Partoche.typeAcc_arr[i].c + "'";
     html += " value = '" + Partoche.typeAcc_arr[i].mode + "' />&nbsp;&nbsp;";
   }
 
@@ -122,12 +118,6 @@ Ihm_PianoAcc_Bouton.creationBoutonsChoixNotes = function () {
 
   //----------------------------
   // event sroll, update pos marker.
-  // document.querySelector("#mode_btns").addEventListener("scroll", function () {
-  //     // // console.log("scr : %o", this.scrollLeft);
-  //     // var m = window.getComputedStyle(document.querySelector("#marker2_lb"));
-  //     // document.querySelector("#marker2_lb").style.left = m.left - this.scrollLeft + "px";
-  //     Ihm_PianoAcc_Bouton.activeToucheMarker(false);
-  // });
   // event click, valide / ferme
   document.querySelector(".valideEtFerme").addEventListener("click", function () {
     Ihm_PianoAcc_Bouton.hideCadre();
@@ -145,7 +135,6 @@ Ihm_PianoAcc_Bouton.creationBoutonsChoixNotes = function () {
  * Affichage d'un menu choix rythme
  */
 Ihm_PianoAcc_Bouton.choixRythmeAff = function (event, duree) {
-  // if (!Ihm_PianoAcc_Bouton.choixRyhtmeOpen_b) {
   // on RAZ toutes les touches
   document.querySelectorAll("div[class^='ry_']").forEach(element => {
     element.style.backgroundColor = "#fff";
@@ -171,9 +160,6 @@ Ihm_PianoAcc_Bouton.choixRythmeAff = function (event, duree) {
   s.left = x + "px";
   s.top = (event.pageY - 60) + "px";
   Ihm_PianoAcc_Bouton.choixRyhtmeOpen_b = true;
-  //   } else {
-  // Ihm_PianoAcc_Bouton.choixRythmeHide();
-  //   }
 }
 
 //
@@ -208,13 +194,8 @@ Ihm_PianoAcc_Bouton.positionEditOverlay = function () {
 }
 
 Ihm_PianoAcc_Bouton.affCadre = function () {
-  // console.log('[DEBUG] !!! affCadre appelé');
 
-  // Ihm_glob.hideIhm_P();
-  // Partoche.cacheChoixNote();
 
-  // document.querySelector(".btnJoueExo").style.display = "none";
-  // tonalite.style.display = "none";
 
   Ihm_PianoAcc_Bouton.choixAccOpen_b = true;
   document.body.classList.add('edit-accord-open');
@@ -229,7 +210,6 @@ Ihm_PianoAcc_Bouton.affCadre = function () {
   const mancheSec = document.querySelector('#manche_sec');
 
   // Style du cadre (afficher AVANT de positionner les markers)
-  // console.log('[DEBUG] affCadre : application des styles du cadre');
   Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.display = "block";
   Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.visibility = "visible";
   Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.opacity = "1";
@@ -256,7 +236,6 @@ Ihm_PianoAcc_Bouton.affCadre = function () {
   var n = document.querySelector("#leftBox").style;
   n.bottom = Ihm_PianoAcc_Bouton.posYPiano + "px";
   Ihm_PianoAcc_Bouton.activeBtnsModeEtNote(true);
-  // console.log('[DEBUG] affCadre : styles appliqués, position top:', topPosition);
 
   // Si le tutoriel n'est pas actif, s'assurer que la boîte de surbrillance du tutoriel n'apparaît pas
   if (typeof Tutoriel !== 'undefined' && !Tutoriel.isActive && Tutoriel.highlightBox) {
@@ -294,10 +273,8 @@ Ihm_PianoAcc_Bouton.affCadre = function () {
 }
 
 Ihm_PianoAcc_Bouton.hideCadre = function () {
-  // console.log('[DEBUG] hideCadre appelé depuis:', new Error().stack);
 
 
-  // console.log('[DEBUG] hideCadre : fermeture du cadre');
   Ihm_PianoAcc_Bouton.choixAccOpen_b = false;
   Ihm_PianoAcc_Bouton.choixRythmeOpen_b = false;
   document.body.classList.remove('edit-accord-open');
@@ -319,7 +296,6 @@ Ihm_PianoAcc_Bouton.hideCadre = function () {
   }
 
   if (Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div) {
-    // console.log('[DEBUG] hideCadre : application des styles de fermeture');
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.display = "none";
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.visibility = "hidden";
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.opacity = "0";
@@ -336,7 +312,6 @@ Ihm_PianoAcc_Bouton.hideCadre = function () {
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.boxShadow = "0 12px 30px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08)";
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.transition = "all 0.3s ease-in-out";
     Ihm_PianoAcc_Bouton.cadreMenuCreeAccP_div.style.position = "fixed";
-    // console.log('[DEBUG] hideCadre : styles de fermeture appliqués');
     // posiition manche
   }
 }
@@ -460,16 +435,12 @@ Ihm_PianoAcc_Bouton.activeToucheMarker = function (libre_b) {
 Ihm_PianoAcc_Bouton.afficheChoixNote = function (btn, note) {
   // // console.log(" affChoix Note : Partoche.partoche_arr %o", Partoche.partoche_arr);
 
-  // DebugBox.addHtml("afficheChoixNote_ FX");
-  //AMP.choixAccArpARP_b3 = "arpege";
   Manche.noteSelect = note;
 
   // affiche le cadre Acc, détail... (+)
   try {
     Ihm_PianoAcc_Bouton.afficheChoixAcc(); //btn);
-    // DebugBox.addHtml("afficheChoixAcc()");
   } catch (e) {
-    // DebugBox.addHtmlError("afficheChoixAcc()", e);
   }
 
   // met à jour le marker sur le piano
@@ -522,7 +493,6 @@ Ihm_PianoAcc_Bouton.initLB_SousMouPas = function () {
   if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
     document.querySelector("#leftBox").className = 'positionSousManche';
   } else {
-    //        document.querySelector("#leftBox").className = '';
   }
 }
 
@@ -539,12 +509,10 @@ Ihm_PianoAcc_Bouton.pianoLeftBoxShow = function () {
 
     if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
       // sous
-      //document.querySelector('#piano_img').style.border = "1px #000 solid";
       document.querySelector("#leftBox").style.top = 40 + "px";
       document.querySelector("#leftBox").style.left = 300 + "px";
     } else {
       // gauche
-      //document.querySelector('#piano_img').style.border = "1px #000 solid";
       document.querySelector("#leftBox").style.top = 50 + "px"; // css
       document.querySelector("#leftBox").style.left = -136 + "px";
     }
@@ -554,12 +522,10 @@ Ihm_PianoAcc_Bouton.pianoLeftBoxShow = function () {
     document.querySelector("#menuAcc").style.left = 340 + "px";
     if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
       // sous
-      //document.querySelector('#piano_img').style.border = "1px #999 solid";
       document.querySelector("#leftBox").style.top = 200 + "px";
       document.querySelector("#leftBox").style.left = 300 + "px";
     } else {
       // gauche
-      //document.querySelector('#piano_img').style.border = "1px #999 solid";
       document.querySelector("#leftBox").style.left = -8 + "px";
     }
   }
@@ -586,7 +552,6 @@ Ihm_PianoAcc_Bouton.init = function () {
   }
 
   // Initialiser les styles par défaut
-  // Ihm_PianoAcc_Bouton.hideCadre();
 }
 
 // Appeler l'initialisation au chargement du DOM

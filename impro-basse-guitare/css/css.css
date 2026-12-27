@@ -94,9 +94,6 @@ body {
 }
 
 
-/* #score_div {
-    font-size: 2em;
-} */
 
 #main {
   min-width: 100%;
@@ -104,9 +101,6 @@ body {
   margin: 0 auto;
   position: relative;
   padding-top: 50px;
-  /* padding: 40px; */
-  /* height: 90%; */
-  /* display: none; */
 }
 
 #startupSplash {
@@ -183,13 +177,9 @@ body {
 }
 
 
-/* #div_lesBoutons {
-    position: relative;
-} */
 
 #audioMicro_sec {
   width: 200px;
-  /* right: 43px; */
   left: 10px;
   position: absolute;
   top: 142px;
@@ -240,8 +230,6 @@ body {
 }
 
 #div_micro {
-  /* position: absolute;
-    right: 140px; */
   width: 650px;
   right: 20px;
   display: inline-block;
@@ -258,20 +246,6 @@ body {
   left: 0px;
   width: 100%;
   height: 284px;
-  /* background:
-radial-gradient(black 15%, transparent 16%) 0 0,
-radial-gradient(black 15%, transparent 16%) 8px 8px,
-radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 0 1px,
-radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 8px 9px;
-background-color:#555;
-background-size:16px 16px; */
-  /* background:
-radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 0 0,
-radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 8px 8px,
-radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 0 1px,
-radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 8px 9px;
-background-color:#555;
-background-size:16px 16px; */
   background: radial-gradient(#444 30%, transparent 31%) 0 0, radial-gradient(#444 30%, transparent 31%) 8px 8px, radial-gradient(#666 30%, transparent 32%) 0 1px, radial-gradient(#666 30%, transparent 32%) 8px 9px;
   background-color: #000;
   background-size: 16px 16px;
@@ -294,16 +268,12 @@ background-size:16px 16px; */
 #diapa_div span {
   color: #fff;
   font-size: 3em;
-  /* position: absolute;
-    top:120px;
-    left:150px */
 }
 
 #audioIn_canvas {
   border-radius: 5px;
   border: 1px #fff solid;
   background-color: grey;
-  /* box-shadow: inset 2px 2px 5px #333; */
   display: block;
   position: absolute;
   top: 150px;
@@ -316,7 +286,6 @@ background-size:16px 16px; */
 
 .deuze p {
   letter-spacing: 2px;
-  /* padding-bottom: 20px; */
 }
 
 .cacheInactif {
@@ -516,11 +485,6 @@ background-size:16px 16px; */
 }
 
 
-/* #cadreSpeedPlay_div .form_joueExo .btnsss .repeat_btn{
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-} */
 
 #cadreSpeedPlay_div .btn {
   position: absolute;
@@ -975,7 +939,13 @@ body.edit-accord-open .app-brand-title {
   width: 100%;
   pointer-events: none;
 }
+.accMemo .rythmeAccord .rythmeAccord-pic,
+.accMemo .rythmeAccord .np-pic span,
 .accMemo .rythmeAccord .np-pic {
+  margin: 0; /* annule « .accMemo span » : ces marges poussaient les carrés hors du cadre, à droite */
+}
+.accMemo .rythmeAccord .np-pic {
+  flex: 1 1 0; /* pas de largeur fixe : les carrés se partagent la place du cadre */
   width: 100%;
   min-width: 0;
   height: 16px;

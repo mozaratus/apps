@@ -173,7 +173,6 @@ RightBox.init = function () {
   // // console.log("\nRightBox.init");
   RightBox.creeHTML();
 
-  // var encoursAffNoteJoue_b = false;
   RightBox.initEventListeners();
 };
 
@@ -281,11 +280,9 @@ RightBox.razShowBox = function (event) {
   }
 };
 RightBox.addListener = function () {
-  // debugBox.innerHTML += "Event body addListener<br/>";
   document.querySelector("body").addEventListener("click", RightBox.razShowBox);
 }
 RightBox.removeListener = function () {
-  // debugBox.innerHTML += "Event body removeListener STOP<br/>";
   document.querySelector("body").removeEventListener("click", RightBox.razShowBox);
 }
 
@@ -398,10 +395,6 @@ function updateChoixGD() {
 
 function choixInstruGD(div) {
   allumeCaseGaucheDroite(div);
-  //
-  // JoueExo.raz();
-  // JoueExo.generationArray();
-  //
   checkSuite();
   if (typeof setCookies === 'function') setCookies();
 }
@@ -414,10 +407,6 @@ function choixHautBas(leDiv, v) {
   leDiv.classList.remove('unSelectCase');
   leDiv.classList.add('selectCase');
   Ihm_ChIC.permuteHautBas(v);
-  //
-  // JoueExo.raz();
-  // JoueExo.generationArray();
-  //
   checkSuite();
 }
 
@@ -489,10 +478,6 @@ function checkSuite() {
         break;
     }
 
-    // 
-    //Ihm_exo.creeCanvas();
-    //
-    // reDessineManche();
   }
 }
 

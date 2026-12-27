@@ -66,7 +66,6 @@ Ihm_ChIC.swap4_5C = function(_typeInstrument) {
       break;
     case "choixIns_B6":
       Manche.nbCordes = 6;
-      //Manche.nomInstrument = "Basse";
       if (Manche.grosseCordeEnHaut_b) {
         Manche.nomCordes_arr = ["B", "E", "A", "D", "G", "C"];
         Manche.nomCordesVal_arr = [11, 4, 9, 2, 7, 0];
@@ -80,12 +79,10 @@ Ihm_ChIC.swap4_5C = function(_typeInstrument) {
 
     case "choixIns_G":
       Manche.nbCordes = 6;
-      // Manche.nomInstrument = "Guitare";
       if (Manche.grosseCordeEnHaut_b) {
         Manche.nomCordes_arr = ["E", "A", "D", "G", "B", "E"];
         Manche.nomCordesVal_arr = [4, 9, 2, 7, 11, 16];
         Manche.nomCordesValMidi_arr = [28, 33, 38, 43, 47, 52];
-        // Manche.nomCordesValMidi_arr = [40, 45, 50, 55, 59, 64];
       } else {
         Manche.nomCordes_arr = ["E", "B", "G", "D", "A", "E"];
         Manche.nomCordesVal_arr = [16, 11, 7, 2, 9, 4];

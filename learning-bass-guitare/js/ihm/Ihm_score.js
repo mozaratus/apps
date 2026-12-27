@@ -27,10 +27,7 @@ Ihm_score.cadreCreeHTML = function (leDiv) {
  * 
  */
 Ihm_score.cadreAffichage = function () {
-    // JoueExo.razValideInvalide();
 
-    //    JoueExo.totalNotesAJouer = JoueExo.exoAccENCours_arr[JoueExo.numExo].length * JoueExo.nbRepeat;
-    // LogManager.debug("JoueExo.nbRepeat : " + JoueExo.nbRepeat);
 
     Ihm_score.unpdateTotalAJ();
     Ihm_score.updateScore();
@@ -63,13 +60,13 @@ Ihm_score.updateScore = function () {
     Ihm_score.noteMal_spn.innerHTML = notesMalJouees;
     //
     var html = "<div class='result-item result-correct'>"
-        + "<span class='result-symbol' aria-hidden='true'>&#10003;</span>"
+        + "<svg class='result-symbol' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 13l6 6L21 5'/></svg>"
         + "<span class='notesBJ'>" + notesBienJouees + "</span>"
         + "<span class='result-divider'>/</span>"
         + "<span class='notesTAJ'>" + totalAffiche + "</span>"
         + "</div>"
         + "<div class='result-item result-incorrect'>"
-        + "<span class='result-symbol' aria-hidden='true'>&#10007;</span>"
+        + "<svg class='result-symbol' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 5l14 14M19 5L5 19'/></svg>"
         + "<span class='notesMalJ'>" + notesMalJouees + "</span>"
         + "<span class='result-divider'>/</span>"
         + "<span class='notesTAJ'>" + totalAffiche + "</span>"
@@ -98,12 +95,10 @@ Ihm_score.raz = function () {
 Ihm_score.show = function () {
     Ihm_score.raz();
     // Suppression du style dynamique - laisser le CSS gérer l'affichage
-    // Ihm_score.leDiv.style.display = "block";
     Ihm_score.updateScore();
 }
 
 Ihm_score.hide = function () {
     // Suppression du style dynamique - utiliser les classes CSS pour masquer
-    // Ihm_score.leDiv.style.display = "none";
     Ihm_score.leDiv.classList.add('hidden');
 }

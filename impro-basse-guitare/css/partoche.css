@@ -2,21 +2,12 @@
     margin: 5px;
     margin-left: 10px;
     padding: 3px;
-    /* padding-right: 6px; */
     border-radius: 3px;
-    /* border: 1px solid #666; */
     position: absolute;
-    /* width:180px; */
     left: 137px;
     top: -2px;
     line-height: 22px;
     z-index: 50;
-    /* background: #7abcff; */
-    /* background: linear-gradient(to bottom, 
-        hsla(210,100%,74%,1) 0%,
-        hsla(210,91%,67%,1) 44%,
-        hsla(210,84%,59%,1) 100%); */
-    /* filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7abcff', endColorstr='#4096ee',GradientType=0 ); */
 }
 
 #playStop_btn {
@@ -85,8 +76,6 @@
 }
 
 #sauvegarde_sec {
-    /* background-image: url(../img/icone/clood.svg);
-    background-size: cover; */
     background-color: skyblue;
     box-shadow: none;
     top: 63px;
@@ -110,7 +99,6 @@
     left: 0px;
     overflow: hidden;
     pointer-events: none;
-    /* animation: nuages 60s linear infinite; */
 }
 
 @keyframes nuages {
@@ -201,9 +189,6 @@ div[id^='FLoadP_'] {
 }
 
 
-/* div[id^='FLoadP_']:nth-child(even) {
-    background-color: hsl(194, 80%, 80%);
-} */
 
 div[id^='FLoadP_']:hover {
     background-color: hsla(194, 80%, 100%, 1);
@@ -305,7 +290,6 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
     height: 34px;
     right: 8px;
     position: absolute;
-    /* display: none; */
 }
 
 #readFile4Sql:hover {
@@ -322,7 +306,6 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
     height: 34px;
     right: 46px;
     position: absolute;
-    /* display: none; */
 }
 
 #dataSql2txtFile:hover {
@@ -482,8 +465,6 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
     overflow-y: hidden;
     transition: all 300ms;
     padding: 5px;
-    /* height: 127px; 
-    height: 135px;*/
 }
 
 #curseurLecture {
@@ -501,9 +482,7 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
 /* IHM */
 
 #exoArpege_div {
-    /* display: table; */
     position: relative;
-    /* margin-left: 11px; */
     padding-top: 10px;
     color: #000;
 }
@@ -530,7 +509,6 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
 }
 
 #exoArpege_div .label {
-    /* display: table-cell; */
     width: 95px;
     padding: 3px;
     padding-left: 10px;
@@ -543,14 +521,9 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
 /* IHM */
 
 .miniCadre {
-    /* background-color: hsla(40, 0%, 100%, .9); */
     margin-bottom: 5px;
     display: inline-block;
-    /* padding: 2px; */
     position: relative;
-    /* top:33px; */
-    /* left:5px; */
-    /* border:1px solid #666; */
     width: 115px;
     height: 60px;
     top: 0px;
@@ -561,7 +534,6 @@ div[id^='FLoadP_'] .updateBtnP:hover .face {
 }
 
 .miniCadre.actif {
-    /* background-color: #eee; */
     border: 1px dotted #800;
 }
 
@@ -696,12 +668,9 @@ canvas[class^='visuAcc_'] {
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
     border: 2px solid #333;
-    /* border-top: 0px solid transparent; */
     height: 114px;
     width: 97px;
     padding-bottom: 24px; /* place pour la ligne rythme */
-    /* top:3px;
-    left:2px; */
     box-sizing: border-box;
     overflow: visible;
 }
@@ -886,7 +855,6 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     z-index: 0;
     width: calc(100% - 56px);
     text-align: center;
-    /* background-image: linear-gradient(to top, hsla(0, 100%, 100%, 1) 0%, hsla(170, 90%, 100%, 1) 30%, hsla(80, 100%, 0%, .5)80%, hsla(140, 0%, 0%, .5)100%); */
 }
 
 .accMemo .contain .col2 .joueAccord {
@@ -920,8 +888,6 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     border-radius: 1px;
     padding-left: 4px;
     padding-top: 2px;
-    /* font-weight: lighter; */
-    /* letter-spacing: 2px; */
     text-align: center;
     width: 100%;
     position: absolute;
@@ -942,11 +908,10 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     background-color: #800;
     color: #fff;
     border: 1px solid #ccc;
-    /* border-radius: 50%; */
     width: 25px;
     height: 25px;
     position: absolute;
-    top: -5px;
+    top: -14px; /* à cheval sur le bord haut : ne cache pas la 7e */
     right: -5px;
     display: flex;
     align-items: center;
@@ -954,6 +919,25 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     padding: 0;
     line-height: 0;
     opacity: 1;
+}
+
+/* Zone tactile agrandie vers le haut et l'extérieur, sans recouvrir la carte */
+.accMemo .btnDel::before,
+.accMemo .btnEdit::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    bottom: -1px;
+}
+
+.accMemo .btnDel::before {
+    left: -6px;
+    right: -5px;
+}
+
+.accMemo .btnEdit::before {
+    left: -5px;
+    right: -6px;
 }
 
 .accMemo .btnDel img {
@@ -972,18 +956,16 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
 .accMemo .btnEdit {
     background-color: #2d52ca;
     border: 1px solid #ccc;
-    /* border-radius: 50%; */
     width: 25px;
     height: 25px;
     position: absolute;
-    top: -5px;
+    top: -14px; /* à cheval sur le bord haut : ne cache pas la 7e */
     left: -5px;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0;
     line-height: 0;
-    /* display: none; */
     opacity: 1;
 }
 
@@ -1013,7 +995,6 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     position: absolute;
     top: 0px;
     left: 0px;
-    /* display: none; */
 }
 
 .accMemo .dureeAccord {
@@ -1036,7 +1017,6 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     top: 16px;
     padding: 4px 2px 2px 3px;
     border-radius: 2px;
-    /* background-color: #FFF; */
 }
 
 .accMemo .joueAccord:hover {
@@ -1076,15 +1056,11 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
 }
 
 
-/* .accMemo .uneNote:hover {
-    background-color: #000;
-} */
 
 
 /* ********************************* */
 
 #pageSauvegarde {
-    /* position: relative; */
     padding: 5px;
     left: 5%;
     bottom: 40px;
@@ -1256,4 +1232,37 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
     top: 39px !important;
     bottom: 0 !important;
   }
+}
+
+/* Place pour les boutons modifier / supprimer à cheval sur le haut des cartes :
+   sans elle, la zone défilante coupe ceux de la première rangée. */
+#lesAccMemo {
+  box-sizing: border-box;
+  padding-top: 16px !important;
+}
+
+/* Petits écrans : la ligne de rythme dépasse sous la carte, la rangée suivante
+   (et ses boutons) ne doit pas la recouvrir. */
+@media (max-width: 700px), (max-height: 520px) {
+  #lesAccMemo {
+    row-gap: 48px !important;
+  }
+}
+
+/* Boutons modifier / supprimer légèrement inclinés, comme le bouton lecture.
+   5 paires d'angles qui tournent d'un accord à l'autre : jamais deux voisins pareils. */
+.accMemo .btnEdit { --incl: -7deg; }
+.accMemo .btnDel { --incl: 5deg; }
+.accMemo:nth-child(5n + 2) .btnEdit { --incl: 4deg; }
+.accMemo:nth-child(5n + 2) .btnDel { --incl: -6deg; }
+.accMemo:nth-child(5n + 3) .btnEdit { --incl: -4deg; }
+.accMemo:nth-child(5n + 3) .btnDel { --incl: 8deg; }
+.accMemo:nth-child(5n + 4) .btnEdit { --incl: 7deg; }
+.accMemo:nth-child(5n + 4) .btnDel { --incl: 3deg; }
+.accMemo:nth-child(5n) .btnEdit { --incl: -9deg; }
+.accMemo:nth-child(5n) .btnDel { --incl: -4deg; }
+.accMemo .btnEdit,
+.accMemo .btnDel {
+  transform: rotate(var(--incl));
+  border-radius: 4px;
 }

@@ -246,7 +246,6 @@ Partoche.creeHTMLUnAcc = function (p) {
 
   // col1 2 et 3
   for (var i = accTrsp.length - 1; i >= 0; i--) {
-    // for (var i = 0; i < accTrsp.length; i++) {
     notesHtml += "<span class='uneNote' ";
     notesHtml += "style='color:" + Ihm_Manche.couleurDflt_arr[i] + ";'";
     notesHtml += ">";
@@ -329,8 +328,6 @@ Partoche.creePartocheHTML = function () {
     for (var p = 0; p < Partoche.partoche_arr.length; p++) {
       var notesHtml = "";
 
-      // // // console.log("numMode : " + Partoche.partoche_arr[p].numMode);
-      // draggable='true'
       html += "<div class='accMemo' id='partoche_" + p + "' data-p='" + p + "' ";
 /*
       // console.log("Partoche.partoche_arr %o", Partoche.partoche_arr);
@@ -362,7 +359,6 @@ Partoche.creePartocheHTML = function () {
 
       // col1 2 et 3
       for (var i = accTrsp.length - 1; i >= 0; i--) {
-        // for (var i = 0; i < accTrsp.length; i++) {
         notesHtml += "<span class='uneNote' ";
         notesHtml += "style='color:" + Ihm_Manche.couleurDflt_arr[i] + ";'";
         notesHtml += ">";
@@ -446,10 +442,8 @@ Partoche.creePartocheHTML = function () {
     "<div class='boite'>" +
     "<img src='img/icone/add.svg' alt='' /></div></div>";
 
-  // html += "<div class='accMemo cliclic' id='plusAcc_btn'><div class='boite'><span>+</span></div></div>";
   html += "</div>";
 
-  //  html += "<div id='curseurLecture'></div>";
   Partoche.div_p.innerHTML = html;
 
   if (window.TutorielTextes && typeof TutorielTextes.applyControlTooltips === 'function') {
@@ -464,48 +458,7 @@ Partoche.creePartocheHTML = function () {
   }
 
 
-  // longueur du contenur.
-  if (hhh < 360 || ratio === 3) {
-    // smartphone
-    contenur.style.width = (Partoche.partoche_arr.length * (Partoche.defautW + 8)) + "px";
-
-    document.querySelectorAll(".accMemo .boite").forEach(el => {
-      el.style.left = "1px";
-      el.style.top = "1px";
-    });
-
-    // Correction critique : forcer display flex sur mobile
-    document.querySelectorAll(".accMemo").forEach(el => {
-      el.style.display = "flex";
-      el.style.flexDirection = "column";
-      el.style.margin = "2px";
-      el.style.width = "80px";
-      el.style.height = "90px";
-      el.style.position = "relative";
-      el.style.top = "0";
-      el.style.left = "0";
-      el.style.transform = "none";
-      el.style.alignSelf = "flex-start";
-      el.style.boxSizing = "border-box";
-    });
-
-    // Correction : forcer display flex-wrap sur le conteneur
-    contenur.style.display = "flex";
-    contenur.style.flexWrap = "wrap";
-    contenur.style.gap = "8px";
-    contenur.style.justifyContent = "flex-start";
-    contenur.style.alignItems = "flex-start";
-    contenur.style.overflowX = "hidden";
-    contenur.style.overflowY = "auto";
-    contenur.style.width = "100%";
-    contenur.style.minWidth = "0";
-    contenur.style.maxWidth = "100vw";
-  } else {
-    // tablette, pc
-    lesAccMemo.style.height = "100%";
-    // curseurLecture.style.top = "-400px";
-    // curseurLecture.style.left = "1px";
-  }
+  lesAccMemo.style.height = "100%";
 
   Partoche.divWidthBound = Partoche.div_p.getBoundingClientRect(); // 
   Partoche.divWidth_W = Partoche.divWidthBound.width;
@@ -514,35 +467,24 @@ Partoche.creePartocheHTML = function () {
   //
   //-----------------------------------------
   // FORMAT
-  if (hhh < 360 || ratio === 3) {
-    document.querySelectorAll(".separator").forEach(el => {
-      el.style.display = "table-cell";
-    });
-    document.querySelectorAll(".accMemo").forEach(el => {
-      el.style.display = "table-cell";
-      el.style.top = "0";
-    });
-  } else {
-    // // // console.log(" :: ");
-    document.querySelectorAll(".separator").forEach(el => {
-      el.style.display = "inline-block";
-    });
-    document.querySelectorAll(".accMemo").forEach(el => {
-      el.style.display = "inline-block";
-      el.style.margin = "2px";
-      el.style.width = "101px";
-      el.style.height = "120px";
-      el.style.top = "0";
-    });
+  document.querySelectorAll(".separator").forEach(el => {
+    el.style.display = "inline-block";
+  });
+  document.querySelectorAll(".accMemo").forEach(el => {
+    el.style.display = "inline-block";
+    el.style.margin = "2px";
+    el.style.width = "101px";
+    el.style.height = "120px";
+    el.style.top = "0";
+  });
 
-    plusAcc_btn.style.width = "101px";
-    plusAcc_btn.style.height = "120px";
-    plusAcc_btn.style.display = "inline-block";
-    plusAcc_btn.style.top = "0";
-    plusAcc_btn.style.position = "relative";
+  plusAcc_btn.style.width = "101px";
+  plusAcc_btn.style.height = "120px";
+  plusAcc_btn.style.display = "inline-block";
+  plusAcc_btn.style.top = "0";
+  plusAcc_btn.style.position = "relative";
 
-    lesAccMemo.style.overflowY = "auto";
-  }
+  lesAccMemo.style.overflowY = "auto";
 
 
   //---------------------------------------------------------------------------------------------
@@ -555,10 +497,6 @@ Partoche.creePartocheHTML = function () {
 
   // (Mode déplacement déclenché par appui long sur un accord)
 
-  // var erer = getEventListeners(tonalite);
-  //
-  // var tt = getEventListeners(tonalite);
-  // // console.log(tt);
 
   // largeur BTN P
   Partoche.largeurBtnP(); //"scale");
@@ -575,7 +513,6 @@ Partoche.creePartocheHTML = function () {
       e.stopPropagation();
       if (Partoche.reorderMode) { Partoche.handleReorderClick(_p); return; }
 
-      // console.log('[DEBUG !!!!] btnEdit click');
       if (!Ihm_PianoAcc_Bouton.choixAccOpen_b || Partoche.numAccEdit !== _p) {
         // affiche cadreMenuCreeAccP_div et le rempli
         Partoche.selectAButton(_p);
@@ -590,9 +527,7 @@ Partoche.creePartocheHTML = function () {
         Ihm_PianoAcc_Bouton.affCadre();
         // // console.log("cache S 4");
         Ihm_glob.cacheSauvegarde();
-        // Ihm_PianoAcc_Bouton.activeBtnsModeEtNote(true);
       } else {
-        // console.log('[DEBUG] hideCadre appelé depuis btnEdit click');
         Ihm_PianoAcc_Bouton.hideCadre();
       }
     });
@@ -621,7 +556,6 @@ Partoche.creePartocheHTML = function () {
       }
     });
     function clicSelect(_p) {
-      // console.log('[DEBUG] hideCadre appelé depuis clicSelect');
       Ihm_PianoAcc_Bouton.hideCadre();
       Ihm_PianoAcc_Bouton.choixRythmeNote.style.display = "none";
 
@@ -686,16 +620,11 @@ Partoche.creePartocheHTML = function () {
       Partoche.selectAButton(_p);
       Ihm_Manche.majManche(Partoche.partoche_arr[_p].fdtal, Partoche.partoche_arr[_p].numMode, _p);
       if (Ihm_PianoAcc_Bouton.choixAccOpen_b) {
-        // console.log('[DEBUG] hideCadre appelé depuis joueAccord click');
         Ihm_PianoAcc_Bouton.hideCadre();
       }
     });
   }
 
-  // try {
-  //  document.querySelector("#partoche_" + Partoche.numAccEdit + " h4").click();
-  // } catch (error) {}
-  // // // console.log(" Fin Créa : Partoche.partoche_arr %o", Partoche.partoche_arr);
 
   // Réappliquer l'UI du mode déplacement après reconstruction du DOM
   if (Partoche.reorderMode) {
@@ -727,7 +656,6 @@ Partoche.memoriseUnSeul = function (fdtal, num) {
   Partoche.partocheArpeche_arr.length = 0
   // // // console.log("fdtal : " + fdtal + " num : " + num);
   Partoche.partocheArpeche_arr.push({ "fdtal": fdtal, "numMode": num });
-  //Partoche.affUnSeulAcc();
 }
 
 Partoche.memorise = function (fdtal, num) {
@@ -810,6 +738,7 @@ Partoche.toggleReorderMode = function (forceOff) {
     if (on) Partoche.updateReorderHintText();
   }
   Partoche.refreshReorderUI();
+  if (!on) Partoche.dessineLiens(); // les cartes ont repris leur place
 }
 
 Partoche.getSelectedReorderIndex = function () {
@@ -1055,11 +984,7 @@ Partoche.ajouteAccord = function (action) {
   } catch (error) { }
 
   if (action === "add") {
-    if (hhh < 360 || ratio === 3) {
-      document.querySelector("#lesAccMemo").scrollLeft = 1000000;
-    } else {
-      document.querySelector("#lesAccMemo").scrollTop = 10000;
-    }
+    document.querySelector("#lesAccMemo").scrollTop = 10000;
     Partoche.numAccEdit = Partoche.partoche_arr.length - 1;
     Partoche.selectAButton(Partoche.partoche_arr.length - 1);
   } else {
@@ -1118,7 +1043,6 @@ Partoche.surGrilleModifiee = function (index, delta) {
 Partoche.updateTextH4 = function (_p) {
 
   document.querySelector("#partoche_" + _p).style.backgroundColor = Partoche.typeAcc_arr[Partoche.partoche_arr[_p].numMode].c;
-  //colorHSL(Partoche.partoche_arr[_p].numMode, Partoche.typeAcc_arr.length - 1, 70, 50);
 
   //Partoche.partoche_arr[_p].fdtal + 
 
@@ -1173,7 +1097,6 @@ Partoche.selectAButton = function (_p) {
     document.querySelectorAll("div[id^='partoche_']").forEach(function (e) {
       var _p2 = e.getAttribute('data-p');
       e.style.backgroundColor = Partoche.typeAcc_arr[Partoche.partoche_arr[_p2].numMode].c
-      // colorHSL(Partoche.partoche_arr[_p2].numMode, Partoche.typeAcc_arr.length - 1, 70, 50);
     });
     document.querySelectorAll("div[id^='partoche_'] .boite").forEach(function (e) {
       e.style.borderColor = "#333";
@@ -1199,7 +1122,6 @@ Partoche.selectAButton = function (_p) {
     var acc = document.querySelector("#partoche_" + _p + " .boite");
     acc.style.borderColor = "#FFF";
     acc.style.backgroundImage = "none";
-    // acc.style.backgroundColor = "rgba(255,255,255,0.6)";
   } catch (e) { }
 
 }
@@ -1218,7 +1140,6 @@ Partoche.updateDureeAcc = function (duree) {
   span.setAttribute('data-refD', duree);
 
   Partoche.largeurBtnP()
-  //    Partoche.creePartocheHTML();
   
   // Sauvegarde automatique après modification de la durée
   Partoche.autoSave();
@@ -1365,7 +1286,8 @@ Partoche.detecteTonalite = function () {
 
 /**
  * 
- * Met en évidence avec des triangles, les notes communes à deux accords successifs.
+ * Met en évidence les notes communes à deux accords successifs : même pastille de couleur
+ * à droite du premier accord et à gauche du suivant (styles dans audit-2026-12-16.css).
  */
 Partoche.detectionNoteCommuneSouligne = function () {
   // Tonalité déduite des accords choisis (score d'appartenance aux gammes).
@@ -1383,54 +1305,55 @@ Partoche.detectionNoteCommuneSouligne = function () {
     Partoche.showGamme_b = false;
   }
   tonalite.style.visibility = grilleBlues ? "hidden" : "";
-  // Ihm_Manche.afficheGamme();
-  // Ihm_Manche.clignotage_gamme_Notes();
 
   //----------------------------------------
   // Detection
   try {
     if (!Partoche.partoche_arr || Partoche.partoche_arr.length === 0) return;
 
-    var arr_NC = ["dotted", "double", "dashed", "groove", "solid"];
+    // Les notes sont affichées de l'aiguë à la fondamentale (dernière ligne).
+    function notesAffichees(p, col) {
+      return Array.from(document.querySelectorAll("#partoche_" + p + " .contain ." + col + " .uneNote")).reverse();
+    }
 
-    // RAZ des bordures sur tous les accords (important pour le wrap-around last<->first)
-    for (var p0 = 0; p0 < Partoche.partoche_arr.length; p0++) {
-      var accTmp = AMP.transposage(Partoche.partoche_arr[p0].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[p0].numMode].notes_arr);
-      for (var ii = 0; ii < accTmp.length; ii++) {
-        var spanL = document.querySelector("#partoche_" + p0 + " .contain .col1 span:nth-child(" + (ii + 1) + ")");
-        if (spanL) spanL.style.borderLeft = "0px solid ";
-        var spanR = document.querySelector("#partoche_" + p0 + " .contain .col3 span:nth-child(" + (ii + 1) + ")");
-        if (spanR) spanR.style.borderRight = "0px solid ";
-      }
+    // RAZ sur tous les accords (important pour le lien dernier <-> premier)
+    document.querySelectorAll("#lesAccMemo .uneNote").forEach(function (span) {
+      span.classList.remove("commune");
+      span.style.removeProperty("--teinte");
+    });
+
+    // Lettres blanches sur les cartes sombres (aug, sus4...), noires sur les autres.
+    document.querySelectorAll("#lesAccMemo .accMemo[data-p]").forEach(function (carte) {
+      var rvb = (getComputedStyle(carte).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(function (v) {
+        v = v / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      var luminance = 0.2126 * rvb[0] + 0.7152 * rvb[1] + 0.0722 * rvb[2];
+      carte.classList.toggle("carte-sombre", luminance < 0.179); // seuil où blanc et noir se valent
+    });
+
+    function marquer(span, note) {
+      if (!span) return;
+      // Une couleur fixe par note. À 30° par demi-ton, tierces et quintes (souvent communes
+      // en même temps) ont des couleurs bien différentes.
+      span.style.setProperty("--teinte", (Manche.nomNotesDiese_arr.indexOf(note) * 30) % 360);
+      span.classList.add("commune");
     }
 
     function marquerNotesCommunes(pCourant, pPrec) {
-      var accTrspP = AMP.transposage(Partoche.partoche_arr[pCourant].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[pCourant].numMode].notes_arr);
-      var accTrspPPrec = AMP.transposage(Partoche.partoche_arr[pPrec].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[pPrec].numMode].notes_arr);
-      var nbNC = 0;
-      for (var i = 0; i < accTrspP.length; i++) {
-        for (var j = 0; j < accTrspPPrec.length; j++) {
-          if (accTrspP[i] === accTrspPPrec[j]) {
-            var h = Math.round(Math.random() * 330000) % 360;
-            var s = 100;
-            var l = 70;
-            var bordColor = "hsl(" + h + ", " + s + "%, " + l + "% )";
-
-            // côté gauche de l'accord courant
-            var quiP = "#partoche_" + pCourant +
-              " .contain .col1 span:nth-child(" + (accTrspP.length - i) + ")";
-            var leSpanRef = document.querySelector(quiP);
-            if (leSpanRef) leSpanRef.style.borderLeft = "5px " + arr_NC[nbNC] + " " + bordColor;
-
-            // côté droit de l'accord précédent
-            var quiPP = "#partoche_" + pPrec +
-              " .contain .col3 span:nth-child(" + (accTrspPPrec.length - j) + ")";
-            var leSpanRefPlusUn = document.querySelector(quiPP);
-            if (leSpanRefPlusUn) leSpanRefPlusUn.style.borderRight = "5px " + arr_NC[nbNC] + " " + bordColor;
-            nbNC++;
-          }
-        }
-      }
+      var notesDe = function (p) {
+        return AMP.transposage(Partoche.partoche_arr[p].fdtal, Partoche.typeAcc_arr[Partoche.partoche_arr[p].numMode].notes_arr);
+      };
+      var notesCourant = notesDe(pCourant);
+      var notesPrec = notesDe(pPrec);
+      var gauche = notesAffichees(pCourant, "col1");
+      var droite = notesAffichees(pPrec, "col3");
+      notesCourant.forEach(function (note, i) {
+        var j = notesPrec.indexOf(note);
+        if (j < 0) return;
+        marquer(gauche[i], note); // côté gauche de l'accord courant
+        marquer(droite[j], note); // côté droit de l'accord précédent
+      });
     }
 
     // Comparaisons successives
@@ -1444,7 +1367,52 @@ Partoche.detectionNoteCommuneSouligne = function () {
       marquerNotesCommunes(0, last);
     }
 
+    Partoche.dessineLiens();
+
   } catch (e) { }
+}
+
+
+/**
+ * Relie par un trait courbe les notes communes au premier et au deuxième accord.
+ * Le dessin est posé dans la première carte : il défile avec elle.
+ */
+Partoche.dessineLiens = function () {
+  document.querySelectorAll("#lesAccMemo .liensNotes").forEach(function (svg) { svg.remove(); });
+  var carte1 = document.querySelector("#partoche_0");
+  var carte2 = document.querySelector("#partoche_1");
+  if (!carte1 || !carte2) return;
+
+  // Les cartes bougent quand l'écran tourne ou que la grille change de largeur : on redessine.
+  if (window.ResizeObserver && carte1.parentElement !== Partoche.liensSuivis) {
+    if (Partoche.liensObserver) Partoche.liensObserver.disconnect();
+    Partoche.liensSuivis = carte1.parentElement;
+    Partoche.liensObserver = new ResizeObserver(function () { Partoche.dessineLiens(); });
+    Partoche.liensObserver.observe(Partoche.liensSuivis);
+  }
+
+  var origine = carte1.getBoundingClientRect();
+  if (Math.abs(carte2.getBoundingClientRect().top - origine.top) > 20) return; // pas sur la même rangée
+
+  var arrivees = {};
+  carte2.querySelectorAll(".col1 .uneNote.commune").forEach(function (span) {
+    arrivees[span.textContent] = span.getBoundingClientRect();
+  });
+
+  var traits = "";
+  carte1.querySelectorAll(".col3 .uneNote.commune").forEach(function (span) {
+    var de = span.getBoundingClientRect();
+    var vers = arrivees[span.textContent];
+    if (!vers) return;
+    var x1 = de.right - origine.left, y1 = de.top + de.height / 2 - origine.top;
+    var x2 = vers.left - origine.left, y2 = vers.top + vers.height / 2 - origine.top;
+    if (x2 - x1 < 4) return; // cartes trop proches
+    var milieu = (x1 + x2) / 2; // courbe symétrique : elle part et arrive à l'horizontale
+    traits += "<path d='M" + x1 + " " + y1 + "C" + milieu + " " + y1 + " " + milieu + " " + y2 + " " + x2 + " " + y2 +
+      "' stroke='hsl(" + span.style.getPropertyValue("--teinte") + ", 100%, 80%)'/>";
+  });
+  if (!traits) return;
+  carte1.insertAdjacentHTML("beforeend", "<svg class='liensNotes' aria-hidden='true'>" + traits + "</svg>");
 }
 
 
@@ -1499,52 +1467,17 @@ Partoche.scrolle = function () {
   var nbAcc = Partoche.partoche_arr.length + 2;
 
   // peut-etre fait avant une seule fois... !!!!
-  // if (switch_cb.checked) {
-  //     // tailles différentes
-  //     var ww = 0;
-  //     document.querySelectorAll("#paartoche_div .accMemo h4").forEach element => {
-  //         var w = element.style.width;
-  //         w = w.substr(0, w.length - 2);
-  //         ww += 1 * w + 16;
-  //         // // // console.log(w + " ww : " + ww);
-  //     });;
-  //     var pas = Math.ceil((ww - Partoche.divWidth_W) / (reste / speed));
-  // } else {
   var a = document.querySelector("#partoche_0");
   var acc = a.getBoundingClientRect();
   var pas = (nbAcc * (acc.width + 19) - Partoche.divWidth_W) / (reste / speed);
-  // }
-  // // // console.log("pas : " + pas);
-  //
   // Scroll LEFT
-  // document.querySelector("#paartoche_div").scrollLeft = 0;
-  // document.querySelector("#lesAccMemo").scrollLeft = 0;
-  // //stop au cas ou
-  // try {
-  //   window.clearInterval(Partoche.scrolleTimerId);
-  //   // // // console.log("stop timer 2");
-  // } catch (e) {}
 
 
-  // window.setTimeout(() => {
-  //   //scroll
-  //   Partoche.scrolleTimerId = window.setInterval(() => {
-  //     if (Partoche.lecturePartoche_b) {
-  //       var ptS = document.querySelector("#curseurLecture").style.left;
-  //       ptS = 1 * ptS.substr(0, (ptS.length - 2));
 
   //       // // // console.log("curseur : " + ptS
   //       //     + " : w : " + Partoche.divWidth_W
   //       //     + " scrol " + document.querySelector("#lesAccMemo").width);
 
-  //       if (ptS > Partoche.divWidth_W2) {
-  //         if (ptS - document.querySelector("#paartoche_div").scrollLeft > Partoche.divWidth_W3) {
-  //           document.querySelector("#paartoche_div").scrollLeft += pas;
-  //         }
-  //         if (ptS - document.querySelector("#paartoche_div").scrollLeft > Partoche.divWidth_W2) {
-  //           document.querySelector("#paartoche_div").scrollLeft += pas;
-  //         }
-  //       }
 
   //     }
   //   }, speed);
@@ -1569,9 +1502,6 @@ Partoche.scrolleStop = function () {
       // // // console.log("stop timer 1");
     } catch (e) { }
   }, 100);
-  //
-  // var ptS = document.querySelector("#curseurLecture").style;
-  // ptS.left = '0px';
 
 }
 
@@ -1590,7 +1520,6 @@ Partoche.initEventListeners = function () {
   document.querySelectorAll(".btnEdit").forEach(button => {
     button.addEventListener("click", function (event) {
       event.stopPropagation();
-      // console.log('[DEBUG] btnEdit click');
       const _p = this.getAttribute('data-p');
       if (!Ihm_PianoAcc_Bouton.choixAccOpen_b || Partoche.numAccEdit !== _p) {
         Partoche.selectAButton(_p);
@@ -1598,7 +1527,6 @@ Partoche.initEventListeners = function () {
         Ihm_PianoAcc_Bouton.affCadre();
         Ihm_glob.cacheSauvegarde();
       } else {
-        // console.log('[DEBUG] hideCadre appelé depuis btnEdit click');
         Ihm_PianoAcc_Bouton.hideCadre();
       }
     });

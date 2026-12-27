@@ -260,7 +260,6 @@
     },
 
     init() {
-      // console.log('[TUTO] Initialisation du tutoriel...');
 
       // Créer la div de superposition
       this.overlay = document.createElement('div');
@@ -339,10 +338,7 @@
       }
       // Cacher le bouton de démarrage si le tuto a déjà été parcouru
       const tutoFini = localStorage.getItem('improBasseGuitare_tutoFini') || localStorage.getItem('tutoFini');
-      // console.log('[TUTO] Vérification localStorage tutoFini:', tutoFini);
       if (tutoFini === '1') {
-        // console.log('[TUTO] Le tutoriel a déjà été parcouru, on cache le bouton de démarrage.');
-       // this.startButton.style.display = 'none';
         this.startButton.innerHTML = '?';
       }
 
@@ -696,7 +692,6 @@
     },
 
     start(mode) {
-      // console.log('[TUTO] Démarrage du tutoriel...');
       this.clearAllTimeouts();
       this.hideQuickEnd();
       this.mode = mode === 'full' ? 'full' : 'quick';
@@ -757,7 +752,6 @@
     },
 
     stop() {
-      // console.log('[TUTO] Arrêt du tutoriel');
       this.isActive = false;
       this.stopTonaliteBlink();
       this.stopNoteNameBlink();

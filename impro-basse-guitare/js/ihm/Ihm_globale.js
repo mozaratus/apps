@@ -25,10 +25,6 @@ Ihm_glob.init = function() {
   Ihm_glob.btnOctaveUp = document.querySelector(".octave-controls .btnOctaveUp");
   Ihm_glob.btnOctaveDwn = document.querySelector(".octave-controls .btnOctaveDwn");
 
-  // document.querySelector("#titreP").addEventListener("click", function(event) {
-  //   event.stopPropagation();
-  //   CloodSql.cssUpdateBtnON();
-  // });
 
   Ihm_glob.btnTrspUp.addEventListener("click", function() {
     Partoche.transpose("up");
@@ -46,17 +42,12 @@ Ihm_glob.init = function() {
   });
 
   document.querySelector("#disquette").addEventListener("click", function(event) {
-    // event.preventDefault();
     event.stopPropagation();
 
     if (sauvegarde_sec.style.display === 'none') {
       Ihm_glob.afficheSauvegarde();
     } else {
       // default
-      // document.querySelector(".dureeP_div").style.display = "none";
-      // document.querySelector(".ihmPlay").style.display = "block";
-      //
-      // // console.log("cache S 3");
       Ihm_glob.cacheSauvegarde();
     }
   });
@@ -108,19 +99,6 @@ Ihm_glob.cacheSauvegarde = function() {
  */
 Ihm_glob.initEvent3Btn = function() {
   // 3Btn
-  // document.querySelector("#btn_fermeSeq0").addEventListener("click", function (event) {
-  //     Ihm_listeExo.affDiv();
-  // });
-  // document.querySelector(".btnJoueExo.modal").addEventListener("click", function (event) {
-  //     Ihm_glob.playClick();
-  // });
-  // document.querySelector(".btnJoueExo.modal1").addEventListener("click", function (event) {
-  //     Ihm_glob.stopClick();
-  // });
-  //++
-  // document.querySelector(".btn_fermeSeq.arrow").addEventListener("click", function (event) {
-  //     Ihm_listeExo.affDiv();
-  // });
   document.querySelector(".btnJoueExo.playStop").addEventListener("click", function(event) {
     Ihm_glob.playClick();
   });
@@ -168,7 +146,6 @@ Ihm_glob.hideIhm_P = function() {
   document.querySelector(".btnTranspDwn").style.display = "none";
   document.querySelector(".ihmPlay").style.display = "none";
   document.querySelector(".dureeP_div").style.display = "none";
-  // document.querySelector(".switchScale_div").style.display = "none";
   disquette.style.display = "none";
   // Cacher aussi les contrôles d'octave pendant la lecture
   const octave = document.querySelector(".octave-controls");
@@ -186,7 +163,6 @@ Ihm_glob.showIhm_P = function() {
     document.querySelector(".btnTranspDwn").style.display = "block";
     document.querySelector(".ihmPlay").style.display = "block";
     document.querySelector(".dureeP_div").style.display = "block";
-    // document.querySelector(".switchScale_div").style.display = "block";
     disquette.style.display = "block";
     // Réafficher les contrôles d'octave
     const octave = document.querySelector(".octave-controls");

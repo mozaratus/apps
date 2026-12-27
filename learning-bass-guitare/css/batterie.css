@@ -27,12 +27,13 @@
 .bat-play.on { background: #dc3545; }
 .bat-play:disabled { background: #555; cursor: default; }
 .bat-tempo { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 180px; font-size: 13px; }
-.bat-bpm { font-variant-numeric: tabular-nums; min-width: 62px; text-align: right; font-weight: 600; }
+.bat-tempo .volume-slider { min-width: 0; }
+.bat-bpm { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 62px; text-align: right; font-weight: 600; }
 .bat-points { display: flex; gap: 5px; }
 .bat-points span { width: 11px; height: 11px; border-radius: 50%; background: #555; display: block; }
 .bat-points span.on { background: #ffc107; }
 .bat-points span.un.on { background: #ff7043; }
-.bat-hint { color: #999; font-size: 11px; margin-top: 6px; }
+.bat-hint { color: #bbb; font-size: 11px; margin-top: 6px; }
 .bat-credit { margin: 0 0 4px 4px; }
 
 /* Rythme des accords */
@@ -60,6 +61,9 @@
 
 @media (max-width: 520px) {
   .bat-styles, .bat-kit { grid-template-columns: repeat(2, 1fr); }
+  /* Le tempo prend toute la ligne à côté du bouton ; les 4 temps passent dessous */
+  .bat-tempo { flex-basis: calc(100% - 58px); }
+  .bat-points { margin-left: 58px; }
 }
 
 /* « Sans batterie » : l'écoute et les volumes sont grisés */
@@ -75,3 +79,6 @@
 
 /* La liste « Rythme des accords » est masquée : le style de batterie la pilote */
 .nav-practice-controls .np-rhythm:not(.np-drum) { display: none; }
+
+/* Pas de mot seul sur la dernière ligne */
+.bat-desc, .bat-hint, .bat-accords, .bat-credit { text-wrap: pretty; }

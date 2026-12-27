@@ -9,7 +9,6 @@ JoueExo.speed = null;
 JoueExo.speedBpm = 120;
 //
 JoueExo.modeReactUserError = "countError";
-//JoueExo.modeReactUserError = "repeat";
 JoueExo.nbError = 0;
 JoueExo.countRepeat = 0;
 
@@ -26,10 +25,6 @@ JoueExo.notesBienJouees = 0;
 JoueExo.notesMalJouees = 0;
 
 // CORRECTION : Supprimer les variables redondantes
-// JoueExo.totalNotesAJouer = 0; // SUPPRIMÉ - remplacé par totalCoupExo
-// JoueExo.totalNotesAccExo = 0; // SUPPRIMÉ - remplacé par totalCoupExo
-// JoueExo.totalNotesSeq = 0; // SUPPRIMÉ - remplacé par totalCoupExo
-// JoueExo.nbRepeat = 2; // SUPPRIMÉ - calculé dynamiquement selon le niveau
 
 /**
  * Libellés traduits (recalculés à chaque lecture pour suivre la langue courante)
@@ -81,52 +76,6 @@ JoueExo.exoSTest = [
     //  notes_arr: ["G1", "E2", "F#2", "G2", "G1", "B2", "C2"], "rythme": 0, "typeExo": 0 
     { "nom": "apas", notes_arr: ["G1", "B1", "D2", "F2"], "rythme": 1, "typeExo": 1 },
     // l'exo ZERO [0], au dessus, n'est pas utilisé...
-    // M
-    // {
-    //     "nom": "Maj",
-    //     notes_arr: ["G1", "B1", "D2", "B1"],
-    //     "rythme": 0,
-    //     "typeExo": 1,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 0 },
-    //         { "fdtal": "C", "numMode": 0 },
-    //         { "fdtal": "G", "numMode": 0 },
-    //         { "fdtal": "F", "numMode": 0 }
-    //     ]
-    // },
-    // // m
-    // {
-    //     "nom": "min", notes_arr: ["G1", "A#1", "D2", "A#1"], "rythme": 1, "typeExo": 1,
-    //     partoche: [
-    //         { "fdtal": "D", "numMode": 1 },
-    //         { "fdtal": "F", "numMode": 1 },
-    //         { "fdtal": "A", "numMode": 1 },
-    //         { "fdtal": "F", "numMode": 1 }
-    //     ]
-    // },
-    // // 7M
-    // {
-    //     "nom": "7M", notes_arr: ["G1", "B1", "D2", "F#2"], "rythme": 2, "typeExo": 1,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 4 },
-    //         { "fdtal": "C", "numMode": 4 },
-    //         { "fdtal": "G", "numMode": 4 },
-    //         { "fdtal": "F", "numMode": 4 }
-    //     ]
-    // },
-    // // { "nom": "7M &#8596;", notes_arr: ["G1", "B1", "D2", "F#2", "D2", "B1"], "rythme": 3, "typeExo": 1 },
-    // // 7
-    // {
-    //     "nom": "7", notes_arr: ["G1", "B1", "D2", "F2"], "rythme": 4, "typeExo": 1,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 2 },
-    //         { "fdtal": "C", "numMode": 2 },
-    //         { "fdtal": "G", "numMode": 2 },
-    //         { "fdtal": "F", "numMode": 2 }
-    //     ]
-    // },
-    // // { "nom": "7 &#8596;", notes_arr: ["G1", "B1", "D2", "F2", "D2", "B1"], "rythme": 0, "typeExo": 1 },
-    // // 7m
     {
         "nom": "7m", notes_arr: ["G1", "A#1", "D2", "F2"], "rythme": 0, "typeExo": 1,
         partoche: [
@@ -136,28 +85,7 @@ JoueExo.exoSTest = [
             { "fdtal": "D", "numMode": 3 }
         ]
     },
-    // // { "nom": "7m &#8596;", notes_arr: ["G1", "A#1", "D2", "F2", "D2", "A#1"], "rythme": 0, "typeExo": 1 },
-    // // m7/5b
-    // {
-    //     "nom": "m7/5b", notes_arr: ["G1", "A#1", "C#2", "F2"], "rythme": 0, "typeExo": 1,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 5 },
-    //         { "fdtal": "C", "numMode": 5 },
-    //         { "fdtal": "G", "numMode": 5 },
-    //         { "fdtal": "F", "numMode": 5 }
-    //     ]
-    // },
 
-    // //
-    // {
-    //     "nom": imgHaltere, notes_arr: ["C2", "D2", "E2", "F2", "G2", "A2", "B2", "C3"], "rythme": 0, "typeExo": 0,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 1 },
-    //         { "fdtal": "C", "numMode": 2 },
-    //         { "fdtal": "G", "numMode": 4 },
-    //         { "fdtal": "F", "numMode": 3 }
-    //     ]
-    // },
 
     {
         "nom": imgHaltere, notes_arr: ["G1", "B1", "C2", "C#2", "D2", "C#2", "C2", "B1"], "rythme": 0, "typeExo": 4,
@@ -178,16 +106,6 @@ JoueExo.exoSTest = [
             { "fdtal": "F", "numMode": 0 }
         ]
     }
-    // ,
-    // {
-    //     "nom": imgHaltere, notes_arr: ["A#1", "D2", "D2", "E2", "E2", "G2", "A2", "A#2"], "rythme": 0, "typeExo": 2,
-    //     partoche: [
-    //         { "fdtal": "G", "numMode": 0 },
-    //         { "fdtal": "C", "numMode": 0 },
-    //         { "fdtal": "G", "numMode": 0 },
-    //         { "fdtal": "F", "numMode": 0 }
-    //     ]
-    // }
 
 
     //,
@@ -447,8 +365,6 @@ JoueExo.raz = function () {
     if (JoueExo.play_b) {
         JoueExo.stop();
     }
-    //    JoueExo.razValideInvalide();
-    //
 
     // on met ou remet à zéro les arrays
     JoueExo.intervalArrp_arr = [];
@@ -467,13 +383,7 @@ JoueExo.aleatoiriseAcc = function () {
     LogManager.debug("ALEATOIRISE DÉSACTIVÉ - Plus de modification des notes");
     return; // Sortie immédiate
     
-    // CODE ORIGINAL COMMENTÉ :
-    // LogManager.debug("Aléatoirise exo : " + JoueExo.numExo);
-    // var numExo = JoueExo.numExo;
-    // var exoTest = 1;
-    // //on récupère le clone de départ.
 
-    // visuArr(JoueExo.exoS);
 
     for (let i = 0; i < JoueExo.exoS[numExo].notes_arr.length; i++) {
         JoueExo.exoS[numExo].notes_arr[i] = JoueExo.exoSClone[numExo].notes_arr[i];
@@ -505,8 +415,6 @@ JoueExo.aleatoiriseAcc = function () {
         // Trouver position de la note 
         var posNote = laNote_idx + 12 * octaveRef;
         if (exoTest === JoueExo.numExo) {
-            //   LogManager.debug("\nNote(" + i + ") avant : " + a + " pos :" + posNote);
-            //   LogManager.debug("delta : " + delta);
         }
 
         var ddd = (12 * delta);
@@ -514,11 +422,8 @@ JoueExo.aleatoiriseAcc = function () {
 
         laNote = Manche.nomNotesDiese_arr[posNote % 12];
         var octaveRefModif = Math.floor(posNote / 12);
-        // var posNoteRdm = posNote;
 
-        // octaveRef += delta;
         if (exoTest === JoueExo.numExo) {
-            //LogManager.debug("Après : " + laNote + octaveRefModif + " pos :" + posNote);
         }
         // A gérer selon la basse 4C, 5C...
         // 4C : E1 : 16
@@ -529,13 +434,9 @@ JoueExo.aleatoiriseAcc = function () {
             switch (Manche.nomInstrument) {
                 case "choixIns_B4":
                     if (octaveRefModif === 0) {  //} || octaveRefModif === 1) {
-                        // LogManager.debug("octaveRefModif " + octaveRefModif);
                         octaveRefModif = 1;
                     }
                     if (octaveRefModif === 2) {
-                        // octaveRefModif = 1;
-                        // delta = -1;
-                        // LogManager.debug("Delta " + delta);
                     }
                     if (octaveRefModif === 1) {
                         switch (laNote) {
@@ -545,7 +446,6 @@ JoueExo.aleatoiriseAcc = function () {
                             case "D#":
                                 octaveRefModif = 2;
                                 delta = 0;
-                                // LogManager.debug("Delta " + delta);
                                 break;
                             default:
                                 break;
@@ -554,16 +454,11 @@ JoueExo.aleatoiriseAcc = function () {
                     break;
                 case "choixIns_B5":
                     if (octaveRefModif === 0) {
-                        // if (laNote !== "B") {
                         octaveRefModif = 1;
-                        // delta = 1;
-                        // LogManager.debug("Delta " + delta);
-                        // }
                     }
                     if (octaveRefModif === 2) {
                         octaveRefModif = 1;
                         delta = -1;
-                        // LogManager.debug("Delta " + delta);
                     }
                     break;
 
@@ -571,7 +466,6 @@ JoueExo.aleatoiriseAcc = function () {
                     break;
 
                 case "choixIns_G":
-                    // Manche.nomInstrument = "Guitare";
                     break;
 
                 case "choixIns_V":
@@ -606,20 +500,12 @@ JoueExo.aleatoiriseAcc = function () {
         }
 
         var r = laNote + "" + octaveRefModif;
-        // LogManager.debug("Note après : " + r);
 
-        // oldNote = laNote;
-        // oldNote_idx = laNote_idx;
-        // oldOctaveRef = octaveRefModif;
 
-        // Manche.nomNotesDiese_arr = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-        // Manche.nomNotesDieseVal_arr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 
         JoueExo.exoS[JoueExo.numExo].notes_arr[i] = r;
     }
-    //
-    // LogManager.debug("Alea : " + visuArr(JoueExo.exoS));
 
     JoueExo.raz();
     JoueExo.generationArray();
@@ -729,7 +615,6 @@ JoueExo.generationArray = function () {
 
     for (let numExo = 0; numExo < JoueExo.exoS.length; numExo++) {
         console.log(`🔍 DEBUG: Traitement exercice ${numExo}:`, JoueExo.exoS[numExo]?.nom || 'undefined');
-        //LogManager.debug("------------------- num Exo : " + numExo);
 
         // CORRECTION : Construire le tableau d'exercice avec répétitions selon la difficulté
         // Utiliser la logique corrigée de calcul de nbRepeat basée sur le niveau
@@ -775,7 +660,6 @@ JoueExo.generationArray = function () {
         var indexFret_arr = [];
         var memoFret = -1;
 
-        // LogManager.debug(numExo + " Fdtal %o", JoueExo.exoAccENCours_arr[numExo]);
         // les notes d'un exo (maintenant avec répétitions)
         for (let idxNote = 0; idxNote < exerciseNotes.length; idxNote++) {
             var uneNote = exerciseNotes[idxNote]; // "G1" - Utiliser le tableau d'exercice construit
@@ -807,23 +691,16 @@ JoueExo.generationArray = function () {
                 // Les exercices sont définis pour les basses
                 console.log(`🎸 Transposition basse: ${noteOriginale} → ${uneNote} (pas de changement)`);
             }
-            //LogManager.debug("travail avec : " + uneNote);
             var f0;
             var trouve_b = false;
-            //
-            //          LogManager.debug("note : " + idxNote);
-            //
             //--------------------------------------------------
             //
             // on récupère la fondamentale et on la stock
             // et on créé le tableau indexFret_arr[]
-            //
             if (memoFret === -1) {
                 for (var c = 0; c < Manche.nbCordes; c++) {
                     //
                     for (var f = 0; f < Manche.nbFrettes; f++) { //Manche.nbFrettes - 0; f++) {
-                        //
-                        // LogManager.debug("note Octave" + Manche.frette_corde_notes_arr[f][c].noteOctave);
                         if (
                             Manche.frette_corde_notes_arr &&
                             Manche.frette_corde_notes_arr[f] &&
@@ -936,7 +813,6 @@ JoueExo.generationArray = function () {
                 //
                 // FX
                 function finiFret(i) {
-                    // LogManager.debug(i);
                     delta++;
                     if (i % 2 === 0) {
                         indexFret_arr[i] = f0 + delta;
@@ -983,7 +859,6 @@ JoueExo.generationArray = function () {
                 }
 
                 LogManager.debug("indexFret_arr %o", indexFret_arr);
-                //LogManager.debug("indexFret_arr " + afficheArrARRConsole(indexFret_arr));
 
 
 
@@ -997,21 +872,10 @@ JoueExo.generationArray = function () {
                     var ecart = 0;
                     //
                     for (var c = 0; c < Manche.nbCordes; c++) {
-                        //
-                        // if (numExo === 7) {
-                        //     LogManager.debug("NumExo : " + numExo + " Note : " + JoueExo.notes_arr[numExo][idxNote - 1] + " corde " + c);
-                        // }
                         try {
                             ecart = Math.abs(JoueExo.exoAccENCours_arr[numExo][idxNote - 1].fret - f);
-                            // if (numExo === 7) {
-                            //     LogManager.debug("Fret : " + JoueExo.exoAccENCours_arr[numExo][idxNote - 1].fret + " ref Fret " + f);
-                            // LogManager.debug("ecart : " + ecart);
-                            // }
                         } catch (e) {
 
-                            // console.error("Surement une note en dehors de la portée \n"
-                            //     + "Exo : " + numExo + "\nNote : " + idxNote + "\n"
-                            //     + e + "\nJoueExo.exoAccENCours_arr : %o", JoueExo.exoAccENCours_arr);
                         }
 
                         // Affectation d'une note (c et f et ...)
@@ -1047,14 +911,7 @@ JoueExo.generationArray = function () {
                         } catch (e) {
 
                             console.error("La note : " + uneNote + " de l'exo " + numExo + " pas trouvé\n");
-                            // + e
-                            // + "\nindexFret_arr[" + ii + "]) : " + visuArr(indexFret_arr)
-                            // + "\ncorde :" + c + "\n fret : " + f
-                            // + " / maxFret : " + Manche.nbFrettes
-                            // + "\nArr Fret Corde" + visuArr(Manche.frette_corde_notes_arr)
-                            // + "\nArr exoAccENCours" + visuArr(JoueExo.exoAccENCours_arr));
 
-                            // LogManager.debug("frette_corde_notes_arr :  %o", Manche.frette_corde_notes_arr);
                         }
                     }
                     if (trouve_b) {
@@ -1065,7 +922,6 @@ JoueExo.generationArray = function () {
         }
     } // loop exo acc
 
-    // LogManager.debug(" les EXOS %o", JoueExo.exoAccENCours_arr);
     LogManager.debug("\n generationArray_fx                Les EXOS (JoueExo.exoAccENCours_arr) = ");
     visuArr(JoueExo.exoAccENCours_arr);
     
@@ -1083,15 +939,11 @@ JoueExo.generationArray = function () {
             var f = 0;
 
             try {
-                // console.warn("\nJoueExo.exoAccENCours_arr "
-                // + visuArr(JoueExo.exoAccENCours_arr));
 
                 f = JoueExo.exoAccENCours_arr[numExo][cf].fret;
 
             } catch (error) {
                 console.error(error + "\nnumExo" + numExo + " cf : " + cf + " f : " + f);
-                //          console.error("\nJoueExo.exoAccENCours_arr "
-                //            + visuArr(JoueExo.exoAccENCours_arr));
                 f = 0;
             }
             if (f) {
@@ -1234,7 +1086,6 @@ JoueExo.recupBaseExo = function (btn, _numExo) {
     //
     JoueExo.placeLesDoigts();
 
-    //Ihm_Manche.affDetailAccExo();
 
     //
     // positionne la noteAJouer (rond vert) sur Fdtal
@@ -1242,8 +1093,6 @@ JoueExo.recupBaseExo = function (btn, _numExo) {
     var c = JoueExo.exoAccENCours_arr[JoueExo.numExo][0].corde;
     JoueExo.postionneCercleVert(c, f);
 
-    //
-    //JoueExo.joueExoEtapeUne();
 }
 
 
@@ -1306,14 +1155,10 @@ JoueExo.recupBaseExoSmart = function (_numExo) {
     // !!! il y a une case qui est vide
     //   0% { border-color:  #fff; }
 
-    // LogManager.debug(" Trop appelé  :: ");
-    // visuArr(JoueExo.exoAccENCours_arr);
     var f = JoueExo.exoAccENCours_arr[JoueExo.numExo][0].fret;
     var c = JoueExo.exoAccENCours_arr[JoueExo.numExo][0].corde;
     JoueExo.postionneCercleVert(c, f);
 
-    //
-    //JoueExo.joueExoEtapeUne();
 }
 
 
@@ -1321,7 +1166,6 @@ JoueExo.recupBaseExoSmart = function (_numExo) {
  * Postionne l'indicateur de la note à jouer.
  */
 JoueExo.postionneCercleVert = function (c, f) {
-    // LogManager.debug("Cercle Vert : " + Manche.sens);
 
     if (Manche.sens === "left") {
         Ihm_exo.noteExoAJouerStyle.right = "auto";
@@ -1458,8 +1302,6 @@ Ihm_Manche.cacheToutesNotes();
     Ihm_Manche.flc_ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
 
     const pos0 = document.querySelector("#manche_sec").getBoundingClientRect();
-    const py = 0; // Pas de correction verticale
-    const px = 0; // Pas de correction horizontale
 
     Ihm_Manche.flc_ctx.strokeStyle = "hsla(0, 20%, 100%, .99)";
     Ihm_Manche.flc_ctx.beginPath();
@@ -1468,30 +1310,16 @@ Ihm_Manche.cacheToutesNotes();
     if (Ihm_Manche.posNotePourFl_arr.length >= 2) {
         const el0 = Ihm_Manche.posNotePourFl_arr[0];
         const el = Ihm_Manche.posNotePourFl_arr[1];
-        var a = pos0.y - py;
-        Ihm_Manche.canvas_arrow(Ihm_Manche.flc_ctx, el0.x - px, el0.y - a, el.x - px, el.y - a);
+        Ihm_Manche.canvas_arrow(Ihm_Manche.flc_ctx, el0.x - pos0.x, el0.y - pos0.y, el.x - pos0.x, el.y - pos0.y);
         Ihm_Manche.flc_ctx.stroke();
     }
 
 
     // puis on allume un peu certaines
-    // Ihm_Manche.opacityToutesNotesAcc(0.2, Manche.accTrsp);
 
     // Canvas
 
-    // Ihm_Manche.flc_ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
-    // Ihm_Manche.flc_ctx.lineWidth = 2;
-    // Ihm_Manche.flc_ctx.strokeStyle = "#FFF"; // f et c
 
-    // Ihm_Manche.flc_ctx.beginPath();
-    // let i = 1;
-    // // for (let i = 1; i < Ihm_Manche.posNotePourFl_arr.length; i++) {
-    // const pos0 = document.querySelector("#manche_sec").getBoundingClientRect();
-    // const el0 = Ihm_Manche.posNotePourFl_arr[i - 1];
-    // const el = Ihm_Manche.posNotePourFl_arr[i];
-    // Ihm_Manche.canvas_arrow(Ihm_Manche.flc_ctx, el0.x, el0.y - pos0.y + 10, el.x, el.y - pos0.y + 10);
-    // // }
-    // Ihm_Manche.flc_ctx.stroke();
 }
 
 
@@ -1500,7 +1328,6 @@ Ihm_Manche.cacheToutesNotes();
  */
 JoueExo.placeLesDoigts = function () {
     try {
-        //LogManager.debug("JoueExo.fretUsed_arr : %o", JoueExo.fretUsed_arr);
 
         for (var fr = 0; fr < JoueExo.fretUsed_arr[JoueExo.numExo].length; fr++) {
             var d = document.querySelector("#laMain_div .d" + fr);
@@ -1588,11 +1415,7 @@ JoueExo.vueMetre = function (onOff_b) {
         }
         if (JoueExo.vueMetreNumEncours < 4) {
             JoueExo.vueMetreNumEncours++;
-            // JoueExo.timerPlay_id = window.setTimeout(function () {
-            //     JoueExo.vueMetre(true);
-            // }, Ihm_exo.delayBPM);
         } else {
-            //    JoueExo.vueMetre(true);
             JoueExo.vueMetreNumEncours = 1;
         }
     } else {
@@ -1633,21 +1456,6 @@ JoueExo.joueExoEtapeParEtape = function (test) {
     //
     var f, c, ff, cc = -1;
 
-    //function joueEtapeParEtape() {
-    // css
-    // function affInvalide(pos) {
-    //     // invalide
-    //     ff = JoueExo.exoAccENCours_arr[JoueExo.numExo][Ihm_exo.noteEncours + pos].fret;
-    //     cc = JoueExo.exoAccENCours_arr[JoueExo.numExo][Ihm_exo.noteEncours + pos].corde;
-    //     document.querySelector("#noteAcc_" + ff + "_" + cc + " .cercleNote").classList.add("invalide");
-    // }
-    // function affValide(pos) {
-    //     // valide
-    //     ff = JoueExo.exoAccENCours_arr[JoueExo.numExo][Ihm_exo.noteEncours + pos].fret;
-    //     cc = JoueExo.exoAccENCours_arr[JoueExo.numExo][Ihm_exo.noteEncours + pos].corde;
-    //     document.querySelector("#noteAcc_" + ff + "_" + cc + " .cercleNote").classList.add("valide");
-    // }
-    //
     // Vérifie si la note attendue a été jouée.
     // Update score
     // "return error" : userError_b, noteError_b 
@@ -1686,10 +1494,8 @@ JoueExo.joueExoEtapeParEtape = function (test) {
         }
         if (userError_b) {
             JoueExo.notesMalJouees++;
-            //affInvalide(pos);
         } else {
             JoueExo.notesBienJouees++;
-            //affValide(pos);
         }
         Ihm_score.updateScore();
     }
@@ -1725,7 +1531,6 @@ JoueExo.joueExoEtapeParEtape = function (test) {
                     const x1 = el.x - mancheRect.x;
                     const y1 = el.y - mancheRect.y;
                     
-                    // console.log('🎯 Flèche:', x0, y0, '→', x1, y1);
                     Ihm_Manche.canvas_arrow(Ihm_Manche.flc_ctx, x0, y0, x1, y1);
                 }
             } else {
@@ -1743,7 +1548,6 @@ JoueExo.joueExoEtapeParEtape = function (test) {
                     const x1 = el.x - mancheRect.x;
                     const y1 = el.y - mancheRect.y;
                     
-                    // console.log('🎯 Flèche (fin):', x0, y0, '→', x1, y1);
                     Ihm_Manche.canvas_arrow(Ihm_Manche.flc_ctx, x0, y0, x1, y1);
                 }
             }
@@ -1752,15 +1556,8 @@ JoueExo.joueExoEtapeParEtape = function (test) {
         Ihm_Manche.flc_ctx.stroke();
         //
         JoueExo.postionneCercleVert(c, f);
-        //
         // Joue la note MIDI ou MP3...
-        // if (Manche.nbSonCharge) {
-        //     // joue son bass MP3
-        //     AMP.joueUneNoteMp3(Manche.frette_corde_notes_arr[f][c].noteMidi);
-        // } else {
         // joue Piano MIDI
-        // LogManager.debug(Ihm_exo.noteEncours + " : duree %o",
-        //     JoueExo.exoAccENCours_arr[JoueExo.numExo][Ihm_exo.noteEncours].duree);
 
         // Vérifier que les coordonnées sont valides avant de jouer la note
         if (typeof f !== 'undefined' && typeof c !== 'undefined' && 
@@ -1859,28 +1656,14 @@ JoueExo.joueExoEtapeParEtape = function (test) {
     }
     
     // LOG : Afficher quelle note est jouée (LOGS SUPPRIMÉS POUR PERFORMANCE)
-    // clog.exercise('🎵 Note jouée: fret=' + f + ' corde=' + c + ' (noteEncours=' + Ihm_exo.noteEncours + ' countRepeat=' + JoueExo.countRepeat + ')', 'note');
 
-    //LogManager.debug("JoueExo.exoAccENCours_arr[JoueExo.numExo] %o", JoueExo.exoAccENCours_arr[JoueExo.numExo]);
-    // LogManager.debug(Ihm_exo.noteEncours + " / " + JoueExo.exoAccENCours_arr[JoueExo.numExo].length + "  F : " + f + "  c : " + c);
 
     if (!_test) {
         // CORRECTION : Compter la note précédente à chaque progression
         // Cela garantit que toutes les notes sont comptées, y compris la première et la dernière
         if (Ihm_exo.noteEncours >= 0) {
-            //LogManager.debug("Ihm_exo.noteEncours : " + Ihm_exo.noteEncours);
             // DÉSACTIVÉ : Le nouveau système de détection gère déjà la validation
-            // if (AudioIN.audioActif_b) {
-            //     // Compter la note précédente (noteEncours - 1)
-            //     if (Ihm_exo.noteEncours > 0) {
-            //         checkNoteOk(-1);
-            //     } else if (JoueExo.countRepeat > 0) {
-            //         // Pour la première note d'une répétition, compter la dernière note de la répétition précédente
-            //         checkNoteOk(JoueExo.exoAccENCours_arr[JoueExo.numExo].length - 1);
-            //     }
-            // }
             // CORRECTION : Ne pas vider noteJouee_arr automatiquement car cela peut causer la perte de notes détectées
-            // Manche.noteJouee_arr = []; // SUPPRIMÉ : peut causer la perte de notes détectées en temps réel
         }
     }
 
@@ -1918,10 +1701,8 @@ JoueExo.joueExoEtapeParEtape = function (test) {
     playy();
 
     // FIN ? (LOGS SUPPRIMÉS POUR PERFORMANCE)
-    // clog.exercise('🔍 Vérification fin exercice - play_b:' + JoueExo.play_b + ' noteEncours:' + Ihm_exo.noteEncours + ' exoLength:' + (JoueExo.exoAccENCours_arr[JoueExo.numExo]?.length || 'undefined') + ' countRepeat:' + JoueExo.countRepeat + ' nbRepeat:' + JoueExo.nbRepeat, 'check');
     
     // DIAGNOSTIC : Vérifier la condition de fin de séquence (LOGS SUPPRIMÉS POUR PERFORMANCE)
-    // clog.exercise('🔍 Condition fin séquence: ' + Ihm_exo.noteEncours + ' >= ' + (JoueExo.exoAccENCours_arr[JoueExo.numExo].length - 1), 'check');
     
     // CORRECTION : Dérouler le tableau de 8 notes sans répétitions
     console.log('🎵 [JOUEEXO] Progression - noteEncours:', Ihm_exo.noteEncours, '/', JoueExo.totalCoupExo);

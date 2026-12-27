@@ -119,16 +119,12 @@ Ihm_listeExo.init = function () {
         Ihm_listeExo.niveauEtPb_arr[numL] = { "prct": 0, "niv": 0 };
       }
       // SUPPRIMÉ: Déblocage automatique du premier bouton qui causait le lancement automatique
-      // if (numDiff === 0) {
-      //   Ihm_listeExo.niveauEtPb_arr[numL].prct = 1;
-      // }
       numL++;
     }
   }
   // Log de contrôle
   console.log('[DEBUG][init] niveauEtPb_arr après init:', JSON.stringify(Ihm_listeExo.niveauEtPb_arr));
 
-  //  LogManager.debug("niveauEtPb_arr : " + visuArr(Ihm_listeExo.niveauEtPb_arr));
   
   // NOTE: Pour activer manuellement le premier exercice, utilisez :
   // Ihm_listeExo.activateFirstExercise();
@@ -374,9 +370,6 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
         html += " inActifBtn";
       }
       // SUPPRIMÉ: redim - plus nécessaire pour l'affichage
-      // if (numDiff === max - 1 && vPb !== "0") {
-      //   html += " redim";
-      // }
       html += "'";
       html += " data-numExo='" + num_Exo + "' data-numDiff='" + numDiff + "' ";
       // Toujours visible (opacity:1) - Le premier bouton de chaque exercice a une couleur active
@@ -402,13 +395,11 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
         if (vPb !== 0 || numDiff === 0 || forceActifTest) {
           html += '<span class="sequ"><img src="img/icone/partoche.svg" alt="" /></span>';
         } else {
-          // html += "&#128272;";
         }
       } else {
         if (vPb !== 0 || numDiff === 0 || forceActifTest) {
           html += '<span class="numTxt">' + (numDiff + 1) + '</span>';
         } else {
-          // html += " &#128272;";
         }
       }
       html += "</div>";
@@ -556,9 +547,9 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
         }
         
         // Afficher le bouton de retour à l'accueil
-        const backButton = document.querySelector('.btn_fermeSeq');
+        const backButton = document.querySelector('#topExo .btn_fermeSeq');
         if (backButton) {
-            backButton.style.display = 'block';
+            backButton.style.display = 'flex';
             backButton.style.visibility = 'visible';
         }
         
@@ -635,8 +626,6 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
   // Pas besoin d'ajouter des événements ici
   console.log('🎯 Événements de clic gérés par le système de navigation simplifié');
 
-  // Ihm_exo.creeCanvas(); // Déplacé avant l'insertion du HTML
-  //
   Ihm_score.cadreCreeHTML(cadreAffScore_div);
 
   // animation affichage briques.
@@ -646,7 +635,6 @@ Ihm_listeExo._generateHTMLInternal = function (force = false) {
     var tt = window.setInterval(() => {
 
       arr[ii].style.opacity = "1";
-      // arr[ii].querySelector('.exo_progressCenter').style.bottom = Ihm_listeExo.valMiniPassage + "%";
       ii++;
       if (ii >= arr.length) {
         window.clearInterval(tt);
@@ -749,7 +737,6 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
   Ihm_listeExo.updateActiveExerciseTitle(JoueExo.numExo);
   Ihm_listeExo.numL = JoueExo.numExo * Ihm_listeExo.maxExoPL + JoueExo.niveau;
 
-  //LogManager.debug("Num Exo : " + (numExo));
 
   // Prépare le BPM (60 à 180) / à niveau (0 à 3)
   // vitesse / au niveau
@@ -824,11 +811,9 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
   Ihm_listeExo.cacheDiv();
   console.log('[PERF][prepareExo] après cacheDiv', Date.now() - __t0, 'ms');
 
-  // LogManager.debug(diff + " / " + Ihm_listeExo.maxExoPL);
 
   // diff-iculté = rythme / SEQ
   if (JoueExo.niveau === Ihm_listeExo.maxExoPL - 1) {
-    // LogManager.debug("Exercice séquenceur");
 
     Ihm_Manche.modeNoteCouleur = 0;
 
@@ -869,42 +854,20 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
     //
     Menu.update();
     Menu.affSeq();
-    // Ihm_score.hide();
-    // RythmSolf.hide();
-    // Ihm_Manche.modeDetailAccHide();
     var acc = document.querySelector("#partoche_0");
     try {
       acc.style.borderColor = "#F66";
     } catch (e) { }
 
-    //
     // 1 notes de m'accord.
-    // Ihm_exo.noteExoAJouerStyle.display = "block";
     // frette et c
-    // Ihm_listeExo.departCercleTimer = window.setInterval(() => {
-    //   try {
 
 
-    //     var fdtal = Partoche.partoche_arr[Partoche.accEnCoursDeLecture].fdtal;
-
-    //     var c = Math.round(Math.random() * (Manche.nbCordes - 1));
-    //     var f = Math.round(Math.random() * (Manche.nbFrettes - 1));
-
-    //     LogManager.debug("N " + Manche.frette_corde_notes_arr[f][c].note + " Fdtal " + fdtal);
-
-    //     if (Manche.frette_corde_notes_arr[f][c].note === fdtal) {
-    //       // if (JoueExo.exoAccENCours_arr[JoueExo.numExo][cf].note === fdtal) {
-    //       JoueExo.postionneCercleVert(c, f);
-    //       LogManager.debug("CF : " + c + " " + f);
-    //     }
 
 
-    //   } catch (error) {
-    //     console.warn("Boulette  MajCercleManche : \n"
-    //       + "Exo : " + JoueExo.numExo + "\nf : " + f + "\nc : " + c + "\n error : "
-    //       + error + "\nPartoche.partoche_arr : %o", Partoche.partoche_arr);
-    //     window.clearInterval(Ihm_listeExo.departCercleTimer);
-    //   }
+
+
+
 
 
     // }, 300);
@@ -925,21 +888,8 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
     Ihm_Manche.modeDetailAccHide();
 
     // Aléatoirise ou pas...
-    // LogManager.debug("Ihm_listeExo.numL : " + Ihm_listeExo.numL + " niv : "
-    //   + Ihm_listeExo.niveauEtPb_arr[Ihm_listeExo.numL].niv);
 
     // ALEATOIRISE DÉSACTIVÉ - Plus de modification des notes d'exercice
-    // if (Ihm_listeExo.niveauEtPb_arr[(Ihm_listeExo.numL * 1)].niv > 1) {
-    //   JoueExo.aleatoiriseAcc();
-    // } else {
-    //   JoueExo.raz();
-    //   // récup exo original
-    //   for (let i = 0; i < JoueExo.exoS[JoueExo.numExo].notes_arr.length; i++) {
-    //     JoueExo.exoS[JoueExo.numExo].notes_arr[i] = JoueExo.exoSClone[JoueExo.numExo].notes_arr[i];
-    //   }
-    //   // Régénérer les données pour les miniCadres (géré par fix-generation-array-timing.js)
-    //   // L'appel direct a été remplacé par une approche plus sûre
-    // }
 
     //
     // CORRECTION : Remettre la logique de progression par difficulté
@@ -978,9 +928,7 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
     Menu.update();
     Menu.affExoArpege();
 
-    //
     // créé le cadre Score (note du joeur)
-    //  document.body.innerHTML += "<div id='cadreAffScore_div'></div>";
 
     //
     // CORRECTION : Appeler generationArray pour initialiser exoAccENCours_arr
@@ -1090,7 +1038,6 @@ Ihm_listeExo.prepareExo = function (numExo, niveau) {
     Ihm_score.cadreAffichage(cadreAffScore_div);
     console.log('[PERF][prepareExo] après Ihm_score.show', Date.now() - __t0, 'ms');
 
-    //LogManager.debug("1 JoueExo.totalNotesAccExo " + JoueExo.totalNotesAccExo);
 
     Ihm_exo.posAccTxt();
 
@@ -1202,8 +1149,6 @@ Ihm_listeExo.affDiv = function () {
   // Réafficher la rightBox à l'accueil
   var rido = document.getElementById('ridoRightBox');
   if (rido) rido.style.display = "block";
-  // document.querySelector("#cadreSwitchColor_div").style.display = "block";
-  //
   // Sécurisation de l'accès à Menu et Menu.pageCourante
   if (typeof Menu === 'undefined' || typeof Menu.pageCourante === 'undefined') {
     console.error("Problème menu : Menu ou Menu.pageCourante indéfini", { Menu });
@@ -1238,7 +1183,6 @@ Ihm_listeExo.cacheDiv = function () {
     Ihm_listeExo.leDivListe.style.left = "-3000px";
     Ihm_listeExo.leDivListe.style.display = "none"; // Ajout du display:none
   }
-  // RightBox.hideBox(); // Supprimé
 }
 
 /**
@@ -1248,7 +1192,6 @@ Ihm_listeExo.cacheDiv = function () {
 Ihm_listeExo.divTransparent = function () {
   //cache 
   // CORRECTION : Ne pas cacher affAccordJoue_sec car il doit rester visible
-  // affAccordJoue_sec.style.display = "none";
   laMain_div.style.display = "none";
   try {
     noteExoAJouer.style.display = "none";
@@ -1274,7 +1217,6 @@ Ihm_listeExo.divOpaque = function () {
   Ihm_Manche.manche_sec.style.left = "25px";
   //
   Manche.width = Manche.width0;
-  // LogManager.debug("Manche.width : " + Manche.width);
 }
 
 
@@ -1334,11 +1276,6 @@ Ihm_listeExo.creeBhAvcPBar = function () {
   Ihm_listeExo.niveauEtPb_txt = Ihm_listeExo.niveauEtPb_txt.substr(0, Ihm_listeExo.niveauEtPb_txt.length - 1);
 
   // SUPPRIMÉ: Activation automatique du bouton 1,0 qui causait le lancement automatique
-  // try {
-  //   var btn = document.querySelector(".numExDiff_1_0");
-  //   btn.classList.remove("inActifBtn");
-  //   btn.classList.add("actifBtn");
-  // } catch (error) { }
 }
 
 
@@ -1349,7 +1286,6 @@ Ihm_listeExo.creeBhAvcPBar = function () {
  *
  * return reussi_o
  */
-// var reussi_o = { "_b": false, "numExoOn": -1, "numDiffOn": -1 };
 
 Ihm_listeExo.updateBhAvance = function () {
   var reussi_o = { "_b": false, "numExoOn": -1, "numDiffOn": -1 };

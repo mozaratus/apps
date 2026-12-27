@@ -12,7 +12,6 @@
     position: absolute;
     right:15px;
     top:5px;
-    /* z-index: -1; */
 }
 
 
@@ -36,7 +35,6 @@
 
 #menu .theme a.actif {    
     background-color:hsl(39, 82%, 83%);
-    /* color: #FFF; */
     border-bottom-left-radius: 3px;
     border-bottom-right-radius: 3px;
 }

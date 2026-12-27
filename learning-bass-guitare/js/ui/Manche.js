@@ -33,7 +33,6 @@ Manche.uneNoteCliquee_b = false;
 
 Manche.freq_jouee = 0;
 Manche.freq_amplitude = 0;
-//Manche.choixVisuFreqNote = "note"; // freq
 
 Manche.nomCordes_arr = ["G", "D", "A", "E"]; //, "B"];
 Manche.nomCordesVal_arr = [7, 2, 9, 4]; //, 11];
@@ -120,12 +119,6 @@ Manche.freq_all_arr000 = [16.3, 17.3, 18.3, 19.4, 20.5, 21.8, 23.1, 24.5, 26.0, 
  * 
  */
 Manche.init = function () {
-    //this.cordes_arr[0] = [{ "note": "A", "freq": 110 }, { "note": "A#", "freq": 116.54 }];
-    //
-    // Manche.nomInstrument = "choix_B4";
-    // Manche.grosseCordeEnHaut_b = false;
-    // Manche.sens = "left";
-    //Manche.opacity_sty = 3;
     Manche.noteJouee = "";
     Manche.noteSelect = "C";
 };
@@ -147,7 +140,6 @@ for (var n = 0; n < Manche.freq_all_arr000.length; n++) {
 //
 Manche.cercleNoteStyleDefaut = function (f, c) {
     var cercleStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote").style;
-    // cercleStyle.transform = "scale(1, 1)";
     cercleStyle.border = "1px solid #000";
 }
 /**
@@ -175,10 +167,7 @@ Manche.cercleAccStyleDefaut = function (f, c) {
 
     cercleStyle.backgroundImage = "none";
     cercleStyle.borderColor = Ihm_Manche.borderForDegradeFdtal_arr[localise];
-    cercleStyle.backgroundColor = Manche.couleurNoteAccord(localise); //"#888";
-    // cercleStyle.color = Ihm_Manche.couleurDfltCOMP_arr[localise];
-    // cercleStyle.transform = "scale(1, 1)";
-    // cercleStyle.border = "0px solid #888";
+    cercleStyle.backgroundColor = Manche.couleurNoteAccord(localise);
     nomStyle.color = '#000';
     nomStyle.left = "-1px";
     nomStyle.top = "2px";
@@ -187,7 +176,6 @@ Manche.cercleAccStyleDefaut = function (f, c) {
 Manche.cercleAccStyleAllume = function (f, c) {
     document.querySelector("#noteAcc_" + f + "_" + c).style.opacity = 1;
     var cercleStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote").style;
-    // cercleStyle.transform = "scale(1.1, 1.1)";
     cercleStyle.border = "1px solid #fff";
     var nomStyle = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote .nomNote").style;
     nomStyle.left = "-1px";
@@ -268,7 +256,6 @@ Manche.afficheAccord = function (acc_arr, forceNoTranspose = false) {
             // on réinit la nom qui à pu être remplacé par l'interval
             var nomNote = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote .nomNote");
             if (!nomNote) {
-                //console.warn('⚠️ Élément noteAcc_' + f + '_' + c + ' non trouvé, ignoré');
                 continue;
             }
             
@@ -281,7 +268,7 @@ Manche.afficheAccord = function (acc_arr, forceNoTranspose = false) {
             // localise la note sur le manche, -1 si pas dans l'accord.
             var localise = Manche.accTrsp.indexOf(Manche.frette_corde_notes_arr[f][c].note);
             // Les notes (HTML) sont déjà crées.
-            var noteEvent = eval("noteAcc_" + f + "_" + c); // document.querySelector("#note_" + f + "_" + c);
+            var noteEvent = eval("noteAcc_" + f + "_" + c);
             if (!noteEvent) {
                 console.warn('⚠️ Élément noteAcc_' + f + '_' + c + ' (noteEvent) non trouvé, ignoré');
                 continue;
@@ -301,9 +288,6 @@ Manche.afficheAccord = function (acc_arr, forceNoTranspose = false) {
                 // Mode couleurs/aspect notes sur manche
                 switch (Ihm_Manche.modeNoteCouleur) {
                     case 0:
-                        // LogManager.debug("Ihm_Manche.modeNoteCouleur " + Ihm_Manche.modeNoteCouleur + " hachure");
-                        // Hachures
-                        // LogManager.debug("degradeFdtal_arr[intervCol] : " + Ihm_Manche.imgAcc_arr[intervCol]);
 
                         var intervCol = Partoche.typeAcc_arr[Partoche.numModeSelect].interv_arr[localise];
 
@@ -330,14 +314,12 @@ Manche.afficheAccord = function (acc_arr, forceNoTranspose = false) {
     }
 
     // mise à jour affDetail.
-    //    LogManager.debug("Menu.pageCourante : " + Menu.pageCourante);
     switch (Menu.pageCourante) {
         case 'exoArpege_sec':
             Ihm_Manche.affDetailAccExo();
             // BOUCLE INFINIE DÉSACTIVÉE - Cette ligne créait une récursion infinie
             // JoueExo.recupBaseExoSmart(JoueExo.numExo);
             Ihm_Manche.modeDetailAccHide();
-            //            document.querySelector("#exoArpege_div div.actif").click();
             break;
         case 'seq_sec':
             Ihm_Manche.affDetailAcc();
@@ -373,17 +355,14 @@ Manche.preloadAudio = function () {
             "&nbsp;&nbsp;<span id='prgLoadRpt'></span>"
 
         function charge() {
-            //        DebugBox.addHtml("Charge MP3 : " + i);
             recupMP3.innerHTML += "<audio preload='metadata' id='" + Manche.ddd[i] + "_mp3'>" +
                 "<source src='soundfont/" + chemin + Manche.ddd[i] + ".mp3' type='audio/mpeg' />" +
                 // "<source src='soundfont/" + chemin + Manche.ddd[i] + ".wav' type='audio/wav' />" +
                 "</audio>";
-            //LogManager.debug("Charge son : " + Manche.ddd[i]);
 
             eval(Manche.ddd[i] + "_mp3").addEventListener("loadeddata", function () {
                 Manche.nbSonCharge++;
                 var barChargementMp3 = document.querySelector("#barChargementMp3");
-                //LogManager.debug("Chargés " + Manche.nbSonCharge + " / " + Manche.ddd.length);
                 try {
                     var prgLoadRpt = document.querySelector("#prgLoadRpt");
                     prgLoadRpt.innerHTML = Manche.nbSonCharge + " / " + Manche.ddd.length;
@@ -429,7 +408,6 @@ Manche.preloadAudio = function () {
 }
 
 Manche.preloadAudio000 = function () {
-    //    var i = 0;
     var chemin = "electric_bass_finger-mp3/"; // "electric_bass_pick-mp3/"; // "razzo/bassMp3/"
 
     if (!Manche.nbSonCharge) {
@@ -441,24 +419,12 @@ Manche.preloadAudio000 = function () {
         Manche.creeHtmlChargeMp3(chemin);
 
         // on charge un à un, temporisé.
-        // var indexInter = window.setInterval(function () {
-        //     if (i < Manche.ddd.length) {
-        //         charge(i);
-        //         i++;
-        //     } else {
-        //         window.clearInterval(indexInter);
-        //     }
-        //     // !!! 1000... 5 
-        //     // }, Tablette.mobile_b ? 1000 : 5);
-        //     //}, Tablette.mobile_b ? 10 : 5);
-        // }, Tablette.mobile_b ? 5 : 1);
 
     }
 }
 
 Manche.creeHtmlChargeMp3 = function (chemin) {
 
-    //        DebugBox.addHtml("Charge MP3 : " + i);
     for (var i = 0; i < Manche.ddd.length; i++) {
         recupMP3.innerHTML += "<audio preload='metadata' id='" + Manche.ddd[i] + "_mp3'>" +
             "<source src='soundfont/" + chemin + Manche.ddd[i] + ".mp3' type='audio/mpeg' />" +
@@ -467,23 +433,16 @@ Manche.creeHtmlChargeMp3 = function (chemin) {
         // }
         // //LogManager.debug("Charge son : " + Manche.ddd[i]);
 
-        // for (var i = 0; i < Manche.ddd.length; i++) {
         eval(Manche.ddd[i] + "_mp3").addEventListener("loadeddata", function () {
             Manche.nbSonCharge++;
             var barChargementMp3 = document.querySelector("#barChargementMp3");
-            //LogManager.debug("Chargés " + Manche.nbSonCharge + " / " + Manche.ddd.length);
             try {
-                // var prgLoadRpt = document.querySelector("#prgLoadRpt");
-                // prgLoadRpt.innerHTML = Manche.nbSonCharge + " / " + Manche.ddd.length;
-                //
 
                 if (Manche.nbSonCharge === 45) {
-                    // barChargementMp3.style.opacity = 0.4;
                 }
 
                 barChargementMp3.style.width = 100 * Manche.nbSonCharge / (Manche.ddd.length - 1) + "%";
                 if (Manche.nbSonCharge >= Manche.ddd.length - 3) {
-                    //barChargementMp3.style.opacity = 0;
                     prgLoadRpt.innerHTML = "";
                     LogManager.debug("Sons Chargés");
                     //
@@ -564,7 +523,6 @@ Manche.setOpacity = function (v) {
         elem.style.opacity = (1 - v / 100) * 2 / 3 + 0.333;
 
         // 0.5 -> 1
-        // elem.style.opacity = (v / 100) / 2 + 0.5;
     });
 
 }

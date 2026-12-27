@@ -158,20 +158,6 @@ AMP.sonParInstr = function() {
         case "choixIns_Bj":
           AMP.instruMonof = Sampler.instrument(AMP.actx, 'basse');
           break;
-          // case "choixIns_G":
-          //     AMP.instruMonof = new Soundfont.instrument(AMP.actx,
-          //         './soundfont/asset/acoustic_guitar_nylon-ogg.js');
-          //     break;
-          // case "choixIns_V":
-          //     // Violon
-          //     AMP.instruMonof = new Soundfont.instrument(AMP.actx,
-          //         './soundfont/asset/viola-ogg.js');
-          //     break;
-          // case "choixIns_Bj":
-          //     // Banjo
-          //     AMP.instruMonof = new Soundfont.instrument(AMP.actx,
-          //         './soundfont/asset/banjo-ogg.js');
-          //     break;
         default:
           // // console.log("**** Boulette " + Manche.nomInstrument);
       }
@@ -187,7 +173,6 @@ AMP.upDown = function(v) {
   if (AMP.trsp_val > 60) {
     AMP.trsp_val = 60;
   }
-  //upDwn_span.innerHTML = AMP.trsp_val;
 };
 
 
@@ -206,28 +191,17 @@ AMP.metronome_fx = function() {
   }
 };
 
-// if (playPromise !== null){
-//     playPromise.catch(() => { media.play(); })
-// }
 
 //---------------------------------
 // Appelé parle bouton sur l'IHM
 //
 AMP.playPartocheIHM = function() {
-  //    var btn = document.querySelector("#playStop_btn");
-  //Partoche.dureeMetronome = Ihm_exo.delayBPM; // Math.round(Partoche.speedPartoche / 4);
-  // // console.log("Partoche.dureeMetronome " + Partoche.dureeMetronome);
 
   if (!Partoche.lecturePartoche_b) {
-    // btn.innerHTML = " &#11200 ";
-    // btn.style.backgroundColor = "#C40";
     Partoche.lecturePartoche_b = true;
     AMP.playPartoche();
-    // Ihm_exo.joueExoClick();
   } else {
     Partoche.lecturePartoche_b = false;
-    // btn.innerHTML = " &#10148 ";
-    // btn.style.backgroundColor = "#0C4";
     AMP.stopPartoche();
     Ihm_glob.stopClick();
   }
@@ -483,7 +457,6 @@ AMP.stopPartoche = function() {
   Partoche.accEnCoursDeLecture = 0;
   AMP._currentHitIndex = 0;
   Partoche.lecturePartoche_b = false;
-//  document.querySelector("#curseurLecture").style.display = "none";
 };
 
 
@@ -543,13 +516,7 @@ AMP.afficheCoup = function(curIndex, hitIdxNow, dureeNote) {
   if (!acc) return; // Si l'accord n'existe pas, on sort de la fonction
   var acc_p = acc.getBoundingClientRect();
 
-  if (hhh < 360 || ratio === 3) {
-    // smartphone
-    var py0 = -127;
-  } else {
-    // tablette PC
-    var py0 = acc_p.top - 730;
-  }
+  var py0 = acc_p.top - 730;
 
   // 
   var d = Partoche.partoche_arr[curIndex].duree / 30 * Partoche.dureeMetronome;
@@ -558,21 +525,9 @@ AMP.afficheCoup = function(curIndex, hitIdxNow, dureeNote) {
   //
   var pasPts = acc_p.width / (d / speed);
 
-  // // // console.log("pasPts : " + pasPts + " scroll " + scroool0);
-  //
-  // Curseur
   var left = 0;
-  //
-  //
-  // var topRef = lesAccMemo.scrollTop;
   Partoche.pointeurTimerId = window.setInterval(() => {
     left += pasPts;
-    //var ssss = 0; //(document.querySelector("#paartoche_div").scrollLeft);// - scroool0);
-    // // // console.log("ssss " + ssss)
-    // if (topRef != lesAccMemo.scrollTop) {
-    //     topRef = lesAccMemo.scrollTop;
-    // }
-    // alert();
   }, speed);
 
   // Mise à jour du manche + anticipation 1 TEMPS AVANT le changement d'accord.
@@ -650,7 +605,6 @@ AMP.afficheCoup = function(curIndex, hitIdxNow, dureeNote) {
 // click sur le bouton de choix d'un accord
 //
 AMP.joueLAccord = function(notes_arr) {
-  //DebugBox.addHtml("MIDI ::: AMP.joueLAccord");
   var acc_trsp = AMP.transposage(Manche.noteSelect, notes_arr);
 
   var hauteur_acc = [];
@@ -727,7 +681,6 @@ AMP.joueArPege_I = function(p, speed) {
 // Appelé parle bouton dans la partoche ARPEGE
 //
 AMP.joueArPege_P = function(p, speed) {
-  //DebugBox.addHtml("MIDI ::: AMP.joueArPege_P");
   var acc_trsp;
 
   if (Partoche.partoche_arr[p]) {
@@ -743,7 +696,6 @@ AMP.joueArPege_P = function(p, speed) {
 // Mini séquenceur
 //
 AMP.joueAccordNoteANote = function(acc_arr, speed) {
-  //DebugBox.addHtml("MIDI ::: AMP.joueAccordNoteANote");
 
   // // // console.log("acc_arr.length : " + acc_arr.length);
 
@@ -820,14 +772,8 @@ AMP.joueAccordNoteANote = function(acc_arr, speed) {
 //------------------------------------------------ MIDI
 // Joue une NOTE.
 AMP.sonAccMidi = function(hauteurNote) {
-  //DebugBox.addHtml("MIDI ::: AMP.sonAccMidi");
-  // var delay = 0; // play one note every quarter second
   var note = hauteurNote + AMP.trsp_val; // the MIDI note
-  // var velocity = 60; // how hard the note hits
   // play the note
-  // MIDI.setVolume(0, AMP.volumeMidi);
-  // MIDI.noteOn(0, note, velocity, delay);
-  // MIDI.noteOff(0, note, delay + 4.75);
 
   (AMP.ensurePiano ? AMP.ensurePiano() : AMP.instruPiano).then(function(piano) {
     piano.play(note, AMP.actx.currentTime, { gain: AMP.volumeMidi }).stop(AMP.actx.currentTime + 4.75);
@@ -854,17 +800,6 @@ AMP.joueUneNoteDuree = function(hauteurNote, duree) {
 };
 
 
-// AMP.joueUneNoteMp3 = function (hauteurNote) {
-//     ////DebugBox.addHtml("MP3 ::: AMP.joueUneNoteMp3");
-//     try {
-//         var sonAJouer = eval(Manche.ddd[hauteurNote] + "_mp3");
-//         sonAJouer.volume = AudioIN.volumeOut;
-//         sonAJouer.currentTime = 0;
-//         sonAJouer.play();
-//     } catch (e) {
-//         // // console.log("MP3 ::: AMP.joueUneNoteMp3 : %o", e);
-//     }
-// };
 
 /**
  * 

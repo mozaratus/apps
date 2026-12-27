@@ -16,7 +16,6 @@ Oscillo.init = function () {
 };
 
 Oscillo.ondes_draw_fx = function () {
-    // visuArr(Oscillo.caTourne);
 
     // Dessin de l'onde dans le canvas ou pas...
     Diapa.visu_ctx.clearRect(0, 0, Diapa.canvas.width, Diapa.canvas.height);
@@ -46,7 +45,6 @@ Oscillo.ondes_draw_fx = function () {
 
     //---------------------------------------------------------
     // On mémorise      noté jouée 
-    // if (AudioIN.freq_actu.amplitude > AudioIN.dbAmpCut) {
     Diapa.note_span.innerHTML = AudioIN.noteFromPitch(AudioIN.freq_actu.freq); //Oscillo.freq);
 
 

@@ -41,9 +41,6 @@
     position: relative;
 }
 #hautBas_div div{
-    /* position: absolute;
-    transform: translateX(-50%);
-    left:143px; */
     width: 60px;
     height: 46px;;
 }
@@ -69,28 +66,19 @@ div[id^="choixGD_"] {
     justify-content: space-around;
     background-color: #ccc;
     border: 3px #fff solid;
-    /* border-radius: 0px; */
 }
 
-/* div[id^="choix_"].unSelectCase, div[id^="choix_"].selectCase ,
-div[id^="choixIns_"].unSelectCase, div[id^="choixIns_"].selectCase ,
-div[id^="choixGD_"].unSelectCase, div[id^="choixGD_"].selectCase {
-    / transition: all 200ms ease-in; /
-} */
 
 #choixGD_Gauche, #choixGD_Droite, #choix_hautBas_div_B, #choix_hautBas_div_H{
-    /* width: 39%; */
     display: inline-block;
 }
 
 .unSelectCase {
     border-radius: 0px;
-    /* border: 3px #000 solid !important;  */
     box-shadow: inset 9px 9px 26px rgba(0, 0, 0,.60);
 }
 
 .selectCase {
-    /* box-shadow:inset -6px -6px 42px #fff; */
     border: 3px #57b5dd solid; 
     border-radius: 10px;
 }
@@ -106,10 +94,6 @@ div[id^="choixGD_"].unSelectCase, div[id^="choixGD_"].selectCase {
 
 
 /* @media only screen and (max-width : 900px) and (-webkit-min-device-pixel-ratio: 1) { */
-    /* .instrument > div img{
-        width:110px;
-        height:110px;
-    } */
 /* } */
 
 

@@ -2,25 +2,6 @@
 function destroyClickedElement(event) {
     document.body.removeChild(event.target);
 }
-/*
-function initStorage() {
-    //   Si le localStorage est vide,
-    if (localStorage.getItem("flutes") === null) {
-        console.debug("premier passage");
-        // premier accès au site, onsauvegarde les flutes étalons des références.
-        //   Si le localStorage est vide,      
-        // localStorage.setItem("flutes", JSON.stringify(lesFlutes_arr));
-        //LogManager.debug("flutes : " + localStorage.getItem("flutes") + " %o", lesFlutes_arr);
-
-    } else {
-        console.debug("récup local storage pour les flûtes");
-        // ou on récupère celle sauvegardée en locale
-        lesFlutes_arr = JSON.parse(localStorage.getItem("flutes"));
-        //console.debug("Les flutes en 'local storage' dans le navigateur : " + localStorage.getItem("flutes"));
-    }
-
-}
-*/
 /**
  * Sauvegarde un champs texte dans le localStorage
  */
@@ -42,7 +23,7 @@ function saveArrAsJsonFile() {
     }
     f = f.substring(0, f.length - 1) + "]";
     LogManager.debug("f : " + f);
-    var textToSave = f; //JSON.stringify(f);
+    var textToSave = f;
 
     //création d'un objet blob (données brutes en string)
     var textToSaveAsBlob = new Blob([textToSave], { type: "text/plain" });
@@ -73,15 +54,8 @@ function read_file_evt(evt) {
 }
 
 function read_file_fx(f) {
-    //    LogManager.debug(f);
-    // $.get(f, function (data) {
-    //     Partoche.partoche_arr = JSON.parse(data);
-    //     // {"fdtal":"C","numMode":3},
-    //     Partoche.affPartoche();
 
-    //     noteSelect = Partoche.partoche_arr[0].fdtal;
 
-    //     numModeSelect = Partoche.partoche_arr[0].numMode;
 
     // }, 'text');
 }

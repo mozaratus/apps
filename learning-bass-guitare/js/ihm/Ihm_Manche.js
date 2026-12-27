@@ -69,13 +69,9 @@ Ihm_Manche.init = function () {
                 console.error('❌ #manche_sec non trouvé pour le canvas');
             }
             
-            // Utiliser les classes CSS pour les dimensions
-            Ihm_Manche.flc.classList.add('manche-canvas');
-            Ihm_Manche.flc.width = Manche.width;
-            Ihm_Manche.flc.height = Manche.height;
+            // Taille du canvas : voir Ihm_Manche.caleCanvasFleche()
             Ihm_Manche.flc_ctx = Ihm_Manche.flc.getContext("2d");
-            Ihm_Manche.flc_ctx.lineWidth = 2;
-            Ihm_Manche.flc_ctx.strokeStyle = "#FFF";
+            Ihm_Manche.caleCanvasFleche();
         }
         
         // Réinitialiser divCercle
@@ -115,14 +111,6 @@ Ihm_Manche.modeNoteCouleur = 0;
 // pos XY
 Ihm_Manche.posNotePourFl_arr = [];
 // dégardé dans la note
-// Ihm_Manche.degradeFdtalAvecBlanc_arr = [
-//     "linear-gradient(to bottom, hsla(0,0%,100%,1) 0%,hsla(0,0%,100%,1) 50%,hsla(0,0%,0%,1) 51%,hsla(0,0%,0%,1) 100%)",
-//     "linear-gradient(-45deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(45deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(180deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(180deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 10%,hsla(0,0%,100%,1) 21%,,hsla(0,0%,50%,1) 70%,hsla(0,0%,100%,1) 100%)"
-// ]
-//
 Ihm_Manche.imgAcc_arr = ["0", // ,hsl(50,50%,100%) 51%
     "radial-gradient(ellipse at center, #000 0%, #800 20%, #F00 69%)", // fdtal
     //    "radial-gradient(ellipse at center, hsl(0,0%,0%) 0%, hsl(0,0%,50%) 50%, hsl(0,0%,100%) 100%)", // fdtal
@@ -140,19 +128,6 @@ Ihm_Manche.imgAcc_arr = ["0", // ,hsl(50,50%,100%) 51%
 
 
 
-// Ihm_Manche.degradeFdtalGris_arr = ["0", // ,hsl(50,50%,100%) 51%
-//     "radial-gradient(ellipse at center, #000 0%, #666 50%, #fff 80%, #fff 100%)", // fdtal
-//     //    "radial-gradient(ellipse at center, hsl(0,0%,0%) 0%, hsl(0,0%,50%) 50%, hsl(0,0%,100%) 100%)", // fdtal
-//     //"linear-gradient(to bottom, hsla(0,0%,60%,1) 0%,hsla(0,0%,60%,1) 50%,hsla(0,0%,0%,1) 51%,hsla(0,0%,0%,1) 100%)", // fdtal
-//     "linear-gradient(to bottom, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 2de
-//     "linear-gradient(-30deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 50%,hsla(0,0%,20%,1) 51%,hsla(0,0%,20%,1) 100%)", // 3ce
-//     "linear-gradient(to top, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 4te
-//     "linear-gradient(90deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 50%,hsla(0,0%,20%,1) 51%,hsla(0,0%,20%,1) 100%)", // 5te
-//     "linear-gradient(45deg, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 6te
-//     "linear-gradient(180deg, hsla(0,0%,20%,1) 0%,hsla(0,0%,20%,1) 50%,hsla(0,0%,50%,1) 51%,hsla(0,0%,50%,1) 100%)", // 7ème
-//     //
-//     "linear-gradient(180deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 10%,hsla(0,0%,20%,1) 21%,hsla(10,60%,60%,1) 70%, hsla(0,0%,20%,1) 100%)"
-// ]
 
 // couleur du texte de la note... de l'accord.
 Ihm_Manche.borderForDegradeFdtal_arr = [
@@ -231,8 +206,6 @@ Ihm_Manche.couleurDfltCanv_arr = [
     "hsl(140, 0%, 95%)100%"]; /*  */
 
 Ihm_Manche.switchBgColorAcc = function (check_b) {
-    // var bool = check_b; //.querySelector("input").checked;
-    // LogManager.debug(bool);
     if (check_b) {
         Ihm_Manche.modeNoteCouleur = 0;
     } else {
@@ -276,7 +249,6 @@ Ihm_Manche.cerclesPos_arrow = function (noteIndex) {
         var noteIndex = currentNoteIndex;
         
         // LOG : Vérifier quelle note est pointée
-        // console.log('🎯 Cercle positionné sur note index:', noteIndex, 'noteEncours:', Ihm_exo.noteEncours);
         
         // Vérifier que la note existe
         if (!JoueExo.exoAccENCours_arr[JoueExo.numExo][noteIndex]) {
@@ -431,8 +403,6 @@ Ihm_Manche.cercles_arrowEcouteStart = function () {
         }
     }, 5000);
 
-    // LogManager.debug("Ihm_Manche.cercles_arrow");
-    //
     if (!AudioIN.audioActif_b) {
         AudioIN.on();
     }
@@ -445,7 +415,6 @@ Ihm_Manche.cercles_arrowEcouteStart = function () {
         // if bonne FDTAL jouée... start 
         for (var nj = 0; nj < Manche.noteJouee_arr.length; nj++) {
             if (Manche.noteJouee_arr[nj].note === JoueExo.exoAccENCours_arr[JoueExo.numExo][0].note) {
-                // window.setTimeout(() => {                    
                 Ihm_Manche.stopAttenteEcoute();
                 // }, 500);
                 // on démarre l'exo
@@ -471,13 +440,9 @@ Ihm_Manche.cercles_arrowHide = function () {
         }
         
         // CORRECTION : Ne plus supprimer la classe d'animation pour garder la rotation
-        // Ihm_Manche.divCercle.classList.remove('tourneCerclesFleches');
         
         // CORRECTION : Ne jamais cacher le cercle complètement
         // Garder la flèche visible même après l'exercice
-        // if (!JoueExo.play_b) {
-        //     Ihm_Manche.divCercle.style.top = "-1000px";
-        // }
         
         // CORRECTION : Forcer la visibilité de la flèche après l'exercice
         setTimeout(() => {
@@ -492,77 +457,160 @@ Ihm_Manche.cercles_arrowHide = function () {
     }
 }
 
+/** Marge du canvas autour du manche : les cordes à vide sont en dehors du bois */
+Ihm_Manche.FLECHE_MARGE = 40;
+
+/**
+ * Cale le canvas des flèches sur le manche affiché (rotation d'écran comprise),
+ * avec une marge tout autour et la densité de pixels de l'écran.
+ * Redimensionner le canvas l'efface : on ne le fait que si la taille a changé.
+ */
+Ihm_Manche.caleCanvasFleche = function () {
+    const manche = document.querySelector('#manche_sec');
+    const flc = Ihm_Manche.flc;
+    if (!manche || !flc) return 1;
+    const marge = Ihm_Manche.FLECHE_MARGE;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const w = manche.clientWidth + 2 * marge;
+    const h = manche.clientHeight + 2 * marge;
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (flc.width !== pw || flc.height !== ph) {
+        flc.width = pw;
+        flc.height = ph;
+    }
+    flc.style.width = w + 'px';
+    flc.style.height = h + 'px';
+    return dpr;
+};
+
+/** Somme des opacités des notes affichées à moins de `portee` px d'un point du manche */
+Ihm_Manche.notesAutourDe = function (x, y, portee) {
+    const manche = document.querySelector('#manche_sec').getBoundingClientRect();
+    let total = 0;
+    document.querySelectorAll("#manche_sec div[id^='noteAcc_']").forEach(function (el) {
+        const opacite = parseFloat(el.style.opacity) || 0;
+        if (opacite < 0.1) return;
+        const r = el.getBoundingClientRect();
+        const ex = r.left + r.width / 2 - manche.left - x;
+        const ey = r.top + r.height / 2 - manche.top - y;
+        if (Math.hypot(ex, ey) < portee) total += opacite;
+    });
+    return total;
+};
+
+/**
+ * Dessine LA flèche qui va d'une note à la suivante (l'ancienne est effacée).
+ * Les coordonnées sont les centres des deux notes, relatives à #manche_sec.
+ * - notes éloignées : flèche droite, de bord à bord ;
+ * - notes qui se touchent (cases serrées, cordes voisines) : flèche courbe,
+ *   qui passe par-dessus au lieu d'être cachée entre les deux.
+ */
 Ihm_Manche.canvas_arrow = function (ctx, fromx, fromy, tox, toy) {
     try {
-        // console.log('🎯 Coordonnées reçues:', fromx, fromy, '→', tox, toy);
-        
-        const distance = Math.sqrt(Math.pow(tox - fromx, 2) + Math.pow(toy - fromy, 2));
-        const angle = Math.atan2(toy - fromy, tox - fromx);
-        
-        const noteRadius = 12.5;
-        
-        // Départ juste au bord extérieur du cercle source (très proche)
-        const startDistance = noteRadius + 0.5;
-        let startX = fromx;
-        let startY = fromy;
-        if (distance > Math.max(0, startDistance)) {
-            startX = fromx + Math.cos(angle) * startDistance;
-            startY = fromy + Math.sin(angle) * startDistance;
-        }
-        
-        // Arrivée suffisamment avant la note cible pour que la pointe ne passe pas dessous
-        const stopDistance = noteRadius + 12;
-        let endX = tox;
-        let endY = toy;
-        if (distance > stopDistance) {
-            endX = tox - Math.cos(angle) * stopDistance;
-            endY = toy - Math.sin(angle) * stopDistance;
-        }
-        
-        // Si même corde, aligner strictement sur la corde en utilisant la posY réelle de la corde
-        const sameString = Math.abs(fromy - toy) <= 6;
-        if (sameString && Array.isArray(Manche.corde_arr) && Manche.corde_arr.length > 0) {
-            // Trouver la posY de corde la plus proche
-            let yAligned = fromy;
-            let minDiff = Infinity;
-            for (let i = 0; i < Manche.corde_arr.length; i++) {
-                const y = Manche.corde_arr[i].posY;
-                const d = Math.abs(y - fromy);
-                if (d < minDiff) { minDiff = d; yAligned = y; }
-            }
-            startY = yAligned;
-            endY = yAligned;
-            console.log('🎯 Même corde détectée, alignement strict sur posY corde:', yAligned);
-        }
-        
+        const dpr = Ihm_Manche.caleCanvasFleche();
+        const marge = Ihm_Manche.FLECHE_MARGE;
+        const conteneur = Ihm_Manche.flc.parentElement;
+
+        const dx = tox - fromx;
+        const dy = toy - fromy;
+        const distance = Math.hypot(dx, dy);
+
+        // Rayon réel d'une note (il change avec la taille de l'écran)
+        const note = document.querySelector("#manche_sec div[id^='noteAcc_'] .cercleNote");
+        const rayon = (note && note.offsetWidth ? note.offsetWidth : 25) / 2;
+
         ctx.save();
-        try {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
+
+        // Même note jouée deux fois : rien à montrer
+        if (distance >= 2) {
+            ctx.setTransform(dpr, 0, 0, dpr, marge * dpr, marge * dpr);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const ux = dx / distance;
+            const uy = dy / distance;
+            const libre = distance - 2 * rayon; // place entre les deux cercles
+            const courbe = libre < 20;
+            const tete = 11;
+            let x0, y0, x1, y1, cx, cy, angle;
+
+            if (!courbe) {
+                const ecart = 3;
+                x0 = fromx + ux * (rayon + ecart);
+                y0 = fromy + uy * (rayon + ecart);
+                x1 = tox - ux * (rayon + ecart);
+                y1 = toy - uy * (rayon + ecart);
+                angle = Math.atan2(dy, dx);
+            } else {
+                // Côté de la courbe : le plus dégagé (elle ne doit pas cacher les notes à jouer) ;
+                // à égalité, vers l'extérieur du manche, ou à droite si les notes sont l'une sous l'autre
+                let nx = uy;
+                let ny = -ux;
+                const horizontal = Math.abs(ny) > 0.35;
+                const versLeBas = (fromy + toy) / 2 > document.querySelector('#manche_sec').clientHeight / 2;
+                if (horizontal ? (ny > 0) !== versLeBas : nx < 0) { nx = -nx; ny = -ny; }
+                const encombrement = function (sens) {
+                    return Ihm_Manche.notesAutourDe(
+                        (fromx + tox) / 2 + sens * nx * 2 * rayon,
+                        (fromy + toy) / 2 + sens * ny * 2 * rayon,
+                        distance / 2 + 1.4 * rayon);
+                };
+                if (encombrement(-1) < encombrement(1) - 0.3) { nx = -nx; ny = -ny; }
+                // Départ et arrivée écartés : la flèche reste lisible même si les notes se chevauchent
+                const ecartement = Math.PI / 5;
+                const c = Math.cos(ecartement);
+                const si = Math.sin(ecartement);
+                x0 = fromx + (nx * c - ux * si) * (rayon + 1);
+                y0 = fromy + (ny * c - uy * si) * (rayon + 1);
+                x1 = tox + (nx * c + ux * si) * (rayon + 2);
+                y1 = toy + (ny * c + uy * si) * (rayon + 2);
+                const bombe = 24;
+                cx = (x0 + x1) / 2 + nx * bombe;
+                cy = (y0 + y1) / 2 + ny * bombe;
+                angle = Math.atan2(y1 - cy, x1 - cx);
+            }
+
+            const tige = function () {
+                ctx.beginPath();
+                ctx.moveTo(x0, y0);
+                if (courbe) {
+                    // s'arrêter à la base de la pointe
+                    ctx.quadraticCurveTo(cx, cy, x1 - Math.cos(angle) * tete * 0.7, y1 - Math.sin(angle) * tete * 0.7);
+                } else {
+                    ctx.lineTo(x1 - ux * tete * 0.7, y1 - uy * tete * 0.7);
+                }
+            };
+            const pointe = function () {
+                const ouverture = Math.PI / 5.5;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x1 - tete * Math.cos(angle - ouverture), y1 - tete * Math.sin(angle - ouverture));
+                ctx.lineTo(x1 - tete * Math.cos(angle + ouverture), y1 - tete * Math.sin(angle + ouverture));
+                ctx.closePath();
+            };
+
+            // Contour sombre puis blanc : lisible sur le bois, les cordes et les notes
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+            ctx.lineWidth = 6;
+            tige(); ctx.stroke();
+            ctx.lineWidth = 3;
+            pointe(); ctx.stroke();
             ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 2.5;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.lineWidth = 3;
+            tige(); ctx.stroke();
+            pointe(); ctx.fill();
 
-            // Dessiner la ligne principale
-            ctx.beginPath();
-            ctx.moveTo(startX, startY);
-            ctx.lineTo(endX, endY);
-            ctx.stroke();
-
-            // Pointe de flèche
-            const headlen = 12;
-            const ac1 = headlen * Math.cos(angle - Math.PI / 6);
-            const as1 = headlen * Math.sin(angle - Math.PI / 6);
-            const ac2 = headlen * Math.cos(angle + Math.PI / 6);
-            const as2 = headlen * Math.sin(angle + Math.PI / 6);
-            ctx.beginPath();
-            ctx.moveTo(endX, endY);
-            ctx.lineTo(endX - ac1, endY - as1);
-            ctx.moveTo(endX, endY);
-            ctx.lineTo(endX - ac2, endY - as2);
-            ctx.stroke();
-        } finally {
-            ctx.restore();
+            // La courbe passe devant les notes ; la flèche droite derrière,
+            // sauf si une autre note allumée cacherait sa pointe
+            const devant = courbe || Ihm_Manche.notesAutourDe(x1, y1, rayon) > 0.5;
+            if (conteneur) conteneur.classList.toggle('fleche-devant', devant);
         }
-        
-        // console.log('🎯 Flèche dessinée: départ=(' + startX + ',' + startY + ') arrivée=(' + endX + ',' + endY + ')');
+        ctx.restore();
+        ctx.beginPath(); // les appelants font stroke() ensuite : ne rien retracer
     } catch (error) {
         console.error('❌ Erreur dans canvas_arrow:', error);
     }
@@ -587,7 +635,6 @@ Ihm_Manche.dessinFrettes = function () {
 
     var largeurMoyFret = Math.round(Manche.width / Manche.nbFrettes);
     Manche.largeurDoigt = (Manche.width / Manche.nbFrettes) / 2;
-    //LogManager.debug("largeurMoyFret : " + largeurMoyFret);
 
     // création des frettes
     for (var f = 0; f < Manche.nbFrettes; f++) {
@@ -595,7 +642,6 @@ Ihm_Manche.dessinFrettes = function () {
         var max = 1.4;
         var min = max - 1.05;
         var k = max - min * (f + 1) / Manche.nbFrettes;
-        // LogManager.debug("k : " + k);
 
         Manche.frette_arr[f] = {};
         Manche.frette_arr[f].posX = Math.ceil((f + 0) * largeurMoyFret * k);
@@ -766,28 +812,11 @@ Ihm_Manche.dessinCordes = function () {
 
     }
     // 🚫 SUPPRIMÉ : Anciens éléments blinkDoigt qui ne sont plus utilisés
-    // for (var c = 0; c < Manche.nbCordes; c++) {
-    //     html += "<div class='blinkDoigt' id='unDoigt_" + c + "'>" +
-    //         "<span></span>" +
-    //         "</div>";
-    // }
-    //
     cordeFretDiams.innerHTML += html;
     console.log('🎸 Cordes créées:', Manche.nbCordes, 'cordes');
     console.log('🎸 HTML des cordes:', html.substring(0, 200) + '...');
     // 🚫 SUPPRIMÉ : Positionnement des anciens éléments blinkDoigt
-    // for (var c = 0; c < Manche.nbCordes; c++) {
-    //     var doigtElem = document.querySelector("#unDoigt_" + c);
-    //     if (doigtElem) {
-    //         doigtElem.style.top = (Manche.corde_arr[c].posY - 15) + "px";
-    //     }
-    // }
 
-    // if (!Manche.largeurDoigt) {
-    //     var bbox = document.querySelector("#unDoigt_0");
-    //     var box = bbox.getBoundingClientRect();
-    //     Manche.largeurDoigt = box.width;
-    // }
 
 };
 
@@ -853,7 +882,6 @@ Ihm_Manche.modeDetailAccShow = function () {
     } catch (error) { }
 }
 Ihm_Manche.affDetailAcc = function () {
-    // return;
     //---------------------------------------------------------------
     // Permet l'ajout (+) de cet acc à la partoche. 
     html = "";
@@ -877,17 +905,12 @@ Ihm_Manche.affDetailAcc = function () {
 
     html += "<span class='joueAccCourant_btn'>";
     html += " <span class='joueAccord acc cliclic' ";
-    // html += "   onclick='AMP.joueAccord_P(0)'";
     html += " ><img src='img/icone/joueAccord.svg' class='cliclic' width='20' height='32'/></span>";
 
     html += " <span class='joueAccord arpege cliclic' ";
-    // html += "   onclick='AMP.joueArPege_P(0,500)'";
     html += " ><img src='img/icone/joueArpege.svg' class='cliclic' width='40' height='32'/></span>";
     html += "</span>";
 
-    // html += "<span class='pour_seq_sec valid cliclic' ";
-    // html += " onclick = 'Partoche.before_memorise(\"" + Manche.accTrsp[0] + "\", " + Partoche.typeAcc_arr[Partoche.numModeSelect].num + ");' ";
-    // html += " /> + </span>";
 
     html += "</div>";
 
@@ -918,10 +941,10 @@ Ihm_Manche.affDetailAccExo = function () {
         // Aff Récap Fondamentale et accord
         html += "<div id='affModeDetail' " +
             "class='detailAccord pour_seq_sec pour_exoArpege_sec pour_choixNoteAccord_sec' ><b>" +
-            JoueExo.exoAccENCours_arr[JoueExo.numExo][0].note + "</b>"; // + " " + Partoche.typeAcc_arr[Partoche.numModeSelect].mode + "<br />";
+            JoueExo.exoAccENCours_arr[JoueExo.numExo][0].note + "</b>";
 
         for (var i = 1; i < JoueExo.exoAccENCours_arr[JoueExo.numExo].length; i++) {
-            var interv = 0; //Partoche.typeAcc_arr[Partoche.numModeSelect].interv_arr[i];
+            var interv = 0;
             html += "<span>";
             html += "<span>&nbsp;" + JoueExo.exoAccENCours_arr[JoueExo.numExo][i].note;
             html += "</span>";
@@ -985,13 +1008,11 @@ Ihm_Manche.creeNotesEtAcc = function () {
         Ihm_Manche.showNote(this, 0.01);
     }
     function Manche_clickUneNote() {
-        // console.warn('this %o', this)
         var _f = this.getAttribute("data-f");
         var _c = this.getAttribute("data-c");
         Manche.clickUneNote(Manche.frette_corde_notes_arr[_f][_c].note, _f, _c);
     }
     function Manche_clickBougeNote() {
-        // console.warn('this %o', this)
         var _f = this.getAttribute("data-f");
         var _c = this.getAttribute("data-c");
         Manche.clickBougeNote(Manche.frette_corde_notes_arr[_f][_c].note, _f, _c);
@@ -1026,22 +1047,15 @@ Ihm_Manche.creeNotesEtAcc = function () {
 
                 if (qui !== "noteAcc") {
                     html += "class='cliclic' data-f='" + f + "' data-c='" + c + "' ";
-                    // + "onmouseover='Ihm_Manche.showNote(this, 1);' "
-                    // + "onmouseout='Ihm_Manche.showNote(this, 0.01);' ";
-                    // html += " onmousedown='Manche.mouseDwnUneNote(\"" + Manche.frette_corde_notes_arr[f][c].note + "\", " + f + "," + c + ")' ";
-                    // html += " onmousedown='Manche.clickUneNote(\"" + Manche.frette_corde_notes_arr[f][c].note + "\", " + f + "," + c + ")' ";
-                    // html += " onmousemove='Manche.clickBougeNote(\"" + Manche.frette_corde_notes_arr[f][c].note + "\", " + f + "," + c + ")' ";
                 }
 
                 html += "style='opacity:0; top:" + (Manche.corde_arr[c] && Manche.corde_arr[c].posY ? Manche.corde_arr[c].posY - 10 : 0) + "px; ";
-                //            html += sens + ":" + (Manche.frette_arr[f].posX - marge_frete_doigt) + "px; ";
 
                 // on positionne et dimensionne la zone réactive à la souris.
                 if (!f) {
                     if (Manche.frette_arr[f] && Number.isFinite(Manche.frette_arr[f].posX)) {
                         html += Manche.sens + ":" + (Manche.frette_arr[f].posX - 25) + "px; ";
                     } else {
-                        // console.warn('⚠️ Manche.frette_arr[' + f + '] ou posX non défini');
                         html += Manche.sens + ":0px; ";
                     }
                 } else {
@@ -1053,7 +1067,6 @@ Ihm_Manche.creeNotesEtAcc = function () {
                         }
                         html += " height:25px;  width:" + (Manche.frette_arr[f].posX - Manche.frette_arr[f - 1].posX) + "px; ";
                     } else {
-                        // console.warn('⚠️ Manche.frette_arr[' + f + '] ou Manche.frette_arr[' + (f-1) + '] non défini');
                         html += Manche.sens + ":0px; height:25px; width:50px; ";
                     }
                 }
@@ -1070,15 +1083,10 @@ Ihm_Manche.creeNotesEtAcc = function () {
                 }
 
                 html += "border:1px solid " + "#fff;'";
-                //Ihm_Manche.couleurDfltCOMP_arr[Ihm_Manche.couleurDflt_arr.length - 1] + ";'";
                 html += ">";
                 html += "   <span class='nomNote' >";
 
                 //on affiche la note ou la freq dans le cercle.
-                // 
-                // if (Manche.choixVisuFreqNote === "freq") {
-                //     html += Math.round(Manche.frette_corde_notes_arr[f][c].freq);
-                // } else {
                 if (Manche.frette_corde_notes_arr && Manche.frette_corde_notes_arr[f] && Manche.frette_corde_notes_arr[f][c] && typeof Manche.frette_corde_notes_arr[f][c].note !== 'undefined') {
                     html += Manche.frette_corde_notes_arr[f][c].note;
                 } else {
@@ -1100,7 +1108,6 @@ Ihm_Manche.creeNotesEtAcc = function () {
     console.timeEnd('[PERF][creeNotesEtAcc] build HTML notes');
 
     // LEs events des touches (note_) sur le manche
-    // if (Ihm_Manche.premierPassageEvent_b) {
     for (var c = 0; c < Manche.nbCordes; c++) {
         for (var f = 0; f < Manche.nbFrettes; f++) {
             //
@@ -1165,7 +1172,6 @@ Ihm_Manche.creeNotesEtAcc = function () {
     }, 200); // Délai augmenté pour s'assurer que tout est initialisé
 
     document.querySelectorAll('.doigt').forEach(function (e) {
-        //LogManager.debug("e : %o", e);
         e.style.width = Math.round(Manche.width / (Manche.nbFrettes + 1)) + "px";
 
     });
@@ -1183,9 +1189,7 @@ Ihm_Manche.creeNotesEtAcc = function () {
 Ihm_Manche.majManche = function (note, numMode, partoche) {
     Manche.noteSelect = note;
     Partoche.numModeSelect = numMode;
-    //
     // pas visible...
-    // Ihm_PianoAcc_Bouton.activeToucheMarker();
 
     Manche.afficheAccord({
         "note": note,
@@ -1193,9 +1197,6 @@ Ihm_Manche.majManche = function (note, numMode, partoche) {
         "mode": Partoche.typeAcc_arr[numMode].mode
     });
 
-    // document.querySelectorAll("td[id^='partoche_']").forEach(element => {
-    //     element.style.borderColor = "#666";
-    // });
 };
 
 /**
@@ -1215,7 +1216,6 @@ Ihm_Manche.afficheNote = function (note) {
     for (var c = 0; c < Manche.nbCordes; c++) {
         for (var f = 0; f < Manche.nbFrettes; f++) {
             if (Manche.frette_corde_notes_arr[f][c].note === note) {
-                //                Ihm_Manche.visuTempo("#note_" + f + "_" + c);
                 Ihm_Manche.visuPasTempo("#note_" + f + "_" + c);
             }
         }
@@ -1231,7 +1231,6 @@ Ihm_Manche.afficheNoteTempo = function (note) {
     for (var c = 0; c < Manche.nbCordes; c++) {
         for (var f = 0; f < Manche.nbFrettes; f++) {
             if (Manche.frette_corde_notes_arr[f][c].note === note) {
-                //                Ihm_Manche.visuTempo("#note_" + f + "_" + c);
                 Ihm_Manche.visuTempo("#note_" + f + "_" + c);
             }
         }
@@ -1295,7 +1294,6 @@ Ihm_Manche.opacityToutesNotesAcc = function (op, acc_arr) {
     for (var c = 0; c < Manche.nbCordes; c++) {
         for (var f = 0; f < Manche.nbFrettes; f++) {
             for (var i = 0; i < Manche.accTrsp.length; i++) {
-                //                if (Manche.frette_corde_notes_arr[f][c].note === Manche.accTrsp[i]) {
                 if (Manche.frette_corde_notes_arr[f][c].note === acc_arr[i]) {
                     document.querySelector("#noteAcc_" + f + "_" + c).style.opacity = op;
                 }

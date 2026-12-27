@@ -772,31 +772,24 @@ CloodSql.initEvent = function() {
 
   document.querySelector('#newPartition').addEventListener('click', function(event) {
     const now = Date.now();
-    // console.log("=== Clic sur newPartition ===");
-    // console.log("Temps depuis dernier clic:", now - lastClickTime);
-    // console.log("isCreatingPartition globale:", isCreatingPartition);
 
     event.stopPropagation();
     event.preventDefault(); // Empêcher l'action par défaut (potentiellement lier à l'évènement de confirmation) et la propagation.
 
     // Empêcher le double déclenchement de l'événement Clic trop rapide sur le bouton
     if (now - lastClickTime < 500) {
-       // console.log("Clic bouton trop rapide, ignoré.");
        return;
     }
     lastClickTime = now;
 
     // Si un processus de création est déjà en cours (flag défini au début du prompt), ignorer ce clic.
     if (isCreatingPartition) {
-      // console.log("Processus de création (prompt) déjà en cours, ignoré.");
       return;
     }
 
     // Définir le flag global juste avant d'ouvrir le prompt
     isCreatingPartition = true;
-    // console.log("Flag isCreatingPartition défini à true avant prompt.");
 
-    // console.log("=== Ouverture du prompt de création ===");
 
     // On retire l'écouteur de cache pour que le clic sur OK/Cancel du prompt ne le déclenche pas
     window.removeEventListener('click', Ihm_glob.cacheSauvegarde);
@@ -804,7 +797,6 @@ CloodSql.initEvent = function() {
     // Désactiver temporairement le bouton pendant que le prompt est ouvert et que le processus s'exécute.
     const newPartitionBtn = document.querySelector('#newPartition');
     if(newPartitionBtn) newPartitionBtn.style.pointerEvents = 'none';
-    // console.log("Bouton newPartition désactivé.");
 
     Confirm.prompt("<img src='img/confirm/questionTriangle.svg' width='50' />",
       "<div class='titreEditP'>" + CloodSql.t("newPartitionTitle") + "</div>" +
@@ -812,8 +804,6 @@ CloodSql.initEvent = function() {
       "<img class='mrc2smart' src='img/confirm/_moceauSmart.svg' width='260' />",
       // Callback de confirmation (quand l'utilisateur clique sur OK)
       async function() {
-        // console.log("--- Début du callback de confirmation --- Nouvelle partition");
-        // console.log("isCreatingPartition au début du callback:", isCreatingPartition);
 
         // *** Logique CRITIQUE pour éviter les doublons si le callback est appelé plusieurs fois ***
         // Si le flag global n'est PAS true ici, cela signifie que ce n'est pas le premier appel légitime
@@ -825,14 +815,12 @@ CloodSql.initEvent = function() {
             const btn = document.querySelector('#newPartition');
             if(btn) btn.style.pointerEvents = 'auto';
             window.addEventListener('click', Ihm_glob.cacheSauvegarde); // Ré-ajouter l'écouteur de cache
-            // console.log("=== Processus création partition ignoré (état inattendu) ===");
             return;
         }
 
         // A partir d'ici, nous savons que c'est le premier appel légitime du callback pour ce cycle.
 
         const newName = document.getElementById('filname_id').value;
-        // console.log("Confirmation de création - Nom:", newName);
 
         if (newName && newName.trim() !== '') {
           // Réinitialiser complètement Partoche.partoche_arr avec un seul accord C
@@ -849,43 +837,34 @@ CloodSql.initEvent = function() {
 
           // Sauvegarder la nouvelle partition
           CloodSql.actionEncours = "NEW";
-          // console.log("Action en cours:", CloodSql.actionEncours);
 
           try {
             // Transformer les données en JSON
             const t = CloodSql.transformArr2Txt(Partoche.partoche_arr);
 
             // Insérer directement dans la base de données
-            // console.log("Appel à Sqll.insertPartoche pour:", newName);
             const newId = await Sqll.insertPartoche(newName, t);
             CloodSql.numPSelect = newId;
-            // console.log("Insertion terminée.");
 
             // --- Insertion réussie, réinitialiser le flag et réactiver le bouton ICI ---
             isCreatingPartition = false;
-            // console.log("Flag isCreatingPartition défini à false IMMÉDIATEMENT après insertion.");
             const btn = document.querySelector('#newPartition');
             if(btn) btn.style.pointerEvents = 'auto';
-            // console.log("Bouton newPartition réactivé après insertion.");
 
             // Attendre que la liste soit mise à jour après insertion
             window.setTimeout(() => {
-              // console.log("Mise à jour de la liste des partitions...");
               CloodSql.getLesData();
 
               // Attendre que les données soient récupérées et la liste générée
               window.setTimeout(() => {
-                // console.log("Liste mise à jour. Chargement de la dernière partition...");
                 // Charger la dernière partition créée
                 const lastPartition = CloodSql.recup_arr[CloodSql.recup_arr.length - 1];
-                // console.log("Dernière partition dans recup_arr:", lastPartition ? lastPartition.id + " - " + lastPartition.nom : "non trouvée");
 
                 if (lastPartition) {
                   // Mettre à jour l'index de la partition sélectionnée
                   CloodSql.numPSelect = lastPartition.id;
 
                   // Charger la partition et mettre à jour l'IHM
-                  // console.log("Chargement et affichage de la partition ID:", lastPartition.id);
                   Sqll.loadPartoche(lastPartition.id);
 
                   // Mettre à jour l'affichage de la liste (pour l'élément sélectionné)
@@ -906,7 +885,6 @@ CloodSql.initEvent = function() {
                 // --- Fin du processus réussi (reste de l'UI) ---
                 // Ré-ajouter l'écouteur de cache ici à la fin du processus asynchrone
                 window.addEventListener('click', Ihm_glob.cacheSauvegarde); 
-                // console.log("=== Fin processus création partition ===");
               }, 200); // Attendre un peu après getLesData
             }, 100); // Attendre un peu après l'insertion
 
@@ -917,39 +895,29 @@ CloodSql.initEvent = function() {
             // --- Fin du processus avec erreur ---
             // Réinitialiser le flag global et réactiver le bouton en cas d'erreur
             isCreatingPartition = false;
-            // console.log("Flag isCreatingPartition défini à false (erreur).");
             const btn = document.querySelector('#newPartition');
             if(btn) btn.style.pointerEvents = 'auto';
-            // console.log("Bouton newPartition réactivé après erreur.");
             window.addEventListener('click', Ihm_glob.cacheSauvegarde); // Ré-ajouter l'écouteur de cache
-            // console.log("=== Fin processus création partition avec erreur ===");
           }
         } else {
           // Nom vide ou invalide
-          // console.log("Création annulée - Nom invalide");
           // --- Fin du processus annulé (nom invalide) ---
           // Réinitialiser le flag global et réactiver le bouton
           isCreatingPartition = false;
-          // console.log("Flag isCreatingPartition défini à false (nom invalide).");
           const btn = document.querySelector('#newPartition');
           if(btn) btn.style.pointerEvents = 'auto';
           window.addEventListener('click', Ihm_glob.cacheSauvegarde);
-          // console.log("=== Fin processus création partition annulée (nom invalide) ===");
           // Optionnel: Afficher un message d'erreur à l'utilisateur
         }
       },
       // Callback d'annulation (quand l'utilisateur clique sur Cancel)
       function() {
-        // console.log("--- Début du callback d'annulation --- Nouvelle partition");
-        // console.log("Création annulée par l'utilisateur");
         // --- Fin du processus annulé par l'utilisateur ---
         // Réinitialiser le flag global et réactiver le bouton
         isCreatingPartition = false;
-        // console.log("Flag isCreatingPartition défini à false (annulé par utilisateur).");
         const btn = document.querySelector('#newPartition');
         if(btn) btn.style.pointerEvents = 'auto';
         window.addEventListener('click', Ihm_glob.cacheSauvegarde); // Ré-ajouter l'écouteur de cache
-        // console.log("=== Création partition annulée ===");
       });
   });
 
@@ -1117,7 +1085,7 @@ CloodSql.exportDb2TxtFile = function() {
  */
 CloodSql.updateBDAfterImport = function(bd_txt) {
   // // console.log("bd_txt : " + bd_txt);
-  var bd = eval(bd_txt); //JSON.parse(bd_txt);
+  var bd = eval(bd_txt);
   // // console.log("bd : %o", bd);
 
   for (let pp = 0; pp < bd.length; pp++) {
@@ -1453,13 +1421,11 @@ CloodSql.loadPartoche4Arr_FromSqll = function(nom, p_arr_txt) {
   try {
     // Réinitialiser le tableau des accords
     Partoche.partoche_arr = [];
-    // console.log("Partoche.partoche_arr réinitialisé");
     
     // Parser les données
     let parsedData;
     try {
       parsedData = JSON.parse(p_arr_txt);
-      // console.log("Données parsées:", parsedData);
     } catch (parseError) {
       console.error("Erreur de parsing JSON:", parseError);
       // En cas d'erreur, créer une partition vide avec un accord C Majeur
@@ -1509,7 +1475,6 @@ CloodSql.loadPartoche4Arr_FromSqll = function(nom, p_arr_txt) {
       };
     });
     
-    // console.log("Partoche.partoche_arr final:", Partoche.partoche_arr);
     
     // Mettre à jour le nom et l'interface
     Partoche.nameP = nom;
@@ -1576,7 +1541,6 @@ CloodSql.initUpdate_fromSqll = function() {
  * Transform ARR => txt, et <=
  */
 CloodSql.transformArr2Txt = function(arr) {
-    // console.log("Données avant transformation:", arr);
     var f = "[";
     for (var i = 0, max = arr.length; i < max; i++) {
       // Préserver la structure complète de l'objet
@@ -1592,11 +1556,9 @@ CloodSql.transformArr2Txt = function(arr) {
  * 
  */
 CloodSql.transformTxt3Arr = function(p_arr_txt) {
-    // console.log("Données avant transformation dans transformTxt3Arr:", p_arr_txt);
     
     try {
         const parsed = JSON.parse(p_arr_txt);
-        // console.log("Données après parse dans transformTxt3Arr:", parsed);
         
         // S'assurer que nous avons un tableau
         if (!Array.isArray(parsed)) {
@@ -1631,7 +1593,6 @@ CloodSql.savePartoche_arrAsJsonSql = function(arr) {
   return new Promise((resolve, reject) => {
     // Vérifier si une sauvegarde est déjà en cours
     if (CloodSql.isSaving) {
-      // console.log("Une sauvegarde est déjà en cours");
       resolve();
       return;
     }
@@ -1668,7 +1629,6 @@ CloodSql.updateDataEtIhm = function(p_arr_txt) {
   
   try {
     const parsedData = JSON.parse(p_arr_txt);
-    // console.log("Données après parse:", parsedData);
     
     // Transformer les données
     Partoche.partoche_arr = parsedData.map(accord => ({
@@ -1697,8 +1657,6 @@ CloodSql.genereIhmPartoche = function() {
     document.querySelector("#partoche_" + Partoche.numAccEdit + " h4").click();
   } catch (error) {}
 
-  // Partoche.titreUpdate(Partoche.nameP);
-  // // console.log(" Name : " + Partoche.nameP);
 
   // // console.log("cache S 2");
   Ihm_glob.cacheSauvegarde();

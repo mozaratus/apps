@@ -39,7 +39,6 @@ html,
 body {
     padding: 0;
     margin: 0;
-    /* width:824px; */
     height: 100vh;
     overflow-x: hidden;
 }
@@ -89,9 +88,6 @@ body {
 }
 
 
-/* #score_div {
-    font-size: 2em;
-} */
 
 #main {
     min-width: 100%;
@@ -103,7 +99,6 @@ body {
     flex-direction: column;
     top: 0;
     z-index: 5001;
-    /* padding: 40px; */
 }
 
 /* Navigation supérieure pour les exercices - APPARENCE uniquement */
@@ -119,9 +114,6 @@ body {
 }
 
 /* STRUCTURE : Défini par #topExo dans top-exo-nav.css */
-/* .top-exo-nav > * {
-    flex-shrink: 0;
-} */
 
 /* Styles pour les éléments dans topExo */
 .top-exo-nav .btn_fermeSeq {
@@ -151,19 +143,12 @@ body {
 }
 
 /* Styles supprimés car gérés par top-exo-nav.css */
-/* .top-exo-nav #affGrosseNotejouee_sec {
-    order: 5;
-    flex: 1;
-    text-align: center;
-} */
 
 .top-exo-nav .btnJoueExo.playStop {
     order: 6;
     /* Droite */
 }
 
-/* height: 90%; */
-/* display: none; */
 
 #topPage {
     position: relative;
@@ -218,13 +203,9 @@ body {
 }
 
 
-/* #div_lesBoutons {
-    position: relative;
-} */
 
 #audioMicro_sec {
     width: 200px;
-    /* right: 43px; */
     left: 10px;
     position: absolute;
     top: 142px;
@@ -237,7 +218,6 @@ body {
     top: 20px;
     left: 8px;
     flex: 1;
-    /* transition: .3s; */
 }
 
 #audioMicro_sec form {
@@ -277,8 +257,6 @@ body {
 }
 
 #div_micro {
-    /* position: absolute;
-    right: 140px; */
     width: 650px;
     right: 20px;
     display: inline-block;
@@ -295,20 +273,6 @@ body {
     left: 0px;
     width: 100%;
     height: 284px;
-    /* background:
-radial-gradient(black 15%, transparent 16%) 0 0,
-radial-gradient(black 15%, transparent 16%) 8px 8px,
-radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 0 1px,
-radial-gradient(rgba(255,255,255,.1) 15%, transparent 20%) 8px 9px;
-background-color:#555;
-background-size:16px 16px; */
-    /* background:
-radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 0 0,
-radial-gradient(rgba(255,255,255,.01) 15%, transparent 16%) 8px 8px,
-radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 0 1px,
-radial-gradient(rgba(0,0,0,1) 15%, transparent 20%) 8px 9px;
-background-color:#555;
-background-size:16px 16px; */
     background: radial-gradient(#444 30%, transparent 31%) 0 0, radial-gradient(#444 30%, transparent 31%) 8px 8px, radial-gradient(#666 30%, transparent 32%) 0 1px, radial-gradient(#666 30%, transparent 32%) 8px 9px;
     background-color: var(--bg-primary);
     background-size: 16px 16px;
@@ -331,9 +295,6 @@ background-size:16px 16px; */
 #diapa_div span {
     color: var(--color-primary);
     font-size: 3em;
-    /* position: absolute;
-    top:120px;
-    left:150px */
 }
 
 
@@ -341,7 +302,6 @@ background-size:16px 16px; */
     border-radius: 5px;
     border: 1px var(--color-primary) solid;
     background-color: grey;
-    /* box-shadow: inset 2px 2px 5px #333; */
     display: block;
     position: absolute;
     top: 150px;
@@ -350,17 +310,6 @@ background-size:16px 16px; */
 
 /* Styles supprimés car gérés par exercise-timing.css */
 /* Bordure de résultat pour l'affichage de la grosse note */
-/* #affGrosseNotejouee_sec.note-result--correct {
-    border: 3px solid var(--color-success);
-    border-radius: 8px;
-    transition: border-color 150ms ease;
-}
-
-#affGrosseNotejouee_sec.note-result--incorrect {
-    border: 3px solid var(--color-error);
-    border-radius: 8px;
-    transition: border-color 150ms ease;
-} */
 
 .deuze {
     display: inline-block;
@@ -368,7 +317,6 @@ background-size:16px 16px; */
 
 .deuze p {
     letter-spacing: 2px;
-    /* padding-bottom: 20px; */
 }
 
 .cacheInactif {
@@ -505,11 +453,6 @@ background-size:16px 16px; */
 }
 
 
-/* #cadreSpeedPlay_div .form_joueExo .btnsss .repeat_btn{
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-} */
 
 #cadreSpeedPlay_div .btn {
     position: absolute;
@@ -580,7 +523,6 @@ background-size:16px 16px; */
 
 .btn_fermeSeq {
     position: absolute;
-    /* z-index: 1000; */
     left: 10px;
     top: 10px;
     border-radius: 5px;
@@ -733,7 +675,7 @@ background-size:16px 16px; */
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     text-align: center;
-    font-size: clamp(24px, 6vw, 42px);
+    font-size: clamp(24px, 6vw, 32px);
     font-weight: 700;
 }
 
@@ -747,6 +689,13 @@ background-size:16px 16px; */
     border-radius: 12px;
     background: rgba(255, 255, 255, .06);
     white-space: nowrap;
+}
+
+/* Symboles dessinés : même taille sur tous les téléphones (les ✓ ✗ du système débordaient) */
+.modalCadre3Btn_div .result-symbol {
+    flex: none;
+    width: .8em;
+    height: .8em;
 }
 
 .modalCadre3Btn_div .result-correct .result-symbol,
@@ -805,25 +754,17 @@ background-size:16px 16px; */
     justify-content: center;
 }
 
-/* CORRECTION : Styles propres pour les images des boutons */
+/* Images des 3 boutons : même cercle que dans #topExo */
 .modalCadre3Btn_div .btn_fermeSeq.modal img,
 .modalCadre3Btn_div .btnJoueExo.modal img,
 .modalCadre3Btn_div .btnJoueExo.modal1 img {
     transform: none;
     position: static;
     display: block;
-    margin: 0 auto;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
-
-.modalCadre3Btn_div .btn_fermeSeq.modal img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     margin: 0;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
 
 .modalDecompte4 {
@@ -1080,7 +1021,6 @@ xxx {
 
 .btnJoueExo {
     position: absolute;
-    /* z-index: 1000; */
     top: 13px;
     right: 10px;
     font-size: 2.0em;
@@ -1099,7 +1039,6 @@ xxx {
 
 .shdowRed {
     box-shadow: inset 0px 0px 26px rgba(200, 0, 0, .90);
-    /* animation: shadowBlink 2s infinite ease-in-out; */
 }
 
 @keyframes shadowBlink {
@@ -1140,12 +1079,11 @@ xxx {
 .btnJoueExo.modal .decompte {
     position: absolute;
     top: 2px;
-    right: 4px;
-    font-size: 12px;
+    right: 3px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    color: #111;
 }
 
 /* Notification d'erreur microphone discrète */

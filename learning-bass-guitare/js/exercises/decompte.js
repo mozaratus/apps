@@ -5,7 +5,6 @@ function Decompte() { }
 
 Decompte.pos = 0;
 Decompte.countdownValue = 4; // NOUVEAU : Variable pour le décompte visuel
-    // console.log('🎯 Initialisation Decompte.pos:', Decompte.pos); // LOGS SUPPRIMÉS POUR PERFORMANCE
 
 /**
  * Affiche le décompte suivant 4,3,2,1... à chaque appel
@@ -168,8 +167,6 @@ Decompte.stop = function () {
     elem.style.opacity = "1";
   });
   // 🎯 CORRECTION : Ne plus forcer l'affichage du .sp1 pour éviter la superposition
-  // document.querySelector(".modalDecompte4 .sp1").style.display = "block";
-  //
 
   // 1000 indique la fin...
   Decompte.pos = 1000;

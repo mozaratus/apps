@@ -5,14 +5,12 @@
 
 window.TutorielUI = {
   init: function() {
-    // console.log('[TUTO UI] Initialisation de l\'interface...');
     this.createHighlightBox();
     this.createMessageBox();
     this.createNextButton();
   },
 
   createHighlightBox: function() {
-    // console.log('[TUTO UI] Création de la boîte de surbrillance...');
     const highlightBox = document.createElement('div');
     highlightBox.id = 'tutorialHighlightBox';
     highlightBox.style.position = 'fixed';
@@ -38,11 +36,9 @@ window.TutorielUI = {
     document.head.appendChild(style);
     
     document.body.appendChild(highlightBox);
-    // console.log('[TUTO UI] Boîte de surbrillance créée et ajoutée au DOM');
   },
 
   createMessageBox: function() {
-    // console.log('[TUTO UI] Création de la boîte de message...');
     const messageBox = document.createElement('div');
     messageBox.id = 'tutorialMessageBox';
     messageBox.style.position = 'fixed';
@@ -60,11 +56,9 @@ window.TutorielUI = {
     messageBox.style.pointerEvents = 'none';
     
     document.body.appendChild(messageBox);
-    // console.log('[TUTO UI] Boîte de message créée et ajoutée au DOM');
   },
 
   createNextButton: function() {
-    // console.log('[TUTO UI] Création du bouton suivant...');
     const nextButton = document.createElement('button');
     nextButton.id = 'tutorialNextBtn';
     nextButton.textContent = `${TutorielTextes.getText('next', 'button')} (1/${Tutoriel.steps.length})`;
@@ -84,12 +78,10 @@ window.TutorielUI = {
     nextButton.style.transition = 'all 0.3s ease';
     
     nextButton.addEventListener('click', function() {
-      // console.log('[TUTO] Clic sur le bouton Suivant');
       Tutoriel.nextStep();
     });
     
     document.body.appendChild(nextButton);
-    // console.log('[TUTO UI] Bouton suivant créé et ajouté au DOM');
   },
 
   updateNextButton: function(currentStep, totalSteps) {
@@ -101,18 +93,15 @@ window.TutorielUI = {
 
   highlightElement: function(element) {
     if (!element) {
-      // console.log('[TUTO UI] Pas d\'élément à surligner');
       return;
     }
     
     const highlightBox = document.querySelector('#tutorialHighlightBox');
     if (!highlightBox) {
-      // console.log('[TUTO UI] Boîte de surbrillance non trouvée');
       return;
     }
 
     const rect = element.getBoundingClientRect();
-    // console.log('[TUTO UI] Position de l\'élément:', rect);
     
     // Positionner et dimensionner la boîte de surbrillance
     highlightBox.style.left = `${rect.left - 5}px`;
@@ -120,14 +109,11 @@ window.TutorielUI = {
     highlightBox.style.width = `${rect.width + 10}px`;
     highlightBox.style.height = `${rect.height + 10}px`;
     highlightBox.style.display = 'block';
-    // console.log('[TUTO UI] Boîte de surbrillance positionnée et affichée');
   },
 
   drawMessage: function(message, rect) {
-    // console.log('[TUTO UI] Affichage du message:', message);
     const messageBox = document.querySelector('#tutorialMessageBox');
     if (!messageBox) {
-      // console.log('[TUTO UI] Boîte de message non trouvée');
       return;
     }
 
@@ -161,7 +147,6 @@ window.TutorielUI = {
     // Mettre à jour le contenu
     messageBox.innerHTML = formattedMessage;
     messageBox.style.display = 'block';
-    // console.log('[TUTO UI] Message affiché dans la boîte');
   },
 
   removeHighlight: function() {
@@ -172,7 +157,6 @@ window.TutorielUI = {
   },
 
   cleanup: function() {
-    // console.log('[TUTO UI] Nettoyage de l\'interface...');
     const elements = [
       '#tutorialMessageBox',
       '#tutorialHighlightBox',
@@ -183,7 +167,6 @@ window.TutorielUI = {
       const element = document.querySelector(selector);
       if (element) {
         element.remove();
-        // console.log(`[TUTO UI] Élément ${selector} supprimé`);
       }
     });
   }

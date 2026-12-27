@@ -59,9 +59,6 @@ Ihm_PianoAcc_Bouton.activeToucheMarker = function () {
     var posPiano = Ihm_PianoAcc_Bouton.btnActif.getBoundingClientRect();
 
     var posAccords = document.querySelector(".choixMode_" + Partoche.numModeSelect).getBoundingClientRect();
-    // LogManager.debug("posPiano : %o", posPiano)
-    // LogManager.debug("posAccords : %o", posAccords)
-    //
     var posRefAcc = document.querySelector("#menuAcc").getBoundingClientRect();
     // pos marker2_lb pour les accords
     var centre = posAccords.width / 2;
@@ -73,8 +70,7 @@ Ihm_PianoAcc_Bouton.activeToucheMarker = function () {
     var markerPianoStyle = document.querySelector("#marker_lb").style;
     markerPianoStyle.display = "block";
     if (!Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
-        var hauteurleftBox = 50; //_hauteurleftBox.style.top;
-        //        LogManager.debug("hauteurleftBox " + hauteurleftBox);
+        var hauteurleftBox = 50;
         markerPianoStyle.top = (posPiano.y - hauteurleftBox + 4) + "px";
 
     } else {
@@ -94,7 +90,6 @@ Ihm_PianoAcc_Bouton.activeToucheMarker = function () {
  */
 Ihm_PianoAcc_Bouton.afficheChoixNote = function (btn, note) {
     DebugBox.addHtml("afficheChoixNote_ FX");
-    //AMP.choixAccArpARP_b3 = "arpege";
     Manche.noteSelect = note;
 
     // affiche le cadre Acc, détail... (+)
@@ -122,16 +117,13 @@ Ihm_PianoAcc_Bouton.before_afficheChoixAcc = function (btn, numMode) {
     DebugBox.addHtml("Ihm_PianoAcc_Bouton .before_afficheChoixAcc()");
     Partoche.numModeSelect = numMode;
 
-    // Partoche.memoriseUnSeul(Manche.noteSelect, Partoche.numModeSelect);
 
     switch (Menu.pageCourante) {
         case 'exoArpege_sec':
-            //DebugBox.addHtml("@@@@ Partoche.memoriseUnSeul");
             Partoche.memoriseUnSeul(Manche.noteSelect, Partoche.numModeSelect);
 
             break;
         case 'choixNoteAccord_sec':
-            //Partoche.memoriseUnSeul(Manche.noteSelect, Partoche.numModeSelect);
             break;
         case 'seq_sec':
             break;
@@ -143,12 +135,8 @@ Ihm_PianoAcc_Bouton.before_afficheChoixAcc = function (btn, numMode) {
             break;
     }
 
-    // var vv = AMP.choixAccArpARP_b3;
-    // AMP.choixAccArpARP_b3 = "accord";
-    //
     DebugBox.addHtml("@@@@ afficheChoixAcc");
     Ihm_PianoAcc_Bouton.afficheChoixAcc(btn);
-    //    AMP.choixAccArpARP_b3 = vv;
 
     /// joue l'accord
     DebugBox.addHtml("@@@@ joue l'accord");
@@ -173,18 +161,6 @@ Ihm_PianoAcc_Bouton.afficheChoixAcc = function (btn) {
         if (Partoche.numModeSelect === Partoche.typeAcc_arr[i].num) {
             //partoche_arr[p].numMode
             Manche.afficheAccord({ "arr": Partoche.typeAcc_arr[i].notes_arr, "mode": Partoche.typeAcc_arr[i].mode });
-            /*
-            switch (AMP.choixAccArpARP_b3) {
-                case "arpege":
-                    AMP.joueArPege_I(i, 500);
-                    break;
-                case "accord":
-                    AMP.joueLAccord(Partoche.typeAcc_arr[i].notes_arr);
-                    break;
-                case "none":
-                // ben, rien;
-            }
-            */
             break;
         }
     }
@@ -200,7 +176,6 @@ Ihm_PianoAcc_Bouton.initLB_SousMouPas = function () {
     if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
         document.querySelector("#leftBox").className = 'positionSousManche';
     } else {
-        //        document.querySelector("#leftBox").className = '';
     }
 }
 
@@ -216,12 +191,10 @@ Ihm_PianoAcc_Bouton.pianoLeftBoxShow = function () {
 
         if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
             // sous
-            //document.querySelector('#piano_img').style.border = "1px #000 solid";
             document.querySelector("#leftBox").style.top = 40 + "px";
             document.querySelector("#leftBox").style.left = 300 + "px";
         } else {
             // gauche
-            //document.querySelector('#piano_img').style.border = "1px #000 solid";
             document.querySelector("#leftBox").style.top = 50 + "px"; // css
             document.querySelector("#leftBox").style.left = -136 + "px";
         }
@@ -231,12 +204,10 @@ Ihm_PianoAcc_Bouton.pianoLeftBoxShow = function () {
         document.querySelector("#menuAcc").style.left = 340 + "px";
         if (Ihm_PianoAcc_Bouton.leftBoxSousManche_b) {
             // sous
-            //document.querySelector('#piano_img').style.border = "1px #999 solid";
             document.querySelector("#leftBox").style.top = 130 + "px";
             document.querySelector("#leftBox").style.left = 300 + "px";
         } else {
             // gauche
-            //document.querySelector('#piano_img').style.border = "1px #999 solid";
             document.querySelector("#leftBox").style.left = -8 + "px";
         }
     }

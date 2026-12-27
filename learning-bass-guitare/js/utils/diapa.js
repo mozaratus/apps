@@ -6,16 +6,15 @@ Diapa.canvas = {};
 Diapa.visu_ctx = {};
 
 Diapa.init = function () {
-  //  var leMain = document.querySelector("#main").getBoundingClientRect();
 
 
   // img
   var gnImg = document.querySelector("#affGrosseNotejouee_sec img").style;
-  gnImg.width = "300px";//;(leMain.width / 2) + "px";
+  gnImg.width = "300px";
 
   var gn = document.querySelector("#affGrosseNotejouee_sec").style;
   gn.zIndex = 100000;
-  gn.width = "300px"; //(leMain.width / 2) + "px";
+  gn.width = "300px";
   gn.left = "50%";
   gn.transform = "translateX(-50%)";
   var gnH1 = document.querySelector("#affGrosseNotejouee_sec h1").style;
@@ -29,9 +28,6 @@ Diapa.init = function () {
   AudioIN.on();
 
 
-  //       Ihm_AudioIN.visu_ctx.clearRect(0, 0, Ihm_AudioIN.canvas.width, Ihm_AudioIN.canvas.height);
-  //   }
-  //   //
   Ihm_Manche.calcPosDoigt();
 
 
@@ -68,12 +64,10 @@ Diapa.stop = function () {
     if (gnH1) {
       gnH1.style.fontSize = "1em";
       gnH1.style.left = "30px";
-      // gnH1.style.left = "88px"; //gnDim.width / 3 + "px"; // + (.33 * gnDim.left)
       gnH1.style.top = "22px"; //gnDim.height / 5 + "px"; //  + (.33 * gnDim.height)//"120px";
       gnH1.style.color = "#000";
     }
     
-    //   Oscillo.caTourne = false;
     // Ne pas couper le micro ici : le diapason/exos partagent la même entrée audio.
     // (L'ancienne coupure désactivait le micro au retour à l'accueil.)
   } catch (error) {
@@ -85,15 +79,10 @@ Diapa.stop = function () {
 * Appelé à l'init de l'app ou lors d'un redimensionnement de le fenêtre.
 */
 Diapa.reDimCanvas = function () {
-  // var leMain = document.querySelector("#main").getBoundingClientRect();
 
-  // audioMicro_sec.style.width = (leMain.width - 50) + "px"; // - leMenu.width - 50) 
 
   // //    document.querySelector("#audioIn_canvas").setAttribute("width", Manche.width);
 
-  // if (Ihm_AudioIN.openCanvas_b) {
-  //   Ihm_AudioIN.diapa_div.style.display = "inline-block";
-  // }
 }
 
 

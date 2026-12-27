@@ -74,7 +74,6 @@ Ihm_exo.delayBPMCroche = Math.round(Ihm_exo.delayBPM / 2);
 Ihm_exo.pianoPartoche_idx = 0;
 JoueExo.speedBpm = 120;
 
-// screen.orientation.lock("landscape");
 
 // Centralisation des gestionnaires d'événements pour WindowEvent
 function initEventListeners() {
@@ -99,19 +98,8 @@ document.addEventListener('DOMContentLoaded', initEventListeners);
 // INIT de l'appli
 //-----------------------------------------------------
 
-var hhh = 0;
-var ratio = 0;
-
 function init_IHM() {
-  ratio = (window.devicePixelRatio || 1);
   Ihm_glob.init();
-
-  // on prend l'plus p'tit.
-  if (window.screen.availHeight < window.screen.availWidth) {
-    hhh = window.screen.availHeight;
-  } else {
-    hhh = window.screen.availWidth;
-  }
 
   // Forcer l'opacité de la poignée dès le démarrage
   var menuTop = document.querySelector('#ridoRightBox .menuTop');
@@ -124,42 +112,19 @@ function init_IHM() {
     });
   }
 
-  // ordi     ratio  : 1.
-  // phone    ratio  : 3,    360 / 640
-  // tablette ration : 2,     768 / 1024
-
   // APK Phone et Tab 
   //      img default  : 1024 / 500
   //          promo    : 180 / 120
   //          banniere : 1280 / 720
 
-  // FORMAT
-  // hhh = 200;
-  if (hhh < 360 || ratio === 3) {
-    // smartphone
-    Ihm_PianoAcc_Bouton.posYPiano = -36;
-    Ihm_PianoAcc_Bouton.posYCadre = 84;
-    manche_sec.style.top = "35px";
-    // Décalage du seq_sec selon la hauteur d'écran
-    if (window.innerHeight <= 600) {
-      seq_sec.style.top = "250px"; // +20px pour petits écrans
-    } else {
-      seq_sec.style.top = "195px";
-    }
-    tonalite.style.left = "168px";
-    ridoRightBox.style.top = "0px";
-    // paartoche_div.style.height = "130px";
-    paartoche_div.style.marginBottom = "0px";
-  } else {
-    // tablette, pc
-    manche_sec.style.top = "100px";
-    //
-    seq_sec.style.top = "280px";
-    Ihm_PianoAcc_Bouton.posYPiano = -36;
-    Ihm_PianoAcc_Bouton.posYCadre = 130;
-    ridoRightBox.style.top = "10px";
-    paartoche_div.style.height = "412px";
-  }
+  // FORMAT : le même départ pour tous ; les petits écrans sont réglés dans responsive.css.
+  // (Ne pas se fier à devicePixelRatio : une densité de 3 plaçait le manche sous le bouton Réglages.)
+  manche_sec.style.top = "100px";
+  seq_sec.style.top = "280px";
+  Ihm_PianoAcc_Bouton.posYPiano = -36;
+  Ihm_PianoAcc_Bouton.posYCadre = 130;
+  ridoRightBox.style.top = "10px";
+  paartoche_div.style.height = "412px";
 
   Ihm_PianoAcc_Bouton.posYManche = seq_sec.style.top;
 
@@ -190,12 +155,10 @@ function init_IHM() {
   // init Midi
   AMP.init();
   // micro
-  // AudioIN.init();
 
 
   Ihm_Manche.modeNoteCouleur = 0;
 
-  // Manche.nbFrettes = 13;
   reDessineManche(); //1);
   //
   // !!!
@@ -208,11 +171,9 @@ function init_IHM() {
     el.style.display = "none";
   });
 
-  //   document.querySelector(".pour_" + Menu.pageCourante).style.display = 'block';
 
   // Les cadre avec les modes et les notes (petit piano)
   Ihm_PianoAcc_Bouton.creationBoutonsChoixNotes();
-  // Ihm_PianoAcc_Bouton.hideCadre();
 
   //
   var v = Math.round(60000 / (1 * Partoche.rangeBPM.value));
@@ -222,9 +183,6 @@ function init_IHM() {
   Ihm_exo.delayBPM = v;
   Ihm_exo.delayBPMCroche = Math.round(Ihm_exo.delayBPM / 2);
 
-  // if (hhh < 360 || ratio === 3) {
-  //   RightBox.clignotePoignee();
-  // }
 
 
   window.setTimeout(() => {
@@ -245,7 +203,6 @@ async function waitUneSecondePlayStop() {
   waitDeja_b = true;
   await onPatiente1s();
 
-  //if (Partoche.msDownRangeSpeed_b) {
   AMP.stopPartoche();
   AMP.playPartoche();
   //}
@@ -260,24 +217,6 @@ function onPatiente1s() {
   });
 }
 
-/*
-// fonction qui retourne une Promise, après l'éxécution d'une tempos de 2s.
-function resolveAfter2Seconds(x) {
-    document.querySelector('#yop').innerHTML = "X = ";
-    return new Promise(resolve => {
-        setTimeout(() => {
-            resolve(x);
-        }, 2000);
-    });
-}
-
-// la fonction f1 est Asynchrone, et contient await, qui va permettre
-// d'attendre que la fonction resolveAfter2Seconds aie fait son boulot.
-async function f1() {
-    var x = await resolveAfter2Seconds(10);
-    document.querySelector('#yop').innerHTML = "X = " + x; // 10
-}
-*/
 
 function reDessineMancheResize() {
 
@@ -299,33 +238,17 @@ function reDessineManche() { //cas) {
   Manche.afficheAccord(Manche.accAffiche_arr);
 
   Ihm_Manche.creeNotesEtAcc();
-  // Ihm_Manche.cercles_arrowHide();
 }
 //----------------------------------------------
 function dessineManche() {
 
-  // Ihm_Manche.initWidth();
   Ihm_Manche.init();
   Ihm_Manche.dessinFrettes();
   Ihm_Manche.dessinCordes();
   //
   Ihm_Manche.creeNotesEtAcc();
 
-  // switch (Menu.pageCourante) {
-  //   case 'exoArpege_sec':
-  //     // Ihm_Manche.affDetailAccExo();
-  //     try {
-  //       JoueExo.recupBaseExoSmart(JoueExo.numExo || 1);
 
-  //     } catch (error) {
-  //       console.warn(error);
-  //     }
-  //     //document.querySelector("#exoArpege_div div.actif").click();
-  //     break;
-  //   case 'seq_sec':
-  //     //Ihm_Manche.affDetailAcc();
-  //     break;
-  // }
 
 }
 
@@ -342,14 +265,10 @@ function setCookies() {
   // // // console.log("SET AMP.volumeMidi : " + AMP.volumeMidi);
 
   document.cookie = "version=" + version + "; " + expires;
-  // document.cookie = "opacity_sty=" + escape(Manche.opacity_sty) + "; " + expires;
   document.cookie = "nomInstrument=" + escape(Manche.nomInstrument) + "; " + expires;
   document.cookie = "gaucheDroite=" + escape(Manche.sens) + "; " + expires;
   document.cookie = "volumeMidi=" + escape(AMP.volumeMidi) + "; " + expires;
   document.cookie = "range_metronomeVol=" + escape(AMP.volumeMetronome * 100) + "; " + expires;
-  // document.cookie = "range_BassVol=" + escape(AudioIN.volumeOut) + "; " + expires;
-  // document.cookie = "trsp_val=" + escape(AMP.trsp_val) + "; " + expires;
-  // document.cookie = "range_microVol=" + escape(AudioIN.volumeIn * 100) + "; " + expires;
 
   // Haut Bas
   var hb = "";
@@ -459,7 +378,6 @@ function getLesCookies() {
       case 'range_BassVol':
         cc++;
         var v = cookies[i][1] * 1.0;
-        //v = Math.round(v * 10);
         AudioIN.volumeOut = v;
         var v1 = Math.round(v * 10);
 
@@ -506,16 +424,8 @@ function getLesCookies() {
   } else {
     premiereFois_b = false;
   }
-  //
-  //    Ihm_ChIC.swap4_5C(Manche.nomInstrument);
-  //dessineManche();
   Ihm_ChIC.permuteHautBas(hb);
-  //
-  //
   // affiche le premier exo
-  // window.setTimeout(function () {
-  //     //    document.querySelector("#exoArpege_div div.actif").click();
-  // }, 500);
 }
 
 //-------------------------------------
@@ -531,14 +441,10 @@ Tablette.init = function () {
     navigator.userAgent.match(/iPhone/i) ||
     navigator.userAgent.match(/iPod/i)
   ) {
-    // txt = " appareil mobile \n";
     Tablette.mobile_b = true;
   } else {
-    // txt = " PAS mobile \n";
     Tablette.mobile_b = false;
   }
-  //    Manche.delaiPreloadAudio = Tablette.mobile_b ? 1000 : 5;
-  //    alert(txt);
 }
 
 
@@ -551,7 +457,6 @@ function loadJs(url) {
 }
 
 function afficheArrARRConsole(arr) {
-  //return "";
   var txt = "";
   for (let i = 0; i < arr.length; i++) {
     var a = arr[i];
@@ -562,7 +467,6 @@ function afficheArrARRConsole(arr) {
 
 function visuArr(arr) {
 
-  // return "";
   var dateNum = new Date();
   var ms = dateNum.getMinutes() + " " + dateNum.getSeconds() + " " + dateNum.getMilliseconds();
 
@@ -587,7 +491,6 @@ function visuArr(arr) {
                   var qq = a[key][k];
 
                   if (typeof (qq) === "object") {
-                    //                                    txt += "\n";
 
                     for (var kk in qq) {
                       if (qq.hasOwnProperty(kk)) {
@@ -619,12 +522,4 @@ function visuArr(arr) {
   // // // console.log(txt);
 }
 
-// String.prototype.replaceAll = function (search, replacement) {
-//     var target = this;
-//     return target.replace(new RegExp(search, 'g'), replacement);
-// };
 
-// String.prototype.replaceAll = function (search, replacement) {
-//     var target = this;
-//     return target.split(search).join(replacement);
-// };

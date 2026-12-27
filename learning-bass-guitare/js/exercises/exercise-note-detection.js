@@ -61,10 +61,8 @@ class ExerciseNoteDetection {
         console.log('🧹 allDetectedNotes vidé pour éviter l\'accumulation');
         
         // Réinitialiser complètement l'état (SAUF isActive pour maintenir la continuité)
-        // this.isActive = false; // ← SUPPRIMÉ : causait la perte de détection entre exercices
         this.hasStarted = false;
         this.currentNoteIndex = 0;
-        // this.allDetectedNotes = []; // ← DÉPLACÉ plus haut pour être plus visible
         this.resultsByIndex = {};
         
         // Réinitialiser les scores
@@ -318,7 +316,6 @@ class ExerciseNoteDetection {
         
         // NOUVEAU : Afficher toutes les notes détectées pendant l'exercice
         console.log(`📊 RÉSUMÉ DÉTECTION:`);
-//        console.log(`   🎵 Toutes les notes détectées:`, this.allDetectedNotes.map(n => `${n.note} (${Math.round(n.frequency)}Hz à ${n.timestamp})`));
         console.log(`   📈 Score actuel: ${this.score.correct}/${this.score.total} correctes`);
     }
 

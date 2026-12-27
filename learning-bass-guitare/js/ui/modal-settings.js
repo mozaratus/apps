@@ -15,7 +15,6 @@ class ModalSettings {
         this.settingsButton = null;
         
         // Ne pas s'initialiser automatiquement
-        // this.init();
     }
     
     init() {

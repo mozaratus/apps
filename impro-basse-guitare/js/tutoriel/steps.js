@@ -31,7 +31,6 @@
         },
         highlight: '#settingsButton',
         onEnter: () => {
-          // console.log('[TUTO][Étape 0] onEnter');
           const reglageBtn = document.querySelector('#settingsButton');
           if (reglageBtn) {
             reglageBtn.style.display = 'flex';
@@ -475,7 +474,6 @@
           try {
             localStorage.setItem('tutoFini', '1');
             const verification = localStorage.getItem('tutoFini');
-            // console.log('[TUTO] FIN Tutoriel terminé, tutoFini écrit dans localStorage. Vérification:', verification);
           } catch (e) {
             console.error('[TUTO] Erreur lors de l\'accès au localStorage:', e);
           }

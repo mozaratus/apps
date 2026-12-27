@@ -384,20 +384,7 @@ const JouePratique = {
       });
       
       // 🎯 INTERCEPTER LES CHANGEMENTS DE PAGE (DÉSACTIVÉ TEMPORAIREMENT)
-      // const observer = new MutationObserver((mutations) => {
-      //   mutations.forEach((mutation) => {
-      //     if (mutation.type === 'childList' && this.isPratiqueActive) {
-      //       // Vérifier si on a changé de page
-      //       const nouvellePage = document.querySelector('#listeExos_div, #exoArpege_sec, #seq_sec');
-      //       if (nouvellePage && nouvellePage.style.display !== 'none') {
-      //         console.log('🎯 Changement de page détecté - masquage des boutons d\'accords');
-      //         this.masquerPartout();
-      //       }
-      //     }
-      //   });
-      // });
       
-      // observer.observe(document.body, { childList: true, subtree: true });
       
       console.log('✅ Navigation globale interceptée pour masquer les boutons d\'accords (MutationObserver désactivé)');
       

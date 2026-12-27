@@ -1,6 +1,6 @@
 function Menu() {};
 
-Menu.pageCourante = "seq_sec"; //"exoArpege_sec";
+Menu.pageCourante = "seq_sec";
 
 Menu.init = function() {
   return;
@@ -13,11 +13,9 @@ Menu.affExoArpege = function() {
 
   document.querySelector("#totale_div").style.top = "20px";
   Ihm_Manche.modeDetailAccHide();
-  // Ihm_PianoAcc_Bouton.pianoLeftBoxShow()
   document.querySelector("#affGrosseNotejouee_sec").style.top = "-83px";
   document.querySelector("#affGrosseNotejouee_sec").style.right = "225px";
 
-  // document.querySelector("#exoArpege_sec").style.display = "none";
 }
 
 Menu.cacheExoArpege = function() {
@@ -32,11 +30,7 @@ Menu.affSeq = function() {
   document.querySelector("#totale_div").style.top = "-15px";
   document.querySelector("#affGrosseNotejouee_sec").style.top = "-47px";
   document.querySelector("#affGrosseNotejouee_sec").style.right = "225px";
-  //Ihm_PianoAcc_Bouton.pianoLeftBoxShow()
-  //
   Partoche.creePartocheHTML();
-  // Ihm_Manche.modeDetailAccShow();
-  // document.querySelector("#exoArpege_sec").style.display = "none";
 }
 Menu.cacheSequenceur = function() {
   Partoche.cachePartoche();
@@ -64,7 +58,6 @@ Menu.update = function() {
 }
 
 function colorHSL(v, max, sat, lum, a, comp) {
-  // v = v || Math.random() * 360;
   max = max || 360;
   sat = sat || 60;
   lum = lum || 61;

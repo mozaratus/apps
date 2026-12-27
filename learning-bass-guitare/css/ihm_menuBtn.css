@@ -1,18 +1,14 @@
 
 .cadreRef {
     background-color: hsla(40, 0%, 25%, 0.2);
-    /* padding: 5px; */
     padding-top: 0;
     border-radius: 8px;
-    /* margin: 0 auto ; */
-    /* margin-top: 10px; */
     transition: all .3s;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     z-index: 50;
     box-shadow: 4px 4px 10px rgba(0,0,0,1);
-    /* overflow: hidden; */
     display: none;
 }
 
@@ -43,7 +39,6 @@
 
 
 #choixNoteAccord_sec {
-    /* background-color: #000; */
     padding-left: 10px;
     margin-top: 5px;
     width: 520px;
@@ -67,28 +62,7 @@
     text-align: right;
 }
 /* Styles supprimés car gérés par top-exo-nav.css et exercise-timing.css */
-/* #affGrosseNotejouee_sec{
-    width: 52px;
-    display: inline-block;
-    position: absolute;
-    top:-70px;
-    right: 137px;
-    opacity: .2;
-    z-index: 1000;
-} */
 /* Styles supprimés car gérés par top-exo-nav.css et exercise-timing.css */
-/* #affGrosseNotejouee_sec h1{
-    color: #fff !important;
-    background-color: #666;
-    font-size: 16px;
-    font-weight:lighter;
-    position: absolute;
-    top:-13px;
-    left: 10px;
-    text-align: center;
-    border-radius: 5px;
-    padding: 5px;
-} */
 
 #affAccordJoue_sec h1{
     font-size: 2.5em;
@@ -109,11 +83,6 @@
     color: #fff;
     font-size: 12px;
 }
-/* #piano_img{
-    position: absolute;
-    right: 15px;
-    top: 45px;
-} */
 
 /* -------------------------------------------- */
 
@@ -164,7 +133,6 @@
 
 #menuNotes input[type='button']:hover {
     color:#fff;
-    /* padding:2px 5px 8px 5px; */
     background-color: #0cc;
 }
 

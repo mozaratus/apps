@@ -507,7 +507,6 @@ class AppInitializer {
                 splashScreen.style.display = 'none';
                 splashScreen.style.pointerEvents = 'none';
                 // Nettoyer la console même en cas d'erreur
-                //console.clear();
                 console.log('🧹 Console nettoyée — application prête (mode dégradé)');
             }, window.getSplashRemainingMs ? window.getSplashRemainingMs(500) : 500);
         } else {

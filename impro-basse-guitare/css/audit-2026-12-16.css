@@ -148,15 +148,94 @@ body.is-playing #seq_sec header .octave-controls {
 }
 
 /* ---------- Nom de l'accord en grand en bas de la carte ---------- */
-#paartoche_div .accMemo.audit-named .col1 .uneNote:last-child,
-#paartoche_div .accMemo.audit-named .col3 .uneNote:last-child {
-    visibility: hidden;
+/* Les notes occupent toute la hauteur libre, entre les boutons et le nom de l'accord. */
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col1,
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col3 {
+    top: 14px !important;
+    bottom: 20px !important; /* hauteur du nom de l'accord */
+    width: 22px !important;
+    margin: 0;
+    padding: 0 !important;
+    justify-content: space-evenly;
 }
 
-#paartoche_div .accMemo.audit-named .col1,
-#paartoche_div .accMemo.audit-named .col3 {
-    padding-bottom: 6px !important;
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col1 { left: -4px !important; }
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col3 { right: -4px !important; }
+
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain .uneNote {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 20px;
+    min-height: 12px;
+    max-height: 15px;
+    width: 100% !important;
+    left: 0;
     box-sizing: border-box;
+    padding: 1px 0 0 !important;
+    border: 1px solid transparent;
+    font-size: 11px !important;
+    line-height: 1 !important;
+}
+
+#paartoche_div #lesAccMemo .accMemo.audit-named.carte-sombre .contain .uneNote { color: #FFF !important; }
+
+/* Note présente aussi dans l'accord voisin : pastille de la même couleur sur les deux cartes,
+   posée sur le bord qui fait face à l'autre accord. */
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain > [class] > .uneNote.commune {
+    background: hsl(var(--teinte), 100%, 80%);
+    border-color: #1A1A1A;
+    color: #000 !important;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+
+#paartoche_div #lesAccMemo .accMemo.audit-named .col1 .uneNote.commune { border-radius: 2px 8px 8px 2px; }
+#paartoche_div #lesAccMemo .accMemo.audit-named .col3 .uneNote.commune { border-radius: 8px 2px 2px 8px; }
+
+/* Fondamentale : déjà écrite dans le nom de l'accord, on ne montre que son repère, sans la lettre. */
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain .uneNote:last-child {
+    visibility: hidden;
+    position: absolute;
+    bottom: -17px;
+    width: 9px !important;
+    height: 14px !important;
+    font-size: 0 !important;
+}
+
+#paartoche_div #lesAccMemo .accMemo.audit-named .contain .uneNote.commune:last-child { visibility: visible; }
+#paartoche_div #lesAccMemo .accMemo.audit-named .col1 .uneNote:last-child { left: 0; }
+#paartoche_div #lesAccMemo .accMemo.audit-named .col3 .uneNote:last-child { left: auto; right: 0; }
+
+/* Traits entre les notes communes des deux premiers accords (Partoche.dessineLiens) */
+#lesAccMemo .liensNotes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 3;
+    fill: none;
+    stroke-width: 1.5;
+    opacity: .5;
+}
+
+/* Mode déplacement : les cartes s'écartent, les traits ne correspondraient plus. */
+#seq_sec.reorder-mode .liensNotes { display: none; }
+
+/* Cartes de tablette (101 x 120) */
+@media (min-width: 768px) and (min-height: 521px) {
+    #paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col1,
+    #paartoche_div #lesAccMemo .accMemo.audit-named .contain > .col3 {
+        width: 27px !important;
+    }
+
+    #paartoche_div #lesAccMemo .accMemo.audit-named .contain .uneNote {
+        max-height: 20px;
+        font-size: 14px !important;
+    }
 }
 
 #paartoche_div .accMemo h4.audit-chord-name span {

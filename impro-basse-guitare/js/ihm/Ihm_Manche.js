@@ -52,14 +52,6 @@ Ihm_Manche.modeNoteCouleur = 0;
 // pos XY
 Ihm_Manche.posNotePourFl_arr = [];
 // dégardé dans la note
-// Ihm_Manche.degradeFdtalAvecBlanc_arr = [
-//     "linear-gradient(to bottom, hsla(0,0%,100%,1) 0%,hsla(0,0%,100%,1) 50%,hsla(0,0%,0%,1) 51%,hsla(0,0%,0%,1) 100%)",
-//     "linear-gradient(-45deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(45deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(180deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 50%,hsla(0,0%,100%,1) 51%,hsla(0,0%,100%,1) 100%)",
-//     "linear-gradient(180deg, hsla(0,0%,40%,1) 0%,hsla(0,0%,40%,1) 10%,hsla(0,0%,100%,1) 21%,,hsla(0,0%,50%,1) 70%,hsla(0,0%,100%,1) 100%)"
-// ]
-//
 Ihm_Manche.imgAcc_arr = ["0", // ,hsl(50,50%,100%) 51%
   "radial-gradient(ellipse at center, #000 0%, #800 20%, #F00 69%)", // fdtal
   //    "radial-gradient(ellipse at center, hsl(0,0%,0%) 0%, hsl(0,0%,50%) 50%, hsl(0,0%,100%) 100%)", // fdtal
@@ -77,19 +69,6 @@ Ihm_Manche.imgAcc_arr = ["0", // ,hsl(50,50%,100%) 51%
 
 
 
-// Ihm_Manche.degradeFdtalGris_arr = ["0", // ,hsl(50,50%,100%) 51%
-//     "radial-gradient(ellipse at center, #000 0%, #666 50%, #fff 80%, #fff 100%)", // fdtal
-//     //    "radial-gradient(ellipse at center, hsl(0,0%,0%) 0%, hsl(0,0%,50%) 50%, hsl(0,0%,100%) 100%)", // fdtal
-//     //"linear-gradient(to bottom, hsla(0,0%,60%,1) 0%,hsla(0,0%,60%,1) 50%,hsla(0,0%,0%,1) 51%,hsla(0,0%,0%,1) 100%)", // fdtal
-//     "linear-gradient(to bottom, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 2de
-//     "linear-gradient(-30deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 50%,hsla(0,0%,20%,1) 51%,hsla(0,0%,20%,1) 100%)", // 3ce
-//     "linear-gradient(to top, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 4te
-//     "linear-gradient(90deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 50%,hsla(0,0%,20%,1) 51%,hsla(0,0%,20%,1) 100%)", // 5te
-//     "linear-gradient(45deg, hsl(0,0%,60%) 0%,hsl(0,0%,0%) 100%)", // 6te
-//     "linear-gradient(180deg, hsla(0,0%,20%,1) 0%,hsla(0,0%,20%,1) 50%,hsla(0,0%,50%,1) 51%,hsla(0,0%,50%,1) 100%)", // 7ème
-//     //
-//     "linear-gradient(180deg, hsla(0,0%,50%,1) 0%,hsla(0,0%,50%,1) 10%,hsla(0,0%,20%,1) 21%,hsla(10,60%,60%,1) 70%, hsla(0,0%,20%,1) 100%)"
-// ]
 
 // couleur du texte de la note... de l'accord.
 Ihm_Manche.borderForDegradeFdtal_arr = [
@@ -175,8 +154,6 @@ Ihm_Manche.couleurDfltCanv_arr = [
 ]; /*  */
 
 Ihm_Manche.switchBgColorAcc = function (check_b) {
-  // var bool = check_b; //.querySelector("input").checked;
-  // // console.log(bool);
   if (check_b) {
     Ihm_Manche.modeNoteCouleur = 0;
   } else {
@@ -198,129 +175,11 @@ Ihm_Manche.razNomNote = function () {
 /**
  * 
  */
-/*
-Ihm_Manche.cerclesPos_arrow = function () {
-    return;
-    try {
-        //
-        var f = JoueExo.exoAccENCours_arr[JoueExo.numExo][0].fret;
-        var c = JoueExo.exoAccENCours_arr[JoueExo.numExo][0].corde;
-        var cote, haut;
-
-        // div cercle WH = 90px
-        Ihm_Manche.divCercle = document.querySelector(".flecheCercleCan")
-        Ihm_Manche.divCercle.classList.add('tourneCerclesFleches');
-        if (Manche.sens === "left") {
-            //// // console.log("left");
-            Ihm_Manche.divCercle.style.right = "auto";
-            cote = (Manche.frette_arr[f].posX - 59);
-            haut = (Manche.corde_arr[c].posY - 44);
-            Ihm_Manche.divCercle.style.left = cote + "px";
-            Ihm_Manche.divCercle.style.top = haut + "px";
-        } else {
-            //// // console.log("right");
-            Ihm_Manche.divCercle.style.left = "auto";
-            cote = (Manche.frette_arr[f].posX - 57);
-            haut = (Manche.corde_arr[c].posY - 45);
-            Ihm_Manche.divCercle.style.right = cote + "px";
-            Ihm_Manche.divCercle.style.top = haut + "px";
-        }
-    } catch (error) {
-        console.warn(error);
-    }
-
-}
-*/
 /**
  * Active ou non l'audio
  * affiche les flèches autour du cercle
  * "écoute" le micro et initialise Ihm_exo.joueExoFromBassiste_b si première note jouée
  */
-/*
-Ihm_Manche.timerEcoute5s = 0;
-//
-Ihm_Manche.cercles_arrowEcouteStart = function () {
-    Ihm_Manche.timerEcoute5s = window.setTimeout(() => {
-        if (!Ihm_exo.joueExoFromBassiste_b) {
-            Ihm_Manche.stopAttenteEcoute();
-            if (AudioIN.audioActif_b && !JoueExo.play_b) {
-                // // console.log("stopAttenteEcoute ++ !FRom Bass ");
-                AudioIN.onOff();
-                Ihm_exo.clignoteStopCercleVert();
-            }
-        }
-    }, 5000);
-
-    // // console.log("Ihm_Manche.cercles_arrow");
-    //
-    if (!AudioIN.audioActif_b) {
-        // // console.log("!AudioIN.audioActif_b ");
-        AudioIN.onOff();
-    }
-
-    Ihm_Manche.cerclesPos_arrow();
-
-    Ihm_Manche.timerCercleFl = 0;
-    Ihm_Manche.timerCercleFl = window.setInterval(() => {
-
-        // if bonne FDTAL jouée... start 
-        for (var nj = 0; nj < Manche.noteJouee_arr.length; nj++) {
-            if (Manche.noteJouee_arr[nj].note === JoueExo.exoAccENCours_arr[JoueExo.numExo][0].note) {
-                // window.setTimeout(() => {                    
-                Ihm_Manche.stopAttenteEcoute();
-                // }, 500);
-                // on démarre l'exo
-                // // console.log("Bonne Fdtal jouée");
-                Ihm_exo.joueExoFromBassiste_b = true;
-                break;
-            }
-        }
-    }, 1000);
-}
-Ihm_Manche.stopAttenteEcoute = function () {
-    // Ihm_Manche.cercles_arrowHide();
-    window.clearInterval(Ihm_listeExo.timerCercleStart);
-    window.clearInterval(Ihm_Manche.timerCercleFl);
-    window.clearTimeout(Ihm_Manche.timerEcoute5s);
-}
-
-Ihm_Manche.cercles_arrowHide = function () {
-    // // console.log("remove('tourneCerclesFleches')");
-    Ihm_Manche.divCercle.classList.remove('tourneCerclesFleches');
-    Ihm_Manche.divCercle.style.top = "-1000px";
-}
-
-Ihm_Manche.canvas_arrow = function (ctx, fromx, fromy, tox, toy) {
-    if (fromx < tox) {
-        tox -= 30;
-    } else if (fromx > tox) {
-        fromx -= 30;
-        tox += 5;
-    } else {
-        if (fromy === toy) {
-            // // console.log("===");
-            fromx -= 40;
-            fromy -= 25;
-            tox -= 25;
-            toy -= 15;
-        } else {
-            fromx -= 30;
-            tox -= 30;
-        }
-    }
-    var headlen = 10;   // length of head in pixels
-    var angle = Math.atan2(toy - fromy, tox - fromx);
-    var ac1 = headlen * Math.cos(angle - Math.PI / 6);
-    var as1 = headlen * Math.sin(angle - Math.PI / 6)
-    var ac2 = headlen * Math.cos(angle + Math.PI / 6);
-    var as2 = headlen * Math.sin(angle + Math.PI / 6)
-    ctx.moveTo(fromx, fromy);
-    ctx.lineTo(tox, toy);
-    ctx.lineTo(tox - ac1, toy - as1);
-    ctx.moveTo(tox, toy);
-    ctx.lineTo(tox - ac2, toy - as2);
-}
-*/
 /**
  * Dessine lesfrettes sur le Manche.
  */
@@ -369,7 +228,7 @@ Ihm_Manche.dessinFrettes = function () {
     //
     if (f) {
       var posNumF_X = (Manche.frette_arr[f].posX - Manche.frette_arr[f - 1].posX) / 2 + Manche.frette_arr[f - 1].posX;
-      posY = -20; //Manche.height + 10;
+      posY = -20;
 
       // num fret
       html += "<div id='numFret_" + f + "' ";
@@ -393,32 +252,39 @@ Ihm_Manche.dessinFrettes = function () {
     // création des diams
     for (var d = 1; d < Manche.posDiams_arr.length; d++) {
 
-      var posDiamsX = (Manche.frette_arr[Manche.posDiams_arr[d]].posX + Manche.frette_arr[Manche.posDiams_arr[d] - 1].posX) / 2 - 10;
+      // Taille selon la case : posé sur la pointe, le losange (diagonale) ne dépasse pas 60 % de l'espace
+      // entre les deux frettes, ni la taille d'origine (20px de côté) sur les grands écrans
+      var fretteD = Manche.frette_arr[Manche.posDiams_arr[d]].posX;
+      var fretteG = Manche.frette_arr[Manche.posDiams_arr[d] - 1].posX;
+      var coteDiams = Math.max(6, Math.min(2 * Manche.diamsSize, Math.round((fretteD - fretteG) * 0.6 / Math.SQRT2)));
+      // centré entre les frettes (2px d'épaisseur + 1px de bord)
+      var posDiamsX = (fretteD + fretteG + 3 - coteDiams) / 2;
+      var tailleDiams = "width:" + coteDiams + "px; height:" + coteDiams + "px; ";
 
       if (Manche.posDiams_arr[d] !== 12) {
         html += "<div id='diams_" + d + "' ";
         // position X sur le manche
-        html += "style='" + Manche.sens + ":" + posDiamsX + "px; ";
+        html += "style='" + tailleDiams + Manche.sens + ":" + posDiamsX + "px; ";
         // position Y
-        html += "top:" + ((Manche.height / 2) - Manche.diamsSize) + "px;'";
+        html += "top:" + ((Manche.height - coteDiams) / 2) + "px;'";
         html += "></div>";
       } else {
         // l'OCTAVE
         html += "<div id='diams_" + d + "a' ";
         // position X sur le manche
-        html += "style='" + Manche.sens + ":" + posDiamsX + "px; ";
+        html += "style='" + tailleDiams + Manche.sens + ":" + posDiamsX + "px; ";
         // position Y
         // sur la ligne du E
-        var posY = Manche.height / 5;
+        var posY = Manche.height / 5 + Manche.diamsSize - coteDiams / 2;
         html += "top:" + posY + "px;'";
         html += "></div>";
         //
         html += "<div id='diams_" + d + "b' ";
         // position X sur le manche
-        html += "style='" + Manche.sens + ":" + posDiamsX + "px; ";
+        html += "style='" + tailleDiams + Manche.sens + ":" + posDiamsX + "px; ";
         // position Y
         // sur la ligne du D
-        posY = 3 * Manche.height / 5 + 4;
+        posY = 3 * Manche.height / 5 + 4 + Manche.diamsSize - coteDiams / 2;
         html += "top:" + posY + "px;'";
         html += "></div>";
       }
@@ -500,17 +366,11 @@ Ihm_Manche.dessinCordes = function () {
   //
   //
   for (var c = 0; c < Manche.nbCordes; c++) {
-    //        document.querySelector("#unDoigt_" + c).style.top = (Manche.corde_arr[Manche.nbCordes - c - 1].posY - 15) + "px";
     document.querySelector("#unDoigt_" + c).style.top = (Manche.corde_arr[c].posY - 15) + "px";
   }
 
   Ihm_Manche.positionOpenStringLabels();
 
-  // if (!Manche.largeurDoigt) {
-  //     var bbox = document.querySelector("#unDoigt_0");
-  //     var box = bbox.getBoundingClientRect();
-  //     Manche.largeurDoigt = box.width;
-  // }
 
 };
 
@@ -560,9 +420,7 @@ Ihm_Manche.ptiMancheShow = function () {
   Ihm_Manche.manche_sec.style.right = -(panelWidth + 30) + "px";
   Manche.width = Manche.width0 - panelWidth;
 
-  // JoueExo.numExo = 1;
   reDessineManche(); //0);
-  // Ihm_Manche.creeNotesEtAcc();
 }
 Ihm_Manche.ptiMancheHide = function () {
   if (Manche.nbFrettes !== 16) {
@@ -574,7 +432,6 @@ Ihm_Manche.ptiMancheHide = function () {
     Manche.width = Manche.width0;
     Ihm_Manche.manche_sec.style.width = Manche.width + "px";
     reDessineManche(); //0);
-    // Ihm_Manche.creeNotesEtAcc();
 
     document.querySelector("#paartoche_div h4").click();
   }
@@ -603,9 +460,6 @@ Ihm_Manche.modeDetailAccShow = function () {
   } catch (error) { }
 }
 Ihm_Manche.affDetailAcc = function () {
-  // return;
-  // // console.log("Cree Show mode : fx Ihm_Manche.affDetailAcc()");
-  // return;
   //---------------------------------------------------------------
   // Permet l'ajout (+) de cet acc à la partoche. 
   html = "";
@@ -677,14 +531,12 @@ Ihm_Manche.creeNotesEtAcc = function () {
   }
 
   function Manche_clickUneNote() {
-    // console.warn('this %o', this)
     var _f = this.getAttribute("data-f");
     var _c = this.getAttribute("data-c");
     Manche.clickUneNote(Manche.frette_corde_notes_arr[_f][_c].note, _f, _c);
   }
 
   function Manche_clickBougeNote() {
-    // console.warn('this %o', this)
     var _f = this.getAttribute("data-f");
     var _c = this.getAttribute("data-c");
     Manche.clickBougeNote(Manche.frette_corde_notes_arr[_f][_c].note, _f, _c);
@@ -735,7 +587,6 @@ Ihm_Manche.creeNotesEtAcc = function () {
         }
 
         html += "style='";
-        // if (qui !== "noteGamme") {
         html += "opacity:0; ";
         // }
         html += "top:" + (Manche.corde_arr[c].posY - 10) + "px; ";
@@ -765,15 +616,10 @@ Ihm_Manche.creeNotesEtAcc = function () {
         }
 
         html += "border:1px solid " + "#fff;'";
-        //Ihm_Manche.couleurDfltCOMP_arr[Ihm_Manche.couleurDflt_arr.length - 1] + ";'";
         html += ">";
         html += "   <span class='nomNote' >";
 
         //on affiche la note ou la freq dans le cercle.
-        // 
-        // if (Manche.choixVisuFreqNote === "freq") {
-        //     html += Math.round(Manche.frette_corde_notes_arr[f][c].freq);
-        // } else {
         html += Manche.frette_corde_notes_arr[f][c].note;
         // }
         html += "   </span>";
@@ -793,7 +639,6 @@ Ihm_Manche.creeNotesEtAcc = function () {
   Ihm_Manche.positionOpenStringLabels();
 
   // LEs events des touches (note_) sur le manche
-  // if (Ihm_Manche.premierPassageEvent_b) {
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       //
@@ -831,9 +676,7 @@ Ihm_Manche.creeNotesEtAcc = function () {
 Ihm_Manche.majManche = function (note, numMode, partoche) {
   Manche.noteSelect = note;
   Partoche.numModeSelect = numMode;
-  //
   // pas visible...
-  // Ihm_PianoAcc_Bouton.activeToucheMarker();
 
   Manche.afficheAccord({
     "note": note,
@@ -845,9 +688,6 @@ Ihm_Manche.majManche = function (note, numMode, partoche) {
   // (même moment que la mise à jour du manche, y compris l'anticipation 1 temps avant)
   Ihm_Manche.positionnerCercleFondamentale(note);
 
-  // document.querySelectorAll("div[id^='partoche_']").forEach(element => {
-  //     element.style.borderColor = "#666";
-  // });
 };
 
 /**
@@ -974,13 +814,11 @@ Ihm_Manche.majDuManche = function () {
  * @param {strings} note La note à faire ressortir sur le manche.
  */
 Ihm_Manche.afficheNote = function (note) {
-  //console.warn("Ihm_Manche.afficheNote");
   Ihm_Manche.cacheToutesNotes();
   //
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       if (Manche.frette_corde_notes_arr[f][c].note === note) {
-        //                Ihm_Manche.visuTempo("#note_" + f + "_" + c);
         Ihm_Manche.visuPasTempo("#note_" + f + "_" + c);
       }
     }
@@ -997,7 +835,6 @@ Ihm_Manche.afficheNoteTempo = function (note) {
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       if (Manche.frette_corde_notes_arr[f][c].note === note) {
-        //                Ihm_Manche.visuTempo("#note_" + f + "_" + c);
         Ihm_Manche.visuTempo("#note_" + f + "_" + c);
       }
     }
@@ -1009,7 +846,6 @@ Ihm_Manche.afficheNoteTempo = function (note) {
  * @param {IDBaliseHTML} div_note La note à faire ressortir sur le manche.
  */
 Ihm_Manche.visuTempo = function (div_note) {
-  //console.warn("Ihm_Manche.visuTempo");
   document.querySelector(div_note).style.opacity = 1;
 
   window.setTimeout(function () {
@@ -1022,7 +858,6 @@ Ihm_Manche.visuTempo = function (div_note) {
  * @param {IDBaliseHTML} div_note La note à faire ressortir sur le manche.
  */
 Ihm_Manche.visuPasTempo = function (div_note) {
-  //    console.warn("Ihm_Manche.visuPasTempo");
   document.querySelector(div_note).style.opacity = 1;
 };
 
@@ -1030,7 +865,6 @@ Ihm_Manche.visuPasTempo = function (div_note) {
  * On éteind toutes les notes du manche
  */
 Ihm_Manche.cacheToutesNotes = function () {
-  //console.warn("Ihm_Manche.cacheToutesNotes");
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       document.querySelector("#note_" + f + "_" + c).style.opacity = 0.01;
@@ -1042,7 +876,6 @@ Ihm_Manche.cacheToutesNotes = function () {
  * On éteind toutes les notes du manche
  */
 Ihm_Manche.cacheToutes_ACC_Notes = function () {
-  //console.warn("Ihm_Manche.cacheToutesNotes");
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       document.querySelector("#noteAcc_" + f + "_" + c).style.opacity = 0.01;
@@ -1058,15 +891,10 @@ Ihm_Manche.cacheToutes_ACC_Notes = function () {
  */
 Ihm_Manche.opacityToutesNotesAcc = function (op, acc_arr) {
   acc_arr = acc_arr || Manche.accTrsp;
-  // console.warn("Ihm_Manche.opacityToutesNotesAcc");
   var op = op || 0;
-  //
-  // Ihm_Manche.flc_ctx.clearRect(0, 0, Ihm_Manche.flc.width, Ihm_Manche.flc.height);
-  //
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       for (var i = 0; i < Manche.accTrsp.length; i++) {
-        //                if (Manche.frette_corde_notes_arr[f][c].note === Manche.accTrsp[i]) {
         if (Manche.frette_corde_notes_arr[f][c].note === acc_arr[i]) {
           // // console.log(Manche.accTrsp[i]);
           document.querySelector("#noteAcc_" + f + "_" + c).style.opacity = op;
@@ -1145,8 +973,6 @@ Ihm_Manche.afficheToutesNotes = function () {
  * @param {float} opacity       valeur de la nouvelle opacité
  */
 Ihm_Manche.showNote = function (note_div, opacity) {
-  //console.warn("Ihm_Manche.showNote");
-  // // // console.log(note_div.id + " : %o", note_div);
   document.querySelector("#" + note_div.id).style.opacity = opacity;
 };
 
@@ -1237,7 +1063,6 @@ Ihm_Manche.affPositionNoteJouee = function (arr) {
       }
 
     }
-    //Ihm_Manche.visuTempo("#note_" + arr[i].f + "_" + (arr[i].c));
   }
 }
 

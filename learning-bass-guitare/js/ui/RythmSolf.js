@@ -3,7 +3,6 @@ function RythmSolf() { };
 RythmSolf.numNoteRythme = 0;
 
 RythmSolf.arrIndex = -1;
-// RythmSolf.timerDemoIndex = 0;
 
 RythmSolf.solfDiv = {};
 
@@ -74,14 +73,11 @@ RythmSolf.creeHtml = function () {
   console.log("🎯 [SOLFEGE] rythmeBass_arr:", RythmSolf.rythmeBass_arr);
   console.log("🎯 [SOLFEGE] arrr récupéré:", arrr);
 
-  // LogManager.debug("Num Exo : " + (JoueExo.numExo));
 
-  // LogManager.debug("Num Rythm : " + JoueExo.exoS[JoueExo.numExo].rythmeBass_arr);
   // Solfège
   RythmSolf.solfDiv = document.querySelector("#cadreSolfege_div");
 
   var html_solf = "";
-  // html_solf += "<span class='solfPointeur'>&#9650;</span>";
 
   for (let index = 0; index < arrr.length; index++) {
     html_solf += RythmSolf.noteHtml(arrr[index], 'div', 'solf_' + index);
@@ -95,11 +91,8 @@ RythmSolf.creeHtml = function () {
   RythmSolf.solfDiv.style.display = "block";
   // Affichage seul : la zone n'est pas cliquable (l'animation est pilotée par l'exercice).
 
-  //RythmSolf.pointeur = document.querySelector(".solfPointeur");
-  //
   // taille du cadre
   RythmSolf.solfDiv.style.width = 1000 + "px";
-  //LogManager.debug("\nRythmSolf.solfDiv.style.width : " + RythmSolf.solfDiv.style.width);
   
   // 🎯 CORRECTION : Vérifier que les éléments existent avant d'appeler getBoundingClientRect
   try {
@@ -130,7 +123,6 @@ RythmSolf.creeHtml = function () {
     // Garder la largeur par défaut en cas d'erreur
     RythmSolf.solfDiv.style.width = 1000 + "px";
   }
-  //LogManager.debug("RythmSolf.solfDiv.style.width : " + RythmSolf.solfDiv.style.width);
 }
 RythmSolf.hide = function () {
   try {
@@ -194,14 +186,11 @@ RythmSolf.playDemo = function () {
   //
   var timerDemoIndex = window.setInterval(() => {
 
-    // LogManager.debug("pointeurPosTime = " + pointeurPosTime);
-    // var a = pointeurPosTime % (60); //Ihm_exo.delayBPMCroche * 2);
     if (pointeurPosTime % 60 === 0) {
       AMP.metronome_fx();
     }
 
     if (pointeurPosTime === arr_score[pointeurPosScore]) {
-      // AMP.metronome_fx();
 
       pointeurPosScore++;
 
@@ -225,7 +214,6 @@ RythmSolf.playDemo = function () {
     //
 
     RythmSolf.numNoteRythme = pointeurPosScore - 1;
-    // LogManager.debug("RythmSolf.numNoteRythme = " + RythmSolf.numNoteRythme);
     RythmSolf.positionnePointeur();
 
   }, Ihm_exo.delayBPMCroche);

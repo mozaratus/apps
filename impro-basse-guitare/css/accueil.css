@@ -69,17 +69,10 @@ div[id^="choixGD_"] {
     justify-content: space-around;
     background-color: #ccc;
     border: 3px #fff solid;
-    /* border-radius: 0px; */
 }
 
-/* div[id^="choix_"].unSelectCase, div[id^="choix_"].selectCase ,
-div[id^="choixIns_"].unSelectCase, div[id^="choixIns_"].selectCase ,
-div[id^="choixGD_"].unSelectCase, div[id^="choixGD_"].selectCase {
-     transition: all 200ms ease-in; 
-} */
 
 #choixGD_Gauche, #choixGD_Droite, #choix_hautBas_div_B, #choix_hautBas_div_H{
-    /* width: 39%; */
     display: inline-block;
 }
 
@@ -106,8 +99,4 @@ div[id^="choixGD_"].unSelectCase, div[id^="choixGD_"].selectCase {
 
 
 /* @media only screen and (max-width : 900px) and (-webkit-min-device-pixel-ratio: 1) { */
-    /* .instrument > div img{
-        width:110px;
-        height:110px;
-    } */
 /* } */

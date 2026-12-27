@@ -359,7 +359,6 @@ AudioIN.on = async function () {
                 const hasValidAmplitude = amplitude > -110; // seuil assoupli pour capter des signaux faibles
                 
                 // Debug: afficher le niveau audio (COMMENTÉ pour améliorer les performances)
-                // console.log('🎵 AudioIN - Niveau audio:', audioLevel + '%, Amplitude:', amplitude + 'dB, Fréquence:', AudioIN.freq_actu.freq + 'Hz');
                 
                 // Seuil minimal pour éviter les fausses détections
                 if ((hasValidAudioLevel || hasValidAmplitude) && AudioIN.freq_actu.freq >= 40 && AudioIN.freq_actu.freq < 2200) {
@@ -404,20 +403,12 @@ AudioIN.on = async function () {
                     : (Manche.freq_jouee + " Hz");
                 Diapa.updateAffNote(freqStr);
 
-                //AudioIN.freq_actu.amplitude + "Db";
 
                 Manche.noteJouee_arr.push({ "note": Manche.noteJouee, "freq": Manche.freq_jouee });
 
-                //Ihm_Manche.calcPosDoigt();
 
-                // } else {
-                //     Diapa.updateAffNote("??");
-                // }
 
                 // dessin de la frequence
-                //if (RightBox.winActif === 'diapa') {
-                // Oscillo.caTourne = true;
-                // Oscillo.ondes_draw_fx();
 
                 //}
                 } else {
@@ -454,7 +445,6 @@ AudioIN.on = async function () {
 
 
 AudioIN.off = function () {
-    // LogManager.debug("---------------- Audio OFF ------------- %o", AudioIN.audioContext);
 
     if (AudioIN.audioActif_b) {
         LogManager.debug("---> audioOFF");
@@ -691,9 +681,6 @@ AudioIN.detectPitchFFT = function(frequencyData, sampleRate, fftSize) {
 };
 
 AudioIN.noteFromPitch = function (frequency) {
-    // if (!frequency || frequency > 20000) {
-    //     return "";
-    // }
     // Référence choisie par l'utilisateur : La = 440 Hz ou 432 Hz
     var a4 = window.LS_REF_A4 || 440;
     var noteNum = Math.round(48 + 12 * (Math.log(frequency / a4) / Math.log(2))) % 12;

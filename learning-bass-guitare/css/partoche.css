@@ -2,22 +2,13 @@
     margin: 5px;
     margin-left: 10px;
     padding: 3px;
-    /* padding-right: 6px; */
     border-radius: 3px;
-    /* border: 1px solid #666; */
     position: absolute;
-    /* width:180px; */
     left: 51px;
     top: -2px;
     line-height: 22px;
     z-index: 50;
-    /* background: #7abcff; */
-    /* background: linear-gradient(to bottom, 
-        hsla(210,100%,74%,1) 0%,
-        hsla(210,91%,67%,1) 44%,
-        hsla(210,84%,59%,1) 100%); */
 
-    /* filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7abcff', endColorstr='#4096ee',GradientType=0 ); */
 }
 
 #playStop_btn {
@@ -39,7 +30,6 @@
 .ihmPlay {
     padding: 5px 0 0 0;
     position: relative;
-    /* display: none; */
 }
 
 #sauvegarde_sec button,
@@ -83,9 +73,7 @@
 
 /* IHM */
 #exoArpege_div {
-    /* display: table; */
     position: relative;
-    /* margin-left: 11px; */
     padding-top: 10px;
     color: #000;
 }
@@ -112,7 +100,6 @@
 }
 
 #exoArpege_div .label {
-    /* display: table-cell; */
     width: 95px;
     padding: 3px;
     padding-left: 10px;
@@ -123,7 +110,6 @@
 
 /* IHM */
 .miniCadre {
-    /* background-color: hsla(40, 0%, 100%, .9); */
     margin-bottom: 5px;
     display: inline-block;
     position: relative;
@@ -139,7 +125,6 @@
 }
 
 .miniCadre.actif {
-    /* background-color: #eee; */
     border: 1px dotted #800;
 }
 
@@ -176,18 +161,8 @@ canvas[class^='visuAcc_'] {
     color: #000;
 }
 
-/* .miniCadre img{
-    position: absolute;
-    z-index: -1;
-    top:-10px;
-    left:-10px;
-    width: 110%; 
-    height: auto;
-} */
 .accMemo {
-    /* position: relative; */
     width: 90px;
-    /* display: inline-table; */
     background-color: #333;
     margin: 2px;
     margin-right: 10px;
@@ -197,9 +172,6 @@ canvas[class^='visuAcc_'] {
     transition: 300ms;
 }
 
-/*  .accMemo:nth-child(2) {
-    border-color: #FFF;
-} */
 
 .accMemo:hover {
     border: 1px solid #ccc;
@@ -244,7 +216,6 @@ canvas[class^='visuAcc_'] {
     padding-top: 2px;
     font-weight: lighter;
     letter-spacing: 2px;
-    /* color:hsl(194, 84%, 51%); */
 }
 
 .accMemo span {
@@ -299,15 +270,7 @@ canvas[class^='visuAcc_'] {
     /* position: absolute;
     left: 50px;
     top:30px; */
-/*    background-color: #666;
-    padding: 4px;
-    border-radius: 3px;
-    margin-bottom: 5px;
-    display: inline-block; */
 /* } */
-/* .accMemo .joueAccord.arpege{
-    top:60px;
-} */
 .accMemo .joueAccord:hover {
     background-color: #000;
 }
@@ -325,13 +288,9 @@ canvas[class^='visuAcc_'] {
     width: 26px;
 }
 
-/* .accMemo .uneNote:hover {
-    background-color: #000;
-} */
 
 /* ********************************* */
 #pageSauvegarde {
-    /* position: relative; */
     padding: 5px;
     left: 5%;
     bottom: 40px;

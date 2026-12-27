@@ -11,25 +11,20 @@ Ihm_glob.isProcessingClick = false;
 Ihm_glob.ensureAccordTimeoutId = null;
 //
 Ihm_glob.init = function () {
-    // console.log('🔧 Initialisation de Ihm_glob...'); // LOGS SUPPRIMÉS POUR PERFORMANCE
     
     // CORRECTION : Utiliser le bon sélecteur pour le bouton play/stop
     Ihm_glob.btnPlay = document.querySelector(".nav-play-control");
-    // console.log('🔍 btnPlay trouvé:', !!Ihm_glob.btnPlay); // LOGS SUPPRIMÉS POUR PERFORMANCE
     
     Ihm_glob.imgBtnPlay = document.querySelector(".nav-play-control img");
-    // console.log('🔍 imgBtnPlay trouvé:', !!Ihm_glob.imgBtnPlay); // LOGS SUPPRIMÉS POUR PERFORMANCE
     
     //
     Ihm_glob.initEvent3Btn();
-    // console.log('✅ Ihm_glob initialisé'); // LOGS SUPPRIMÉS POUR PERFORMANCE
 }
 
 /**
  * Les 3 boutons de la modal, plus qq boutons...
  */
 Ihm_glob.initEvent3Btn = function () {
-    // console.log('🔧 Initialisation des événements des boutons...'); // LOGS SUPPRIMÉS POUR PERFORMANCE
     
     // 3Btn
     const btnFermeSeq0 = document.querySelector("#btn_fermeSeq0");
@@ -767,13 +762,7 @@ Ihm_glob.playClick = function () {
     }
     Ihm_glob.isProcessingClick = true;
 
-    // try {
-    //     window.clearTimeout(Ihm_glob.timerIDReClick);
-    // } catch (error) { }
 
-    // Ihm_glob.timerIDReClick = window.setTimeout(() => {
-    //     Ihm_glob.delaiNextClickOk_b = true;
-    // }, 500);
 
     // CORRECTION : Démarrer directement l'exercice
             console.log('🎯 Démarrage de l\'exercice');

@@ -36,14 +36,11 @@ Confirm.send = function(_title, _msg, ok_fx, ko_fx) {
   function apparait() {
     dBox.style.display = "block";
     window.setTimeout(() => {
-      //     dBox.style.right = "0px";
     }, 1);
   }
   apparait();
 
   function disparait() {
-    //  dBox.style.right = "-2000px";
-    // window.setTimeout(() => {
     dBox.style.display = "none";
     // }, 250);
   }
