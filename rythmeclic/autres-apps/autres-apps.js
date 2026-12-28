@@ -217,6 +217,10 @@
         if (DATA.developerUrl) {
             html += '<button type="button" class="aa-all" data-aa-url="' + esc(DATA.developerUrl) + '">' + esc(t('allApps')) + '</button>';
         }
+        // Politique de confidentialité (lien demandé par Google Play), si l'app a sa page
+        if (currentApp() && currentApp().privacyUrl) {
+            html += '<button type="button" class="aa-privacy" data-aa-privacy="1">' + esc(t('privacy')) + '</button>';
+        }
         // Signature de l'auteur, gravée dans le fond (voir .aa-signature dans autres-apps.css)
         html += signatureHtml();
         html += '</div>';
@@ -231,6 +235,8 @@
         });
         var all = container.querySelector('[data-aa-url]');
         if (all) all.addEventListener('click', function () { openUrl(all.getAttribute('data-aa-url')); });
+        var privacy = container.querySelector('[data-aa-privacy]');
+        if (privacy) privacy.addEventListener('click', function () { openUrl(currentApp().privacyUrl); });
     }
 
     function applyLabels(root) {

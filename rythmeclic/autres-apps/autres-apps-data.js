@@ -7,7 +7,7 @@ window.AUTRES_APPS_DATA = {
       "id": "rythmeclic",
       "packageId": "com.rythmeclic.app",
       "published": false,
-      "image": "img/rythmeclic.webp?v=20261221",
+      "image": "img/rythmeclic.webp?v=20261228",
       "name": "RythmeClic",
       "tagA": {
         "fr": "Tape",
@@ -44,7 +44,8 @@ window.AUTRES_APPS_DATA = {
         "ja": "リズム練習：タイミングが早いか遅いかがひと目でわかる",
         "ru": "Ритмические упражнения: видно, стучишь ли ты раньше или позже",
         "zh": "节奏练习：看看你的节拍是提前了还是落后了"
-      }
+      },
+      "privacyUrl": "https://mozaratus.github.io/apps/confidentialite/rythmeclic.html"
     },
     {
       "id": "impro",
@@ -173,7 +174,8 @@ window.AUTRES_APPS_DATA = {
         "ja": "AIと対戦、または2人で遊べる戦略ゲーム",
         "ru": "Стратегическая игра против ИИ или вдвоём",
         "zh": "与AI对战或双人对战的策略游戏"
-      }
+      },
+      "privacyUrl": "https://mozaratus.github.io/apps/confidentialite/ptit-carre.html"
     },
     {
       "id": "bodyhz",
@@ -216,7 +218,8 @@ window.AUTRES_APPS_DATA = {
         "ja": "バイノーラルビート、周波数、環境音",
         "ru": "Бинауральные ритмы, частоты и звуковые атмосферы",
         "zh": "双耳节拍、频率与环境音"
-      }
+      },
+      "privacyUrl": "https://mozaratus.github.io/apps/confidentialite/body-hz-binaural.html"
     }
   ],
   "ui": {
@@ -235,7 +238,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "Tu aimes l'app ?",
       "reviewText": "Un avis sur Google Play m'aide beaucoup à la faire connaître. Ça prend 30 secondes.",
       "reviewYes": "Laisser un avis",
-      "reviewLater": "Plus tard"
+      "reviewLater": "Plus tard",
+      "privacy": "Politique de confidentialité"
     },
     "en": {
       "tabLabel": "My other apps",
@@ -252,7 +256,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "Enjoying the app?",
       "reviewText": "A review on Google Play really helps other people find it. It takes 30 seconds.",
       "reviewYes": "Leave a review",
-      "reviewLater": "Later"
+      "reviewLater": "Later",
+      "privacy": "Privacy policy"
     },
     "es": {
       "tabLabel": "Mis otras apps",
@@ -269,7 +274,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "¿Te gusta la app?",
       "reviewText": "Una reseña en Google Play me ayuda mucho a darla a conocer. Solo lleva 30 segundos.",
       "reviewYes": "Dejar una reseña",
-      "reviewLater": "Más tarde"
+      "reviewLater": "Más tarde",
+      "privacy": "Política de privacidad"
     },
     "de": {
       "tabLabel": "Meine anderen Apps",
@@ -286,7 +292,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "Gefällt dir die App?",
       "reviewText": "Eine Bewertung bei Google Play hilft sehr, sie bekannt zu machen. Das dauert 30 Sekunden.",
       "reviewYes": "Bewertung schreiben",
-      "reviewLater": "Später"
+      "reviewLater": "Später",
+      "privacy": "Datenschutzerklärung"
     },
     "it": {
       "tabLabel": "Le mie altre app",
@@ -303,7 +310,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "Ti piace l'app?",
       "reviewText": "Una recensione su Google Play mi aiuta molto a farla conoscere. Bastano 30 secondi.",
       "reviewYes": "Lascia una recensione",
-      "reviewLater": "Più tardi"
+      "reviewLater": "Più tardi",
+      "privacy": "Informativa sulla privacy"
     },
     "ar": {
       "tabLabel": "تطبيقاتي الأخرى",
@@ -320,7 +328,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "هل أعجبك التطبيق؟",
       "reviewText": "تقييمك على Google Play يساعد كثيرًا في التعريف به. يستغرق 30 ثانية فقط.",
       "reviewYes": "اترك تقييمًا",
-      "reviewLater": "لاحقًا"
+      "reviewLater": "لاحقًا",
+      "privacy": "سياسة الخصوصية"
     },
     "hi": {
       "tabLabel": "मेरे अन्य ऐप्स",
@@ -337,7 +346,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "ऐप पसंद आया?",
       "reviewText": "Google Play पर एक समीक्षा दूसरों तक ऐप पहुँचाने में बहुत मदद करती है। बस 30 सेकंड लगते हैं।",
       "reviewYes": "समीक्षा लिखें",
-      "reviewLater": "बाद में"
+      "reviewLater": "बाद में",
+      "privacy": "निजता नीति"
     },
     "ja": {
       "tabLabel": "ほかのアプリ",
@@ -354,7 +364,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "アプリは気に入りましたか？",
       "reviewText": "Google Play のレビューは、アプリを広めるのにとても役立ちます。30秒で終わります。",
       "reviewYes": "レビューを書く",
-      "reviewLater": "あとで"
+      "reviewLater": "あとで",
+      "privacy": "プライバシーポリシー"
     },
     "ru": {
       "tabLabel": "Другие мои приложения",
@@ -371,7 +382,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "Нравится приложение?",
       "reviewText": "Отзыв в Google Play очень помогает другим найти приложение. Это займёт 30 секунд.",
       "reviewYes": "Оставить отзыв",
-      "reviewLater": "Позже"
+      "reviewLater": "Позже",
+      "privacy": "Политика конфиденциальности"
     },
     "zh": {
       "tabLabel": "我的其他应用",
@@ -388,7 +400,8 @@ window.AUTRES_APPS_DATA = {
       "reviewTitle": "喜欢这个应用吗？",
       "reviewText": "在 Google Play 留下评价能帮助更多人发现它，只需 30 秒。",
       "reviewYes": "去评价",
-      "reviewLater": "以后再说"
+      "reviewLater": "以后再说",
+      "privacy": "隐私政策"
     }
   },
   "contactEmail": "mozaratus@gmail.com"

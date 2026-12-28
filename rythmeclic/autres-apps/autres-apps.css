@@ -605,6 +605,28 @@
 .aa-root.aa-in-rythmeclic,
 .aa-root.aa-in-ptitcarre { color: #2b2f3a; }
 
+/* Lien discret vers la politique de confidentialité, au-dessus de la signature */
+.aa-root .aa-privacy {
+    display: block;
+    min-height: 48px;
+    margin: 18px auto 0;
+    padding: 10px 16px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-family: var(--aa-sans);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.aa-root .aa-privacy:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.aa-root .aa-privacy + .aa-signature { margin-top: 12px; }
+
 /* ---------- Signature « Ozaratam – 2026 », gravée dans le fond ----------
    La gravure est faite par les filtres SVG ajoutés par autres-apps.js (#aa-grave-clair,
    #aa-grave-sombre) : fond du creux légèrement assombri, ombre portée par le bord gauche,
