@@ -357,7 +357,7 @@ AMP.playPartoche = function() {
           Ihm_exo.pianoPartoche_idx++;
         }
       }
-      // Instrument « Piano » : ligne de basse (js/basse.js), après un éventuel retour au début de la grille
+      // Piano et guitare : ligne de basse (js/basse.js), après un éventuel retour au début de la grille
       if (window.LigneBasse && Ihm_exo.pointeurPartoche_idx % 30 === 0) {
         LigneBasse.surTemps(Ihm_exo.pointeurPartoche_idx, quand);
       }
@@ -482,7 +482,7 @@ AMP.litPartitionLoop = function(quand) {
   var hitIdxNow = (typeof AMP._currentHitIndex === 'number') ? AMP._currentHitIndex : 0;
   var dureeNote = Partoche.dureeNoteProgress;
 
-  // Instrument « Piano » : la basse accompagne, l'utilisateur joue les accords
+  // Piano et guitare : la basse accompagne, les accords sont en option
   if (!window.LigneBasse || !LigneBasse.active() || LigneBasse.accordsAussi()) AMP.joueAccord_P(curIndex, duree, quand);
   if (typeof quand === 'number') AMP.afficheA(quand, function () { AMP.afficheCoup(curIndex, hitIdxNow, dureeNote); });
   else AMP.afficheCoup(curIndex, hitIdxNow, dureeNote);

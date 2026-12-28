@@ -19,9 +19,10 @@ Ihm_Piano.actif = function () {
   return typeof Manche !== 'undefined' && Manche.nomInstrument === 'choixIns_P';
 };
 
-/** Cache le manche (piano) ou le montre (autres instruments). */
+/** Cache le manche (piano) ou le montre (autres instruments), et trie les options de pratique. */
 Ihm_Piano.majClasse = function () {
   document.body.classList.toggle('instru-piano', Ihm_Piano.actif());
+  document.body.classList.toggle('instru-guitare', Manche.nomInstrument === 'choixIns_G');
 };
 
 /** 2 octaves en portrait, 3 en paysage, 4 sur tablette. */

@@ -148,6 +148,18 @@ body.is-playing #tutorialStartButton {
 body.is-playing #totale_div {
     margin-top: -52px;
 }
+/* Très petit écran : le nom du rythme en entier plutôt que ses rectangles (la couleur du bouton
+   indique déjà le style), et le tempo séparé de la durée */
+@media (max-width: 345px) {
+    .ihmPlay .np-rhythm-btn .np-pic {
+        display: none;
+    }
+    #seq_sec .speedLabels,
+    #seq_sec .speedLabels * {
+        font-size: 11px !important;
+        letter-spacing: -0.2px;
+    }
+}
 @media (max-width: 320px) {
     body.is-playing #totale_div {
         margin-top: -104px; /* la page commence plus bas, voir responsive.css */

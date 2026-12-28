@@ -53,13 +53,13 @@
   <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
   <link href="css/batterie.css?v=20261227" rel="stylesheet" type="text/css" media="screen">
   <!-- Audit design du 16/12/2026 -->
-  <link href="css/piano.css?v=3" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/audit-2026-12-16.css?v=20261227-14" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/piano.css?v=4" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/audit-2026-12-16.css?v=20261228-1" rel="stylesheet" type="text/css" media="screen">
   <link href="css/play-skins.css?v=1" rel="stylesheet" type="text/css" media="screen">
 
 
   <script src="js/accordeur/reference-pitch.js?v=1"></script>
-  <script src="js/sampler.js?v=2" type="text/javascript"></script>
+  <script src="js/sampler.js?v=3" type="text/javascript"></script>
   <script src="js/cordova-file-storage.js"></script>
 
 
@@ -85,7 +85,7 @@
     });
     document.addEventListener('DOMContentLoaded', function () { window.AutresApps.applyLabels(); });
   </script>
-  <script src="js/TestAudio.js"></script>
+  <script src="js/TestAudio.js?v=2"></script>
 
   <script src="js/Manche.js?v=20261227"></script>
   <script src="js/notation.js?v=1"></script>
@@ -103,15 +103,15 @@
   <script src="js/ihm/Ihm_PianoAcc_Bouton.js"></script>
 
   <script src="js/ihm/Ihm_Manche.js?v=20261227-3"></script>
-  <script src="js/ihm/Ihm_Piano.js?v=2"></script>
+  <script src="js/ihm/Ihm_Piano.js?v=3"></script>
 
   <script src="js/ihm/Ihm_globale.js?v=20261227-9"></script>
 
-  <script src="js/audioMidiPlay.js?v=20261227-4"></script>
-  <script src="js/batterie.js?v=20261220"></script>
-  <script src="js/basse.js?v=1"></script>
+  <script src="js/audioMidiPlay.js?v=20261228-1"></script>
+  <script src="js/batterie.js?v=20261228-1"></script>
+  <script src="js/basse.js?v=2"></script>
   <script src="js/ui/play-skin.js?v=1"></script>
-  <script src="js/jam-options.js?v=20261227"></script>
+  <script src="js/jam-options.js?v=20261228"></script>
 
   <script src="js/gestionMenu.js"></script>
 
@@ -421,8 +421,9 @@
               <label class="jam-option"><input type="checkbox" id="jamOpt_tempoAuto" /> <span data-i18n="jamTempoAuto"></span></label>
               <label class="jam-option"><input type="checkbox" id="jamOpt_tonaliteTourne" /> <span data-i18n="jamKeyCycle"></span></label>
               <label class="jam-option jam-option--basse"><input type="checkbox" id="jamOpt_sansFondamentale" /> <span data-i18n="jamRootless"></span></label>
-              <!-- Instrument « Piano » seulement (css/piano.css) -->
+              <!-- Une case pour le piano, une pour la guitare (css/piano.css) -->
               <label class="jam-option jam-option--piano"><input type="checkbox" id="jamOpt_accordsAvecBasse" /> <span data-i18n="jamChordsWithBass"></span></label>
+              <label class="jam-option jam-option--guitare"><input type="checkbox" id="jamOpt_accordsGuitare" /> <span data-i18n="jamChordsWithBass"></span></label>
             </div>
           </div>
           <!-- Crédits des sons d'instruments (licence CC BY 3.0 : mention obligatoire) -->
@@ -469,10 +470,17 @@
     // Elle ne rétrécit jamais sous la hauteur prévue par le CSS.
     (function () {
       var hauteurCss = null;
+      var mesure = ''; // disposition de l'écran lors de la dernière mesure
+      function disposition() {
+        var p = document.getElementById('paartoche_div');
+        return [window.innerWidth, window.innerHeight, Math.round(p.getBoundingClientRect().top + window.pageYOffset),
+          document.body.classList.contains('is-playing')].join();
+      }
       function etirerPartoche() {
         var p = document.getElementById('paartoche_div');
         var sec = document.getElementById('seq_sec');
         if (!p || !sec) return;
+        mesure = disposition();
         // revenir à la hauteur d'origine (CSS ou fixée par windowEvent.js) avant de mesurer
         if (p.style.height !== (p.dataset.hauteurEtiree || '')) p.dataset.hauteurOrigine = p.style.height || '';
         p.style.removeProperty('height');
@@ -484,7 +492,7 @@
         var dessous = Math.max(0, rS.bottom - rP.bottom);           // marge du cadre sous la partition
         var lecture = document.body.classList.contains('is-playing');
         var marge = window.innerWidth <= 600 && !lecture ? 64 : 12; // sous 600px, le bouton Tuto est en bas (caché pendant la lecture)
-        var dispo = Math.floor(window.innerHeight - rP.top - dessous - marge);
+        var dispo = Math.floor(window.innerHeight - rP.top - window.pageYOffset - dessous - marge);
         p.dataset.hauteurEtiree = p.style.height;
         if (dispo > hauteurCss) {
           p.style.setProperty('height', dispo + 'px', 'important');
@@ -497,6 +505,11 @@
       function planifier() { clearTimeout(minuterie); minuterie = setTimeout(etirerPartoche, 120); }
       window.addEventListener('load', function () { etirerPartoche(); setTimeout(etirerPartoche, 800); });
       window.addEventListener('resize', planifier);
+      // Sur un téléphone lent, l'écran finit de se placer bien après la rotation, parfois sans
+      // prévenir : on mesure à nouveau dès que la disposition n'est plus celle de la dernière mesure.
+      window.addEventListener('load', function () {
+        setInterval(function () { if (!document.hidden && disposition() !== mesure) etirerPartoche(); }, 500);
+      });
       // la grille monte ou descend quand la lecture démarre ou s'arrête : reprendre sa hauteur
       window.addEventListener('DOMContentLoaded', function () {
         var enLecture = false;
@@ -513,6 +526,7 @@
           } else if (avant && avant.largeur === window.innerWidth) {
             p.setAttribute('style', avant.style);
             p.dataset.hauteurEtiree = avant.etiree;
+            mesure = disposition();
             return;
           }
           etirerPartoche();

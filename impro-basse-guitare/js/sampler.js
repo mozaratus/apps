@@ -55,6 +55,28 @@ var Sampler = (function () {
     return n + (parseInt(m[3], 10) + 1) * 12;
   }
 
+  // Sortie commune à tous les sons (piano, basse, batterie). Joués ensemble, ils dépassent le
+  // niveau maximal et le téléphone couperait net les pointes (grésillement) : au-dessus de 0,7,
+  // elles sont arrondies. En dessous, le son n'est pas modifié.
+  var MARGE = 3; // la courbe couvre des pointes jusqu'à 3 fois le niveau maximal
+  var melange = null, melangeCtx = null;
+  function mixage(ctx) {
+    if (melangeCtx === ctx && melange) return melange;
+    var courbe = new Float32Array(3001);
+    for (var i = 0; i < courbe.length; i++) {
+      var v = (i / 1500 - 1) * MARGE, a = Math.abs(v);
+      courbe[i] = a <= 0.7 ? v : (v < 0 ? -1 : 1) * (0.7 + 0.29 * Math.tanh((a - 0.7) / 0.29));
+    }
+    var arrondi = ctx.createWaveShaper();
+    arrondi.curve = courbe;
+    arrondi.connect(ctx.destination);
+    melange = ctx.createGain();
+    melange.gain.value = 1 / MARGE;
+    melange.connect(arrondi);
+    melangeCtx = ctx;
+    return melange;
+  }
+
   // Un bus par contexte audio : un limiteur doux évite la saturation
   // quand plusieurs notes se superposent (accords).
   var bus = null, busCtx = null;
@@ -66,7 +88,7 @@ var Sampler = (function () {
     comp.ratio.value = 8;
     comp.attack.value = 0.003;
     comp.release.value = 0.2;
-    comp.connect(ctx.destination);
+    comp.connect(mixage(ctx));
     bus = comp;
     busCtx = ctx;
     return bus;
@@ -176,5 +198,5 @@ var Sampler = (function () {
     return promesse;
   }
 
-  return { instrument: instrument, versMidi: versMidi };
+  return { instrument: instrument, versMidi: versMidi, mixage: mixage };
 })();

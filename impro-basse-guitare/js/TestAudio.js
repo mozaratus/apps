@@ -1,59 +1,51 @@
-
-// https://cindyjs.org/dist/snapshot/soundfonts/
-
-function TestAudio() { }
-
-TestAudio.timerId = 0;
 /**
- * Stop test.
+ * TestAudio.js : aperçu sonore des volumes (Paramètres > Audio et Paramètres > Batterie).
+ *
+ * Quand on bouge un curseur de volume, l'instrument réglé se fait entendre au nouveau volume.
+ * Pendant la lecture ou l'écoute de la batterie, rien n'est ajouté : le changement s'entend déjà.
  */
-TestAudio.stop = function () {
-  try {
-    window.clearInterval(TestAudio.timerId);
-  } catch (error) { }
-}
+(function () {
+  'use strict';
 
-/**
- * play le métronome en boucle... jusqu'à Stop
- */
-TestAudio.playMetro = function () {
-  TestAudio.stop();
-  //
-  TestAudio.timerId = window.setInterval(() => {
+  var ECART = 250; // ms entre deux sons pendant que le curseur glisse
+  var DUREE = 0.6; // s
+  var dernier = 0, timer = null, voix = [];
 
-    AMP.metronome_fx();
-  }, 500);
-}
+  // Toujours les mêmes notes, pour bien comparer les volumes (do majeur, do grave à la basse)
+  function notes(promesse, hauteurs, volume) {
+    if (!promesse) return;
+    promesse.then(function (instrument) {
+      voix.forEach(function (v) { v.stop(AMP.actx.currentTime); });
+      voix = hauteurs.map(function (h) {
+        return instrument.play(h, AMP.actx.currentTime, { gain: volume, duration: DUREE });
+      });
+    }).catch(function () {});
+  }
 
-/**
- * Pour le Test de volume de la basse
- */
-TestAudio.playBass = function () {
-  TestAudio.stop();
-  //
-  TestAudio.timerId = window.setInterval(() => {
+  /** Son qui correspond au curseur, ou null si ce n'est pas un curseur de volume. */
+  function sonDe(curseur) {
+    if (curseur.id === 'range_midiVol') return function () { notes(AMP.ensurePiano(), [60, 64, 67], AMP.volumeMidi); };
+    if (curseur.id === 'range_basseVol') return function () { notes(AMP.ensureBass(), [36], AMP.volumeBasse); };
+    if (curseur.dataset.batterie || curseur.id === 'range_metronomeVol') {
+      return function () { Batterie.apercu(curseur.dataset.batterie); };
+    }
+    return null;
+  }
 
-    // Avoir une note de référence pour le test !!!!
-    // AMP.instruBass.
-    AMP.instruMonof.then(function (bass) {
-      bass.play(36, AMP.actx.currentTime, { gain: AudioIN.volumeOut })
-        .stop(AMP.actx.currentTime + .75);
-    });
-  }, 1000);
-}
+  function joue(son) {
+    timer = null;
+    if (Partoche.lecturePartoche_b) return;
+    dernier = Date.now();
+    if (AMP.actx.state === 'suspended') AMP.actx.resume();
+    son();
+  }
 
-/**
- * Pour le Test du volume MIDI
- */
-TestAudio.playPiano = function () {
-  TestAudio.stop();
-  //
-  TestAudio.timerId = window.setInterval(() => {
-
-    AMP.instruPiano.then(function (piano) {
-      piano.play(36, AMP.actx.currentTime, { gain: AMP.volumeMidi })
-        .stop(AMP.actx.currentTime + 0.75);
-    });
-  }, 1000);
-}
-
+  // En capture : certains curseurs arrêtent la propagation. Le délai laisse d'abord régler le volume,
+  // et le dernier son est toujours joué au volume final.
+  document.addEventListener('input', function (e) {
+    var son = e.target.type === 'range' ? sonDe(e.target) : null;
+    if (!son) return;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(joue, Math.max(0, dernier + ECART - Date.now()), son);
+  }, true);
+})();

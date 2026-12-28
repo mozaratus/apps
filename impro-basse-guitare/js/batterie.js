@@ -357,7 +357,7 @@
     comp.threshold.value = -6; comp.ratio.value = 4;
     busMaster = c.createGain();
     busMaster.gain.value = gainDe(reglages.master);
-    busMaster.connect(comp); comp.connect(c.destination);
+    busMaster.connect(comp); comp.connect(window.Sampler && Sampler.mixage ? Sampler.mixage(c) : c.destination);
     ELEMENTS.forEach(function (e) { bus[e] = c.createGain(); bus[e].gain.value = gainDe(reglages.vol[e]); bus[e].connect(busMaster); });
     return c;
   }
@@ -531,6 +531,16 @@
       majBoutonEcoute();
     }).catch(afficherErreur);
   }
+  /** Joue un ou plusieurs éléments seuls, l'un après l'autre. */
+  function jouerElements(liste) {
+    charger().then(function () {
+      liste.forEach(function (e, i) { jouerSon(TEST[e], e, ctxBus.currentTime + 0.05 + i * 0.2, 1); });
+    }).catch(afficherErreur);
+  }
+  /** Aperçu du volume d'un élément ('kick'...), ou de toute la batterie. */
+  function apercu(element) {
+    if (!ecoute.on) jouerElements(TEST[element] ? [element] : ['kick', 'snare']);
+  }
   function arreterEcoute() {
     if (ecoute.timer) clearInterval(ecoute.timer);
     ecoute.timer = null; ecoute.on = false; fileAffichage.length = 0;
@@ -613,6 +623,7 @@
     mast.appendChild(el('label', null, '<img class="ui-icon ui-icon--label" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> ' + esc(T.master)));
     var mr = el('input', 'volume-slider'); mr.type = 'range'; mr.min = 0; mr.max = 100; mr.value = reglages.master;
     mr.setAttribute('aria-label', T.master);
+    mr.dataset.batterie = 'tout'; // aperçu sonore : js/TestAudio.js
     var mpc = el('span', 'bat-pc', reglages.master + '%');
     mr.oninput = function () { setMaster(+mr.value); };
     els.master = mr; els.masterPc = mpc;
@@ -623,9 +634,10 @@
     ELEMENTS.forEach(function (e) {
       var d = el('div', 'bat-drum' + (reglages.vol[e] == 0 ? ' muet' : ''));
       var img = el('button', 'bat-img', IMG[e]); img.type = 'button'; img.title = T.el[e];
-      img.onclick = function () { charger().then(function () { jouerSon(TEST[e], e, ctxBus.currentTime, 1); }).catch(afficherErreur); };
+      img.onclick = function () { jouerElements([e]); };
       var r = el('input', 'volume-slider'); r.type = 'range'; r.min = 0; r.max = 100; r.value = reglages.vol[e];
       r.setAttribute('aria-label', T.el[e]);
+      r.dataset.batterie = e;
       var pc = el('span', 'bat-pc', reglages.vol[e] + '%');
       r.oninput = function () {
         reglages.vol[e] = +r.value; pc.textContent = r.value + '%';
@@ -724,6 +736,7 @@
     surArret: surArret,
     construireReglages: construireReglages,
     arreterEcoute: arreterEcoute,
+    apercu: apercu,
     majBoutonEcoute: majBoutonEcoute,
     texte: function (cle) { return t()[cle]; },
     charger: charger,

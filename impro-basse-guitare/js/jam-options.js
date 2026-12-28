@@ -1,11 +1,12 @@
 /**
  * OPTIONS DE PRATIQUE (ImproBasseGuitare)
  * =======================================
- * Quatre options, réglées dans Paramètres > Audio > Pratique, appliquées pendant la lecture :
+ * Cinq options, réglées dans Paramètres > Audio > Pratique, appliquées pendant la lecture :
  *   - tempoAuto  : le tempo monte de TEMPO_PAS BPM à chaque tour de la grille (jusqu'au max du curseur)
  *   - tonaliteTourne : la grille est transposée d'une quarte (+5 demi-tons) à chaque tour
  *   - sansFondamentale : le piano ne joue pas la fondamentale (le bassiste la joue)
- *   - accordsAvecBasse : instrument « Piano » seulement, l'app joue les accords en plus de la basse (js/basse.js)
+ *   - accordsAvecBasse : instrument « Piano », l'app joue les accords en plus de la basse (js/basse.js)
+ *   - accordsGuitare : la même option pour l'instrument « Guitare », cochée au départ
  *
  * API (window.JamOptions) :
  *   init()               relie les cases à cocher (#jamOpt_*) et restaure les choix
@@ -22,12 +23,15 @@
   var PREFIX = 'improBasseGuitare_jam_';
   var TEMPO_PAS = 5; // = le pas (step) du curseur #speedPartoche_range
   var DEMI_TONS_PAR_TOUR = 5;
-  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale', 'accordsAvecBasse'];
-  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false, accordsAvecBasse: false };
+  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale', 'accordsAvecBasse', 'accordsGuitare'];
+  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false, accordsAvecBasse: false, accordsGuitare: true };
 
   function charge() {
     OPTIONS.forEach(function (k) {
-      try { etat[k] = window.localStorage.getItem(PREFIX + k) === '1'; } catch (_e) {}
+      try {
+        var choix = window.localStorage.getItem(PREFIX + k);
+        if (choix !== null) etat[k] = choix === '1';
+      } catch (_e) {}
     });
   }
   function sauve(k) {
@@ -48,6 +52,7 @@
   }
 
   function isRootless() {
+    if (window.LigneBasse && LigneBasse.active()) return false; // option réservée aux bassistes
     return !!etat.sansFondamentale && typeof Partoche !== 'undefined' && !!Partoche.lecturePartoche_b;
   }
 
@@ -98,7 +103,7 @@
   }
 
   window.JamOptions = { init: init, isRootless: isRootless, premierAccordSuivant: premierAccordSuivant,
-    accordsAvecBasse: function () { return etat.accordsAvecBasse; }, onStart: onStart, onLoopEnd: onLoopEnd };
+    accordsAvecBasse: function (guitare) { return guitare ? etat.accordsGuitare : etat.accordsAvecBasse; }, onStart: onStart, onLoopEnd: onLoopEnd };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
