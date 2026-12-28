@@ -1239,14 +1239,9 @@ body.reorder-mode #lesAccMemo, body.reorder-mode #lesAccMemo * {
 #lesAccMemo {
   box-sizing: border-box;
   padding-top: 16px !important;
-}
-
-/* Petits écrans : la ligne de rythme dépasse sous la carte, la rangée suivante
-   (et ses boutons) ne doit pas la recouvrir. */
-@media (max-width: 700px), (max-height: 520px) {
-  #lesAccMemo {
-    row-gap: 48px !important;
-  }
+  align-content: flex-start; /* peu d'accords : les rangées restent serrées au lieu de remplir la hauteur */
+  /* la ligne de rythme dépasse sous la carte : la rangée suivante (et ses boutons) ne doit pas la recouvrir */
+  row-gap: 48px !important;
 }
 
 /* Boutons modifier / supprimer légèrement inclinés, comme le bouton lecture.

@@ -2,10 +2,9 @@
  * LIGNE DE BASSE (ImproBasseGuitare)
  *
  * L'app joue une ligne de basse pendant la lecture, sauf si l'utilisateur est bassiste :
- *   - piano   : basse et batterie, car l'utilisateur joue les accords
+ *   - piano   : basse, accords à la guitare (js/guitare.js) et batterie
  *   - guitare : basse, accords au piano et batterie
- * Option « jouer aussi les accords », réglée à part pour chacun des deux instruments :
- * Paramètres > Audio > Pratique (js/jam-options.js). L'affichage ne change pas.
+ * Les accords se coupent dans Paramètres > Audio > Pratique (js/jam-options.js). L'affichage ne change pas.
  *
  * La ligne suit le style de batterie choisi (js/batterie.js) : chaque style a deux mesures,
  * jouées en alternance et calées sur sa grosse caisse. Le rythme propre d'un accord (petit menu
@@ -48,8 +47,7 @@
       (Manche.nomInstrument === 'choixIns_P' || Manche.nomInstrument === 'choixIns_G');
   }
   function accordsAussi() {
-    if (!window.JamOptions || !JamOptions.accordsAvecBasse) return false;
-    return JamOptions.accordsAvecBasse(Manche.nomInstrument === 'choixIns_G');
+    return Manche.nomInstrument === 'choixIns_G' && !!window.JamOptions && JamOptions.accordsGuitare();
   }
 
   function fondamentale(nom) {

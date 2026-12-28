@@ -1,5 +1,5 @@
 /**
- * sampler.js : lecteur d'échantillons pour la basse et le piano.
+ * sampler.js : lecteur d'échantillons pour la basse, le piano et la guitare.
  *
  * Remplace soundfont-player (anciens fichiers *-ogg.js en base64).
  * Les sons sont de vrais fichiers OGG dans www/sons/instruments/, livrés
@@ -39,6 +39,11 @@ var Sampler = (function () {
               'C5', 'Ds5', 'Fs5', 'A5', 'C6', 'Ds6', 'Fs6', 'A6', 'C7'],
       gain: 0.45,
       release: 0.6
+    },
+    guitare: {
+      notes: ['E2', 'G2', 'As2', 'Cs3', 'E3', 'G3', 'As3', 'Cs4', 'E4', 'G4', 'As4', 'Cs5'],
+      gain: 0.16,
+      release: 0.2
     }
   };
 
@@ -55,7 +60,7 @@ var Sampler = (function () {
     return n + (parseInt(m[3], 10) + 1) * 12;
   }
 
-  // Sortie commune à tous les sons (piano, basse, batterie). Joués ensemble, ils dépassent le
+  // Sortie commune à tous les sons (piano, basse, guitare, batterie). Joués ensemble, ils dépassent le
   // niveau maximal et le téléphone couperait net les pointes (grésillement) : au-dessus de 0,7,
   // elles sont arrondies. En dessous, le son n'est pas modifié.
   var MARGE = 3; // la courbe couvre des pointes jusqu'à 3 fois le niveau maximal
@@ -177,7 +182,7 @@ var Sampler = (function () {
   var cache = {};
 
   /**
-   * Charge un instrument ('basse' ou 'piano') et renvoie une promesse
+   * Charge un instrument ('basse', 'piano' ou 'guitare') et renvoie une promesse
    * de lecteur. Les chargements sont mis en cache par contexte audio.
    */
   function instrument(ctx, nom) {

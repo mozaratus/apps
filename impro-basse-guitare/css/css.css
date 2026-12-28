@@ -1041,12 +1041,10 @@ body.edit-accord-open .app-brand-title {
     justify-content: flex-start;
     text-align: left;
     top: var(--brand-top, 2px);
-    font-size: 15px !important;
+    font-size: 20px !important;
     line-height: 1;
-    white-space: normal;
   }
   .app-brand-title .app-brand-text { overflow: visible; }
-  .app-brand-title .app-brand-l2 { display: block; white-space: nowrap; }
   /* Clé de sol moins envahissante sur petit écran */
   #tonalite .tonalite-clef { font-size: 1.5em; line-height: 1; }
 }

@@ -5,8 +5,8 @@
  *   - tempoAuto  : le tempo monte de TEMPO_PAS BPM à chaque tour de la grille (jusqu'au max du curseur)
  *   - tonaliteTourne : la grille est transposée d'une quarte (+5 demi-tons) à chaque tour
  *   - sansFondamentale : le piano ne joue pas la fondamentale (le bassiste la joue)
- *   - accordsAvecBasse : instrument « Piano », l'app joue les accords en plus de la basse (js/basse.js)
- *   - accordsGuitare : la même option pour l'instrument « Guitare », cochée au départ
+ *   - guitareAuPiano : instrument « Piano », l'app joue les accords à la guitare (js/guitare.js), cochée au départ
+ *   - accordsGuitare : instrument « Guitare », l'app joue les accords au piano, cochée au départ
  *
  * API (window.JamOptions) :
  *   init()               relie les cases à cocher (#jamOpt_*) et restaure les choix
@@ -15,7 +15,7 @@
  *   onLoopEnd()          appelé par AMP à la fin de chaque tour ; renvoie { tempoChanged: bool }
  *                        Au 2e tour complet d'une même lecture, compte une « réussite » pour la demande d'avis.
  *
- * Les libellés viennent de CloodSql.i18n (clés jamPractice, jamTempoAuto, jamKeyCycle, jamRootless, jamChordsWithBass).
+ * Les libellés viennent de CloodSql.i18n (clés jamPractice, jamTempoAuto, jamKeyCycle, jamRootless, jamAddGuitar, jamAddPiano).
  */
 (function () {
   'use strict';
@@ -23,8 +23,8 @@
   var PREFIX = 'improBasseGuitare_jam_';
   var TEMPO_PAS = 5; // = le pas (step) du curseur #speedPartoche_range
   var DEMI_TONS_PAR_TOUR = 5;
-  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale', 'accordsAvecBasse', 'accordsGuitare'];
-  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false, accordsAvecBasse: false, accordsGuitare: true };
+  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale', 'guitareAuPiano', 'accordsGuitare'];
+  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false, guitareAuPiano: true, accordsGuitare: true };
 
   function charge() {
     OPTIONS.forEach(function (k) {
@@ -103,7 +103,8 @@
   }
 
   window.JamOptions = { init: init, isRootless: isRootless, premierAccordSuivant: premierAccordSuivant,
-    accordsAvecBasse: function (guitare) { return guitare ? etat.accordsGuitare : etat.accordsAvecBasse; }, onStart: onStart, onLoopEnd: onLoopEnd };
+    accordsGuitare: function () { return etat.accordsGuitare; },
+    guitareAuPiano: function () { return etat.guitareAuPiano; }, onStart: onStart, onLoopEnd: onLoopEnd };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

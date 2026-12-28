@@ -128,7 +128,8 @@ CloodSql.i18n = {
     jamTempoAuto: "Tempo +5 BPM à chaque tour",
     jamKeyCycle: "Changer de tonalité à chaque tour (par quartes)",
     jamRootless: "Piano sans fondamentale (tu joues la basse)",
-    jamChordsWithBass: "Avec la basse, jouer aussi les accords"
+    jamAddGuitar: "Ajouter une guitare qui joue les accords",
+    jamAddPiano: "Ajouter un piano qui joue les accords"
   },
   en: {
     newPartition: "New blank chart",
@@ -171,7 +172,8 @@ CloodSql.i18n = {
     jamTempoAuto: "Tempo +5 BPM on each loop",
     jamKeyCycle: "Change key on each loop (in fourths)",
     jamRootless: "Piano without the root (you play the bass)",
-    jamChordsWithBass: "With the bass, also play the chords"
+    jamAddGuitar: "Add a guitar playing the chords",
+    jamAddPiano: "Add a piano playing the chords"
   },
   it: {
     newPartition: "Nuovo spartito vuoto",
@@ -214,7 +216,8 @@ CloodSql.i18n = {
     jamTempoAuto: "Tempo +5 BPM a ogni giro",
     jamKeyCycle: "Cambia tonalità a ogni giro (per quarte)",
     jamRootless: "Piano senza fondamentale (suoni tu il basso)",
-    jamChordsWithBass: "Con il basso, suona anche gli accordi"
+    jamAddGuitar: "Aggiungi una chitarra che suona gli accordi",
+    jamAddPiano: "Aggiungi un piano che suona gli accordi"
   },
   de: {
     newPartition: "Neue leere Partitur",
@@ -257,7 +260,8 @@ CloodSql.i18n = {
     jamTempoAuto: "Tempo +5 BPM pro Durchlauf",
     jamKeyCycle: "Tonart pro Durchlauf wechseln (in Quarten)",
     jamRootless: "Klavier ohne Grundton (du spielst den Bass)",
-    jamChordsWithBass: "Zum Bass auch die Akkorde spielen"
+    jamAddGuitar: "Gitarre spielt die Akkorde mit",
+    jamAddPiano: "Klavier spielt die Akkorde mit"
   },
   es: {
     newPartition: "Nueva partitura en blanco",
@@ -300,7 +304,8 @@ CloodSql.i18n = {
     jamTempoAuto: "Tempo +5 BPM en cada vuelta",
     jamKeyCycle: "Cambiar de tonalidad en cada vuelta (por cuartas)",
     jamRootless: "Piano sin fundamental (tú tocas el bajo)",
-    jamChordsWithBass: "Con el bajo, tocar también los acordes"
+    jamAddGuitar: "Añadir una guitarra que toque los acordes",
+    jamAddPiano: "Añadir un piano que toque los acordes"
   },
   zh: {
     newPartition: "新建空白乐谱",
@@ -343,7 +348,8 @@ CloodSql.i18n = {
     jamTempoAuto: "每轮速度 +5 BPM",
     jamKeyCycle: "每轮换调（按四度）",
     jamRootless: "钢琴不弹根音（由你弹贝斯）",
-    jamChordsWithBass: "除贝斯外，也播放和弦"
+    jamAddGuitar: "添加吉他演奏和弦",
+    jamAddPiano: "添加钢琴演奏和弦"
   },
   hi: {
     newPartition: "नया खाली चार्ट",
@@ -386,7 +392,8 @@ CloodSql.i18n = {
     jamTempoAuto: "हर चक्र में टेम्पो +5 BPM",
     jamKeyCycle: "हर चक्र में की बदलें (चौथे स्वर से)",
     jamRootless: "पियानो बिना रूट नोट (बेस आप बजाएँ)",
-    jamChordsWithBass: "बेस के साथ कॉर्ड भी बजाएँ"
+    jamAddGuitar: "कॉर्ड बजाने वाला गिटार जोड़ें",
+    jamAddPiano: "कॉर्ड बजाने वाला पियानो जोड़ें"
   },
   ar: {
     newPartition: "مقطوعة فارغة جديدة",
@@ -429,7 +436,8 @@ CloodSql.i18n = {
     jamTempoAuto: "الإيقاع +5 BPM في كل دورة",
     jamKeyCycle: "تغيير المقام في كل دورة (بالرابعات)",
     jamRootless: "البيانو بدون النغمة الأساسية (أنت تعزف الباص)",
-    jamChordsWithBass: "عزف التوافقات أيضًا مع الباص"
+    jamAddGuitar: "إضافة غيتار يعزف التوافقات",
+    jamAddPiano: "إضافة بيانو يعزف التوافقات"
   }
 };
 

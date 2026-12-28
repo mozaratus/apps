@@ -23,6 +23,8 @@ Ihm_Piano.actif = function () {
 Ihm_Piano.majClasse = function () {
   document.body.classList.toggle('instru-piano', Ihm_Piano.actif());
   document.body.classList.toggle('instru-guitare', Manche.nomInstrument === 'choixIns_G');
+  // sons de la guitare d'accompagnement, prêts avant la lecture
+  if (Ihm_Piano.actif() && AMP.actx) AMP.ensureGuitare();
 };
 
 /** 2 octaves en portrait, 3 en paysage, 4 sur tablette. */

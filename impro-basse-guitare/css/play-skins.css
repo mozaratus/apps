@@ -239,35 +239,6 @@
     100% { transform: translateX(12%) skewX(8deg) scaleY(1.08); }
 }
 
-/* ===================== Choix de l'habit (Paramètres > Batterie) ===================== */
-#settingsModal .ps-reglages h3 { display: flex; align-items: center; gap: 8px; font-weight: normal; }
-.ps-titre-ico {
-    width: 22px; height: 22px; flex: 0 0 auto; display: inline-block;
-    background: url("../img/icone/coach-play.svg") center / contain no-repeat;
-}
-.ps-modes { margin-bottom: 10px; }
-.ps-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.ps-choix {
-    border: 2px solid transparent; background: rgba(255, 255, 255, .06); color: #fff;
-    border-radius: 8px; padding: 8px 4px 6px; font: inherit; font-size: 13px; line-height: 1.2;
-    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    min-height: 48px;
-}
-.ps-choix:focus-visible, .ps-modes button:focus-visible { outline: 3px solid #ffc107; outline-offset: 2px; }
-#settingsModal .ps-aide { color: #c8c8c8; font-size: 12px; margin-top: 8px; }
-.ps-choix.on { border-color: #007bff; background: rgba(0, 123, 255, .18); }
-.ps-choix.auto { border-color: rgba(255, 255, 255, .55); border-style: dashed; }
-.ps-nom { text-align: center; hyphens: none; white-space: nowrap; font-size: clamp(11px, 3.4vw, 13px); }
-.ps-mini {
-    display: block; width: 40px; height: 40px; border-radius: 10px;
-    border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5);
-    transform: rotate(var(--ps-tilt));
-}
-.ps-mini::after {
-    content: ""; position: absolute; inset: 0; z-index: 3;
-    background: url("../img/icone/coach-play.svg") center / 24px 24px no-repeat;
-}
-
 /* ---------- Moins d'animations demandé par le téléphone : habits fixes ---------- */
 @media (prefers-reduced-motion: reduce) {
     .ps-on > .ps-fx { animation: none !important; }

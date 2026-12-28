@@ -72,6 +72,7 @@ function AMP() {}
 
 AMP.trsp_val = 24;
 AMP.volumeMidi = 2.4;
+AMP.volumeGuitare = 2.4; // accords à la guitare, instrument « Piano » (js/guitare.js)
 AMP.volumeBasse = 2.4; // notes jouées sur le manche (curseur « Basse / Guitare » des réglages)
 AMP.volumeMetronome = .6;
 AMP.metroSound = {};
@@ -101,10 +102,13 @@ AMP.initSound = function() {
   AMP.actx = new (window.AudioContext || window.webkitAudioContext)();
   AMP.instruPiano = null;
   AMP.instruBass = null;
+  AMP.instruGuitare = null;
   // Précharger en douceur (non bloquant)
   window.setTimeout(() => {
     try { AMP.ensureBass(); } catch (e) {}
     try { AMP.ensurePiano(); } catch (e) {}
+    // la guitare ne sert qu'avec l'instrument « Piano »
+    try { if (Ihm_Piano.actif()) AMP.ensureGuitare(); } catch (e) {}
   }, 1000);
 }
 
@@ -119,6 +123,19 @@ AMP.ensurePiano = function() {
     }
   }
   return AMP.instruPiano;
+}
+
+AMP.ensureGuitare = function() {
+  try { if (!AMP.actx) AMP.actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  if (!AMP.instruGuitare || typeof AMP.instruGuitare.then !== 'function') {
+    try {
+      AMP.instruGuitare = Sampler.instrument(AMP.actx, 'guitare');
+      AMP.instruGuitare.catch(function () { AMP.instruGuitare = null; });
+    } catch (e) {
+      AMP.instruGuitare = null;
+    }
+  }
+  return AMP.instruGuitare;
 }
 
 AMP.ensureBass = function() {
@@ -250,7 +267,8 @@ AMP.fillARR_ScorePiano = function() {
   Partoche.timeDernierAcc = AMP.scorePiano_arr[AMP.scorePiano_arr.length - 1] || 0;
   Partoche.dureeTotal_ms = Partoche.timeDernierAcc / 30 * Partoche.dureeMetronome;
   var dureeEl = document.querySelector(".dureeP_div");
-  if (dureeEl) dureeEl.innerHTML = Number((Partoche.dureeTotal_ms / 1000).toFixed(2)) + "s";
+  // décimales à part : cachées sur les très petits écrans (css/audit-2026-12-16.css)
+  if (dureeEl) dureeEl.innerHTML = String(Number((Partoche.dureeTotal_ms / 1000).toFixed(2))).replace(/\.\d+/, '<span class="decimales">$&</span>') + "s";
 }
 
 
@@ -482,8 +500,14 @@ AMP.litPartitionLoop = function(quand) {
   var hitIdxNow = (typeof AMP._currentHitIndex === 'number') ? AMP._currentHitIndex : 0;
   var dureeNote = Partoche.dureeNoteProgress;
 
-  // Piano et guitare : la basse accompagne, les accords sont en option
-  if (!window.LigneBasse || !LigneBasse.active() || LigneBasse.accordsAussi()) AMP.joueAccord_P(curIndex, duree, quand);
+  // Accords : à la guitare si l'utilisateur est au piano, sinon au piano (en option à la guitare)
+  if (Ihm_Piano.actif()) {
+    if (AccordsGuitare.active()) {
+      AccordsGuitare.joue(Partoche.partoche_arr[curIndex], duree, quand, Ihm_exo.pointeurPartoche_idx % 30 === 0);
+    }
+  } else if (!window.LigneBasse || !LigneBasse.active() || LigneBasse.accordsAussi()) {
+    AMP.joueAccord_P(curIndex, duree, quand);
+  }
   if (typeof quand === 'number') AMP.afficheA(quand, function () { AMP.afficheCoup(curIndex, hitIdxNow, dureeNote); });
   else AMP.afficheCoup(curIndex, hitIdxNow, dureeNote);
 };

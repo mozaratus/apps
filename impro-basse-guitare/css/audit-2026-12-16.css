@@ -159,6 +159,9 @@ body.is-playing #totale_div {
         font-size: 11px !important;
         letter-spacing: -0.2px;
     }
+    #seq_sec .dureeP_div .decimales {
+        display: none; /* sinon la durée touche le tempo */
+    }
 }
 @media (max-width: 320px) {
     body.is-playing #totale_div {

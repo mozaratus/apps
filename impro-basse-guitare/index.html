@@ -19,10 +19,10 @@
     }
   </script>
 
-  <link href="css/css.css?v=20261227" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/css.css?v=20261228" rel="stylesheet" type="text/css" media="screen">
   <link href="css/accueil.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/menu.css" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/partoche.css?v=20261227" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/partoche.css?v=20261228" rel="stylesheet" type="text/css" media="screen">
   <link href="css/quadrille.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/anim.css" rel="stylesheet" type="text/css" media="screen">
   <link href="css/Ihm_listeExo.css" rel="stylesheet" type="text/css" media="screen">
@@ -50,16 +50,16 @@
   <link href="css/accordeur.css?v=1" rel="stylesheet" type="text/css" media="screen">
   <link href="autres-apps/autres-apps.css?v=20261221b" rel="stylesheet" type="text/css" media="screen">
   <link href="css/modal-instruments.css?v=20261130-3" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/modal-audio.css?v=20261214-1" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/modal-audio.css?v=20261228-1" rel="stylesheet" type="text/css" media="screen">
   <link href="css/batterie.css?v=20261227" rel="stylesheet" type="text/css" media="screen">
   <!-- Audit design du 16/12/2026 -->
-  <link href="css/piano.css?v=4" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/audit-2026-12-16.css?v=20261228-1" rel="stylesheet" type="text/css" media="screen">
-  <link href="css/play-skins.css?v=1" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/piano.css?v=5" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/audit-2026-12-16.css?v=20261228-2" rel="stylesheet" type="text/css" media="screen">
+  <link href="css/play-skins.css?v=2" rel="stylesheet" type="text/css" media="screen">
 
 
   <script src="js/accordeur/reference-pitch.js?v=1"></script>
-  <script src="js/sampler.js?v=3" type="text/javascript"></script>
+  <script src="js/sampler.js?v=4" type="text/javascript"></script>
   <script src="js/cordova-file-storage.js"></script>
 
 
@@ -85,13 +85,13 @@
     });
     document.addEventListener('DOMContentLoaded', function () { window.AutresApps.applyLabels(); });
   </script>
-  <script src="js/TestAudio.js?v=2"></script>
+  <script src="js/TestAudio.js?v=3"></script>
 
   <script src="js/Manche.js?v=20261227"></script>
   <script src="js/notation.js?v=1"></script>
   <script src="js/Partoche.js?v=20261227-8"></script>
 
-  <script src="js/cloodSQL.js?v=20261227-1"></script>
+  <script src="js/cloodSQL.js?v=20261228-1"></script>
   <script src="js/database.js?v=20261214c"></script>
 
   <script src="js/ui/countdown-overlay.js?v=20261214-1"></script>
@@ -103,15 +103,16 @@
   <script src="js/ihm/Ihm_PianoAcc_Bouton.js"></script>
 
   <script src="js/ihm/Ihm_Manche.js?v=20261227-3"></script>
-  <script src="js/ihm/Ihm_Piano.js?v=3"></script>
+  <script src="js/ihm/Ihm_Piano.js?v=4"></script>
 
   <script src="js/ihm/Ihm_globale.js?v=20261227-9"></script>
 
-  <script src="js/audioMidiPlay.js?v=20261228-1"></script>
+  <script src="js/audioMidiPlay.js?v=20261228-3"></script>
   <script src="js/batterie.js?v=20261228-1"></script>
-  <script src="js/basse.js?v=2"></script>
-  <script src="js/ui/play-skin.js?v=1"></script>
-  <script src="js/jam-options.js?v=20261228"></script>
+  <script src="js/basse.js?v=3"></script>
+  <script src="js/guitare.js?v=1"></script>
+  <script src="js/ui/play-skin.js?v=2"></script>
+  <script src="js/jam-options.js?v=20261228-2"></script>
 
   <script src="js/gestionMenu.js"></script>
 
@@ -126,7 +127,7 @@
   <script src="js/tutoriel/steps.js?v=20261227"></script>
   <script src="js/tutoriel/Tutoriel.js?v=20261227-10"></script>
   <!-- Audit design du 16/12/2026 -->
-  <script src="js/audit-2026-12-16.js?v=4"></script>
+  <script src="js/audit-2026-12-16.js?v=5"></script>
 
   <link rel="icon" href="img/FT_icones32.png" type="image/png" />
 </head>
@@ -324,9 +325,9 @@
     </section>
 
 
-    <div id="appBrandTitle" class="app-brand-title" aria-label="Impro Jam – Basse &amp; Guitare">
+    <div id="appBrandTitle" class="app-brand-title">
       <img class="app-brand-icon" src="img/icon-192x192.png" alt="" aria-hidden="true">
-      <span class="app-brand-text">Impro Jam – <span class="app-brand-l2">Basse &amp; Guitare</span></span>
+      <span class="app-brand-text">Impro Jam</span>
     </div>
 
     <div id="ridoRightBox" class="ridoRightBox" style="right: -320px;">
@@ -409,6 +410,12 @@
                   <input type="range" min="1" max="100" value="24" id="range_midiVol" class="volume-slider" />
                   <span class="volume-value">24%</span>
                 </div>
+                <!-- Accords à la guitare, instrument « Piano » (js/guitare.js) -->
+                <div class="volume-control volume-guitare">
+                  <label for="range_guitareVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span data-i18n="guitar"></span></label>
+                  <input type="range" min="1" max="100" value="24" id="range_guitareVol" class="volume-slider" />
+                  <span class="volume-value">24%</span>
+                </div>
                 <div class="volume-control">
                   <label for="range_metronomeVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/drum.png" alt="" aria-hidden="true"> <span id="batterieVolLabel">Batterie</span></label>
                   <input type="range" min="1" max="100" value="50" id="range_metronomeVol" class="volume-slider" />
@@ -422,8 +429,8 @@
               <label class="jam-option"><input type="checkbox" id="jamOpt_tonaliteTourne" /> <span data-i18n="jamKeyCycle"></span></label>
               <label class="jam-option jam-option--basse"><input type="checkbox" id="jamOpt_sansFondamentale" /> <span data-i18n="jamRootless"></span></label>
               <!-- Une case pour le piano, une pour la guitare (css/piano.css) -->
-              <label class="jam-option jam-option--piano"><input type="checkbox" id="jamOpt_accordsAvecBasse" /> <span data-i18n="jamChordsWithBass"></span></label>
-              <label class="jam-option jam-option--guitare"><input type="checkbox" id="jamOpt_accordsGuitare" /> <span data-i18n="jamChordsWithBass"></span></label>
+              <label class="jam-option jam-option--piano"><input type="checkbox" id="jamOpt_guitareAuPiano" /> <span data-i18n="jamAddGuitar"></span></label>
+              <label class="jam-option jam-option--guitare"><input type="checkbox" id="jamOpt_accordsGuitare" /> <span data-i18n="jamAddPiano"></span></label>
             </div>
           </div>
           <!-- Crédits des sons d'instruments (licence CC BY 3.0 : mention obligatoire) -->
@@ -435,9 +442,7 @@
 
         <!-- Onglet Batterie (js/batterie.js construit le contenu à la première ouverture) -->
         <div id="batterie-tab" class="modal-tab-content">
-          <div id="batterie-host"></div>
-          <!-- Habillage du bouton ▶ (js/ui/play-skin.js) -->
-          <div id="playSkin-host"></div>
+          <div id="batterie-host" style="padding-bottom:20px"></div>
         </div>
 
         <!-- Onglet Accordeur (js/accordeur/accordeur.js) : micro, La 440/432 Hz, cordes à écouter -->

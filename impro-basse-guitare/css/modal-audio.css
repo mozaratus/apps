@@ -93,6 +93,7 @@
 
 #settingsModal .volume-slider {
     flex: 1;
+    min-width: 0; /* petit écran : le curseur rétrécit, le % reste dans le cadre */
     height: 5px;
     background: #555;
     border-radius: 3px;

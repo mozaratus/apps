@@ -16,11 +16,18 @@ body.instru-piano #manche_sec > *:not(#piano_sec) {
 }
 
 /* Options de pratique : au piano et à la guitare, l'app joue la basse. « Piano sans fondamentale
-   (tu joues la basse) » est pour les bassistes ; « jouer aussi les accords » a une case par instrument. */
+   (tu joues la basse) » est pour les bassistes ; au piano on peut ajouter une guitare, et l'inverse. */
 body:not(.instru-piano) .jam-option--piano,
 body:not(.instru-guitare) .jam-option--guitare,
 body.instru-piano .jam-option--basse,
 body.instru-guitare .jam-option--basse {
+  display: none !important;
+}
+
+/* Volumes : au piano, la basse et la guitare d'accompagnement ont chacune leur curseur */
+body:not(.instru-piano) .volume-guitare,
+body:not(.instru-piano) #basseSeuleLabel,
+body.instru-piano #basseVolLabel {
   display: none !important;
 }
 

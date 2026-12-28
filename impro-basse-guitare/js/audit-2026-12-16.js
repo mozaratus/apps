@@ -138,7 +138,7 @@
             if (window.AMP) AMP.volumeBasse = v / 10;
             const row = document.createElement('div');
             row.className = 'volume-control audit-basse';
-            row.innerHTML = '<label for="range_basseVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span id="basseVolLabel"></span></label>' +
+            row.innerHTML = '<label for="range_basseVol"><img class="ui-icon ui-icon--label" src="img/ui-icons/guitar.png" alt="" aria-hidden="true"> <span id="basseVolLabel"></span><span id="basseSeuleLabel"></span></label>' +
                 '<input type="range" min="1" max="100" value="' + v + '" id="range_basseVol" class="volume-slider" />' +
                 '<span class="volume-value">' + v + '%</span>';
             const piano = controls.querySelector('.volume-control');
@@ -158,6 +158,10 @@
         }
         const span = document.getElementById('basseVolLabel');
         if (span && span.textContent !== label) span.textContent = label;
+        // Instrument « Piano » : ce curseur ne règle que la basse, la guitare a le sien (css/piano.css)
+        const seule = document.getElementById('basseSeuleLabel');
+        const nom = label.split(' / ')[0];
+        if (seule && seule.textContent !== nom) seule.textContent = nom;
     }
 
     // Onglet « Mes autres apps » des réglages : nom court « Apps » (le titre complet reste dans le panneau)

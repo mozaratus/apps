@@ -25,6 +25,7 @@
   /** Son qui correspond au curseur, ou null si ce n'est pas un curseur de volume. */
   function sonDe(curseur) {
     if (curseur.id === 'range_midiVol') return function () { notes(AMP.ensurePiano(), [60, 64, 67], AMP.volumeMidi); };
+    if (curseur.id === 'range_guitareVol') return function () { notes(AMP.ensureGuitare(), [48, 52, 55, 60, 64], AMP.volumeGuitare); };
     if (curseur.id === 'range_basseVol') return function () { notes(AMP.ensureBass(), [36], AMP.volumeBasse); };
     if (curseur.dataset.batterie || curseur.id === 'range_metronomeVol') {
       return function () { Batterie.apercu(curseur.dataset.batterie); };
