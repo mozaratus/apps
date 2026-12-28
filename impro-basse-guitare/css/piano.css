@@ -1,0 +1,128 @@
+/* Clavier de piano à la place du manche (js/ihm/Ihm_Piano.js) */
+
+#piano_sec {
+  display: none;
+}
+
+body.instru-piano #manche_sec {
+  background: none !important;
+  box-shadow: none !important;
+  /* sinon, après une rotation, le clavier est mesuré pendant que le manche change encore de taille */
+  transition: none !important;
+}
+
+body.instru-piano #manche_sec > *:not(#piano_sec) {
+  display: none !important;
+}
+
+/* Options de pratique : au piano, l'app joue la basse. « Piano sans fondamentale (tu joues la basse) »
+   est pour les bassistes ; « jouer aussi les accords » n'existe qu'au piano. */
+body:not(.instru-piano) .jam-option--piano,
+body.instru-piano .jam-option--basse {
+  display: none !important;
+}
+
+/* Gaucher / Droitier : sans objet au piano */
+body.instru-piano #settingsModal .options-section {
+  display: none;
+}
+
+body.instru-piano #piano_sec {
+  display: block;
+  position: absolute;
+  z-index: 20;
+  box-sizing: border-box;
+  border: 5px solid #17110d;
+  border-bottom-width: 6px;
+  border-radius: 6px;
+  background: #17110d;
+  box-shadow: 0 0 0 1px #5b4532, 0 3px 8px #000;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#piano_sec .touche {
+  --bas: 19px; /* partie basse, à la couleur naturelle de la touche */
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#piano_sec .blanche {
+  height: 100%;
+  padding: 0 0 5px;
+  border: 1px solid #17110d;
+  border-radius: 0 0 5px 5px;
+  background: #857f75;
+  color: #17110d;
+}
+
+#piano_sec .noire {
+  --bas: 17px;
+  z-index: 2;
+  height: 55%;
+  padding: 0 0 4px;
+  border: 1px solid #000;
+  border-radius: 0 0 4px 4px;
+  background: #0c0a09;
+  color: #fff;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .6);
+}
+
+/* Notes de la tonalité */
+#piano_sec .blanche.gamme,
+#piano_sec.sans-tonalite .blanche {
+  background: linear-gradient(#efe6d0, #fffaf0);
+}
+
+#piano_sec .noire.gamme {
+  background: linear-gradient(to top, #0c0a09 var(--bas), #c9b78f var(--bas), #a08f6b);
+}
+
+/* Notes de l'accord en cours : mêmes couleurs que sur le manche */
+#piano_sec .accord { --c: #7a3fb0; }
+#piano_sec [data-degre="1"] { --c: #c4141f; }
+#piano_sec [data-degre="3"] { --c: #1c62b8; }
+#piano_sec [data-degre="5"] { --c: #0b7a45; }
+#piano_sec [data-degre="7"] { --c: #ffd500; }
+
+#piano_sec .blanche.accord {
+  background: linear-gradient(to top, #fffaf0 var(--bas), #17110d var(--bas), #17110d calc(var(--bas) + 1px), var(--c) calc(var(--bas) + 1px));
+}
+
+#piano_sec .noire.accord {
+  background: linear-gradient(to top, #0c0a09 var(--bas), #fff var(--bas), #fff calc(var(--bas) + 1px), var(--c) calc(var(--bas) + 1px));
+}
+
+#piano_sec .degre { color: #fff; font-size: 15px; pointer-events: none; }
+#piano_sec .noire .degre { font-size: 14px; }
+#piano_sec [data-degre="7"] .degre { color: #17110d; }
+#piano_sec .nom { font-size: 11px; pointer-events: none; }
+
+/* Bouton Tonalité */
+#piano_sec.montre-gamme .gamme {
+  outline: 3px solid #e07b00;
+  outline-offset: -3px;
+}
+
+#piano_sec .touche.enfoncee { filter: brightness(.75); }
+#piano_sec .touche:focus-visible { outline: 3px solid #007bff; outline-offset: -3px; z-index: 3; }
+
+/* 4 instruments : 2 par ligne */
+#settingsModal .instrument-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}

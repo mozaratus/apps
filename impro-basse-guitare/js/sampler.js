@@ -110,6 +110,7 @@ var Sampler = (function () {
       // × (La de référence / 440) : tout joue en 432 Hz quand l'utilisateur le choisit (onglet Accordeur)
       src.playbackRate.value = Math.pow(2, (midi - ech.midi) / 12) * ((window.LS_REF_A4 || 440) / 440);
 
+      var release = typeof opts.release === 'number' ? opts.release : def.release;
       var volume = (typeof opts.gain === 'number' ? opts.gain : 1) * def.gain;
       var env = ctx.createGain();
       env.gain.setValueAtTime(0, debut);
@@ -128,8 +129,8 @@ var Sampler = (function () {
             env.gain.cancelScheduledValues(t);
             env.gain.setValueAtTime(volume, t);
             // extinction progressive (pas de clic)
-            env.gain.setTargetAtTime(0, t, def.release / 4);
-            src.stop(t + def.release + 0.05);
+            env.gain.setTargetAtTime(0, t, release / 4);
+            src.stop(t + release + 0.05);
           } catch (e) {}
           return voix;
         }

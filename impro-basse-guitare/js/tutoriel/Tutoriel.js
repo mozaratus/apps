@@ -691,11 +691,40 @@
       }
     },
 
+    // Boutons utilisables pendant le tutoriel (ou devant la question de fin du tuto rapide).
+    boutonsPermis() {
+      if (this.quickEndBox) return Array.from(this.quickEndBox.querySelectorAll('button'));
+      return this.isActive ? [this.navButton, this.closeButton] : null;
+    },
+
+    // Le reste de l'interface ne répond ni au doigt, ni à la souris, ni au clavier.
+    // Les clics simulés par les étapes (isTrusted = false) passent.
+    bloqueInterface(e) {
+      const permis = this.boutonsPermis();
+      if (!permis || !e.isTrusted) return;
+      if (e.type === 'keydown' && e.key === 'Tab') {
+        // la touche Tab tourne entre les boutons du tutoriel
+        const i = permis.indexOf(document.activeElement);
+        const n = permis.length;
+        permis[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
+      } else if (permis.some(b => b.contains(e.target))) {
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+
     start(mode) {
+      // Un morceau en cours de lecture s'arrête : ses boutons ne seront plus accessibles
+      if (document.body.classList.contains('is-playing')) Ihm_glob.playClick();
       this.clearAllTimeouts();
       this.hideQuickEnd();
       this.mode = mode === 'full' ? 'full' : 'quick';
       this.steps = this.mode === 'full' ? TutorielSteps.steps : this.getQuickSteps();
+      // Au piano : ni gaucher / droitier, ni double-clic sur une note du manche
+      if (document.body.classList.contains('instru-piano')) {
+        this.steps = this.steps.filter(etape => ['mains', 'notePosition'].indexOf(etape._tutoId) < 0);
+      }
 
       // S'assurer qu'aucune fenêtre de paramètres / modale n'est ouverte avant de lancer le tuto
       if (window.SettingsModal && typeof SettingsModal.close === 'function') {
@@ -961,6 +990,9 @@
   // Initialiser le tutoriel quand le DOM est chargé
   document.addEventListener('DOMContentLoaded', function () {
     Tutoriel.init();
+    ['pointerdown', 'mousedown', 'touchstart', 'click', 'dblclick', 'contextmenu', 'wheel', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, function (e) { Tutoriel.bloqueInterface(e); }, { capture: true, passive: false });
+    });
   });
 })();
 

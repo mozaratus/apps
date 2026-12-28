@@ -627,6 +627,7 @@ Ihm_Manche.creeNotesEtAcc = function () {
   notes_div.innerHTML = misEnPlaceHTML("note");
   accNotes_div.innerHTML = misEnPlaceHTML("noteAcc");
   gammeNote_div.innerHTML = misEnPlaceHTML("noteGamme");
+  Notation.majManche();
 
   // Repositionner les noms de cordes à vide sur la 1ère case (premier cercleNote)
   Ihm_Manche.positionOpenStringLabels();
@@ -906,6 +907,7 @@ Ihm_Manche.opacityToutesNotesAcc = function (op, acc_arr) {
 Ihm_Manche.afficheGamme = function () {
   // // console.log("afficheGamme");
   Ihm_Manche.cacheToutes_Gamme_Notes();
+  if (typeof Ihm_Piano !== 'undefined') Ihm_Piano.montreGamme(true);
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       for (var i = 0; i < Manche.lesGammes[Partoche.nbDieze].notes_arr.length; i++) {
@@ -920,6 +922,7 @@ Ihm_Manche.afficheGamme = function () {
 }
 
 Ihm_Manche.cacheToutes_Gamme_Notes = function () {
+  if (typeof Ihm_Piano !== 'undefined') Ihm_Piano.montreGamme(false);
   for (var c = 0; c < Manche.nbCordes; c++) {
     for (var f = 0; f < Manche.nbFrettes; f++) {
       document.querySelector("#noteGamme_" + f + "_" + c).style.opacity = 0;

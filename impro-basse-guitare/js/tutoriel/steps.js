@@ -61,6 +61,7 @@
       },
       // Étape 3 - Gaucher / Droitier
       {
+        _tutoId: 'mains',
         target: '#settingsModal .options-row',
         message: function() { return TutorielTextes.getText(2, 'message'); },
         action: function () {

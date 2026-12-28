@@ -156,6 +156,7 @@ AMP.sonParInstr = function() {
         case "choixIns_G":
         case "choixIns_V":
         case "choixIns_Bj":
+        case "choixIns_P":
           AMP.instruMonof = Sampler.instrument(AMP.actx, 'basse');
           break;
         default:
@@ -346,8 +347,7 @@ AMP.playPartoche = function() {
             AMP.ligneCurseur = 0;
             AMP.oldLigneCurseur = 0;
             AMP.afficheA(quand, function () {
-              var memo = document.querySelector("#lesAccMemo");
-              if (memo) memo.scrollTop = 0;
+              Partoche.accordSuivi = -1; // la grille remonte avec le premier accord (suitAccord)
               var partDiv = document.querySelector("#paartoche_div");
               if (partDiv) partDiv.scrollLeft = 0;
             });
@@ -356,6 +356,10 @@ AMP.playPartoche = function() {
           }
           Ihm_exo.pianoPartoche_idx++;
         }
+      }
+      // Instrument « Piano » : ligne de basse (js/basse.js), après un éventuel retour au début de la grille
+      if (window.LigneBasse && Ihm_exo.pointeurPartoche_idx % 30 === 0) {
+        LigneBasse.surTemps(Ihm_exo.pointeurPartoche_idx, quand);
       }
       Ihm_exo.pointeurPartoche_idx += Ihm_exo.pointeurPartoche_delta;
     }
@@ -457,6 +461,7 @@ AMP.stopPartoche = function() {
   Partoche.accEnCoursDeLecture = 0;
   AMP._currentHitIndex = 0;
   Partoche.lecturePartoche_b = false;
+  Partoche.finSuiviAccord();
 };
 
 
@@ -477,7 +482,8 @@ AMP.litPartitionLoop = function(quand) {
   var hitIdxNow = (typeof AMP._currentHitIndex === 'number') ? AMP._currentHitIndex : 0;
   var dureeNote = Partoche.dureeNoteProgress;
 
-  AMP.joueAccord_P(curIndex, duree, quand);
+  // Instrument « Piano » : la basse accompagne, l'utilisateur joue les accords
+  if (!window.LigneBasse || !LigneBasse.active() || LigneBasse.accordsAussi()) AMP.joueAccord_P(curIndex, duree, quand);
   if (typeof quand === 'number') AMP.afficheA(quand, function () { AMP.afficheCoup(curIndex, hitIdxNow, dureeNote); });
   else AMP.afficheCoup(curIndex, hitIdxNow, dureeNote);
 };
@@ -510,6 +516,7 @@ AMP.afficheCoup = function(curIndex, hitIdxNow, dureeNote) {
 
   // nouveau bouton allumé
   Partoche.selectAButton(curIndex);
+  Partoche.suitAccord(curIndex);
 
   // position partoche
   acc = document.querySelector("#partoche_" + curIndex + " .boite");
@@ -789,6 +796,17 @@ AMP.joueUneNote = function(hauteurNote) {
   })
 };
 
+
+/** Touche du clavier de piano : k = 0 pour le premier do, même octave que les accords. */
+AMP.joueUnePianoTouche = function(k) {
+  try { if (AMP.actx && AMP.actx.state === 'suspended') AMP.actx.resume(); } catch (e) {}
+  var promesse = AMP.ensurePiano();
+  if (!promesse || typeof promesse.then !== 'function') return;
+  var octave = (Partoche.partoche_arr[0] && Partoche.partoche_arr[0].octaveShift) || 0;
+  promesse.then(function(piano) {
+    piano.play(k + AMP.trsp_val + 24 + octave, AMP.actx.currentTime, { gain: AMP.volumeMidi }).stop(AMP.actx.currentTime + 1.5);
+  }).catch(function() {});
+};
 
 AMP.joueUneNoteDuree = function(hauteurNote, duree) {
   // // // console.log("AudioIN.volumeOut : " + AudioIN.volumeOut)

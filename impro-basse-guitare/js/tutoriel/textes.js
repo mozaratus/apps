@@ -305,6 +305,7 @@
       morceau: "Choisis un morceau :\ntouche le nuage pour ouvrir\nla liste des morceaux.",
       lecture: "Lance la lecture :\nles accords défilent\navec la batterie.",
       notes: "Joue les notes allumées\nsur le manche : elles suivent\nl'accord en cours.",
+      notesPiano: "Joue les touches allumées :\nelles suivent\nl'accord en cours.",
       volumes: "Règle les volumes :\npiano, basse et batterie\nont chacun leur curseur.",
       fin: "Tu connais l'essentiel !",
       jouer: "Commencer à jouer",
@@ -315,6 +316,7 @@
       morceau: "Pick a song:\ntap the cloud to open\nthe song list.",
       lecture: "Start playback:\nthe chords play along\nwith the drums.",
       notes: "Play the lit notes\non the neck: they follow\nthe current chord.",
+      notesPiano: "Play the lit keys:\nthey follow\nthe current chord.",
       volumes: "Set the volumes:\npiano, bass and drums\neach have their own slider.",
       fin: "You know the basics!",
       jouer: "Start playing",
@@ -325,6 +327,7 @@
       morceau: "Elige una canción:\ntoca la nube para abrir\nla lista de canciones.",
       lecture: "Inicia la reproducción:\nlos acordes suenan\ncon la batería.",
       notes: "Toca las notas iluminadas\nen el mástil: siguen\nel acorde actual.",
+      notesPiano: "Toca las teclas iluminadas:\nsiguen\nel acorde actual.",
       volumes: "Ajusta los volúmenes:\npiano, bajo y batería\ntienen cada uno su control.",
       fin: "¡Ya sabes lo esencial!",
       jouer: "Empezar a tocar",
@@ -335,6 +338,7 @@
       morceau: "Wähle einen Song:\ntippe auf die Wolke,\num die Liste zu öffnen.",
       lecture: "Starte die Wiedergabe:\ndie Akkorde laufen\nmit dem Schlagzeug.",
       notes: "Spiele die leuchtenden Töne\nauf dem Griffbrett: Sie folgen\ndem aktuellen Akkord.",
+      notesPiano: "Spiele die leuchtenden Tasten:\nSie folgen\ndem aktuellen Akkord.",
       volumes: "Stell die Lautstärken ein:\nKlavier, Bass und Schlagzeug\nhaben je einen eigenen Regler.",
       fin: "Du kennst das Wichtigste!",
       jouer: "Loslegen",
@@ -345,6 +349,7 @@
       morceau: "Scegli un brano:\ntocca la nuvola per aprire\nl'elenco dei brani.",
       lecture: "Avvia la riproduzione:\ngli accordi scorrono\ncon la batteria.",
       notes: "Suona le note accese\nsul manico: seguono\nl'accordo in corso.",
+      notesPiano: "Suona i tasti accesi:\nseguono\nl'accordo in corso.",
       volumes: "Regola i volumi:\npianoforte, basso e batteria\nhanno ciascuno il proprio cursore.",
       fin: "Ora sai l'essenziale!",
       jouer: "Inizia a suonare",
@@ -354,6 +359,7 @@
   };
   window.TutorielTextes.getQuick = function (cle) {
     const lang = this.quick[this.currentLang] || this.quick.en;
+    if (cle === 'notes' && document.body.classList.contains('instru-piano')) cle = 'notesPiano';
     return lang[cle] || this.quick.fr[cle] || '';
   };
 

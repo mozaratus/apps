@@ -176,6 +176,8 @@ Ihm_glob.showIhm_P = function() {
    */
 // Correction pour conserver la largeur du bouton play/stop et mise à jour des boutons de transposition
 Ihm_glob.playClick = function() {
+  // Pas de lecture pendant le tutoriel
+  if (window.Tutoriel && Tutoriel.isActive) return;
   Ihm_glob.hideIhm_P();
   Partoche.cacheChoixNote();
 

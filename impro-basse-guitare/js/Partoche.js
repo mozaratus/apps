@@ -131,7 +131,7 @@ Partoche.typeAcc_arr = [
   { "num": 19, "mode": "-9", "notes_arr": ["C", "D#", "G", "A#", "D"], "interv_arr": [1, 3, 5, 7, 9], "c": 'hsl(30, 50%, 0%)' },
   { "num": 20, "mode": "9", "notes_arr": ["C", "E", "G", "A#", "D"], "interv_arr": [1, 3, 5, 7, 9], "c": 'hsl(30, 50%, 0%)' },
   { "num": 21, "mode": "9/5b", "notes_arr": ["C", "E", "F#", "A#", "D"], "interv_arr": [1, 3, 5, 7, 9], "c": 'hsl(30, 50%, 0%)' },
-  { "num": 22, "mode": "9/5#", "notes_arr": ["C", "E", "A#", "D"], "interv_arr": [1, 3, 5, 7, 9], "c": 'hsl(30, 50%, 0%)' }
+  { "num": 22, "mode": "9/5#", "notes_arr": ["C", "E", "G#", "A#", "D"], "interv_arr": [1, 3, 5, 7, 9], "c": 'hsl(30, 50%, 0%)' }
 ];
 
 // 12 notes, 
@@ -317,6 +317,7 @@ Partoche.creeHTMLUnAcc = function (p) {
  * Puis, lance Partoche.detectionNoteCommune();
  */
 Partoche.creePartocheHTML = function () {
+  Partoche.detecteTonalite(); // les noms des notes en dépendent
   const seqSec = document.querySelector('#seq_sec');
   if (seqSec) {
     seqSec.style.display = "block";
@@ -445,6 +446,7 @@ Partoche.creePartocheHTML = function () {
   html += "</div>";
 
   Partoche.div_p.innerHTML = html;
+  Notation.majCartes();
 
   if (window.TutorielTextes && typeof TutorielTextes.applyControlTooltips === 'function') {
     TutorielTextes.applyControlTooltips();
@@ -1127,6 +1129,46 @@ Partoche.selectAButton = function (_p) {
 }
 
 
+/**
+ * Pendant la lecture, garde l'accord joué visible : sa rangée vient en haut de la grille,
+ * les suivantes restent dessous. Seule la grille défile, le manche ou le piano ne bouge pas.
+ * Si toute la grille tient à l'écran, rien ne défile.
+ */
+Partoche.accordSuivi = -1;
+Partoche.suitAccord = function (p) {
+  if (p === Partoche.accordSuivi) return;
+  var memo = document.querySelector("#lesAccMemo");
+  var carte = document.querySelector("#partoche_" + p);
+  if (!memo || !carte) return;
+  Partoche.accordSuivi = p;
+
+  // Sur les petits écrans, le bas de la grille dépasse de l'écran : pendant la lecture
+  // elle s'arrête au bord, sinon elle ne pourrait pas défiler jusqu'à la dernière rangée.
+  var cadre = memo.getBoundingClientRect();
+  memo.style.maxHeight = Math.max(60, Math.floor(window.innerHeight - cadre.top)) + "px";
+
+  var visible = memo.clientHeight;
+  var boite = carte.getBoundingClientRect();
+  var haut = boite.top - cadre.top + memo.scrollTop;
+  var but = haut - 16; // boutons modifier / supprimer à cheval sur le haut de la carte
+  // Téléphone couché : la carte est plus haute que la place libre, on garde son nom visible.
+  var nom = carte.querySelector("h4");
+  if (nom) but = Math.max(but, haut + (nom.getBoundingClientRect().bottom - boite.top) + 6 - visible);
+
+  var doux = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (but < memo.scrollTop) doux = false; // reprise au début : tout de suite, l'accord est déjà joué
+  if (Math.abs(but - memo.scrollTop) > 2) memo.scrollTo({ top: Math.max(0, but), behavior: doux ? "smooth" : "auto" });
+};
+
+/** Fin de lecture : la grille revient au début. */
+Partoche.finSuiviAccord = function () {
+  Partoche.accordSuivi = -1;
+  var memo = document.querySelector("#lesAccMemo");
+  if (!memo) return;
+  memo.style.maxHeight = "";
+  memo.scrollTop = 0;
+};
+
 //
 Partoche.updateDureeAcc = function (duree) {
   CloodSql.cssUpdateBtnON();
@@ -1239,9 +1281,8 @@ Partoche.transpose = function (upDwn) {
 Partoche.detecteTonalite = function () {
   var gammes = Manche.lesGammes;
   var notesParGamme = gammes.map(function (g) { return g.notes_arr; });
-  // "CM / Am" -> tonique "C", relative mineure "A"
-  var toniques = gammes.map(function (g) { return g.gamme.split('/')[0].replace(/M$/, '').trim(); });
-  var relatives = gammes.map(function (g) { return g.gamme.split('/')[1].replace(/m$/, '').trim(); });
+  var toniques = gammes.map(function (g) { return g.tonique; });
+  var relatives = gammes.map(function (g) { return g.relative; });
 
   var NOTE_DANS = 2;
   var NOTE_DEHORS = -2;
@@ -1293,7 +1334,7 @@ Partoche.detectionNoteCommuneSouligne = function () {
   // Tonalité déduite des accords choisis (score d'appartenance aux gammes).
   Partoche.detecteTonalite();
   tonalite.innerHTML = "<span class='tonalite-clef' aria-hidden='true'>&#119070;</span>" +
-    "<span class='tonalite-label'>" + Manche.lesGammes[Partoche.nbDieze].gamme + "</span>";
+    "<span class='tonalite-label'>" + Notation.tonalite() + "</span>";
   // Grille surtout faite d'accords de 7e de dominante (blues...) : la tonalité majeure/mineure
   // déduite n'a pas de sens (ex. "DM / Bm" pour un blues en A). On masque alors l'étiquette.
   var nbDom7 = 0;
@@ -1305,6 +1346,8 @@ Partoche.detectionNoteCommuneSouligne = function () {
     Partoche.showGamme_b = false;
   }
   tonalite.style.visibility = grilleBlues ? "hidden" : "";
+  // cartes, manche et piano suivent la tonalité
+  Notation.applique();
 
   //----------------------------------------
   // Detection

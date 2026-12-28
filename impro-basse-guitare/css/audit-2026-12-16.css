@@ -136,6 +136,61 @@ body.is-playing #seq_sec header .octave-controls {
     display: none !important;
 }
 
+/* Pendant la lecture, la barre du haut disparaît et le manche (ou le piano) monte tout en haut,
+   suivi de la grille : plus de place pour les accords. Tout revient à l'arrêt.
+   Il reste 24px au-dessus du manche pour les numéros de cases. */
+body.is-playing #settingsButton,
+body.is-playing #tonalite,
+body.is-playing #appBrandTitle,
+body.is-playing #tutorialStartButton {
+    display: none !important;
+}
+body.is-playing #totale_div {
+    margin-top: -52px;
+}
+@media (max-width: 320px) {
+    body.is-playing #totale_div {
+        margin-top: -104px; /* la page commence plus bas, voir responsive.css */
+    }
+}
+@media (min-width: 481px) and (max-width: 767px) and (max-height: 480px) and (orientation: landscape) {
+    body.is-playing #totale_div {
+        margin-top: -24px; /* barre du haut plus basse, voir responsive.css */
+    }
+}
+
+/* Pendant la lecture, la grille remonte à la place des réglages cachés ; elle redescend à l'arrêt.
+   Sans transition : sa hauteur est mesurée juste après (etirerPartoche, index.html). */
+#seq_sec #paartoche_div {
+    transition: none;
+    overflow-x: hidden; /* les accords vont à la ligne : un dépassement de 2px affichait une barre noire */
+}
+#seq_sec #lesAccMemo {
+    overflow-x: hidden;
+}
+body.is-playing #seq_sec #paartoche_div {
+    margin-top: -24px !important; /* sous le tempo et le rythme */
+}
+@media (max-width: 480px) {
+    body.is-playing #seq_sec #paartoche_div {
+        margin-top: -38px !important; /* le tempo est caché : juste sous le titre */
+    }
+}
+@media (min-width: 481px) and (max-width: 767px) and (max-height: 360px) and (orientation: landscape) {
+    body.is-playing.instru-piano #seq_sec {
+        margin-top: 12px !important; /* pas au manche : la corde grave serait cachée */
+    }
+}
+/* Petit téléphone couché : sans le tempo et le titre, les accords tiennent en entier */
+@media (max-height: 360px) and (orientation: landscape) {
+    body.is-playing #seq_sec header .partition-header-tools {
+        display: none !important;
+    }
+    body.is-playing #seq_sec #paartoche_div {
+        margin-top: -62px !important;
+    }
+}
+
 /* Le nom du morceau ne doit pas être tronqué (« II… ») */
 #seq_sec header .partition-header-tools #titreP {
     flex: 0 0 auto;

@@ -161,14 +161,20 @@ Manche.toggleAffichageNomNote = function () {
   }
 };
 
-Manche.lesGammes = [{ 'gamme': 'CM / Am', 'notes_arr': ["C", "D", "E", "F", "G", "A", "B"] },
-  { 'gamme': 'GM / Em', 'notes_arr': ["C", "D", "E", "F#", "G", "A", "B"] },
-  { 'gamme': 'DM / Bm', 'notes_arr': ["C#", "D", "E", "F#", "G", "A", "B"] },
-  { 'gamme': 'AM / F#m', 'notes_arr': ["C#", "D", "E", "F#", "G#", "A", "B"] },
-  { 'gamme': 'EM / C#m', 'notes_arr': ["C#", "D#", "E", "F#", "G#", "A", "B"] },
-  { 'gamme': 'BM / G#m', 'notes_arr': ["C#", "D#", "E", "F#", "G#", "A#", "B"] },
-  { 'gamme': 'F#M / D#m', 'notes_arr': ["C#", "D#", "F", "F#", "G#", "A#", "B"] },
-  { 'gamme': 'C#M / A#m', 'notes_arr': ["C#", "D#", "F", "F#", "G#", "A#", "C"] }
+// tonique et relative : noms internes (dièses) ; nom et gamme : noms affichés (voir notation.js)
+Manche.lesGammes = [
+  { 'gamme': 'CM / Am', 'nom': 'C', 'tonique': 'C', 'relative': 'A', 'notes_arr': ["C", "D", "E", "F", "G", "A", "B"] },
+  { 'gamme': 'GM / Em', 'nom': 'G', 'tonique': 'G', 'relative': 'E', 'notes_arr': ["C", "D", "E", "F#", "G", "A", "B"] },
+  { 'gamme': 'DM / Bm', 'nom': 'D', 'tonique': 'D', 'relative': 'B', 'notes_arr': ["C#", "D", "E", "F#", "G", "A", "B"] },
+  { 'gamme': 'AM / F♯m', 'nom': 'A', 'tonique': 'A', 'relative': 'F#', 'notes_arr': ["C#", "D", "E", "F#", "G#", "A", "B"] },
+  { 'gamme': 'EM / C♯m', 'nom': 'E', 'tonique': 'E', 'relative': 'C#', 'notes_arr': ["C#", "D#", "E", "F#", "G#", "A", "B"] },
+  { 'gamme': 'BM / G♯m', 'nom': 'B', 'tonique': 'B', 'relative': 'G#', 'notes_arr': ["C#", "D#", "E", "F#", "G#", "A#", "B"] },
+  { 'gamme': 'F♯M / D♯m', 'nom': 'F♯', 'tonique': 'F#', 'relative': 'D#', 'notes_arr': ["C#", "D#", "F", "F#", "G#", "A#", "B"] },
+  { 'gamme': 'D♭M / B♭m', 'nom': 'D♭', 'tonique': 'C#', 'relative': 'A#', 'notes_arr': ["C", "C#", "D#", "F", "F#", "G#", "A#"] },
+  { 'gamme': 'FM / Dm', 'nom': 'F', 'tonique': 'F', 'relative': 'D', 'notes_arr': ["C", "D", "E", "F", "G", "A", "A#"] },
+  { 'gamme': 'B♭M / Gm', 'nom': 'B♭', 'tonique': 'A#', 'relative': 'G', 'notes_arr': ["C", "D", "D#", "F", "G", "A", "A#"] },
+  { 'gamme': 'E♭M / Cm', 'nom': 'E♭', 'tonique': 'D#', 'relative': 'C', 'notes_arr': ["C", "D", "D#", "F", "G", "G#", "A#"] },
+  { 'gamme': 'A♭M / Fm', 'nom': 'A♭', 'tonique': 'G#', 'relative': 'F', 'notes_arr': ["C", "C#", "D#", "F", "G", "G#", "A#"] }
 ];
 
 //-----------------------------------------------------------------------------------------------
@@ -330,15 +336,18 @@ Manche.afficheAccord = function(acc_arr) {
   }
 
 
+  // Noms affichés des notes de l'accord (♯ ou ♭ selon l'accord et la tonalité)
+  var nomsAccord = Notation.accord(Manche.noteSelect, Partoche.typeAcc_arr[Partoche.numModeSelect]);
+
   // Génération de l'affichage HTML des notes sur le manche
   for (var f = 0; f < Manche.nbFrettes; f++) {
     for (var c = 0; c < Manche.nbCordes; c++) {
       // on réinit la nom qui à pu être remplacé par l'interval
       var nomNote = document.querySelector("#noteAcc_" + f + "_" + c + " .cercleNote .nomNote");
-      nomNote.innerHTML = Manche.frette_corde_notes_arr[f][c].note;
-
       // localise la note sur le manche, -1 si pas dans l'accord.
       var localise = Manche.accTrsp.indexOf(Manche.frette_corde_notes_arr[f][c].note);
+      var nomAffiche = (localise !== -1 && nomsAccord[localise]) || Notation.note(Manche.frette_corde_notes_arr[f][c].note);
+      nomNote.innerHTML = nomAffiche;
 
       // Les notes (HTML) sont déjà crées.
       var noteEvent = eval("noteAcc_" + f + "_" + c);
@@ -362,7 +371,7 @@ Manche.afficheAccord = function(acc_arr) {
             nomNote.style.color = '#FFF';
             // Double-clic sur une note allumée => alterne intervalle (3,5,7...) / nom de note (E,G,B...)
             if (Manche.afficheNomNote_b) {
-              nomNote.innerHTML = Manche.frette_corde_notes_arr[f][c].note;
+              nomNote.innerHTML = nomAffiche;
             } else if (intervCol !== 1) {
               nomNote.innerHTML = intervCol;
             }
@@ -375,7 +384,7 @@ Manche.afficheAccord = function(acc_arr) {
             noteStyle.style.borderColor = Ihm_Manche.borderForDegradeFdtal_arr[localise];
             nomNote.style.color = Ihm_Manche.borderForDegradeFdtal_arr[localise];
             if (Manche.afficheNomNote_b) {
-              nomNote.innerHTML = Manche.frette_corde_notes_arr[f][c].note;
+              nomNote.innerHTML = nomAffiche;
             }
             break;
         }
@@ -387,6 +396,7 @@ Manche.afficheAccord = function(acc_arr) {
   }
 
   // mise à jour affDetail.
+  if (typeof Ihm_Piano !== 'undefined') Ihm_Piano.dessine();
 };
 
 //--------------------------------------------------------------------------------------------

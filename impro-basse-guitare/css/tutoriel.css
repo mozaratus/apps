@@ -10,6 +10,17 @@ body.tutorial-active #settingsModal .modal-content {
   z-index: 10003;
 }
 
+/* Le bouton de départ dépassait derrière « Suivant » en paysage */
+body.tutorial-active #tutorialStartButton {
+  display: none !important;
+}
+
+#tutorialNavButton:focus-visible,
+#tutorialCloseButton:focus-visible {
+  outline: 3px solid #FFD54F !important;
+  outline-offset: 2px;
+}
+
 /* Overlay global */
 #tutorialOverlay {
   position: fixed;

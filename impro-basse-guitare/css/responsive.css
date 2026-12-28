@@ -825,7 +825,8 @@
   /* Positions fixées ici, et non en JS : elles suivent la taille réelle et la rotation */
   #manche_sec { top: 35px !important; }
   #ridoRightBox { top: 0 !important; }
-  #seq_sec #paartoche_div { height: auto !important; margin-bottom: 0; }
+  /* accords remontés sous le réglage du tempo : leur nom reste visible sans défiler */
+  #seq_sec #paartoche_div { height: auto !important; margin-top: -24px; margin-bottom: 0; }
 
   /* sinon le manche est écrasé et la partition cache la corde grave */
   #manche_sec,

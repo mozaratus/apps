@@ -241,12 +241,15 @@ function reDessineManche() { //cas) {
 }
 //----------------------------------------------
 function dessineManche() {
+  // avant tout calcul de position : un manche encore caché donnerait des mesures à zéro
+  if (typeof Ihm_Piano !== 'undefined') Ihm_Piano.majClasse();
 
   Ihm_Manche.init();
   Ihm_Manche.dessinFrettes();
   Ihm_Manche.dessinCordes();
   //
   Ihm_Manche.creeNotesEtAcc();
+  if (typeof Ihm_Piano !== 'undefined') Ihm_Piano.dessine();
 
 
 

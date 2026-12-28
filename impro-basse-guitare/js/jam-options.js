@@ -1,10 +1,11 @@
 /**
  * OPTIONS DE PRATIQUE (ImproBasseGuitare)
  * =======================================
- * Trois options, réglées dans Paramètres > Audio > Pratique, appliquées pendant la lecture :
+ * Quatre options, réglées dans Paramètres > Audio > Pratique, appliquées pendant la lecture :
  *   - tempoAuto  : le tempo monte de TEMPO_PAS BPM à chaque tour de la grille (jusqu'au max du curseur)
  *   - tonaliteTourne : la grille est transposée d'une quarte (+5 demi-tons) à chaque tour
  *   - sansFondamentale : le piano ne joue pas la fondamentale (le bassiste la joue)
+ *   - accordsAvecBasse : instrument « Piano » seulement, l'app joue les accords en plus de la basse (js/basse.js)
  *
  * API (window.JamOptions) :
  *   init()               relie les cases à cocher (#jamOpt_*) et restaure les choix
@@ -13,7 +14,7 @@
  *   onLoopEnd()          appelé par AMP à la fin de chaque tour ; renvoie { tempoChanged: bool }
  *                        Au 2e tour complet d'une même lecture, compte une « réussite » pour la demande d'avis.
  *
- * Les libellés viennent de CloodSql.i18n (clés jamPractice, jamTempoAuto, jamKeyCycle, jamRootless).
+ * Les libellés viennent de CloodSql.i18n (clés jamPractice, jamTempoAuto, jamKeyCycle, jamRootless, jamChordsWithBass).
  */
 (function () {
   'use strict';
@@ -21,8 +22,8 @@
   var PREFIX = 'improBasseGuitare_jam_';
   var TEMPO_PAS = 5; // = le pas (step) du curseur #speedPartoche_range
   var DEMI_TONS_PAR_TOUR = 5;
-  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale'];
-  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false };
+  var OPTIONS = ['tempoAuto', 'tonaliteTourne', 'sansFondamentale', 'accordsAvecBasse'];
+  var etat = { tempoAuto: false, tonaliteTourne: false, sansFondamentale: false, accordsAvecBasse: false };
 
   function charge() {
     OPTIONS.forEach(function (k) {
@@ -48,6 +49,12 @@
 
   function isRootless() {
     return !!etat.sansFondamentale && typeof Partoche !== 'undefined' && !!Partoche.lecturePartoche_b;
+  }
+
+  /** Premier accord du prochain tour : transposé si la tonalité tourne. */
+  function premierAccordSuivant(accord) {
+    if (!etat.tonaliteTourne) return accord;
+    return { fdtal: AMP.transposageNote(DEMI_TONS_PAR_TOUR, accord.fdtal), numMode: accord.numMode };
   }
 
   /** Monte le tempo de TEMPO_PAS BPM. Renvoie true si le tempo a changé. */
@@ -90,7 +97,8 @@
     return res;
   }
 
-  window.JamOptions = { init: init, isRootless: isRootless, onStart: onStart, onLoopEnd: onLoopEnd };
+  window.JamOptions = { init: init, isRootless: isRootless, premierAccordSuivant: premierAccordSuivant,
+    accordsAvecBasse: function () { return etat.accordsAvecBasse; }, onStart: onStart, onLoopEnd: onLoopEnd };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

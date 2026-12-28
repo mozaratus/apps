@@ -133,6 +133,7 @@ var choixInstru_o = {
   "choixIns_B5": "Basse 5 Cordes",
   "choixIns_B6": "Basse 6 Cordes",
   "choixIns_G": "Guitare",
+  "choixIns_P": "Piano",
   "choixIns_V": "Violon",
   "choixIns_Bj": "Banjo"
 };
@@ -469,6 +470,9 @@ function checkSuite() {
         break;
       case "Guitare":
         Ihm_ChIC.swap4_5C("choixIns_G");
+        break;
+      case "Piano":
+        Ihm_ChIC.swap4_5C("choixIns_P");
         break;
       case "Violon":
         Ihm_ChIC.swap4_5C("choixIns_V");

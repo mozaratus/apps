@@ -50,7 +50,7 @@
                 : Partoche.typeAcc_arr[item.numMode];
             if (!item || !acc) return null;
             const suffix = Object.prototype.hasOwnProperty.call(SUFFIXES, acc.mode) ? SUFFIXES[acc.mode] : acc.mode;
-            return { root: prettyNote(item.fdtal), suffix: suffix, raw: acc.mode };
+            return { root: Notation.accord(item.fdtal, acc)[0] || prettyNote(item.fdtal), suffix: suffix, raw: acc.mode };
         } catch (_e) {
             return null;
         }

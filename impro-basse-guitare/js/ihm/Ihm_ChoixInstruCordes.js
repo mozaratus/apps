@@ -39,6 +39,7 @@ Ihm_ChIC.swap4_5C = function(_typeInstrument) {
   Manche.nomInstrument = _typeInstrument;
 
   switch (Manche.nomInstrument) {
+    case "choixIns_P": // piano : le manche (caché) garde 4 cordes
     case "choixIns_B4":
       Manche.nbCordes = 4;
       if (Manche.grosseCordeEnHaut_b) {

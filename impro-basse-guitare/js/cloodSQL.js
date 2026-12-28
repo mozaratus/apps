@@ -122,11 +122,13 @@ CloodSql.i18n = {
     bass4: "Basse 4 Cordes",
     bass5: "Basse 5 Cordes",
     guitar: "Guitare",
+    piano: "Piano",
     untitled: "Sans titre",
     jamPractice: "Pratique",
     jamTempoAuto: "Tempo +5 BPM à chaque tour",
-    jamKeyCycle: "Changer de tonalité à chaque tour (par quartes)",
-    jamRootless: "Piano sans fondamentale (tu joues la basse)"
+    jamKeyCycle: "Changer de tonalité à chaque tour (par quartes)",
+    jamRootless: "Piano sans fondamentale (tu joues la basse)",
+    jamChordsWithBass: "Avec la basse, jouer aussi les accords"
   },
   en: {
     newPartition: "New blank chart",
@@ -163,11 +165,13 @@ CloodSql.i18n = {
     bass4: "4-string Bass",
     bass5: "5-string Bass",
     guitar: "Guitar",
+    piano: "Piano",
     untitled: "Untitled",
     jamPractice: "Practice",
     jamTempoAuto: "Tempo +5 BPM on each loop",
-    jamKeyCycle: "Change key on each loop (in fourths)",
-    jamRootless: "Piano without the root (you play the bass)"
+    jamKeyCycle: "Change key on each loop (in fourths)",
+    jamRootless: "Piano without the root (you play the bass)",
+    jamChordsWithBass: "With the bass, also play the chords"
   },
   it: {
     newPartition: "Nuovo spartito vuoto",
@@ -204,11 +208,13 @@ CloodSql.i18n = {
     bass4: "Basso 4 corde",
     bass5: "Basso 5 corde",
     guitar: "Chitarra",
+    piano: "Pianoforte",
     untitled: "Senza titolo",
     jamPractice: "Pratica",
     jamTempoAuto: "Tempo +5 BPM a ogni giro",
-    jamKeyCycle: "Cambia tonalità a ogni giro (per quarte)",
-    jamRootless: "Piano senza fondamentale (suoni tu il basso)"
+    jamKeyCycle: "Cambia tonalità a ogni giro (per quarte)",
+    jamRootless: "Piano senza fondamentale (suoni tu il basso)",
+    jamChordsWithBass: "Con il basso, suona anche gli accordi"
   },
   de: {
     newPartition: "Neue leere Partitur",
@@ -245,11 +251,13 @@ CloodSql.i18n = {
     bass4: "4-saitiger Bass",
     bass5: "5-saitiger Bass",
     guitar: "Gitarre",
+    piano: "Klavier",
     untitled: "Ohne Titel",
     jamPractice: "Üben",
     jamTempoAuto: "Tempo +5 BPM pro Durchlauf",
-    jamKeyCycle: "Tonart pro Durchlauf wechseln (in Quarten)",
-    jamRootless: "Klavier ohne Grundton (du spielst den Bass)"
+    jamKeyCycle: "Tonart pro Durchlauf wechseln (in Quarten)",
+    jamRootless: "Klavier ohne Grundton (du spielst den Bass)",
+    jamChordsWithBass: "Zum Bass auch die Akkorde spielen"
   },
   es: {
     newPartition: "Nueva partitura en blanco",
@@ -286,11 +294,13 @@ CloodSql.i18n = {
     bass4: "Bajo de 4 cuerdas",
     bass5: "Bajo de 5 cuerdas",
     guitar: "Guitarra",
+    piano: "Piano",
     untitled: "Sin título",
     jamPractice: "Práctica",
     jamTempoAuto: "Tempo +5 BPM en cada vuelta",
-    jamKeyCycle: "Cambiar de tonalidad en cada vuelta (por cuartas)",
-    jamRootless: "Piano sin fundamental (tú tocas el bajo)"
+    jamKeyCycle: "Cambiar de tonalidad en cada vuelta (por cuartas)",
+    jamRootless: "Piano sin fundamental (tú tocas el bajo)",
+    jamChordsWithBass: "Con el bajo, tocar también los acordes"
   },
   zh: {
     newPartition: "新建空白乐谱",
@@ -327,11 +337,13 @@ CloodSql.i18n = {
     bass4: "4弦贝斯",
     bass5: "5弦贝斯",
     guitar: "吉他",
+    piano: "钢琴",
     untitled: "无标题",
     jamPractice: "练习",
     jamTempoAuto: "每轮速度 +5 BPM",
     jamKeyCycle: "每轮换调（按四度）",
-    jamRootless: "钢琴不弹根音（由你弹贝斯）"
+    jamRootless: "钢琴不弹根音（由你弹贝斯）",
+    jamChordsWithBass: "除贝斯外，也播放和弦"
   },
   hi: {
     newPartition: "नया खाली चार्ट",
@@ -368,11 +380,13 @@ CloodSql.i18n = {
     bass4: "4-स्ट्रिंग बेस",
     bass5: "5-स्ट्रिंग बेस",
     guitar: "गिटार",
+    piano: "पियानो",
     untitled: "शीर्षकहीन",
     jamPractice: "अभ्यास",
     jamTempoAuto: "हर चक्र में टेम्पो +5 BPM",
-    jamKeyCycle: "हर चक्र में की बदलें (चौथे स्वर से)",
-    jamRootless: "पियानो बिना रूट नोट (बेस आप बजाएँ)"
+    jamKeyCycle: "हर चक्र में की बदलें (चौथे स्वर से)",
+    jamRootless: "पियानो बिना रूट नोट (बेस आप बजाएँ)",
+    jamChordsWithBass: "बेस के साथ कॉर्ड भी बजाएँ"
   },
   ar: {
     newPartition: "مقطوعة فارغة جديدة",
@@ -409,11 +423,13 @@ CloodSql.i18n = {
     bass4: "باس 4 أوتار",
     bass5: "باس 5 أوتار",
     guitar: "غيتار",
+    piano: "بيانو",
     untitled: "بدون عنوان",
     jamPractice: "تمرين",
     jamTempoAuto: "الإيقاع +5 BPM في كل دورة",
     jamKeyCycle: "تغيير المقام في كل دورة (بالرابعات)",
-    jamRootless: "البيانو بدون النغمة الأساسية (أنت تعزف الباص)"
+    jamRootless: "البيانو بدون النغمة الأساسية (أنت تعزف الباص)",
+    jamChordsWithBass: "عزف التوافقات أيضًا مع الباص"
   }
 };
 
@@ -493,6 +509,7 @@ CloodSql.applyButtonTooltips = function() {
     ["#settingsModal #choixIns_B4 span", "bass4", "text"],
     ["#settingsModal #choixIns_B5 span", "bass5", "text"],
     ["#settingsModal #choixIns_G span", "guitar", "text"],
+    ["#settingsModal #choixIns_P span", "piano", "text"],
     ["#settingsModal #audio-tab h3 span", "volumes", "text"],
     [".dialog-overlay .doAction", "confirm", "aria"],
     [".dialog-overlay .okAction", "confirm", "aria"],
