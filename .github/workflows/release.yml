@@ -1,4 +1,4 @@
-name: Publier les applications Android
+name: Publier une version d'essai de Coach
 on:
   push:
     branches: [apk]
@@ -12,7 +12,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V="$(cat VERSION)"
-          gh release create "$V" ./*.apk --target main --latest \
-            --title "Applications Android, versions de $V" \
-            --notes "Versions de test, à installer hors du Play Store. Présentation : https://mozaratus.github.io/apps/"
+          gh release create essai-coach-1.0.4 ./learning-bass-guitare.apk --target main --prerelease --latest=false \
+            --title "Coach Manche 1.0.4, essai du mode Chant" \
+            --notes "Version d'essai, à installer hors du Play Store."
