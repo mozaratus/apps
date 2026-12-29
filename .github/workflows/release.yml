@@ -1,4 +1,4 @@
-name: Publier une version d'essai de Coach
+name: Publier une version d'essai d'Impro Jam
 on:
   push:
     branches: [apk]
@@ -12,6 +12,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create essai-coach-1.0.5 ./coach-manche-1.0.5.apk --target main --prerelease --latest=false \
-            --title "Coach Manche 1.0.5, essai du mode Chant" \
+          gh release create essai-impro-1.0.11 ./impro-jam-1.0.11.apk --target main --prerelease --latest=false \
+            --title "Impro Jam 1.0.11, essai" \
             --notes "Version d'essai, à installer hors du Play Store."
