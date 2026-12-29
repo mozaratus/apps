@@ -9,14 +9,14 @@
 
   <!-- SEO principal -->
   <title>Applications Android à tester : musique, jeux, sons binauraux et apprentissage de la basse</title>
-  <meta name="description" content="Testez 5 applications Android avant leur sortie sur le Play Store : RythmeClic – Beat Trainer, Impro Jam: Basse Guitare Piano, P'tit Carré, Body Hz Binaural et Coach Manche : Basse &amp; Guitare. Téléchargement direct, sans publicité.">
+  <meta name="description" content="Testez 6 applications Android avant leur sortie sur le Play Store : RythmeClic – Beat Trainer, Impro Jam: Basse Guitare Piano, P'tit Carré, Body Hz Binaural et Coach Manche : Basse &amp; Guitare. Téléchargement direct, sans publicité.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mozaratus.github.io/apps/">
 
   <!-- Partage sur les réseaux (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Applications Android à tester : musique, jeux, sons binauraux et basse">
-  <meta property="og:description" content="5 applications Android à tester avant leur sortie sur le Play Store : entraînement rythmique, improvisation sur grille d'accords, jeu de carrés, battements binauraux et apprentissage du manche.">
+  <meta property="og:description" content="6 applications Android à tester avant leur sortie sur le Play Store : entraînement rythmique, improvisation sur grille d'accords, jeu de carrés, battements binauraux et apprentissage du manche.">
   <meta property="og:url" content="https://mozaratus.github.io/apps/">
   <meta property="og:image" content="https://mozaratus.github.io/apps/images/apps/impro-jam-visuel.jpg">
   <meta property="og:locale" content="fr_FR">
@@ -77,6 +77,16 @@
         "softwareVersion": "1.0.2",
         "description": "Apprenez le manche de la basse ou de la guitare : notes, gammes, arpèges et accords, exercices avec écoute au micro, métronome et diapason.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 6,
+        "name": "Coach Voice",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "0.2.0",
+        "description": "Exercices de chant avec écoute au micro : échauffement, justesse, gammes, arpèges et souffle.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
       }
     ]
   }
@@ -113,7 +123,7 @@
     .app-chip { --c: #ffe066; flex: 1; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--c), transparent 55%); border-left: 3px solid var(--c); border-radius: 10px; background: rgb(16 24 45 / 32%); color: inherit; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
     .app-chip:hover, .app-chip:focus-visible { background: rgb(16 24 45 / 55%); border-color: var(--c); transform: translateY(-1px); }
     .app-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-    .chip--rythme { --c: #ffe066; } .chip--impro { --c: #f2c879; } .chip--carre { --c: #67d7e8; } .chip--body { --c: #ff9cbd; } .chip--learning { --c: #ffb36b; }
+    .chip--rythme { --c: #ffe066; } .chip--impro { --c: #f2c879; } .chip--carre { --c: #67d7e8; } .chip--body { --c: #ff9cbd; } .chip--learning { --c: #ffb36b; } .chip--voice { --c: #c9a6ff; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .app-chip { transition: none; } }
     .app-card { scroll-margin-top: 16px; }
@@ -138,6 +148,7 @@
     .app-card--carre { --accent:#67d7e8; --ink:#f1fbff; --surface:#10182d; --button:#176b83; --texture:url("images/texture-ptit-carre.png"); }
     .app-card--body { --accent:#ff9cbd; --ink:#fff2f6; --surface:#401b35; --button:#a83265; --texture:url("images/texture-body-hz.png"); }
     .app-card--learning { --accent:#ffb36b; --ink:#fff4ea; --surface:#1d2033; --button:#8a4b1c; --texture:none; }
+    .app-card--voice { --accent:#c9a6ff; --ink:#f8f3ff; --surface:#2a1a52; --button:#6a3fb5; --texture:none; }
     /* Cartes avec visuel de présentation (bandeau 1024×500) et captures */
     .app-card--visuel { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
     .app-visuel { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
@@ -182,7 +193,7 @@
   <main>
     <header>
       <p class="eyebrow">Versions de test · 28 décembre 2026</p>
-      <h1>Cinq apps Android à tester avant leur sortie</h1>
+      <h1>Six apps Android à tester avant leur sortie</h1>
       <p class="intro">Elles arrivent bientôt sur le Play Store. D’ici là, j’ai besoin de vos yeux et de vos oreilles : installez‑les, jouez avec, et dites‑moi ce qui coince.</p>
       <ul class="intro-apps">
         <li><a class="app-chip chip--rythme" href="#app-rythme"><img src="images/apps/icone-rythmeclic.png" alt="" width="30" height="30"><span><b>RythmeClic – Beat Trainer</b> : entraînement au rythme et à la précision.</span></a></li>
@@ -190,6 +201,7 @@
         <li><a class="app-chip chip--carre" href="#app-carre"><img src="images/apps/icone-ptit-carre.png" alt="" width="30" height="30"><span><b>P’tit Carré</b> : le jeu des carrés, contre l’IA ou à deux.</span></a></li>
         <li><a class="app-chip chip--body" href="#app-body"><img src="images/apps/icone-body-hz.png" alt="" width="30" height="30"><span><b>Body Hz Binaural</b> : fréquences, battements binauraux et ambiances sonores.</span></a></li>
         <li><a class="app-chip chip--learning" href="#app-learning"><img src="images/apps/icone-coach-basse.png" alt="" width="30" height="30"><span><b>Coach Manche : Basse &amp; Guitare</b> : apprendre le manche avec des exercices guidés.</span></a></li>
+        <li><a class="app-chip chip--voice" href="#app-voice"><img src="images/apps/icone-coach-voice.png" alt="" width="30" height="30"><span><b>Coach Voice</b> : chanter juste et travailler sa&nbsp;voix.</span></a></li>
       </ul>
 
       <div class="test-box">
@@ -375,6 +387,26 @@
             <a class="download" href="https://github.com/mozaratus/apps/releases/download/essai-coach-ouvert-1.0.6/coach-essai-tout-ouvert-1.0.6.apk">Coach, essai tout&nbsp;ouvert</a>
           </div>
           <p class="web-hint">Version&nbsp;1.0.6 · Android · ouvert&nbsp;jusqu’au&nbsp;5&nbsp;janvier</p>
+        </div>
+      </article>
+
+      <article id="app-voice" class="app-card app-card--voice">
+        <img class="app-image" src="images/coach-voice.jpg" width="640" height="640" alt="Icône de Coach Voice : un chanteur au chapeau tient un micro, sur fond violet">
+        <div class="app-content">
+          <h2>Coach Voice&nbsp;: chanter juste et travailler sa&nbsp;voix</h2>
+          <p class="version">Version 0.2.0 · Android · premier&nbsp;essai&nbsp;du&nbsp;29/12/2026</p>
+          <p class="short-description">L’app joue une note, vous la chantez, et elle vous dit tout de suite si c’est&nbsp;juste.</p>
+          <p class="description">Dix exercices de trois niveaux, adaptés à la hauteur de votre voix&nbsp;: échauffement, justesse, écho, mémoire, deuxième voix, vocalises, gammes, arpèges, note tenue et volume. Une séance guidée de 10&nbsp;minutes et un accordeur sont&nbsp;inclus.</p>
+          <div class="shots shots--portrait" aria-label="Captures d’écran de Coach Voice">
+            <a href="images/apps/coach-voice-capture-1.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-voice-capture-1.jpg" loading="lazy" alt="Accueil : votre voix sur le clavier, la séance et les exercices"></a>
+            <a href="images/apps/coach-voice-capture-2.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-voice-capture-2.jpg" loading="lazy" alt="Écho : une petite mélodie à rechanter"></a>
+            <a href="images/apps/coach-voice-capture-3.jpg" target="_blank" rel="noopener"><img src="images/apps/coach-voice-capture-3.jpg" loading="lazy" alt="Tiens la note : le temps tenu et l’objectif"></a>
+          </div>
+          <p class="shots-hint">Touchez une capture pour l’agrandir.</p>
+          <p class="notice">L’app demande l’accès au <strong>micro</strong> pour entendre votre voix pendant les&nbsp;exercices.</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/download/essai-coach-voice-0.2.0/coach-voice-0.2.0.apk" aria-label="Télécharger pour Android : Coach Voice">Télécharger pour Android</a>
+          </div>
         </div>
       </article>
     </section>
