@@ -14,5 +14,5 @@ jobs:
         run: |
           V="$(cat VERSION)"
           gh release create "$V" ./*.apk --target main --prerelease --latest=false \
-            --title "Impro Jam 1.0.13, essai" \
+            --title "Impro Jam 1.0.14, essai" \
             --notes "Version d'essai, à installer hors du Play Store."
