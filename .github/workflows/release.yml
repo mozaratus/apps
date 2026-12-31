@@ -14,5 +14,5 @@ jobs:
         run: |
           V="$(cat VERSION)"
           gh release create "$V" ./*.apk --target main --prerelease --latest=false \
-            --title "Dragon Voice 0.9.1, essai" \
+            --title "Dragon Voice 0.10.0, essai" \
             --notes "Version d'essai, à installer hors du Play Store. Présentation : https://mozaratus.github.io/apps/"
