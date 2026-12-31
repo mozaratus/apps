@@ -9,14 +9,14 @@
 
   <!-- SEO principal -->
   <title>Applications Android à tester : musique, jeux, sons binauraux et apprentissage de la basse</title>
-  <meta name="description" content="Testez 6 applications Android avant leur sortie sur le Play Store : RythmeClic – Beat Trainer, Impro Jam: Basse Guitare Piano, P'tit Carré, Body Hz Binaural et Coach Manche : Basse &amp; Guitare. Téléchargement direct, sans publicité.">
+  <meta name="description" content="Testez 7 applications Android avant leur sortie sur le Play Store : RythmeClic – Beat Trainer, Impro Jam: Basse Guitare Piano, P'tit Carré, Body Hz Binaural, Coach Manche : Basse &amp; Guitare, Coach Voice et Dragon Voice. Téléchargement direct, sans publicité.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mozaratus.github.io/apps/">
 
   <!-- Partage sur les réseaux (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Applications Android à tester : musique, jeux, sons binauraux et basse">
-  <meta property="og:description" content="6 applications Android à tester avant leur sortie sur le Play Store : entraînement rythmique, improvisation sur grille d'accords, jeu de carrés, battements binauraux et apprentissage du manche.">
+  <meta property="og:description" content="7 applications Android à tester avant leur sortie sur le Play Store : entraînement rythmique, improvisation sur grille d'accords, jeu de carrés, battements binauraux, apprentissage du manche et chant.">
   <meta property="og:url" content="https://mozaratus.github.io/apps/">
   <meta property="og:image" content="https://mozaratus.github.io/apps/images/apps/impro-jam-visuel.jpg">
   <meta property="og:locale" content="fr_FR">
@@ -87,6 +87,16 @@
         "softwareVersion": "0.10.1",
         "description": "Exercices de chant avec écoute au micro : échauffement, justesse, gammes, arpèges et souffle.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 7,
+        "name": "Dragon Voice",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "0.1.0",
+        "description": "Un jeu gratuit qui se joue à la voix : le dragon monte et descend quand vous chantez, et attrape l'étoile si vous chantez sa note.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
       }
     ]
   }
@@ -123,7 +133,7 @@
     .app-chip { --c: #ffe066; flex: 1; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--c), transparent 55%); border-left: 3px solid var(--c); border-radius: 10px; background: rgb(16 24 45 / 32%); color: inherit; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
     .app-chip:hover, .app-chip:focus-visible { background: rgb(16 24 45 / 55%); border-color: var(--c); transform: translateY(-1px); }
     .app-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-    .chip--rythme { --c: #ffe066; } .chip--impro { --c: #f2c879; } .chip--carre { --c: #67d7e8; } .chip--body { --c: #ff9cbd; } .chip--learning { --c: #ffb36b; } .chip--voice { --c: #c9a6ff; }
+    .chip--rythme { --c: #ffe066; } .chip--impro { --c: #f2c879; } .chip--carre { --c: #67d7e8; } .chip--body { --c: #ff9cbd; } .chip--learning { --c: #ffb36b; } .chip--voice { --c: #c9a6ff; } .chip--dragon { --c: #ff9a3d; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .app-chip { transition: none; } }
     .app-card { scroll-margin-top: 16px; }
@@ -149,6 +159,7 @@
     .app-card--body { --accent:#ff9cbd; --ink:#fff2f6; --surface:#401b35; --button:#a83265; --texture:url("images/texture-body-hz.png"); }
     .app-card--learning { --accent:#ffb36b; --ink:#fff4ea; --surface:#1d2033; --button:#8a4b1c; --texture:none; }
     .app-card--voice { --accent:#c9a6ff; --ink:#f8f3ff; --surface:#2a1a52; --button:#6a3fb5; --texture:none; }
+    .app-card--dragon { --accent:#ff9a3d; --ink:#fff5ec; --surface:#101725; --button:#a84a00; --texture:none; }
     /* Cartes avec visuel de présentation (bandeau 1024×500) et captures */
     .app-card--visuel { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
     .app-visuel { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
@@ -192,8 +203,8 @@
 <body>
   <main>
     <header>
-      <p class="eyebrow">Versions de test · 28 décembre 2026</p>
-      <h1>Six apps Android à tester avant leur sortie</h1>
+      <p class="eyebrow">Versions de test · 31 décembre 2026</p>
+      <h1>Sept apps Android à tester avant leur sortie</h1>
       <p class="intro">Elles arrivent bientôt sur le Play Store. D’ici là, j’ai besoin de vos yeux et de vos oreilles : installez‑les, jouez avec, et dites‑moi ce qui coince.</p>
       <ul class="intro-apps">
         <li><a class="app-chip chip--rythme" href="#app-rythme"><img src="images/apps/icone-rythmeclic.png" alt="" width="30" height="30"><span><b>RythmeClic – Beat Trainer</b> : entraînement au rythme et à la précision.</span></a></li>
@@ -202,6 +213,7 @@
         <li><a class="app-chip chip--body" href="#app-body"><img src="images/apps/icone-body-hz.png" alt="" width="30" height="30"><span><b>Body Hz Binaural</b> : fréquences, battements binauraux et ambiances sonores.</span></a></li>
         <li><a class="app-chip chip--learning" href="#app-learning"><img src="images/apps/icone-coach-basse.png" alt="" width="30" height="30"><span><b>Coach Manche : Basse &amp; Guitare</b> : apprendre le manche avec des exercices guidés.</span></a></li>
         <li><a class="app-chip chip--voice" href="#app-voice"><img src="images/apps/icone-coach-voice.png" alt="" width="30" height="30"><span><b>Coach Voice</b> : chanter juste et travailler sa&nbsp;voix.</span></a></li>
+        <li><a class="app-chip chip--dragon" href="#app-dragon"><img src="images/apps/icone-dragon-voice.png" alt="" width="30" height="30"><span><b>Dragon Voice</b> : faire voler un dragon en&nbsp;chantant.</span></a></li>
       </ul>
 
       <div class="test-box">
@@ -406,6 +418,24 @@
           <p class="notice">L’app demande l’accès au <strong>micro</strong> pour entendre votre voix pendant les&nbsp;exercices.</p>
           <div class="actions">
             <a class="download" href="https://github.com/mozaratus/apps/releases/download/essai-coach-voice-0.13.0/coach-voice-0.13.0.apk" aria-label="Télécharger pour Android : Coach Voice">Télécharger pour Android</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="app-dragon" class="app-card app-card--dragon">
+        <img class="app-image" src="images/dragon-voice.jpg" width="640" height="640" alt="Icône de Dragon Voice : un dragon noir et une étoile blanche, sur fond orange">
+        <div class="app-content">
+          <h2>Dragon Voice&nbsp;: faire voler un dragon en&nbsp;chantant</h2>
+          <p class="version">Version 0.1.0 · Android · essai&nbsp;du&nbsp;31/12/2026</p>
+          <p class="short-description">Un jeu gratuit qui se joue avec la&nbsp;voix.</p>
+          <p class="description">Chantez grave, le dragon descend&nbsp;; chantez aigu, il monte. Une étoile se promène devant lui avec une note&nbsp;: chantez cette note pour l’attraper et donner de la force à ses&nbsp;flammes. Huit rythmes, du rock à la samba, ont chacun leur décor et leur&nbsp;gamme.</p>
+          <div class="shots shots--portrait" aria-label="Capture d’écran de Dragon Voice">
+            <a href="images/apps/dragon-voice-capture-1.jpg?v=0.1.0" target="_blank" rel="noopener"><img src="images/apps/dragon-voice-capture-1.jpg?v=0.1.0" loading="lazy" alt="Le jeu : le dragon vole dans un canyon, l’étoile à attraper demande un Mi4"></a>
+          </div>
+          <p class="shots-hint">Touchez la capture pour l’agrandir.</p>
+          <p class="notice">L’app demande l’accès au <strong>micro</strong> pour entendre votre voix. Un casque est conseillé, pour que le micro n’entende pas la&nbsp;batterie. L’app est en français pour le&nbsp;moment.</p>
+          <div class="actions">
+            <a class="download" href="https://github.com/mozaratus/apps/releases/download/essai-dragon-voice-0.1.0/dragon-voice-0.1.0.apk" aria-label="Télécharger pour Android : Dragon Voice">Télécharger pour Android</a>
           </div>
         </div>
       </article>
